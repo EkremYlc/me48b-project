@@ -8,12 +8,12 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | Google Cloud projesi ve takım üyelerini ekleme (Editor) | Yalın |
-| ⬜ | Bütçe uyarıları (25 / 45 USD) | Yalın |
+| ✅ | Bütçe uyarıları (25 / 45 USD) | Yalın |
 | ⬜ | Sanal makine: Ubuntu 20.04, europe-west, 4 çekirdek / 16 GB, gece otomatik kapanma | |
 | ⬜ | Kurulum script'i (`scripts/`): ROS Noetic, Gazebo ve tüm paketler tek komutla | |
 | ⬜ | Uzak masaüstü (XFCE + Chrome Remote Desktop) ve herkesin bağlanabilmesi | |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
-| ⬜ | GitHub collaborator davetleri (Kayra, Yalın) | Yusuf |
+| 🔄 | GitHub collaborator davetleri (Kayra, Yalın): davet gönderildi, kabul bekleniyor | Yusuf |
 
 ## 2. Ortam (maden dünyası)
 
@@ -80,7 +80,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Tarih | Sorumlu |
 |---|---|---|---|
-| ⬜ | Proje tanımı (Moodle template) | ? | |
+| ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
 | ⬜ | Video demo | ? | |
 | ⬜ | IEEE formatında rapor | ? | |
