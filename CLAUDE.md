@@ -1,0 +1,52 @@
+# ME48B Dönem Projesi: Maden Arama Robotu
+
+Bu dosya hem takım için hem de Claude için çalışma kurallarını içerir. Kural değişirse burayı güncelleyin.
+
+## Proje
+
+Maden kazası sonrası içeri ilk giren, haritasız ve GPS'siz ortamda keşif yapıp harita çıkaran,
+kazazedeleri bulup konumlarını raporlayan ve girişe geri dönen bir yer robotu (simülasyon).
+Gerekirse hastane teslimat robotu projesine geçilebilir; paket yapısı buna göre projeden bağımsız tutuldu.
+
+## Ortam
+
+- Ubuntu 20.04, ROS Noetic, Gazebo 11 (Classic), Python 3.8
+  - Python 3.8 olduğu için `match-case` kullanılamaz; `if/elif` kullanın.
+- Robot: Clearpath Husky (simülasyon). Tüneller dar çıkarsa Jackal.
+- Simülasyon makinesi: Google Cloud sanal makinesi (Yalın'ın eğitim kredisi). Kredi biterse aynı kurulum
+  yerel bir Ubuntu 20.04 / WSL2 makinesinde tekrarlanır; bu yüzden kurulum adımları depoda tutulur.
+
+## Paketler
+
+| Paket | İçerik |
+|---|---|
+| `me48b_bringup` | Dünyayı, robotu ve sensörleri başlatan launch dosyaları |
+| `me48b_navigation` | SLAM, EKF, navigasyon ve keşif ayarları (YAML) |
+| `me48b_mission` | Bizim node'larımız: görev durum makinesi, kazazede konumlandırma |
+| `me48b_worlds` | Gazebo dünyaları ve modelleri (maden, enkaz, kazazedeler) |
+
+Node adları `me48b_` ile başlar; yeni bir bağımlılık eklenince ilgili paketin `package.xml` dosyasına da yazılır
+ki `rosdep install` her makinede eksiksiz kursun.
+
+## Google Cloud kredisini koruma kuralları
+
+- İş bitince sanal makineyi **durdurun** (Compute Engine → makine → Stop). Durmuş makine sadece disk ücreti öder.
+- Makinede her gece otomatik kapanma zamanlaması vardır; kaldırmayın.
+- **Aynı anda tek simülasyon** çalışsın; 4 çekirdek birden fazla Gazebo'yu kaldırmaz.
+- Makineyi büyütmek, yeni makine açmak ya da GPU eklemek takımca karar verilmeden yapılmaz.
+- Bütçe uyarıları 25 ve 45 dolardadır. 45 dolar uyarısı gelirse takıma haber verin.
+- Sanal makine geçicidir: kod, ayar ve kurulum adımları her zaman GitHub'a gönderilir.
+
+## GitHub kuralları
+
+- `main` dalına doğrudan push yok. Herkes kendi dalında çalışır: `isim/konu` (ör. `yusuf/victim-localizer`).
+- Birleştirme pull request ile yapılır ve en az bir takım arkadaşı inceler.
+- Çalışmaya başlamadan önce `git pull`; küçük ve anlamlı commit'ler, açıklayıcı mesajlar.
+- Git'e girmeyenler:
+  - `build/`, `devel/`, `__pycache__/`
+  - rosbag ve videolar (Drive / Cloud Storage'da tutulur)
+  - 100 MB üstü dosyalar ve indirilen büyük maden modelleri (indirme script'i ile alınır)
+  - Anahtar, şifre ve token içeren her şey
+- Git'e girenler: kod, launch dosyaları, YAML ayarları, RViz ayarları, dünya (.world) dosyaları, küçük modeller,
+  haritalar (.pgm/.yaml), kurulum script'leri, sonuç tabloları ve rapor şekilleri.
+- Satır sonları `.gitattributes` ile LF'ye sabitlenmiştir; Windows'ta düzenlenen dosyalar Linux'ta sorunsuz çalışır.

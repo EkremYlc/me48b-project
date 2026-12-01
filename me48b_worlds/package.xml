@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>me48b_worlds</name>
+  <version>0.1.0</version>
+  <description>Gazebo worlds and models: mine, debris and victims.</description>
+  <maintainer email="none@example.com">ME48B Team</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <!-- Add every package this one needs at run time, so that rosdep can install it on any machine. -->
+  <exec_depend>gazebo_ros</exec_depend>
+
+  <export>
+    <!-- Lets Gazebo find the models in this package without editing ~/.bashrc. -->
+    <gazebo_ros gazebo_model_path="${prefix}/models"/>
+  </export>
+</package>
