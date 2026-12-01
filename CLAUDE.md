@@ -39,9 +39,13 @@ ki `rosdep install` her makinede eksiksiz kursun.
 
 ## GitHub kuralları
 
-- `main` dalına doğrudan push yok. Herkes kendi dalında çalışır: `isim/konu` (ör. `yusuf/victim-localizer`).
-- Birleştirme pull request ile yapılır ve en az bir takım arkadaşı inceler.
-- Çalışmaya başlamadan önce `git pull`; küçük ve anlamlı commit'ler, açıklayıcı mesajlar.
+- **Her değişiklikten önce `git pull`** yapılır; başkasının gönderdiği değişiklik üzerine yazılmaz.
+- Herkes kendi dalında çalışır: `isim/konu` (ör. `yusuf/victim-localizer`).
+- Kişinin **kendi dalına** commit ve push için onay beklenmez.
+- **`main`'e push** etmeden önce o kişiye sorulur, onay gelince push edilir.
+- **Bir dalı `main`'e birleştirmeden (merge)** önce o kişiye sorulur, onay gelince birleştirilir.
+- Diğer takım arkadaşlarının incelemesi beklenmez.
+- Küçük ve anlamlı commit'ler, açıklayıcı mesajlar.
 - Git'e girmeyenler:
   - `build/`, `devel/`, `__pycache__/`
   - rosbag ve videolar (Drive / Cloud Storage'da tutulur)
