@@ -18,7 +18,13 @@ tahmin yapılmaz**. Sıra şöyledir:
    - `../Notes/` (ders slaytları ve kişisel notlar)
    - `../Labs/` (Lab 1–7; KF/EKF için Lab 7)
    - `../Textbooks/` (Siegwart, *Introduction to Autonomous Mobile Robots*; Thrun, Burgard, Fox, *Probabilistic Robotics*)
-2. Orada bulunamazsa **kullanıcıya danışılır** ve internet araştırması yapılır; kullanılan kaynak belirtilir.
+2. Bu kaynaklar o makinede **görünmüyorsa** (ör. başka bir takım üyesinin bilgisayarı ya da sanal makine),
+   kullanıcıya yüklü olup olmadıkları sorulur:
+   - Yüklüyse yerleri tespit edilir ve bilgiye oradan bakılır.
+   - Yüklü değilse ya Yusuf'a sorulur ya da internetten araştırılır.
+3. Kaynaklarda bilgi bulunamazsa da aynı şekilde Yusuf'a sorulur ya da internetten araştırılır.
+4. **Teorik bilgi hiçbir zaman kaynaksız bırakılmaz:** her teorik bilginin yanında hangi kaynaktan geldiği belirtilir
+   (ders notu, lab, textbook bölümü ya da web adresi).
 
 ## Ortam
 
