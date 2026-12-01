@@ -45,6 +45,10 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - **`main`'e push** etmeden önce o kişiye sorulur, onay gelince push edilir.
 - **Bir dalı `main`'e birleştirmeden (merge)** önce o kişiye sorulur, onay gelince birleştirilir.
 - Diğer takım arkadaşlarının incelemesi beklenmez.
+- **Dallar kısa ömürlü olur**, `main`'den uzun süre ayrı kalmaz:
+  - Bir iş bittiğinde ya da bir problem çözüldüğünde, Claude o dalı `main`'e birleştirmeyi **hatırlatır** ve onay ister.
+  - `main`'e başkası yeni bir şey birleştirdiyse, devam etmeden önce kendi dalı `main`'in son haliyle güncellenir
+    (`git pull origin main`); çakışmalar küçükken çözülür.
 - Küçük ve anlamlı commit'ler, açıklayıcı mesajlar.
 - Git'e girmeyenler:
   - `build/`, `devel/`, `__pycache__/`
