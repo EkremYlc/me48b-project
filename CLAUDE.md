@@ -49,7 +49,12 @@ ki `rosdep install` her makinede eksiksiz kursun.
 ## Google Cloud kredisini koruma kuralları
 
 - İş bitince sanal makineyi **durdurun** (Compute Engine → makine → Stop). Durmuş makine sadece disk ücreti öder.
-- Makinede her gece otomatik kapanma zamanlaması vardır; kaldırmayın.
+- Makinede her gece otomatik kapanma vardır; kaldırmayın. 01:55'ten 06:55'e kadar her saat kontrol edilir ve
+  makine 5 dakika sonra kapanır. Geç saatte çalışıyorsanız terminalde `uyanik-kal` yazın: kapanma 1 saat ertelenir.
+  Uyarı sadece SSH terminallerinde görünür, uzak masaüstünde görünmeyebilir; geç çalışacaksanız önceden yazın.
+- Herkes makineye **kendi Linux kullanıcısıyla** bağlanır (`gcloud compute ssh <isim>@me48b-sim`, ör. `yusuf@`,
+  `kayra@`, `yalin@`) ve GitHub'a kendi hesabıyla `gh auth login` yapar. Böylece herkesin dosyaları, GitHub girişi
+  ve commit'leri ayrı kalır. Kurulum script'ini her kişi kendi kullanıcısıyla bir kez çalıştırır.
 - **Aynı anda tek simülasyon** çalışsın; 4 çekirdek birden fazla Gazebo'yu kaldırmaz.
 - Makineyi büyütmek, yeni makine açmak ya da GPU eklemek takımca karar verilmeden yapılmaz.
 - Bütçe uyarıları 25 ve 45 dolardadır. 45 dolar uyarısı gelirse takıma haber verin.

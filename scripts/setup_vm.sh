@@ -47,10 +47,31 @@ echo "Google Cloud sanal makinesi: $ON_GCE"
 #    Makine içeriden kapanınca Google'da "durdu" olur ve saatlik ücret biter.
 # -----------------------------------------------------------------------------
 if $ON_GCE; then
-  log "1/7 Saat dilimi (İstanbul) ve gece 02:00 otomatik kapanma"
+  log "1/7 Saat dilimi (İstanbul) ve gece otomatik kapanma"
   sudo timedatectl set-timezone Europe/Istanbul
-  # 01:55'te açık terminallere uyarı gönderir, 5 dakika sonra (02:00) kapatır.
-  echo '55 1 * * * root /sbin/shutdown -h +5 "ME48B: nightly auto-shutdown at 02:00, save your work"' \
+
+  # Kapatma script'i: son 60 dakikada 'uyanik-kal' çalıştırıldıysa kapatmaz.
+  # Çalıştırılmadıysa SSH terminallerine uyarı yazar ve 5 dakika sonra kapatır.
+  sudo tee /usr/local/sbin/me48b-nightly-shutdown > /dev/null << 'EOF'
+#!/bin/sh
+if [ -n "$(find /var/lib/me48b-stay-awake -mmin -60 2> /dev/null)" ]; then
+  exit 0
+fi
+/sbin/shutdown -h +5 "ME48B: auto-shutdown in 5 minutes. Save your work, or run 'uyanik-kal' to postpone 1 hour."
+EOF
+  sudo chmod 755 /usr/local/sbin/me48b-nightly-shutdown
+
+  # 'uyanik-kal' komutu: kapanmayı 1 saat erteler, bekleyen kapanmayı iptal eder.
+  sudo tee /usr/local/bin/uyanik-kal > /dev/null << 'EOF'
+#!/bin/sh
+sudo touch /var/lib/me48b-stay-awake
+sudo shutdown -c 2> /dev/null || true
+echo "Otomatik kapanma 1 saat ertelendi. Daha uzun çalışacaksan 1 saat sonra tekrar çalıştır."
+EOF
+  sudo chmod 755 /usr/local/bin/uyanik-kal
+
+  # Kontrol saatleri: 01:55, 02:55, ..., 06:55 (cron alanları: dakika saat gün ay haftagünü)
+  echo '55 1-6 * * * root /usr/local/sbin/me48b-nightly-shutdown' \
     | sudo tee /etc/cron.d/me48b-nightly-shutdown > /dev/null
   sudo systemctl restart cron   # cron yeni saat dilimini görsün
 else
