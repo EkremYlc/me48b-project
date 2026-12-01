@@ -8,6 +8,18 @@ Maden kazası sonrası içeri ilk giren, haritasız ve GPS'siz ortamda keşif ya
 kazazedeleri bulup konumlarını raporlayan ve girişe geri dönen bir yer robotu (simülasyon).
 Gerekirse hastane teslimat robotu projesine geçilebilir; paket yapısı buna göre projeden bağımsız tutuldu.
 
+## Teorik bilgi kuralı
+
+Herhangi bir teorik bilgi (algoritma, denklem, parametre anlamı, yöntem seçimi gerekçesi vb.) için **varsayım veya
+tahmin yapılmaz**. Sıra şöyledir:
+
+1. Önce ders materyali kontrol edilir: ders notları ve slaytlar, lab dosyaları ve textbook'lar.
+   Yusuf'un bilgisayarında bunlar depo klasörünün bir üstündeki kurs klasöründedir (depoda değildir):
+   - `../Notes/` (ders slaytları ve kişisel notlar)
+   - `../Labs/` (Lab 1–7; KF/EKF için Lab 7)
+   - `../Textbooks/` (Siegwart, *Introduction to Autonomous Mobile Robots*; Thrun, Burgard, Fox, *Probabilistic Robotics*)
+2. Orada bulunamazsa **kullanıcıya danışılır** ve internet araştırması yapılır; kullanılan kaynak belirtilir.
+
 ## Ortam
 
 - Ubuntu 20.04, ROS Noetic, Gazebo 11 (Classic), Python 3.8
