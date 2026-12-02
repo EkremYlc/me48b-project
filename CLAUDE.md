@@ -51,7 +51,15 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - İş bitince sanal makineyi **durdurun** (Compute Engine → makine → Stop). Durmuş makine sadece disk ücreti öder.
 - Makinede her gece otomatik kapanma vardır; kaldırmayın. 01:55'ten 06:55'e kadar her saat kontrol edilir ve
   makine 5 dakika sonra kapanır. Geç saatte çalışıyorsanız terminalde `uyanik-kal` yazın: kapanma 1 saat ertelenir.
-  Uyarı sadece SSH terminallerinde görünür, uzak masaüstünde görünmeyebilir; geç çalışacaksanız önceden yazın.
+  5 dakikalık uyarı gelmişse, yani kapanma başlamışsa, `uyanik-kal` onu da iptal eder. Daha uzun çalışacaksanız
+  1 saat sonra tekrar yazın. Uyarı sadece SSH terminallerinde görünür, uzak masaüstünde görünmeyebilir; geç
+  çalışacaksanız önceden yazın.
+- Makineyi **durdurmadan önce** terminalde `kim-var` yazın: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini
+  gösterir. Başka biri çalışıyorsa durdurmayın, takıma yazın. Konsoldaki **Reset** düğmesini kullanmayın: fişi çekmek
+  gibidir, herkesin kaydedilmemiş işi gider.
+- Herkesin ROS master portu ayrıdır (kullanıcıya göre 11311, 11312, ...; Lab 3, Part 2'deki yalıtımın aynısı).
+  Bu yüzden birbirinizin topic'lerini görmez, birbirinizin robotunu yanlışlıkla sürmezsiniz. "Aynı anda tek
+  simülasyon" kuralı yine geçerlidir; iki Gazebo'yu 4 çekirdek kaldırmaz.
 - Herkes makineye **kendi Linux kullanıcısıyla** bağlanır (`gcloud compute ssh <isim>@me48b-sim`, ör. `yusuf@`,
   `kayra@`, `yalin@`) ve GitHub'a kendi hesabıyla `gh auth login` yapar. Böylece herkesin dosyaları, GitHub girişi
   ve commit'leri ayrı kalır. Kurulum script'ini her kişi kendi kullanıcısıyla bir kez çalıştırır.

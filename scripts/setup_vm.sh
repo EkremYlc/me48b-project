@@ -70,6 +70,17 @@ echo "Otomatik kapanma 1 saat ertelendi. Daha uzun çalışacaksan 1 saat sonra 
 EOF
   sudo chmod 755 /usr/local/bin/uyanik-kal
 
+  # 'kim-var' komutu: makineyi durdurmadan önce başka çalışan var mı diye bakmak için.
+  sudo tee /usr/local/bin/kim-var > /dev/null << 'EOF'
+#!/bin/sh
+echo "Bağlı kullanıcılar (SSH):"
+who
+echo
+echo "Çalışan ROS / Gazebo süreçleri:"
+ps -eo user:12,etime,comm | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" || echo "  yok"
+EOF
+  sudo chmod 755 /usr/local/bin/kim-var
+
   # Kontrol saatleri: 01:55, 02:55, ..., 06:55 (cron alanları: dakika saat gün ay haftagünü)
   echo '55 1-6 * * * root /usr/local/sbin/me48b-nightly-shutdown' \
     | sudo tee /etc/cron.d/me48b-nightly-shutdown > /dev/null
@@ -179,21 +190,40 @@ fi
 # 7. Ortam değişkenleri ve catkin workspace
 # -----------------------------------------------------------------------------
 log "7/7 ~/.bashrc ve catkin workspace"
-add_to_bashrc() { grep -qxF "$1" ~/.bashrc || echo "$1" >> ~/.bashrc; }
-add_to_bashrc "source /opt/ros/noetic/setup.bash"
 
 # Bu script depo içindeyse depo = <workspace>/src olmalı
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 if [[ -f "$REPO_DIR/me48b_bringup/package.xml" && "$(basename "$REPO_DIR")" == "src" ]]; then
   WS_DIR="$(dirname "$REPO_DIR")"
+  REPO_FOUND=true
+else
+  WS_DIR="$HOME/catkin_ws"
+  REPO_FOUND=false
+fi
+
+# ~/.bashrc içindeki me48b bloğu her çalıştırmada silinip baştan yazılır,
+# böylece satırlar hem tekrarlanmaz hem de hep doğru sırada olur.
+touch ~/.bashrc
+sed -i '/^# >>> me48b >>>$/,/^# <<< me48b <<<$/d' ~/.bashrc
+cat >> ~/.bashrc << EOF
+# >>> me48b >>>
+# setup_vm.sh tarafından yazıldı; değiştirmek için script'i düzenleyin.
+source /opt/ros/noetic/setup.bash
+if [ -f "$WS_DIR/devel/setup.bash" ]; then source "$WS_DIR/devel/setup.bash"; fi
+# Her kullanıcının ayrı ROS master'ı olsun (Lab 3, Part 2'deki yalıtım gibi):
+# UID'si 1000 olan kullanıcı varsayılan 11311'i alır, sonrakiler 11312, 11313, ...
+export ROS_MASTER_URI=http://localhost:\$((11311 + \$(id -u) - 1000))
+# <<< me48b <<<
+EOF
+
+if $REPO_FOUND; then
   # ROS'un setup.bash dosyası tanımsız değişken kullanıyor; -u'yu geçici kapat
   set +u
   source /opt/ros/noetic/setup.bash
   set -u
   rosdep install --from-paths "$REPO_DIR" --ignore-src --rosdistro noetic -r -y
   (cd "$WS_DIR" && catkin_make)
-  add_to_bashrc "source $WS_DIR/devel/setup.bash"
   echo "Workspace derlendi: $WS_DIR"
 else
   echo "Depo <workspace>/src olarak bulunamadı; workspace adımı atlandı."
