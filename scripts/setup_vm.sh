@@ -73,8 +73,10 @@ EOF
   # 'kim-var' komutu: makineyi durdurmadan önce başka çalışan var mı diye bakmak için.
   sudo tee /usr/local/bin/kim-var > /dev/null << 'EOF'
 #!/bin/sh
-echo "Bağlı kullanıcılar (SSH):"
-who
+echo "Açık terminaller (her terminal ayrı satır; bir kişi birden fazla görünebilir):"
+who | awk '{src = ($NF ~ /^\(/) ? $NF : "(yerel)"; gsub(/[()]/, "", src);
+            kind = (src ~ /^:/) ? "uzak masaüstü terminali" : "SSH, " src;
+            printf "  %-10s %s %s  %s\n", $1, $3, $4, kind}'
 echo
 echo "Çalışan ROS / Gazebo süreçleri (kullanıcı, süre, program):"
 # gazebo_ros başlatıcısı ve asıl program aynı adı taşıyor; her kullanıcı+program bir kez gösterilsin

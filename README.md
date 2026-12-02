@@ -20,16 +20,21 @@ This repository is the `src/` folder of a catkin workspace.
 
 ## Setup
 
-Machine setup (ROS, Gazebo and all dependencies) will be added as a script in `scripts/`.
-Until then:
+The team works on a shared Google Cloud VM (`me48b-sim`). How to connect, the one-time setup for each
+teammate and the daily start/stop commands are in [docs/vm.md](docs/vm.md) (Turkish).
+
+On any Ubuntu 20.04 machine (the VM, WSL2 or a local install), clone the repository as the `src/` folder
+of a catkin workspace and run the setup script. It installs ROS Noetic, Gazebo 11 and every package the
+project uses, then builds the workspace. Running it again is safe.
 
 ```bash
-mkdir -p ~/catkin_ws && cd ~/catkin_ws
-git clone https://github.com/EkremYlc/me48b-project src
-rosdep install --from-paths src --ignore-src -y
-catkin_make
-source devel/setup.bash
+mkdir -p ~/catkin_ws
+git clone https://github.com/EkremYlc/me48b-project ~/catkin_ws/src   # private repo: use `gh repo clone` on the VM
+bash ~/catkin_ws/src/scripts/setup_vm.sh
 ```
+
+Team rules (Git workflow, cloud credit, sourcing theory) are in [CLAUDE.md](CLAUDE.md), the task list
+is in [TODO.md](TODO.md) and the project plan (methods, sources, risks) is in [docs/plan.md](docs/plan.md).
 
 ## Quick start
 
