@@ -57,7 +57,9 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - Makineyi **durdurmadan önce** terminalde `kim-var` yazın: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini
   gösterir. Başka biri çalışıyorsa durdurmayın, takıma yazın. Konsoldaki **Reset** düğmesini kullanmayın: fişi çekmek
   gibidir, herkesin kaydedilmemiş işi gider.
-- Herkesin ROS master portu ayrıdır (kullanıcıya göre 11311, 11312, ...; Lab 3, Part 2'deki yalıtımın aynısı).
+- Herkesin ROS master ve Gazebo portu ayrıdır (kendi portunuzu `echo $ROS_MASTER_URI` ile görün; Lab 3, Part 2'deki
+  yalıtımın aynısı). Birinin simülasyonuna bakmak için kendi terminalinizde onun portunu `export ROS_MASTER_URI=...`
+  ile ayarlayın.
   Bu yüzden birbirinizin topic'lerini görmez, birbirinizin robotunu yanlışlıkla sürmezsiniz. "Aynı anda tek
   simülasyon" kuralı yine geçerlidir; iki Gazebo'yu 4 çekirdek kaldırmaz.
 - Herkes makineye **kendi Linux kullanıcısıyla** bağlanır (`gcloud compute ssh <isim>@me48b-sim`, ör. `yusuf@`,
