@@ -33,8 +33,8 @@ git clone https://github.com/EkremYlc/me48b-project ~/catkin_ws/src   # private 
 bash ~/catkin_ws/src/scripts/setup_vm.sh
 ```
 
-Team rules (Git workflow, cloud credit, sourcing theory) are in [CLAUDE.md](CLAUDE.md) and the task list
-is in [TODO.md](TODO.md).
+Team rules (Git workflow, cloud credit, sourcing theory) are in [CLAUDE.md](CLAUDE.md), the task list
+is in [TODO.md](TODO.md) and the project plan (methods, sources, risks) is in [docs/plan.md](docs/plan.md).
 
 ## Quick start
 
