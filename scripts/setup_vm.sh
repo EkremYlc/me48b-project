@@ -181,7 +181,9 @@ if $ON_GCE; then
     sudo apt-get update
   fi
   # xscreensaver gerekli: XFCE'nin varsayılan kilit ekranı CRD ile çalışmıyor
-  apt_install xfce4 desktop-base dbus-x11 xscreensaver
+  # xfce4-terminal: xfce4 paketi bunu kurmuyor; yoksa menüdeki "Terminal Emulator" eski xterm'i açıyor
+  # ve xterm Türkçe harfleri (ğ, ü, ş, ...) yazmıyor.
+  apt_install xfce4 xfce4-terminal desktop-base dbus-x11 xscreensaver
 
   # CRD 159 ve sonrası Ubuntu 22.04+ istiyor (glibc >= 2.34; 20.04'te 2.31 var).
   # 157, 20.04 ile uyumlu son sürüm: onu kurup apt'nin yükseltmesini engelliyoruz (hold).
@@ -198,6 +200,26 @@ if $ON_GCE; then
   fi
   # Makinede ekran yok; yerel giriş ekranı servisi gereksiz
   sudo systemctl disable lightdm.service 2> /dev/null || true
+
+  # Uzak masaüstü klavyesi: standart Türkçe Q, tek düzen. Varsayılan US'tir; ikinci bir düzen eklenince
+  # CRD'de aktif düzen US'te takılı kalabiliyor (ğ tuşu "[" yazıyor). Kullanıcı kendi ayarını
+  # yapmışsa (dosya varsa) dokunulmaz.
+  KBD_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/keyboard-layout.xml"
+  if [[ ! -f "$KBD_XML" ]]; then
+    mkdir -p "$(dirname "$KBD_XML")"
+    cat > "$KBD_XML" << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="keyboard-layout" version="1.0">
+  <property name="Default" type="empty">
+    <property name="XkbDisable" type="bool" value="false"/>
+    <property name="XkbLayout" type="string" value="tr"/>
+    <property name="XkbVariant" type="string" value=""/>
+    <property name="XkbModel" type="string" value="pc105"/>
+  </property>
+</channel>
+EOF
+  fi
 else
   log "6/7 Google Cloud değil: uzak masaüstü atlandı"
 fi
