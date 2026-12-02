@@ -10,8 +10,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Google Cloud projesi ve takım üyelerini ekleme (Editor) | Yalın |
 | ✅ | Bütçe uyarıları (25 / 45 USD) | Yalın |
 | ✅ | Sanal makine `me48b-sim` (europe-west1-b, e2-standard-4, Ubuntu 20.04); bkz. `docs/vm.md` | Yusuf |
-| 🔄 | Kurulum script'i (`scripts/setup_vm.sh`): ROS Noetic, Gazebo ve tüm paketler tek komutla | Yusuf |
-| 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop) ve herkesin bağlanabilmesi | Yusuf |
+| ✅ | Kurulum script'i (`scripts/setup_vm.sh`): ROS Noetic, Gazebo ve tüm paketler tek komutla | Yusuf |
+| 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf'ta çalışıyor; Kayra ve Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
 | 🔄 | GitHub collaborator davetleri (Kayra, Yalın): davet gönderildi, kabul bekleniyor | Yusuf |
 

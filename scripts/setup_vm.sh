@@ -76,8 +76,11 @@ EOF
 echo "Bağlı kullanıcılar (SSH):"
 who
 echo
-echo "Çalışan ROS / Gazebo süreçleri:"
-ps -eo user:12,etime,comm | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" || echo "  yok"
+echo "Çalışan ROS / Gazebo süreçleri (kullanıcı, süre, program):"
+# gazebo_ros başlatıcısı ve asıl program aynı adı taşıyor; her kullanıcı+program bir kez gösterilsin
+procs=$(ps -eo user:12,etime,comm --no-headers \
+  | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" | sort -u -k1,1 -k3,3)
+if [ -n "$procs" ]; then echo "$procs"; else echo "  yok"; fi
 EOF
   sudo chmod 755 /usr/local/bin/kim-var
 
