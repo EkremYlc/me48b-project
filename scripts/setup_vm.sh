@@ -1,0 +1,242 @@
+#!/usr/bin/env bash
+# =============================================================================
+# ME48B maden arama robotu: ortam kurulum script'i
+#
+# Boş bir Ubuntu 20.04 makinesine ROS Noetic, Gazebo 11 ve projenin kullandığı
+# bütün ROS paketlerini kurar. Google Cloud sanal makinesinde ayrıca uzak
+# masaüstünü (XFCE + Chrome Remote Desktop) ve gece otomatik kapanmayı kurar.
+# Depo içinden çalıştırılırsa catkin workspace'i de derler.
+#
+# Kullanım (depo ~/catkin_ws/src olarak klonlanmışsa):
+#   bash ~/catkin_ws/src/scripts/setup_vm.sh
+#
+# İki kez çalıştırmak sorun çıkarmaz: kurulu olanları atlar.
+# Elle yapılan her yeni kurulum adımı bu dosyaya da eklenmelidir.
+# =============================================================================
+
+# -e: bir komut hata verirse dur, -u: tanımsız değişken hatadır,
+# -o pipefail: boru (|) içindeki bir komut hata verirse de dur.
+set -euo pipefail
+
+log() { echo; echo "=== $* ==="; }
+
+# apt kurulumu, kurulum sırasında soru sormasın (ör. klavye düzeni sorusu)
+apt_install() { sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"; }
+
+# -----------------------------------------------------------------------------
+# 0. Ön kontroller
+# -----------------------------------------------------------------------------
+if [[ "$(. /etc/os-release && echo "$VERSION_CODENAME")" != "focal" ]]; then
+  echo "HATA: Bu script Ubuntu 20.04 (focal) içindir; ROS Noetic başka sürüme apt ile kurulmaz." >&2
+  exit 1
+fi
+if [[ $EUID -eq 0 ]]; then
+  echo "HATA: Script'i root olarak değil, kendi kullanıcınla çalıştır; gerekince sudo kendisi ister." >&2
+  exit 1
+fi
+
+# Google Cloud sanal makinesinde miyiz? (WSL2 ya da yerel makinede bazı adımlar atlanır)
+ON_GCE=false
+if grep -q "Google Compute Engine" /sys/class/dmi/id/product_name 2>/dev/null; then
+  ON_GCE=true
+fi
+echo "Google Cloud sanal makinesi: $ON_GCE"
+
+# -----------------------------------------------------------------------------
+# 1. Saat dilimi ve gece otomatik kapanma (sadece Google Cloud)
+#    Makine içeriden kapanınca Google'da "durdu" olur ve saatlik ücret biter.
+# -----------------------------------------------------------------------------
+if $ON_GCE; then
+  log "1/7 Saat dilimi (İstanbul) ve gece otomatik kapanma"
+  sudo timedatectl set-timezone Europe/Istanbul
+
+  # Kapatma script'i: son 60 dakikada 'uyanik-kal' çalıştırıldıysa kapatmaz.
+  # Çalıştırılmadıysa SSH terminallerine uyarı yazar ve 5 dakika sonra kapatır.
+  sudo tee /usr/local/sbin/me48b-nightly-shutdown > /dev/null << 'EOF'
+#!/bin/sh
+if [ -n "$(find /var/lib/me48b-stay-awake -mmin -60 2> /dev/null)" ]; then
+  exit 0
+fi
+/sbin/shutdown -h +5 "ME48B: auto-shutdown in 5 minutes. Save your work, or run 'uyanik-kal' to postpone 1 hour."
+EOF
+  sudo chmod 755 /usr/local/sbin/me48b-nightly-shutdown
+
+  # 'uyanik-kal' komutu: kapanmayı 1 saat erteler, bekleyen kapanmayı iptal eder.
+  sudo tee /usr/local/bin/uyanik-kal > /dev/null << 'EOF'
+#!/bin/sh
+sudo touch /var/lib/me48b-stay-awake
+sudo shutdown -c 2> /dev/null || true
+echo "Otomatik kapanma 1 saat ertelendi. Daha uzun çalışacaksan 1 saat sonra tekrar çalıştır."
+EOF
+  sudo chmod 755 /usr/local/bin/uyanik-kal
+
+  # 'kim-var' komutu: makineyi durdurmadan önce başka çalışan var mı diye bakmak için.
+  sudo tee /usr/local/bin/kim-var > /dev/null << 'EOF'
+#!/bin/sh
+echo "Bağlı kullanıcılar (SSH):"
+who
+echo
+echo "Çalışan ROS / Gazebo süreçleri:"
+ps -eo user:12,etime,comm | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" || echo "  yok"
+EOF
+  sudo chmod 755 /usr/local/bin/kim-var
+
+  # Kontrol saatleri: 01:55, 02:55, ..., 06:55 (cron alanları: dakika saat gün ay haftagünü)
+  echo '55 1-6 * * * root /usr/local/sbin/me48b-nightly-shutdown' \
+    | sudo tee /etc/cron.d/me48b-nightly-shutdown > /dev/null
+  sudo systemctl restart cron   # cron yeni saat dilimini görsün
+else
+  log "1/7 Google Cloud değil: otomatik kapanma atlandı"
+fi
+
+# -----------------------------------------------------------------------------
+# 2. ROS apt deposu ve imza anahtarı
+#    Eski anahtarın süresi 2025-06-01'de doldu. Yeni yöntem ros-apt-source
+#    paketi: anahtarı kurar ve ileride değişirse apt ile günceller.
+#    Kaynak: https://github.com/ros-infrastructure/ros-apt-source
+# -----------------------------------------------------------------------------
+log "2/7 ROS apt deposu (ros-apt-source)"
+sudo apt-get update
+apt_install curl gnupg ca-certificates
+
+if ! dpkg -s ros-apt-source > /dev/null 2>&1; then
+  # Eski yöntemden kalmış, süresi dolmuş depo tanımları varsa kaldır
+  sudo rm -f /etc/apt/sources.list.d/ros-latest.list /etc/apt/sources.list.d/ros1-latest.list
+  ROS_APT_SOURCE_VERSION=1.3.0
+  curl -fL -o /tmp/ros-apt-source.deb \
+    "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros-apt-source_${ROS_APT_SOURCE_VERSION}.focal_all.deb"
+  sudo dpkg -i /tmp/ros-apt-source.deb
+  rm -f /tmp/ros-apt-source.deb
+fi
+sudo apt-get update
+
+# -----------------------------------------------------------------------------
+# 3. ROS Noetic ve projenin ROS paketleri
+# -----------------------------------------------------------------------------
+log "3/7 ROS Noetic desktop-full ve proje paketleri (en uzun adım)"
+# desktop-full: ROS çekirdeği, Gazebo 11, RViz, rqt, gazebo_ros
+apt_install ros-noetic-desktop-full
+
+ROS_PACKAGES=(
+  ros-noetic-husky-simulator        # Husky'nin Gazebo modeli ve kontrolcüsü
+  ros-noetic-husky-desktop          # Husky için RViz ayarları
+  ros-noetic-gmapping               # SLAM (ilk tercih)
+  ros-noetic-slam-toolbox           # SLAM (harita büyürse yedek)
+  ros-noetic-robot-localization     # EKF: tekerlek odometrisi + IMU
+  ros-noetic-navigation             # move_base, global_planner, DWA, map_server
+  ros-noetic-explore-lite           # frontier tabanlı keşif
+  ros-noetic-apriltag-ros           # AprilTag ile kazazede tespiti
+  ros-noetic-teleop-twist-keyboard  # klavyeyle elle sürüş
+)
+apt_install "${ROS_PACKAGES[@]}"
+
+# -----------------------------------------------------------------------------
+# 4. Geliştirme araçları: rosdep, derleme araçları, git, GitHub CLI
+# -----------------------------------------------------------------------------
+log "4/7 Geliştirme araçları"
+apt_install python3-rosdep python3-rosinstall python3-rosinstall-generator \
+  python3-wstool build-essential git wget
+
+# GitHub CLI (gh): özel depoyu klonlamak ve push için tarayıcıdan giriş.
+# Kaynak: https://github.com/cli/cli/blob/trunk/docs/install_linux.md
+if ! command -v gh > /dev/null; then
+  sudo mkdir -p -m 755 /etc/apt/keyrings
+  out=$(mktemp)
+  wget -nv -O"$out" https://cli.github.com/packages/githubcli-archive-keyring.gpg
+  sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg < "$out" > /dev/null
+  rm -f "$out"
+  sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+    | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+  sudo apt-get update
+  apt_install gh
+fi
+
+# -----------------------------------------------------------------------------
+# 5. rosdep: package.xml'lerdeki bağımlılıkları otomatik kuran araç
+# -----------------------------------------------------------------------------
+log "5/7 rosdep"
+if [[ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]]; then
+  sudo rosdep init
+fi
+# Noetic EOL olduğu için rosdep onu varsayılan olarak atlıyor; bu bayrak gerekli.
+rosdep update --include-eol-distros
+
+# -----------------------------------------------------------------------------
+# 6. Uzak masaüstü: XFCE + Chrome Remote Desktop (sadece Google Cloud)
+#    Kaynak: https://docs.cloud.google.com/architecture/chrome-desktop-remote-on-compute-engine
+# -----------------------------------------------------------------------------
+if $ON_GCE; then
+  log "6/7 Uzak masaüstü (XFCE + Chrome Remote Desktop)"
+  if [[ ! -f /etc/apt/sources.list.d/chrome-remote-desktop.list ]]; then
+    curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
+      | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/chrome-remote-desktop.gpg
+    echo "deb [arch=amd64] https://dl.google.com/linux/chrome-remote-desktop/deb stable main" \
+      | sudo tee /etc/apt/sources.list.d/chrome-remote-desktop.list > /dev/null
+    sudo apt-get update
+  fi
+  # xscreensaver gerekli: XFCE'nin varsayılan kilit ekranı CRD ile çalışmıyor
+  apt_install chrome-remote-desktop xfce4 desktop-base dbus-x11 xscreensaver
+  # CRD bağlanınca XFCE masaüstünü açsın
+  echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" \
+    | sudo tee /etc/chrome-remote-desktop-session > /dev/null
+  # Makinede ekran yok; yerel giriş ekranı servisi gereksiz
+  sudo systemctl disable lightdm.service 2> /dev/null || true
+else
+  log "6/7 Google Cloud değil: uzak masaüstü atlandı"
+fi
+
+# -----------------------------------------------------------------------------
+# 7. Ortam değişkenleri ve catkin workspace
+# -----------------------------------------------------------------------------
+log "7/7 ~/.bashrc ve catkin workspace"
+
+# Bu script depo içindeyse depo = <workspace>/src olmalı
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$SCRIPT_DIR")"
+if [[ -f "$REPO_DIR/me48b_bringup/package.xml" && "$(basename "$REPO_DIR")" == "src" ]]; then
+  WS_DIR="$(dirname "$REPO_DIR")"
+  REPO_FOUND=true
+else
+  WS_DIR="$HOME/catkin_ws"
+  REPO_FOUND=false
+fi
+
+# ~/.bashrc içindeki me48b bloğu her çalıştırmada silinip baştan yazılır,
+# böylece satırlar hem tekrarlanmaz hem de hep doğru sırada olur.
+touch ~/.bashrc
+sed -i '/^# >>> me48b >>>$/,/^# <<< me48b <<<$/d' ~/.bashrc
+cat >> ~/.bashrc << EOF
+# >>> me48b >>>
+# setup_vm.sh tarafından yazıldı; değiştirmek için script'i düzenleyin.
+source /opt/ros/noetic/setup.bash
+if [ -f "$WS_DIR/devel/setup.bash" ]; then source "$WS_DIR/devel/setup.bash"; fi
+# Her kullanıcının ayrı ROS master'ı olsun (Lab 3, Part 2'deki yalıtım gibi):
+# UID'si 1000 olan kullanıcı varsayılan 11311'i alır, sonrakiler 11312, 11313, ...
+export ROS_MASTER_URI=http://localhost:\$((11311 + \$(id -u) - 1000))
+# <<< me48b <<<
+EOF
+
+if $REPO_FOUND; then
+  # ROS'un setup.bash dosyası tanımsız değişken kullanıyor; -u'yu geçici kapat
+  set +u
+  source /opt/ros/noetic/setup.bash
+  set -u
+  rosdep install --from-paths "$REPO_DIR" --ignore-src --rosdistro noetic -r -y
+  (cd "$WS_DIR" && catkin_make)
+  echo "Workspace derlendi: $WS_DIR"
+else
+  echo "Depo <workspace>/src olarak bulunamadı; workspace adımı atlandı."
+  echo "Depoyu klonlamak için:"
+  echo "  gh auth login"
+  echo "  mkdir -p ~/catkin_ws && gh repo clone EkremYlc/me48b-project ~/catkin_ws/src"
+  echo "  bash ~/catkin_ws/src/scripts/setup_vm.sh"
+fi
+
+# -----------------------------------------------------------------------------
+log "Kurulum bitti"
+if $ON_GCE; then
+  echo "Uzak masaüstü için kendi bilgisayarında https://remotedesktop.google.com/headless"
+  echo "adresine git, verilen komutu bu makinenin SSH penceresine yapıştır."
+fi
+echo "Yeni terminal aç (ya da 'source ~/.bashrc') ki ROS komutları tanınsın."
