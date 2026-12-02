@@ -55,6 +55,10 @@ Makinede:
    ```
 5. Uzak masaüstü: kendi bilgisayarınızda Chrome'da https://remotedesktop.google.com/headless → Begin → Next →
    Authorize. Verilen "Debian Linux" komutunu makinenin SSH penceresine yapıştırın ve 6 haneli PIN belirleyin.
+   - Klavye standart **Türkçe Q** olarak gelir. Başka bir klavye kullanıyorsanız Applications → Settings →
+     Keyboard → Layout'tan değiştirin. **İkinci bir düzen eklemeyin:** uzak masaüstünde aktif düzen US'te takılı
+     kalabiliyor ve ğ tuşu `[` yazıyor.
+   - Terminal için menüdeki **Terminal Emulator**'ı kullanın (xfce4-terminal). Eski `xterm` Türkçe harf yazmıyor.
 
 ## Makineyi sıfırdan oluşturma
 

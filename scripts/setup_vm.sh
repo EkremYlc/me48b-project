@@ -200,6 +200,26 @@ if $ON_GCE; then
   fi
   # Makinede ekran yok; yerel giriş ekranı servisi gereksiz
   sudo systemctl disable lightdm.service 2> /dev/null || true
+
+  # Uzak masaüstü klavyesi: standart Türkçe Q, tek düzen. Varsayılan US'tir; ikinci bir düzen eklenince
+  # CRD'de aktif düzen US'te takılı kalabiliyor (ğ tuşu "[" yazıyor). Kullanıcı kendi ayarını
+  # yapmışsa (dosya varsa) dokunulmaz.
+  KBD_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/keyboard-layout.xml"
+  if [[ ! -f "$KBD_XML" ]]; then
+    mkdir -p "$(dirname "$KBD_XML")"
+    cat > "$KBD_XML" << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="keyboard-layout" version="1.0">
+  <property name="Default" type="empty">
+    <property name="XkbDisable" type="bool" value="false"/>
+    <property name="XkbLayout" type="string" value="tr"/>
+    <property name="XkbVariant" type="string" value=""/>
+    <property name="XkbModel" type="string" value="pc105"/>
+  </property>
+</channel>
+EOF
+  fi
 else
   log "6/7 Google Cloud değil: uzak masaüstü atlandı"
 fi
