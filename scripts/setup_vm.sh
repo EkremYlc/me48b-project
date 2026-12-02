@@ -176,10 +176,21 @@ if $ON_GCE; then
     sudo apt-get update
   fi
   # xscreensaver gerekli: XFCE'nin varsayılan kilit ekranı CRD ile çalışmıyor
-  apt_install chrome-remote-desktop xfce4 desktop-base dbus-x11 xscreensaver
-  # CRD bağlanınca XFCE masaüstünü açsın
-  echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" \
-    | sudo tee /etc/chrome-remote-desktop-session > /dev/null
+  apt_install xfce4 desktop-base dbus-x11 xscreensaver
+
+  # CRD 159 ve sonrası Ubuntu 22.04+ istiyor (glibc >= 2.34; 20.04'te 2.31 var).
+  # 157, 20.04 ile uyumlu son sürüm: onu kurup apt'nin yükseltmesini engelliyoruz (hold).
+  CRD_VERSION=157.0.8103.19
+  if dpkg -s chrome-remote-desktop > /dev/null 2>&1 \
+     || apt_install "chrome-remote-desktop=${CRD_VERSION}"; then
+    sudo apt-mark hold chrome-remote-desktop > /dev/null
+    # CRD bağlanınca XFCE masaüstünü açsın
+    echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" \
+      | sudo tee /etc/chrome-remote-desktop-session > /dev/null
+  else
+    echo "UYARI: chrome-remote-desktop ${CRD_VERSION} kurulamadı (Google depodan kaldırmış olabilir)."
+    echo "       Uzak masaüstü için başka bir çözüm gerekiyor (ör. xrdp); kurulumun geri kalanı devam ediyor."
+  fi
   # Makinede ekran yok; yerel giriş ekranı servisi gereksiz
   sudo systemctl disable lightdm.service 2> /dev/null || true
 else
@@ -211,9 +222,11 @@ cat >> ~/.bashrc << EOF
 # setup_vm.sh tarafından yazıldı; değiştirmek için script'i düzenleyin.
 source /opt/ros/noetic/setup.bash
 if [ -f "$WS_DIR/devel/setup.bash" ]; then source "$WS_DIR/devel/setup.bash"; fi
-# Her kullanıcının ayrı ROS master'ı olsun (Lab 3, Part 2'deki yalıtım gibi):
-# UID'si 1000 olan kullanıcı varsayılan 11311'i alır, sonrakiler 11312, 11313, ...
+# Her kullanıcının ayrı ROS master'ı ve ayrı Gazebo'su olsun (Lab 3, Part 2'deki yalıtım gibi):
+# UID'si 1000 olan kullanıcı varsayılan portları (11311 / 11345) alır, sonrakiler birer artar.
+# (Gazebo'nun setup.sh dosyası ve gazebo_ros başlatıcısı önceden ayarlanmış GAZEBO_MASTER_URI'yi korur.)
 export ROS_MASTER_URI=http://localhost:\$((11311 + \$(id -u) - 1000))
+export GAZEBO_MASTER_URI=http://localhost:\$((11345 + \$(id -u) - 1000))
 # <<< me48b <<<
 EOF
 
