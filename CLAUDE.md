@@ -51,20 +51,19 @@ ki `rosdep install` her makinede eksiksiz kursun.
 
 ## Google Cloud kredisini koruma kuralları
 
-- İş bitince sanal makineyi **durdurun** (Compute Engine → makine → Stop). Durmuş makine sadece disk ücreti öder.
+- İş bitince sanal makineyi **durdurun**: kendi bilgisayarınızda `gcloud compute instances stop ...`, makinenin
+  içinden `sudo shutdown -h now` ya da konsolda Stop (bkz. `docs/vm.md`). Durmuş makine sadece disk ücreti öder.
 - Makinede her gece otomatik kapanma vardır; kaldırmayın. 01:55'ten 06:55'e kadar her saat kontrol edilir ve
   makine 5 dakika sonra kapanır. Geç saatte çalışıyorsanız terminalde `uyanik-kal` yazın: kapanma 1 saat ertelenir.
   5 dakikalık uyarı gelmişse, yani kapanma başlamışsa, `uyanik-kal` onu da iptal eder. Daha uzun çalışacaksanız
-  1 saat sonra tekrar yazın. Uyarı sadece SSH terminallerinde görünür, uzak masaüstünde görünmeyebilir; geç
-  çalışacaksanız önceden yazın.
+  1 saat sonra tekrar yazın. Uyarı sadece açık terminal pencerelerine yazılır, masaüstünde ayrı bir bildirim
+  çıkmaz; geç çalışacaksanız önceden yazın.
 - Makineyi **durdurmadan önce** terminalde `kim-var` yazın: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini
   gösterir. Başka biri çalışıyorsa durdurmayın, takıma yazın. Konsoldaki **Reset** düğmesini kullanmayın: fişi çekmek
   gibidir, herkesin kaydedilmemiş işi gider.
 - Herkesin ROS master ve Gazebo portu ayrıdır (kendi portunuzu `echo $ROS_MASTER_URI` ile görün; Lab 3, Part 2'deki
-  yalıtımın aynısı). Birinin simülasyonuna bakmak için kendi terminalinizde onun portunu `export ROS_MASTER_URI=...`
-  ile ayarlayın.
-  Bu yüzden birbirinizin topic'lerini görmez, birbirinizin robotunu yanlışlıkla sürmezsiniz. "Aynı anda tek
-  simülasyon" kuralı yine geçerlidir; iki Gazebo'yu 4 çekirdek kaldırmaz.
+  yalıtımın aynısı). Bu yüzden birbirinizin topic'lerini görmez, birbirinizin robotunu yanlışlıkla sürmezsiniz.
+  Birinin simülasyonuna bakmak için kendi terminalinizde onun portunu `export ROS_MASTER_URI=...` ile ayarlayın.
 - Herkes makineye **kendi Linux kullanıcısıyla** bağlanır (`gcloud compute ssh <isim>@me48b-sim`, ör. `yusuf@`,
   `kayra@`, `yalin@`) ve GitHub'a kendi hesabıyla `gh auth login` yapar. Böylece herkesin dosyaları, GitHub girişi
   ve commit'leri ayrı kalır. Kurulum script'ini her kişi kendi kullanıcısıyla bir kez çalıştırır.
@@ -72,6 +71,20 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - Makineyi büyütmek, yeni makine açmak ya da GPU eklemek takımca karar verilmeden yapılmaz.
 - Bütçe uyarıları 25 ve 45 dolardadır. 45 dolar uyarısı gelirse takıma haber verin.
 - Sanal makine geçicidir: kod, ayar ve kurulum adımları her zaman GitHub'a gönderilir.
+
+## Sanal makinede çalışma önerileri (kural değil)
+
+Bunlar zorunlu değil ama işi kolaylaştırır. Claude, bunlara uyulmadığını görürse (ör. uzun bir simülasyon tmux
+dışında başlatılıyorsa) hatırlatır.
+
+- Komut satırı işleri (`roslaunch`, `rostopic`, `catkin_make`, `git`) için SSH terminali yeterlidir. Uzak masaüstü
+  sadece pencereli programlar (RViz, Gazebo penceresi, rqt) için gerekir.
+- SSH terminalinde başlatılan program, pencere kapanınca ya da bağlantı kopunca durur. Uzun süren işleri `tmux`
+  içinde çalıştırın (HW2'deki gibi): `tmux new -s sim` ile açın, `Ctrl+B` sonra `D` ile ayrılın,
+  `tmux attach -t sim` ile geri dönün.
+- SSH terminali ile uzak masaüstü terminali aynı kullanıcıdır ve aynı ROS master'a bağlanır: simülasyonu SSH'ta
+  (tmux içinde) başlatıp RViz'i uzak masaüstünde açabilirsiniz.
+- Kod düzenlemek için VS Code'un Remote-SSH eklentisi kullanılabilir; kendi bilgisayarınızda ROS kurmanız gerekmez.
 
 ## GitHub kuralları
 
@@ -82,7 +95,8 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - **Bir dalı `main`'e birleştirmeden (merge)** önce o kişiye sorulur, onay gelince birleştirilir.
 - Diğer takım arkadaşlarının incelemesi beklenmez.
 - **Dallar kısa ömürlü olur**, `main`'den uzun süre ayrı kalmaz:
-  - Bir iş bittiğinde ya da bir problem çözüldüğünde, Claude o dalı `main`'e birleştirmeyi **hatırlatır** ve onay ister.
+  - Bir iş bittiğinde, bir problem çözüldüğünde ya da anlamlı bir ara noktaya (checkpoint) gelindiğinde, Claude o
+    dalı `main`'e birleştirmeyi **hatırlatır** ve onay ister. Kişi unutsa bile Claude hatırlatmayı atlamaz.
   - `main`'e başkası yeni bir şey birleştirdiyse, devam etmeden önce kendi dalı `main`'in son haliyle güncellenir
     (`git pull origin main`); çakışmalar küçükken çözülür.
 - Küçük ve anlamlı commit'ler, açıklayıcı mesajlar.
