@@ -22,10 +22,19 @@ kim-var
 gcloud compute instances stop me48b-sim --zone=europe-west1-b
 ```
 
+Makineyi içeriden de durdurabilirsiniz: SSH ya da uzak masaüstü terminalinde `sudo shutdown -h now`.
+Google makineyi "durdu" sayar ve saatlik ücret biter; `instances stop` ile aynı etki.
+
 Makinede:
 - `uyanik-kal`: gece otomatik kapanmayı 1 saat erteler, başlamış kapanmayı iptal eder.
 - `kim-var`: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini gösterir.
 - Uzak masaüstü: Chrome'da https://remotedesktop.google.com/access → `me48b-sim` → PIN.
+  Sadece pencereli programlar (RViz, Gazebo penceresi, rqt) için gerekir; diğer her şey SSH terminalinde yapılır.
+- SSH terminalinde başlattığınız bir program, pencereyi kapatınca ya da bağlantı kopunca durur. Uzun süren işleri
+  `tmux` içinde çalıştırın (HW2'deki gibi): `tmux new -s sim` ile açın, `Ctrl+B` sonra `D` ile ayrılın,
+  `tmux attach -t sim` ile geri dönün.
+- SSH terminali ile uzak masaüstü terminali aynı kullanıcıdır, aynı ROS master'a bağlanır: simülasyonu SSH'ta
+  başlatıp RViz'i uzak masaüstünde açabilirsiniz.
 
 ## Her takım üyesi için bir kerelik kurulum
 

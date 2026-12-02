@@ -31,8 +31,11 @@ tahmin yapılmaz**. Sıra şöyledir:
 - Ubuntu 20.04, ROS Noetic, Gazebo 11 (Classic), Python 3.8
   - Python 3.8 olduğu için `match-case` kullanılamaz; `if/elif` kullanın.
 - Robot: Clearpath Husky (simülasyon). Tüneller dar çıkarsa Jackal.
-- Simülasyon makinesi: Google Cloud sanal makinesi (Yalın'ın eğitim kredisi). Kredi biterse aynı kurulum
-  yerel bir Ubuntu 20.04 / WSL2 makinesinde tekrarlanır; bu yüzden kurulum adımları depoda tutulur.
+- Simülasyon makinesi: Google Cloud sanal makinesi `me48b-sim` (Yalın'ın eğitim kredisi). Bağlanma, ilk kurulum
+  ve günlük başlat/durdur komutları `docs/vm.md` dosyasındadır. Kurulum `scripts/setup_vm.sh` ile yapılır; kredi
+  biterse aynı script yerel bir Ubuntu 20.04 / WSL2 makinesinde çalıştırılır.
+- Makinede GPU yok: Gazebo penceresi (gzclient) işlemcinin yarısını yiyor ve 3 FPS civarında kalıyor. Gazebo
+  varsayılan olarak penceresiz çalıştırılır, robot ve harita RViz'de izlenir; pencere sadece gerektiğinde açılır.
 
 ## Paketler
 
