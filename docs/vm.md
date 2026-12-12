@@ -46,7 +46,7 @@ roslaunch me48b_bringup sim.launch          # Ctrl+B, D ile ayrılın
 # Uzak masaüstü terminalinde: RViz (robot, LiDAR, kamera görüntüsü, EKF odometrisi)
 roslaunch me48b_bringup view.launch
 
-# Herhangi bir terminalde: klavyeyle sürüş (i ileri, , geri, j/l dön, k dur)
+# Herhangi bir terminalde: klavyeyle sürüş (WASD ya da ok tuşları, basılı tutun; boşluk dur, r/f hız)
 roslaunch me48b_bringup teleop.launch
 ```
 
