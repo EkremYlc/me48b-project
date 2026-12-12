@@ -196,6 +196,15 @@ if $ON_GCE; then
     # CRD bağlanınca XFCE masaüstünü açsın
     echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" \
       | sudo tee /etc/chrome-remote-desktop-session > /dev/null
+    # Açılışta herkesin CRD servisi aynı anda başlarsa hepsi aynı ekran numarasını (:20) kapmaya çalışır ve
+    # kaybeden servis çöker. Servisleri kullanıcıya göre 10'ar saniye arayla başlat (UID 1001: 0 s, 1002: 10 s...).
+    # Tek ayar herkesin servisi için geçerlidir; script'i bir kişinin çalıştırması yeter.
+    sudo mkdir -p /etc/systemd/system/chrome-remote-desktop@.service.d
+    sudo tee /etc/systemd/system/chrome-remote-desktop@.service.d/me48b-stagger.conf > /dev/null << 'EOF'
+[Service]
+ExecStartPre=/bin/sh -c 'd=$$(( ($$(id -u %i) - 1001) * 10 )); [ $$d -gt 0 ] && sleep $$d; exit 0'
+EOF
+    sudo systemctl daemon-reload
   else
     echo "UYARI: chrome-remote-desktop ${CRD_VERSION} kurulamadı (Google depodan kaldırmış olabilir)."
     echo "       Uzak masaüstü için başka bir çözüm gerekiyor (ör. xrdp); kurulumun geri kalanı devam ediyor."
