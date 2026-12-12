@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+  Drive the robot with WASD or the arrow keys (works with Turkish and US keyboard layouts).
+  Hold a key to drive; the robot stops shortly after you let go. Space stops at once, r/f change the speed.
+  Keep this terminal focused while driving.
+
+    roslaunch me48b_bringup teleop.launch
+
+  The command goes to kb_teleop/cmd_vel, which has priority over navigation in twist_mux, so you can always
+  take over from the autonomous stack. When you are not pressing keys nothing is sent, so navigation takes over
+  again. See scripts/teleop_keyboard for why this is not teleop_twist_keyboard.
+-->
+<launch>
+  <node pkg="me48b_bringup" type="teleop_keyboard" name="me48b_teleop_keyboard" output="screen">
+    <remap from="cmd_vel" to="kb_teleop/cmd_vel"/>
+    <param name="speed" value="0.5"/>
+    <param name="turn" value="1.0"/>
+    <param name="hold_timeout" value="0.8"/>
+  </node>
+</launch>

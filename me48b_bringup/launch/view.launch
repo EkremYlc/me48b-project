@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!--
+  Opens RViz with our view: robot model, LiDAR scan, camera image, EKF odometry.
+  Needs a screen, so run it in the remote desktop terminal. The simulation itself can run in an SSH terminal
+  (inside tmux): both are the same Linux user, so they share the same ROS master.
+
+    roslaunch me48b_bringup view.launch
+-->
+<launch>
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find me48b_bringup)/rviz/sim.rviz"/>
+</launch>

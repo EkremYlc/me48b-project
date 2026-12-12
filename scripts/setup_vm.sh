@@ -141,6 +141,8 @@ apt_install "${ROS_PACKAGES[@]}"
 log "4/7 Geliştirme araçları"
 apt_install python3-rosdep python3-rosinstall python3-rosinstall-generator \
   python3-wstool build-essential git wget
+# Xvfb: penceresiz Gazebo'da kameranın görüntü çizebilmesi için görünmez ekran (sim.launch açar).
+apt_install xvfb
 
 # GitHub CLI (gh): özel depoyu klonlamak ve push için tarayıcıdan giriş.
 # Kaynak: https://github.com/cli/cli/blob/trunk/docs/install_linux.md
@@ -194,6 +196,15 @@ if $ON_GCE; then
     # CRD bağlanınca XFCE masaüstünü açsın
     echo "exec /etc/X11/Xsession /usr/bin/xfce4-session" \
       | sudo tee /etc/chrome-remote-desktop-session > /dev/null
+    # Açılışta herkesin CRD servisi aynı anda başlarsa hepsi aynı ekran numarasını (:20) kapmaya çalışır ve
+    # kaybeden servis çöker. Servisleri kullanıcıya göre 10'ar saniye arayla başlat (UID 1001: 0 s, 1002: 10 s...).
+    # Tek ayar herkesin servisi için geçerlidir; script'i bir kişinin çalıştırması yeter.
+    sudo mkdir -p /etc/systemd/system/chrome-remote-desktop@.service.d
+    sudo tee /etc/systemd/system/chrome-remote-desktop@.service.d/me48b-stagger.conf > /dev/null << 'EOF'
+[Service]
+ExecStartPre=/bin/sh -c 'd=$$(( ($$(id -u %i) - 1001) * 10 )); [ $$d -gt 0 ] && sleep $$d; exit 0'
+EOF
+    sudo systemctl daemon-reload
   else
     echo "UYARI: chrome-remote-desktop ${CRD_VERSION} kurulamadı (Google depodan kaldırmış olabilir)."
     echo "       Uzak masaüstü için başka bir çözüm gerekiyor (ör. xrdp); kurulumun geri kalanı devam ediyor."
@@ -254,6 +265,8 @@ if [ -f "$WS_DIR/devel/setup.bash" ]; then source "$WS_DIR/devel/setup.bash"; fi
 # (Gazebo'nun setup.sh dosyası ve gazebo_ros başlatıcısı önceden ayarlanmış GAZEBO_MASTER_URI'yi korur.)
 export ROS_MASTER_URI=http://localhost:\$((11311 + \$(id -u) - 1000))
 export GAZEBO_MASTER_URI=http://localhost:\$((11345 + \$(id -u) - 1000))
+# Penceresiz Gazebo'da kameranın çizilmesi için sim.launch'un açtığı görünmez ekranın numarası (kişiye ayrı).
+export ME48B_SIM_DISPLAY=:\$((90 + \$(id -u) - 1000))
 # <<< me48b <<<
 EOF
 
