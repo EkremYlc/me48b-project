@@ -28,8 +28,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Husky'yi dünyada başlatan launch dosyası | |
-| ⬜ | Sensörler: 2D LiDAR, kamera, IMU, kamera için ışık | |
+| ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
+| 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır; kamera için ışık maden dünyasıyla eklenecek | Yusuf |
 | ⬜ | Sensör gürültüsü ayarları | |
 
 ## 4. Lokalizasyon ve haritalama

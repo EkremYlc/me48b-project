@@ -36,6 +36,31 @@ Makinede:
 - SSH terminali ile uzak masaüstü terminali aynı kullanıcıdır, aynı ROS master'a bağlanır: simülasyonu SSH'ta
   başlatıp RViz'i uzak masaüstünde açabilirsiniz.
 
+## Simülasyonu çalıştırma
+
+```bash
+# SSH terminalinde, tmux içinde: Gazebo (penceresiz) + Husky + sensörler
+tmux new -s sim
+roslaunch me48b_bringup sim.launch          # Ctrl+B, D ile ayrılın
+
+# Uzak masaüstü terminalinde: RViz (robot, LiDAR, kamera görüntüsü, EKF odometrisi)
+roslaunch me48b_bringup view.launch
+
+# Herhangi bir terminalde: klavyeyle sürüş (i ileri, , geri, j/l dön, k dur)
+roslaunch me48b_bringup teleop.launch
+```
+
+- Varsayılan dünya `me48b_worlds/worlds/test_tunnel.world`: maden dünyası seçilene kadar kullanılan L şeklinde
+  küçük bir tünel. Başka dünya: `sim.launch world:=/tam/yol/dunya.world`.
+- Gazebo penceresi gerekirse uzak masaüstünde `sim.launch gui:=true` (yavaş: GPU yok).
+- Sensör konuları: `/front/scan` (LiDAR), `/camera/image_raw`, `/imu/data`, `/odometry/filtered` (EKF).
+  Husky modelinde bir GPS eklentisi de var (`/navsat/fix`); proje GPS'siz olduğu için hiçbir node onu kullanmaz.
+- Penceresiz Gazebo'da kamera görüntü çizebilmek için bir ekrana ihtiyaç duyar; `sim.launch` bunun için kişiye
+  ayrı görünmez bir ekran (Xvfb) açar. Numarası `~/.bashrc`'deki `ME48B_SIM_DISPLAY`'dir (kurulum script'i yazar).
+- Ölçüm (2026-12-12, test tüneli, penceresiz): gerçek zaman faktörü 0.98–1.00, gzserver yaklaşık 1 çekirdek,
+  LiDAR/IMU/EKF 50 Hz, kamera ~8 Hz (10 Hz istenir; görüntü GPU olmadan işlemcide çiziliyor).
+  Pencereli çalışmada (boş dünya, 2026-12-02) gerçek zaman faktörü 0.92 ve pencere 3 FPS'nin altındaydı.
+
 ## Her takım üyesi için bir kerelik kurulum
 
 1. Bilgisayarınıza gcloud CLI kurun ve giriş yapın (`gcloud auth login`), projeyi seçin:
