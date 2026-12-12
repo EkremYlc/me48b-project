@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Drive the robot with WASD or the arrow keys. Started by teleop.launch.
+
+Why our own node: teleop_twist_keyboard uses the U I O / J K L / M , . keys of a US layout. With the Turkish
+layout of the remote desktop the "i" key types "ı" and the keys after "m" type "ö" and "ç", so half of its keys
+do nothing. W A S D, Q E, R F and the arrow keys are in the same place on Turkish and US keyboards.
+
+Hold a key to drive; the robot stops hold_timeout seconds after you let go (a terminal only sees key presses,
+not releases, so "let go" means "no repeated key presses arrive"). When idle the node stops publishing, so it
+never blocks the navigation commands that have lower priority in twist_mux.
+
+Parameters: ~speed (m/s, default 0.5), ~turn (rad/s, default 1.0), ~hold_timeout (s, default 0.8).
+Publishes: cmd_vel (geometry_msgs/Twist); teleop.launch remaps it to kb_teleop/cmd_vel.
+"""
+import os
+import select
+import sys
+import termios
+import time
+import tty
+
+import rospy
+from geometry_msgs.msg import Twist
+
+HELP = """
+Hold a key to drive:          q  w  e
+  w / Up     forward          a  s  d
+  s / Down   back
+  a / Left   turn left        q / e   forward while turning left / right
+  d / Right  turn right       space   stop
+  r / f      faster / slower  Ctrl+C  quit
+Keep this terminal focused while driving.
+"""
+
+# key -> (forward/back direction, turn direction); positive turn is to the left (REP 103)
+MOVES = {
+    'w': (1, 0), 's': (-1, 0), 'a': (0, 1), 'd': (0, -1), 'q': (1, 1), 'e': (1, -1),
+    'up': (1, 0), 'down': (-1, 0), 'left': (0, 1), 'right': (0, -1),
+}
+# Arrow keys arrive as three characters: ESC [ A..D
+ARROWS = {'A': 'up', 'B': 'down', 'C': 'right', 'D': 'left'}
+
+# Limits of husky_velocity_controller (husky_control/config/control.yaml)
+MAX_SPEED = 1.0
+MAX_TURN = 2.0
+RATE_HZ = 10.0
+
+
+def parse_keys(text):
+    """Split what the terminal sent into key names; letters are lowercased so Caps Lock does not matter."""
+    keys = []
+    i = 0
+    while i < len(text):
+        if text[i] == '\x1b' and text[i + 1:i + 2] == '[' and i + 2 < len(text):
+            keys.append(ARROWS.get(text[i + 2], ''))
+            i += 3
+        else:
+            keys.append(text[i].lower())
+            i += 1
+    return keys
+
+
+def make_twist(move, speed, turn):
+    msg = Twist()
+    msg.linear.x = move[0] * speed
+    msg.angular.z = move[1] * turn
+    return msg
+
+
+def main():
+    rospy.init_node('me48b_teleop_keyboard')
+    pub = rospy.Publisher('cmd_vel', Twist, queue_size=1)
+    speed = rospy.get_param('~speed', 0.5)
+    turn = rospy.get_param('~turn', 1.0)
+    hold_timeout = rospy.get_param('~hold_timeout', 0.8)
+
+    fd = sys.stdin.fileno()
+    if not os.isatty(fd):
+        rospy.logfatal('me48b_teleop_keyboard needs a terminal: start it with roslaunch or rosrun in a terminal.')
+        return
+
+    old_settings = termios.tcgetattr(fd)
+    # cbreak: each key arrives at once without Enter, and Ctrl+C still stops the node.
+    tty.setcbreak(fd)
+    print(HELP)
+    print('speed %.2f m/s, turn %.2f rad/s' % (speed, turn))
+
+    move = (0, 0)
+    last_key_time = 0.0
+    zeros_to_send = 0
+    try:
+        while not rospy.is_shutdown():
+            ready, _, _ = select.select([fd], [], [], 1.0 / RATE_HZ)
+            if ready:
+                text = os.read(fd, 64).decode('utf-8', 'ignore')
+                for key in parse_keys(text):
+                    if key in MOVES:
+                        move = MOVES[key]
+                        last_key_time = time.monotonic()
+                    elif key == ' ':
+                        move = (0, 0)
+                    elif key in ('r', 'f'):
+                        factor = 1.1 if key == 'r' else 1 / 1.1
+                        speed = min(speed * factor, MAX_SPEED)
+                        turn = min(turn * factor, MAX_TURN)
+                        print('speed %.2f m/s, turn %.2f rad/s' % (speed, turn))
+                    # other keys are ignored
+
+            # Wall-clock time on purpose: key presses happen in real time, not simulation time.
+            if move != (0, 0) and time.monotonic() - last_key_time > hold_timeout:
+                move = (0, 0)
+
+            if move != (0, 0):
+                pub.publish(make_twist(move, speed, turn))
+                zeros_to_send = 3
+            elif zeros_to_send > 0:
+                # A few stop messages, then silence so twist_mux can hand over to navigation.
+                pub.publish(Twist())
+                zeros_to_send -= 1
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+        try:
+            pub.publish(Twist())
+        except rospy.ROSException:
+            pass  # already shut down; twist_mux stops the robot 0.5 s after the last command anyway
+
+
+if __name__ == '__main__':
+    main()
