@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Drive the robot with the keyboard. Keep this terminal focused while driving.
+    i: forward, ,: back, j/l: turn, k: stop, q/z: faster/slower
+
+    roslaunch me48b_bringup teleop.launch
+
+  The command goes to kb_teleop/cmd_vel, which has priority over navigation in twist_mux, so you can always
+  take over from the autonomous stack. The last key is repeated 10 times a second; twist_mux stops the robot
+  0.5 s after the commands stop (when you close this).
+-->
+<launch>
+  <node pkg="teleop_twist_keyboard" type="teleop_twist_keyboard.py" name="teleop_keyboard" output="screen">
+    <remap from="cmd_vel" to="kb_teleop/cmd_vel"/>
+    <param name="speed" value="0.5"/>
+    <param name="turn" value="1.0"/>
+    <param name="repeat_rate" value="10.0"/>
+  </node>
+</launch>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+  Small test tunnel, used until the real mine world is chosen (docs/plan.md, section 6).
+  An L-shaped corridor, 3 m wide and 2.5 m high, with two obstacles. The robot starts at the origin, looking
+  along +x into the first leg (14 m); the second leg turns left and goes along +y (about 11 m).
+  It is lit by the sun for now; the dark mine comes with the real world.
+-->
+<sdf version="1.6">
+  <world name="test_tunnel">
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <model name="tunnel">
+      <static>true</static>
+      <!-- Each wall: 0.2 m thick, 2.5 m high. Pose is the box center. -->
+      <link name="walls">
+        <!-- Back wall behind the start -->
+        <collision name="back"><pose>-2.1 0 1.25 0 0 0</pose><geometry><box><size>0.2 3.4 2.5</size></box></geometry></collision>
+        <visual name="back"><pose>-2.1 0 1.25 0 0 0</pose><geometry><box><size>0.2 3.4 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <!-- First leg, right wall (y = -1.6), runs to the corner -->
+        <collision name="a_right"><pose>5.0 -1.6 1.25 0 0 0</pose><geometry><box><size>14.4 0.2 2.5</size></box></geometry></collision>
+        <visual name="a_right"><pose>5.0 -1.6 1.25 0 0 0</pose><geometry><box><size>14.4 0.2 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <!-- First leg, left wall (y = +1.6), stops where the second leg opens -->
+        <collision name="a_left"><pose>3.4 1.6 1.25 0 0 0</pose><geometry><box><size>11.2 0.2 2.5</size></box></geometry></collision>
+        <visual name="a_left"><pose>3.4 1.6 1.25 0 0 0</pose><geometry><box><size>11.2 0.2 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <!-- Second leg, outer wall (x = 12.1), closes the end of the first leg -->
+        <collision name="b_right"><pose>12.1 5.25 1.25 0 0 0</pose><geometry><box><size>0.2 13.9 2.5</size></box></geometry></collision>
+        <visual name="b_right"><pose>12.1 5.25 1.25 0 0 0</pose><geometry><box><size>0.2 13.9 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <!-- Second leg, inner wall (x = 8.9) -->
+        <collision name="b_left"><pose>8.9 6.85 1.25 0 0 0</pose><geometry><box><size>0.2 10.7 2.5</size></box></geometry></collision>
+        <visual name="b_left"><pose>8.9 6.85 1.25 0 0 0</pose><geometry><box><size>0.2 10.7 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <!-- End of the second leg (y = 12.1) -->
+        <collision name="b_end"><pose>10.5 12.1 1.25 0 0 0</pose><geometry><box><size>3.4 0.2 2.5</size></box></geometry></collision>
+        <visual name="b_end"><pose>10.5 12.1 1.25 0 0 0</pose><geometry><box><size>3.4 0.2 2.5</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+    </model>
+
+    <!-- Obstacles: a rock pile in the first leg and a column in the second -->
+    <model name="rock_pile">
+      <static>true</static>
+      <pose>5.0 0.7 0.3 0 0 0.4</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.8 0.8 0.6</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.8 0.8 0.6</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material></visual>
+      </link>
+    </model>
+    <model name="column">
+      <static>true</static>
+      <pose>10.0 6.0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.3</radius><length>2.5</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.3</radius><length>2.5</length></cylinder></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
