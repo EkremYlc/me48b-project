@@ -3,7 +3,8 @@
   Starts Gazebo, the Husky with its sensors, and the Husky controllers.
 
     roslaunch me48b_bringup sim.launch               # headless (default): watch it in RViz with view.launch
-    roslaunch me48b_bringup sim.launch gui:=true     # also open the Gazebo window (slow on the VM, no GPU)
+    roslaunch me48b_bringup sim.launch gui:=true     # also open the Gazebo window (slow on the VM, no GPU;
+                                                     # run it in the remote desktop)
 
   Why not husky_gazebo/empty_world.launch: it always opens the Gazebo window, starts a joystick node that fails
   without a joystick, and turns sensors on only through HUSKY_* environment variables. Here everything is set
@@ -30,12 +31,30 @@
        publish that transform, because the wheel controller does not (enable_odom_tf: false). -->
   <arg name="enable_ekf" default="true"/>
 
-  <!-- Gazebo -->
-  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+  <!-- Invisible screen for headless Gazebo: the camera needs one to render (see scripts/virtual_display).
+       Each person gets their own number from ~/.bashrc (ME48B_SIM_DISPLAY, written by setup_vm.sh). -->
+  <arg name="display" default="$(optenv ME48B_SIM_DISPLAY :99)"/>
+
+  <!-- Gazebo, headless -->
+  <group unless="$(arg gui)">
+    <node name="me48b_virtual_display" pkg="me48b_bringup" type="virtual_display" args="$(arg display)"/>
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+      <env name="DISPLAY" value="$(arg display)"/>
+      <arg name="world_name" value="$(arg world)"/>
+      <arg name="paused" value="false"/>
+      <arg name="use_sim_time" value="true"/>
+      <arg name="gui" value="false"/>
+      <arg name="headless" value="false"/>
+      <arg name="debug" value="false"/>
+    </include>
+  </group>
+
+  <!-- Gazebo with its window: uses your real screen, so run it in the remote desktop -->
+  <include if="$(arg gui)" file="$(find gazebo_ros)/launch/empty_world.launch">
     <arg name="world_name" value="$(arg world)"/>
     <arg name="paused" value="false"/>
     <arg name="use_sim_time" value="true"/>
-    <arg name="gui" value="$(arg gui)"/>
+    <arg name="gui" value="true"/>
     <arg name="headless" value="false"/>
     <arg name="debug" value="false"/>
   </include>

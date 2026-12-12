@@ -1,0 +1,18 @@
+#!/bin/bash
+# Invisible X screen for a headless gzserver, started by sim.launch.
+# Gazebo's camera sensors need an OpenGL context to render images, even when no window is shown. In an SSH
+# terminal there is no screen, so without this the camera silently publishes nothing (the LiDAR still works).
+#
+# Usage: virtual_display :91      (roslaunch adds __name/__log arguments after it; they are ignored)
+
+DISP="$1"
+n="${DISP#:}"
+lock="/tmp/.X${n}-lock"
+
+# A screen with this number is already running (e.g. left over from a run that was killed): reuse it.
+if [ -f "$lock" ] && kill -0 "$(tr -d ' ' < "$lock")" 2>/dev/null; then
+  echo "virtual_display: $DISP is already running, using it."
+  exec sleep infinity
+fi
+
+exec Xvfb "$DISP" -screen 0 1024x768x24 -nolisten tcp

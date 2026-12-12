@@ -141,6 +141,8 @@ apt_install "${ROS_PACKAGES[@]}"
 log "4/7 Geliştirme araçları"
 apt_install python3-rosdep python3-rosinstall python3-rosinstall-generator \
   python3-wstool build-essential git wget
+# Xvfb: penceresiz Gazebo'da kameranın görüntü çizebilmesi için görünmez ekran (sim.launch açar).
+apt_install xvfb
 
 # GitHub CLI (gh): özel depoyu klonlamak ve push için tarayıcıdan giriş.
 # Kaynak: https://github.com/cli/cli/blob/trunk/docs/install_linux.md
@@ -254,6 +256,8 @@ if [ -f "$WS_DIR/devel/setup.bash" ]; then source "$WS_DIR/devel/setup.bash"; fi
 # (Gazebo'nun setup.sh dosyası ve gazebo_ros başlatıcısı önceden ayarlanmış GAZEBO_MASTER_URI'yi korur.)
 export ROS_MASTER_URI=http://localhost:\$((11311 + \$(id -u) - 1000))
 export GAZEBO_MASTER_URI=http://localhost:\$((11345 + \$(id -u) - 1000))
+# Penceresiz Gazebo'da kameranın çizilmesi için sim.launch'un açtığı görünmez ekranın numarası (kişiye ayrı).
+export ME48B_SIM_DISPLAY=:\$((90 + \$(id -u) - 1000))
 # <<< me48b <<<
 EOF
 
