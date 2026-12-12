@@ -108,3 +108,17 @@ dışında başlatılıyorsa) hatırlatır.
 - Git'e girenler: kod, launch dosyaları, YAML ayarları, RViz ayarları, dünya (.world) dosyaları, küçük modeller,
   haritalar (.pgm/.yaml), kurulum script'leri, sonuç tabloları ve rapor şekilleri.
 - Satır sonları `.gitattributes` ile LF'ye sabitlenmiştir; Windows'ta düzenlenen dosyalar Linux'ta sorunsuz çalışır.
+
+## TODO.md kuralları
+
+`TODO.md` takımın ortak iş listesidir; kimin ne yaptığını herkes oradan görür.
+
+- **Bir işe başlamadan önce** `TODO.md` okunur: o işi başkası almış mı (🔄 ve isim) kontrol edilir.
+  İşe başlayınca satır 🔄 yapılır ve sorumlu sütununa isim yazılır.
+- **İş bittiğinde ya da bir ara noktaya (checkpoint) gelindiğinde** satır güncellenir (✅ ya da 🔄 ile kısa durum).
+  Bu güncelleme işin yapıldığı **aynı dalda**, `main`'e birleştirmeden önce yapılır; böylece birleştirme durum
+  değişikliğini de taşır.
+- **Yeni bir iş çıktığında** satır eklenir. Özellikle bir takım arkadaşının yapması gereken işler (ör. kurulum
+  script'ini yeniden çalıştırmak, bir daveti kabul etmek) mutlaka yazılır ki unutulmasın.
+- Claude, bir dal `main`'e birleştirilmek üzereyken ilgili `TODO.md` satırı güncellenmemişse bunu **hatırlatır**;
+  birleştirme hatırlatmasında olduğu gibi kişi unutsa bile atlamaz.
