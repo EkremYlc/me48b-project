@@ -23,7 +23,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | Kayra |
 | ⬜ | Seçilen dünya için indirme script'i | Kayra |
 | ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
-| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: etiketli kutu modeli yazıldı (`victim_box_0`), Gazebo'da deneniyor; rastgele yerleşimde gerçek konumlar dosyaya yazılacak | Yalın |
+| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: etiketli kutu modeli yazıldı (`victim_box_0`), Gazebo'da doğru görünüyor; rastgele yerleşimde gerçek konumlar dosyaya yazılacak | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -53,7 +53,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | AprilTag tespiti (apriltag_ros): launch ve ölçüm script'i yazıldı, sanal makinede denenecek; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
+| 🔄 | AprilTag tespiti (apriltag_ros): Gazebo'da çalışıyor, aydınlık tünelde 3 m'ye kadar her açıda okuyor; 5 m için robot ışığı gerekiyor; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
 | ⬜ | Tespiti harita koordinatına çevirme (hedef frame parametre: önce `odom`, SLAM gelince `map`), aynı kazazedeyi tekrar saymama | Yalın |
 | ⬜ | Kazazedeleri RViz'de işaretleme | Yalın |
 

@@ -31,6 +31,21 @@ okunmazsa büyütülecek. Aile: `tag36h11`; 5 m'den okuma yetersiz kalırsa `tag
 - 20 cm etiket 5 m'de, dik bakışta yaklaşık 22 piksel genişliğinde görünür (640 px genişlik, 60° yatay görüş açısı).
   Formül: [gazebo_ros_camera_utils.cpp](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/noetic-devel/gazebo_plugins/src/gazebo_ros_camera_utils.cpp).
 
+**Gazebo ölçümü (2026-12-13, aydınlık test tüneli, konum başına 20 görüntü):**
+
+| Mesafe | 0° | 20° | 45° | Ortalama konum hatası |
+|---|---|---|---|---|
+| 2 m | 20/20 | 20/20 | 20/20 | 2-4 mm |
+| 3 m | 20/20 | 20/20 | 20/20 | 4-5 mm |
+| 4 m | 20/20 | 0/20 | 0/20 | 17 mm (sadece 0°) |
+| 5-10 m | 0/20 | 0/20 | 0/20 | - |
+
+- **5 m hedefi bu ışıkta tutmadı.** Sebep etiketin boyutu değil, ışık: güneş kutunun arkasından geliyor, robota bakan yüz
+  gölgede. Etiketin beyazı ~41/255, yanındaki zemin çok daha parlak.
+- Aynı görüntülerin parlaklığı 4 katına çıkarılınca (bilgisayarda, AprilTag kütüphanesiyle) 5 m ve 7 m'de bütün açılarda
+  okundu; 3 katı yetmedi. Robotun kendi ışığı etikete önden vuracağı için durumu düzeltmesi beklenir (tahmin).
+- Kameranın arkasında çıkan ölçüm (bölüm 4) bu denemede hiç görülmedi.
+
 ## 3. Aynı kazazedeyi tekrar saymama
 
 - Her kazazedeye ayrı etiket numarası mı verilecek (en basit seçenek), yoksa konum yakınlığına mı bakılacak?
