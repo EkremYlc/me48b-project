@@ -28,6 +28,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
+| D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -311,3 +312,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   0.87-1.07 m. Fark Mac'teki kurulumdan, kazazedelerin arasından kıvrılarak sürüşten ya da başka bir şeyden gelebilir
   (tahmin). Ayırmak için bu deneyin aynısı sanal makinede çalıştırılmalı.
 - **Not:** Mac'te `map_server` yok; haritalar `harita_kaydet.py` ile, sürüş sırasında aralıklı kaydedildi.
+
+## D-14: D-13'ün sanal makinede tekrarı
+
+- **Soru:** D-13'te kalan 0.4 m'lik hata Mac'teki kurulumdan mı, yoksa sürüşten ya da SLAM ayarından mı geliyor?
+- **Yöntem:** D-13 ile aynı komut, kod, yerleşim ve rota; sadece makine farklı. Makinede başka simülasyon yokken çalıştırılır.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. `map`'e göre 9/9 kazazede bulunur, her biri bir kez; robot üç turda da döner.
+  2. Sebep Mac ise EKF ve SLAM hatası K-027 düzeyine iner (RMS: EKF ~0.2 m, SLAM ~0.1 m) ve `map`'e göre kazazede hataları
+     0.4 m'nin altında kalır. İnmezse sebep sürüş ya da ayardır.
+  3. RTF en az 0.9 (D-08'de 0.91-0.94; burada ek olarak tanıma ve SLAM çalışıyor, tutmayabilir).
