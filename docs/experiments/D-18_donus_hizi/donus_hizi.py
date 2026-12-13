@@ -2,7 +2,8 @@
 """D-18: does the Husky really turn on the spot as fast as it is told? Needs a running sim.launch.
 
 Every speed, left and right, several times, in mixed order. Before each measurement the robot is put back to the start.
-    python3 donus_hizi.py OUT.csv
+    python3 donus_hizi.py OUT.csv [PAUSE]
+With PAUSE the robot first drives 2 m straight (0.4 m/s), waits PAUSE seconds and then turns.
 """
 import csv
 import math
@@ -30,10 +31,10 @@ def keep(name):
     return callback
 
 
-def turn(speed, seconds, publisher, rate):
+def turn(speed, seconds, publisher, rate, forward=0.0):
     """Sends the command and returns the angle turned (added up, so full turns count)."""
     msg = Twist()
-    msg.angular.z = speed
+    msg.linear.x, msg.angular.z = forward, speed
     total, last, end = 0.0, now["true"][2], rospy.Time.now() + rospy.Duration(seconds)
     while rospy.Time.now() < end and not rospy.is_shutdown():
         publisher.publish(msg)
@@ -65,6 +66,10 @@ def main():
             state.pose.position.z, state.pose.orientation.w = 0.15, 1.0
             place(state)
             turn(0.0, 2.0, publisher, rate)
+            if len(sys.argv) > 2:
+                turn(0.0, 5.0, publisher, rate, forward=0.4)
+                if float(sys.argv[2]) > 0:
+                    turn(0.0, float(sys.argv[2]), publisher, rate)
             turn(command, START, publisher, rate)
             a, t = dict(now), rospy.Time.now()
             angle = turn(command, TURN - START, publisher, rate)

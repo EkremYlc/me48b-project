@@ -28,6 +28,7 @@
 
   <arg name="laser" default="true"/>
   <arg name="low_laser" default="false"/>   <!-- small laser on the bumper that sees legs on the floor (K-031) -->
+  <arg name="wheel_multiplier" default="1.875"/>   <!-- value of husky_control; tested in experiment D-20 -->
   <arg name="camera" default="true"/>
   <arg name="headlight" default="true"/>    <!-- the robot's own light; off only to compare -->
   <!-- Husky's EKF (wheel odometry + IMU) publishes odom -> base_link. If you turn it off, something else must
@@ -63,7 +64,7 @@
   </include>
 
   <!-- Robot model. Arguments given to xacro here win over any HUSKY_* environment variables. -->
-  <arg name="husky_xacro" value="$(find husky_description)/urdf/husky.urdf.xacro"/>
+  <arg name="husky_xacro" default="$(find husky_description)/urdf/husky.urdf.xacro"/>
   <param name="robot_description"
          command="$(find xacro)/xacro '$(arg husky_xacro)' laser_enabled:=$(arg laser)
                   urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro camera_enabled:=$(arg camera) headlight:=$(arg headlight)
@@ -79,6 +80,7 @@
 
   <!-- Controllers (from husky_control/control.launch) -->
   <rosparam command="load" file="$(find husky_control)/config/control.yaml"/>
+  <param name="husky_velocity_controller/wheel_separation_multiplier" value="$(arg wheel_multiplier)"/>
   <node name="base_controller_spawner" pkg="controller_manager" type="spawner"
         args="husky_joint_publisher husky_velocity_controller"/>
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>

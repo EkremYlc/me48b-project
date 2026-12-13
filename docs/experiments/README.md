@@ -475,3 +475,91 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. Sağa ve sola dönüş arasında belirgin fark yoktur (ortalamalar arası 10 puandan az).
   4. 90° dönüş başına fark edilmeyen kayma, hız arttıkça azalır.
 - **Karar kuralı:** `min_vel_theta`, iki yönde de ortalama en az %90'a ulaşan en düşük hız olur.
+- **Ek deneyler (2026-12-14, ilk deneyin ilk 8 ölçümü görüldükten sonra yazıldı):** İlk ölçümlerde robot komuttan **hızlı** döndü
+  (%130-155), oysa D-15 - D-17 sürüşlerinde yavaş kalmıştı. Fark sürüşten mi geliyor? Robot başlangıca konduktan sonra önce 2 m
+  düz gider (0.4 m/s), sonra döner: (a) 2 s bekleyip (`mac_sur_bekle`), (b) beklemeden (`mac_sur`). İkisi aynı anda, ayrı portlarda.
+  Beklenti: ikisinde de 0.3 rad/s'deki pay ilk deneydekinden düşük olur; olmazsa sebep düz sürüş değildir.
+- **Tekerlek sürtünmesi (2026-12-14, (a) ve (b) sürerken yazıldı; orada pay %12-144 arasında dağılıyordu):** Husky modelinde sürtünme
+  yönü (`fdir1 = 1 0 0`) tekerleğe bağlı, yani tekerlekle birlikte dönüyor olabilir; o zaman tutuş tekerleğin o anki açısına
+  bağlı olur (tahmin). (b) ile aynı deney, modelde tek değişiklikle, üçü aynı anda: `dingil` (`fdir1 = 0 0 1`, çarpışma silindirinin ekseni, yani dingil boyunca:
+  tekerlek dönse de değişmez), `yonsuz` (`fdir1` yok), `yumusak` (temas sertliği `kp` 1e7 yerine 1e5).
+  Beklenti: tahmin doğruysa `dingil`de pay hep birbirine yakın çıkar (aynı hızda en küçük ile en büyük arası 20 puandan az);
+  `yumusak` tek başına düzeltmez.
+
+  Gazebo'nun kaynak kodu tahminin ilk yarısını doğruluyor: `fdir1` çarpışma şekliyle birlikte döner (gazebo-classic, `gazebo11`,
+  `physics/ode/ODEPhysics.cc`, satır 1128-1132). Ama `dingil`in ilk 4 ölçümünde pay yine %25-119 dağıldı, yani tek sebep bu değil.
+  Bunu görünce iki değişiklik daha eklendi: `yanakaygan` (`dingil` + yana doğru sürtünme 0.3, ileri 1.0; robot dönerken
+  tekerlekler yana kaymak zorunda) ve `sonumlu` (`kp` 1e5, `kd` 1000). Beklenti: en düzenli dönüş `yanakaygan`da olur.
+
+- **Sonuç** (her satır 54 ölçüm; `ozet.py`). Pay: gerçek dönüş hızı / komut. Görünmeyen kayma: gerçek konumun, odometrinin
+  söylemediği değişimi, 90° dönüş başına ortanca:
+
+  | Deney | Model | Pay ort. | Pay std. sapma | Kayma / 90° |
+  |---|---|---|---|---|
+  | `mac` | Husky, hiç sürmeden | 1.27 | 0.16 | 0.15 m |
+  | `mac_sur_bekle` | Husky, 2 m sonra, beklemeli | 0.93 | 0.33 | 0.21 m |
+  | `mac_sur` | Husky, 2 m sonra | 0.89 | 0.38 | 0.17 m |
+  | `mac_sur_dingil` | `fdir1` dingil boyunca | 0.77 | 0.54 | 0.78 m |
+  | `mac_sur_yonsuz` | `fdir1` yok | 0.79 | 0.30 | 0.22 m |
+  | `mac_sur_yumusak` | `kp` 1e5 | 0.55 | 0.17 | 0.36 m |
+  | `mac_sur_sonumlu` | `kp` 1e5, `kd` 1000 | 0.73 | 0.30 | 0.30 m |
+  | **`mac_sur_yanakaygan`** | **`fdir1` dingil boyunca, yana sürtünme 0.3** | **1.56** | **0.00** | **0.08 m** |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 0.3 ve altında payın yarısından az | **Hayır** (hiç sürmeden %95-156); 2 m sürünce 0.2'de evet (%35), 0.3'te hayır (%56) |
+  | 2 | 0.6 ve üstünde en az %90 | Ortalama evet, ama 0.6'da tek tek ölçümler %57'ye iniyor |
+  | 3 | Sağ ve sol farkı 10 puandan az | Hiç sürmeden evet; 2 m sonra **hayır** (14 puan) |
+  | 4 | Hız arttıkça 90° başına kayma azalır | Net değil |
+  | Ek | Düz sürüş payı düşürür | Evet (0.3 rad/s: %117'den %56-82'ye) |
+  | Sürtünme | `dingil` düzeltir | **Hayır**, kaymayı artırdı |
+  | Sürtünme | En düzenlisi `yanakaygan` | Evet |
+
+- **Yorum:** Düzensizliğin kaynağı simülasyondaki tekerlek sürtünmesi. Dönerken tekerlekler yana kaymak zorunda; yana ve ileri
+  sürtünme eşitken robot bazen tutunup kalıyor. Yana sürtünme düşünce tutarlı dönüyor. Payın 1.00 yerine 1.56 olması kontrolcünün
+  `wheel_separation_multiplier: 1.875` ayarından (Husky'nin dönememesini telafi ediyor); 1.875 / 1.56 = 1.20 denenecek.
+- **Karar kuralına göre** şimdiki modelde ortalaması iki yönde %90'a ulaşan bir hız seçilebilir (0.8), ama tek tek ölçümler yine
+  dağınık. Bu yüzden önce sürtünme modeli düzeltilip yol bulma onunla denenecek (D-20).
+- **Sınır:** 0.3 bizim seçtiğimiz bir değer, gerçek Husky'den ölçülmedi. Model değişikliği EKF ve SLAM sonuçlarını da (K-027) etkiler.
+
+## D-19: Mac aynı anda kaç simülasyon kaldırıyor?
+
+- **Soru:** Deneyleri paralel çalıştırırken simülasyon ve kamera yavaşlamadan kaç tane açılabilir?
+- **Yöntem:** Yalın'ın Mac'i (M5, 10 çekirdek, 16 GB). Tam simülasyonlar (kamera, etiket tanıma, SLAM, `move_base`, alçak lazer; robot
+  yerinde döner) birer birer eklenir, her adımda 15 s ölçülür: simülasyon hızı (RTF), kamera hızı, işlemci, bellek
+  (`D-19_paralel/yuk_testi.sh`). Boş bellek ya da boş işlemci %30'un altına, RTF 0.9'un altına inerse ya da Mac ısınıp yavaşlarsa
+  hepsi kapanır.
+- **Beklenti (2026-12-14, deneyden önce; hafif simülasyonların 6'sı birlikte RTF 0.99, ~3.6 çekirdek, ~2 GB idi):**
+  1. 3 tam simülasyon RTF en az 0.95 ve kamera tek simülasyondakinin en az %90'ı ile çalışır.
+  2. Sınır 4-5'te gelir; ilk yetmeyen işlemci olur.
+- **Karar kuralı:** Aynı anda en çok, RTF en az 0.95 ve kamera en az %90 kalan en büyük sayı kadar simülasyon açılır.
+- **Sonuç** (`D-19_paralel/mac.csv`):
+
+  | Tam simülasyon | En düşük RTF | En düşük kamera hızı | Simülasyonların işlemcisi | Simülasyonların belleği | Boş işlemci | Boş bellek |
+  |---|---|---|---|---|---|---|
+  | 1 | 1.00 | 8.3 Hz | 1.2 çekirdek | 1.1 GB | %76 | %68 |
+  | 2 | 0.99 | 8.0 Hz | 2.3 | 1.6 GB | %64 | %64 |
+  | **3** | 0.99 | 8.1 Hz | 3.9 | 2.2 GB | %50 | %62 |
+  | 4 | 0.99 | 7.9 Hz | 5.4 | 3.1 GB | %28 | %59 |
+  | 5 | 0.97 | 7.3 Hz | 7.1 | 3.3 GB | %10 | %56 |
+
+  İki beklenti de tuttu: 3 tanesi yavaşlamadan çalışıyor, sınır 4-5'te ve işlemciden geliyor.
+- **Karar:** Karar kuralına göre 4 de olur, ama orada boş işlemci %30'un altına iniyor ve testte hedefe sürüş yok. Yalın'ın isteği
+  bilgisayarın zorlanmaması; bu yüzden Mac'te aynı anda **3 tam simülasyon**.
+- **Not:** 4'te boş işlemci ilk ölçümde %28, durma kontrolünde %30'un üstünde çıktığı için script 5'e geçti. Ölçüm anlık oynuyor.
+
+- **Düzeltme (2026-12-14):** Script bittiğini yazdığı hâlde 5 simülasyon ~5 dakika daha açık kaldı (kapanmaları için 8 s beklemek
+  yetmedi); elle kapatıldılar, script düzeltildi. D-19 sayılarını etkilemez; `mac_sur_yanakaygan_1.2`nin ilk ölçümleri bu yük altındaydı.
+
+## D-20: Düzeltilmiş tekerlek sürtünmesiyle yol bulma
+
+- **Soru:** D-17'de ve sonrasında robotun takılmasının sebebi, D-18'de bulunan düzensiz dönüş mü?
+- **Yöntem:** Mac, karanlık tünel, SLAM, alçak lazer, filtre yok, `move_base` ayarları aynı (`min_vel_theta` 0.3). Tek fark robot modeli:
+  `eski` (Husky'nin kendisi) ve `yeni` (yana sürtünme 0.3, `fdir1` dingil boyunca, `wheel_separation_multiplier` 1.2;
+  `D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro`). Her modelle yerleşim 1-5, toplam 10 tur, aynı anda en çok 3
+  (`calistir.sh`). Ön kontrol: 1.2 ile ilk ölçümlerde pay %100-108 (`D-18_donus_hizi/mac_sur_yanakaygan_1.2`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `yeni` ile 5 turun en az 4'ü tamamlanır, `eski` ile en çok 3'ü.
+  2. `yeni` ile eğim hep 5°'den az (robot kimsenin üstüne çıkmaz).
+  3. `yeni` ile `map`'e göre ortalama kazazede hatası 0.15 m'den az ve odometri hatası `eski`den küçük.
+  4. Risk: boş plan sorunu ("empty transformed plan") sürtünmeyle ilgili olmayabilir ve `yeni`de de çıkabilir.
