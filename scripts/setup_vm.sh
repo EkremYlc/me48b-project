@@ -85,12 +85,23 @@ procs=$(ps -eo user:12,etime,comm --no-headers \
 if [ -n "$procs" ]; then echo "$procs"; else echo "  yok"; fi
 echo
 echo "İşlemci kullanımı (son 2 saniye; makinede $(nproc) çekirdek var, adil payda herkes eşit):"
-# systemd-cgtop kullanıcı başına (user-<UID>.slice) ölçer: SSH ve uzak masaüstündeki her şey dahil.
-# İlk turda yüzde yoktur ("-"); ikinci turun değeri alınır. %100 = 1 çekirdek.
-cpu=$(systemd-cgtop -b -n 2 -d 2 2> /dev/null \
-  | awk '$1 ~ /^\/user\.slice\/user-[0-9]+\.slice$/ && $3 ~ /^[0-9.]+$/ {
-           u = $1; sub(/.*user-/, "", u); sub(/\.slice$/, "", u); c[u] = $3 / 100 }
-         END { for (u in c) if (c[u] >= 0.01) print u, c[u] }' | sort -k2 -nr)
+# Kullanıcı başına (user-<UID>.slice; SSH ve uzak masaüstündeki her şey dahil) çekirdeğin CPU sayacı 2 saniye
+# arayla iki kez okunur; fark / 2 s = kullanılan çekirdek. (systemd-cgtop bu makinede, cgroup v1'de, CPU
+# sütununu doldurmuyor.) Sayaç cgroup v1'de nanosaniye (cpuacct.usage), v2'de mikrosaniye (cpu.stat).
+cpu_snapshot() {
+  for d in /sys/fs/cgroup/cpu,cpuacct/user.slice/user-*.slice; do
+    [ -f "$d/cpuacct.usage" ] && echo "${d##*/user-} $(cat "$d/cpuacct.usage")"
+  done
+  for d in /sys/fs/cgroup/user.slice/user-*.slice; do
+    [ -f "$d/cpu.stat" ] && echo "${d##*/user-} $(awk '/^usage_usec/ {printf "%.0f", $2 * 1000}' "$d/cpu.stat")"
+  done
+}
+before=$(cpu_snapshot); sleep 2; after=$(cpu_snapshot)
+cpu=$(printf '%s\n--\n%s\n' "$before" "$after" \
+  | awk '$1 == "--" { second = 1; next }
+         { sub(/\.slice$/, "", $1) }
+         !second { start[$1] = $2; next }
+         ($1 in start) { c = ($2 - start[$1]) / 2e9; if (c >= 0.01) print $1, c }' | sort -k2 -nr)
 if [ -n "$cpu" ]; then
   echo "$cpu" | while read -r uid cores; do
     name=$(getent passwd "$uid" | cut -d: -f1)
