@@ -26,7 +26,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
 | D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
 | D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
-| D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 
 ## Ortak ayarlar
 
@@ -196,7 +196,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
 - **Soru:** D-09'da kaçan üç kazazedeyi robot girişe dönerken bulur mu?
 - **Ön hesap** (`D-10_gidis_donus/gorus_hesabi.py`, simülasyon değil): 60 yerleşim, 180 kazazede. Planlanan yolda 5 m içinde ve ±27°'de
-  görünmeyen kazazede: sadece giderken 48, gidiş ve dönüşte 0.
+  görünmeyen kazazede: sadece giderken 48, gidiş ve dönüşte 0. (Rota D-12'de tünelin ortasına alındı; script artık 49 ve 3 verir.)
 - **Yöntem:** D-09 ile aynı tünel ve tohumlar (1, 2, 3); robot tünelin sonunda olduğu yerde döner ve aynı yoldan başlangıca gelir
   (`run_victim_experiment --round-trip <klasör> 1 2 3`). Konumlar yine `odom`'a göre.
 - **Beklenti (2026-12-13, deneyden önce):**
@@ -258,3 +258,19 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. 9/9 kazazede bulunur, her biri bir kez.
   3. Kaymanın çoğu sürtünmeden geliyorsa kazazede hatalarının hepsi 0.5 m'nin altına iner. İnmezse sebep başka
      (ör. Husky'nin hazır EKF ayarı) ve Yusuf'la bakılır.
+- **Sonuç** (`D-12_orta_rota/`, commit `a1fa18a`). Yatay hata, tur sonunda:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | En büyük eğim |
+  |---|---|---|---|---|
+  | 1 | 0.99 m (dönüşte) | 0.77 m | 0.24 m | 1.5° |
+  | 2 | 0.80 m (dönüşte) | 1.18 m | 0.23 m | 1.8° |
+  | 3 | 0.69 m | 0.67 m (dönüşte) | 0.17 m | 2.3° |
+
+  1. Üç turda da döndü, eğim 5°'den az: **tuttu**.
+  2. 9/9, her biri bir kez: **tuttu**.
+  3. Hatalar 0.5 m'nin altına inmedi: **tutmadı**. Kaymanın ana sebebi sürtünme değil (D-11'deki varsayım yanlıştı).
+- **Kayma nerede oluşuyor?** (`kayma_analizi.py`, 1 s'lik parçalar) Yön hatası en çok 1.9°. Odometri (`/odometry/filtered`) ileri yolu
+  kısa ölçüyor: gerçek 43.6 / 44.1 / 43.6 m, odometri 40.3 / 40.3 / 40.9 m. Eksiğin 1.8-1.9 m'si her turda düz giderken birikiyor.
+  Neden kısa ölçtüğü araştırılmadı (tekerlek ölçüsü, patinaj ya da hazır EKF ayarı olabilir; tahmin). EKF işi Yusuf'ta.
+- **Rotaya bağlılık:** Yeni rotada hesapla 180 kazazedenin 3'ü iki yönde de görünmüyor (eski rotada 0). Dönüşte bakmak tek başına
+  garanti değil; her 4 m'de bir tur dönmek hesapta hepsini görüyor.
