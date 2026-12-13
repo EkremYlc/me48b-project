@@ -48,7 +48,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | Yalın |
-| ⬜ | Frontier keşfi (explore_lite) | |
+| ⬜ | Frontier keşfi (explore_lite; sahte mağarada yol ayrımlarıyla denenecek) | Yalın |
 
 ## 6. Kazazede tespiti
 
