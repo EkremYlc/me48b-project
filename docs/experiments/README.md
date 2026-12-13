@@ -29,7 +29,8 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
-| D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
+| D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -356,3 +357,27 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   1. Tahmin doğruysa EKF'in RMS hatası D-13'teki 0.87-1.07 m'den en az yarıya iner. İnmezse tahmin yanlıştır.
   2. `map`'e göre bütün kazazede hataları 0.4 m'den az.
   3. 9/9 bulunur, her biri bir kez; robot üç turda da döner.
+- **Sonuç** (`D-15_don_sonra_git/`). Yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | EKF RMS (D-13 → D-15) | SLAM RMS (D-13 → D-15) | Süre (D-13 → D-15) |
+  |---|---|---|---|---|---|---|
+  | 1 | 0.31 / 1.06 m | 0.13 / 0.51 m | 0.05 / 0.46 m | 0.87 → 0.69 m | 0.38 → 0.16 m | 137 → 203 s |
+  | 2 | 0.02 / 0.50 m | 0.03 / 0.11 m | 0.01 / 0.13 m | 0.93 → 0.39 m | 0.53 → 0.09 m | 144 → 249 s |
+  | 3 | 0.08 / 0.50 m | 0.05 / 0.50 m | 0.07 / 0.14 m | 1.07 → 0.58 m | 0.43 → 0.10 m | 134 → 196 s |
+
+  1. EKF hatası en az yarıya iner: **kısmen.** Ortalama 0.96 → 0.55 m (%42 azaldı); sadece 2. tohumda yarıdan fazla azaldı.
+     Kıvrılarak sürüş kaymanın büyük bir sebebi, ama tek sebebi değil.
+  2. `map`'e göre bütün kazazede hataları 0.4 m'den az: **tuttu** (ortalama 0.08, en büyük 0.31 m).
+  3. 9/9, her biri bir kez; robot döndü: **tuttu** (eğim en çok 1.9°).
+- **Sonuçları:** Aynı tespit koduyla hata beşte bire indi, yani konum hatası sürüş biçimine bağlı. Bedeli: tur %40-75 uzun sürüyor.
+  Navigasyon ayarlanırken (DWA) ilerlerken dönüş hızının sınırlanması denenmeli. Sürüş başına sadece 3 tur var.
+
+## D-16: 10 yeni yerleşim
+
+- **Soru:** D-15'teki sonuç başka kazazede yerleşimlerinde de tutuyor mu? Robot hangi kazazedeleri kaçırıyor?
+- **Yöntem:** D-15 ile aynı komut, tohum 4-13 (daha önce üç kazazedeyle hiç denenmedi), 30 kazazede.
+- **Ön hesap** (`gorus_hesabi.py`, deney klasöründe): 30 kazazedenin hepsi gidişte ya da dönüşte en az 0.7 m boyunca görüş alanında.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 30 kazazedenin en az 29'u bulunur, hiçbiri iki kez sayılmaz, yanlış kazazede yok.
+  2. `map`'e göre ortalama hata 0.2 m'den az, en büyük 0.5 m'den az.
+  3. Robot en az 9 turda başlangıca döner.
