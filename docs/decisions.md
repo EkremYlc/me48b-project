@@ -374,8 +374,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Öneri:** Tek spot, kameranın 7 cm üstünde, gölgesiz (`me48b_bringup/urdf/me48b_extras.urdf.xacro`).
 - **Gerekçe (ölçüm, 2026-12-13, karanlık test tüneli, Yalın'ın Mac'inde Gazebo):** etiket 5 m'de bütün açılarda 20/20
   okundu; ayrıntı `docs/kazazede_tespiti.md` bölüm 2.
-- **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinedeki kamera hızına etkisi
-  henüz ölçülmedi.
+- **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinede
+  hıza etkisi küçük: ortalama RTF 0.94 → 0.91, kamera 7.1 → 6.8 Hz (`docs/experiments` D-08).
 
 ## Bekleyen kararlar
 

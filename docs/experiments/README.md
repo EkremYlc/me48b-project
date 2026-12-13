@@ -22,8 +22,8 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-05 | Sürüş sırasında kazazede konumu | Mac, Gazebo | 2026-12-13 | Hata 6 cm, bir kez sayıldı |
 | D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
-| D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | (bekliyor) |
-| D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | Ortalama fark küçük (RTF 0.94 → 0.91); D-07'deki yavaşlığın sebebi ışık değil |
+| D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
 
 ## Ortak ayarlar
 
@@ -133,6 +133,19 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-13, deneyden önce):**
   1. Işık kapalıyken RTF en az 0.95, kamera en az 7 Hz (K-023 ile aynı düzey).
   2. Işık açıkken RTF farkı 0.05'ten, kamera farkı 1 Hz'den az; yani D-07'deki yavaşlığın sebebi ışık değil.
+- **Sonuç** (`D-08_isik_hizi/speed.csv`, commit `5a098a7`, 17:19'da başladı):
+
+  | Tur | RTF kapalı / açık | Kamera (gerçek Hz) kapalı / açık | Diğer kullanıcılar (çekirdek) kapalı / açık |
+  |---|---|---|---|
+  | 1 | 0.94 / 0.94 | 7.0 / 7.1 | 0.42 / 0.24 |
+  | 2 | 0.95 / 0.94 | 7.1 / 7.0 | 0.30 / 0.27 |
+  | 3 | 0.93 / 0.86 | 7.2 / 6.4 | 0.40 / 0.95 |
+  | Ortalama | 0.94 / 0.91 | 7.1 / 6.8 | 0.37 / 0.49 |
+
+  1. Işık kapalı: kamera tuttu; RTF ortalaması 0.94, 0.95 sınırının **az altında**.
+  2. Ortalama fark 0.03 RTF ve 0.3 Hz: **tuttu**. Üçüncü turda tek başına fark 0.07 RTF; o ölçümde diğer kullanıcılar
+     0.95 çekirdek kullanıyordu, sebebi bu olabilir ama ayrıca sınanmadı.
+- **Karar:** Işık kalır (K-026). D-07'deki 0.55 ışıktan gelmiyor; makinenin doluluğu en olası sebep.
 
 ## D-09: Üç kazazede, bütün tünel boyunca tur
 
@@ -146,3 +159,30 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. İkinci koldakilerin hatası daha büyük ama 0.6 m'den az: robot ilerledikçe ve dönünce odometri kayar.
   4. Robot hiçbir şeye çarpmadan turu bitirir.
 - **RViz:** İşaretler tur sırasında RViz'de gözle de kontrol edilir (`TODO.md`, RViz satırı).
+- **Sonuç** (`D-09_uc_kazazede_tur/`, commit `5e5fa11`, 17:23'te başladı; RTF 0.97-1.00, kamera 8.0-8.7 Hz):
+
+  | Tohum | Birinci kol | İkinci kol | Bulunmayan |
+  |---|---|---|---|
+  | 1 | 2: 0.14 m | 1: 0.83 m | 0 (9.43, 2.95) |
+  | 2 | 2: 0.22 m | 1: 0.62 m | 0 (2.33, -1.08) |
+  | 3 | 2: 0.09 m | 0: 0.99 m | 1 (9.32, 3.24) |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 9/9 bulunur, her biri bir kez | **Hayır:** 6/9 bulundu. Bulunanların hepsi bir kez sayıldı, yanlış kazazede yok |
+  | 2 | Birinci kolda hata 0.3 m'den az | Evet (0.09-0.22 m) |
+  | 3 | İkinci kolda hata 0.6 m'den az | **Hayır** (0.62-0.99 m) |
+  | 4 | Çarpmadan bitirir | Üç turu da bitirdi; çarpma ayrıca ölçülmedi |
+
+- **Neden 3 kazazede bulunmadı?** Kamera sadece öne, 60° bakıyor. Planlanan yol üzerinde geometri hesabı yapıldı (±27°,
+  duvar arkası sayılmadı): bu üç kazazede yol boyunca hiç görüş alanına girmiyor, bulunan altısı giriyor. İkisi köşeyi
+  dönünce hemen yanda, biri başlangıcın yanında kalıyor. Robotun arada durup çevresine bakması ya da kameranın daha
+  geniş olması gerekir; hangisi olacağına karar verilmedi.
+- **Hata neden büyük?** Kazazedelerin hatası, görüldükleri andaki odometri kaymasıyla neredeyse aynı (fark en çok ~5 cm). Yani
+  tanıma doğru, robotun kendi konumu yanlış: odometri 12-15 m'de 0.4-0.9 m kayıyor, yön hatası 1°'den az. Kaymanın ilk
+  0.3-0.4 m'si üç turda da 3. ve 6. metreler arasında (kaya yığınının yanında) oluşuyor; sebebi bilinmiyor.
+- **Dikkat:** Hata 1.0 m'lik kapıya yaklaştı. Robot aynı kazazedeyi daha çok kaydıktan sonra yeniden görürse ölçüm
+  reddedilir. SLAM gelince `target_frame:=map` ile tekrarlanmalı.
+- **Tekrar, RViz açıkken** (`rviz_seed_1/`, tohum 1; asıl üç turun parçası değil): yine aynı iki kazazede bulundu, ama ikinci
+  koldakinin hatası 0.83 yerine **1.4 m** oldu. Kayma turdan tura değişiyor, yani yukarıdaki 0.99 m üst sınır değil.
+  `/victims` işaretleri RViz'e ulaşıyor; ekran görüntüsü alınamadı, gözle kontrol bekliyor.
