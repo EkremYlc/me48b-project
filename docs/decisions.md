@@ -77,7 +77,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-024 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Kabul edildi |
 | K-025 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Kabul edildi |
 | K-026 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
-| K-027 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
+| K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
+| K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
+| K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -380,7 +382,65 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinede
   hıza etkisi küçük: ortalama RTF 0.94 → 0.91, kamera 7.1 → 6.8 Hz (`docs/experiments` D-08).
 
-### K-027: Kameranın yanda kaçırdığı kazazedeler
+### K-027: gmapping ayarları ve harita gösterimi
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** SLAM için gmapping seçilmişti (K-003). Ayarları ve haritanın nasıl tutulacağı seçilecekti. Ayrıca
+  derste geçen, gereksiz hücreleri birleştirerek hesabı azaltan "uyarlamalı hücre ayrıştırma" soruldu.
+- **Seçenekler (harita gösterimi):**
+  1. Sabit çözünürlüklü ızgara (occupancy grid): gmapping'in kendisi, `move_base` ve `explore_lite` bunu bekliyor.
+     Eksisi: bellek ortamın boyuyla büyür (Siegwart §5.5.2, s. 206).
+  2. Uyarlamalı hücre ayrıştırma: boş ya da dolu bölgeler büyük hücrede kalır, sadece karışık bölgeler bölünür
+     (Siegwart §5.5.2, s. 204–205, Şekil 5.16). gmapping'de yok; kendi SLAM'imizi yazmayı ve haritayı navigasyon için
+     tekrar ızgaraya çevirmeyi gerektirir.
+- **Karar:** 1. Hesap yükü gmapping'in kendi ayarlarıyla kontrol edilir. Ayarlar `me48b_navigation/config/gmapping.yaml`:
+  `delta` 0.05 m, `particles` 30, `map_update_interval` 5 s (üçü de varsayılan ve ders örneği, Lecture 07 slayt 15);
+  `maxRange` 30 m (LiDAR'ın menzili); `maxUrange` 15 m (bizim seçimimiz: ışınlar 0.375° aralıklı, 15 m'de ~10 cm =
+  2 hücre arayla düşüyor, daha uzağı seyrek; tahmin, maden dünyasında denenecek); başlangıç harita sınırları ±20 m
+  (harita gerekirse büyüyor). Diğer bütün ayarlar varsayılan.
+- **Gerekçe:** Harita 2D ve küçük: 100 m × 100 m'lik bir maden 5 cm'de ~4 milyon hücre, ~4 MB (tahmin; madenin boyu
+  Kayra'nın dünyasına bağlı). gmapping'de her parçacık kendi haritasını taşıdığı için (Lecture 07 slayt 11–12) asıl
+  maliyet parçacık sayısı ve tarama sıklığı (slaytlardan akıl yürütme, ölçülmedi). Varsayılanlar kaynak koddan okundu
+  (ros-perception/slam_gmapping, melodic-devel, `slam_gmapping.cpp`) ve wiki.ros.org/gmapping ile karşılaştırıldı
+  (tarayıcıda okundu): `maxUrange` dışında hepsi aynı (wiki 80, kod `maxRange`; biz açıkça 15 veriyoruz). Wiki'ye
+  göre `maxUrange` < sensör menzili <= `maxRange` olursa engel olmayan bölgeler haritada boş görünür; bizde 15 < 30 <= 30.
+- **Sonuçları:** SLAM'in konum hatası ground truth node'uyla ölçülür (`frame_id:=map`; K-018). Uzun düz tünellerde
+  konum sıçrarsa ilk denenecek ayar `minimumScore` (wiki 50 öneriyor; `docs/plan.md` bölüm 5); işe yaramazsa yedek
+  `slam_toolbox` (K-003). Baş aşağı takılı LiDAR için ayar gerekmiyor: gmapping bunu tf'ten anlıyor (wiki).
+- **İlk test (2026-12-13, test tüneli, makinede tek simülasyon):** gmapping LiDAR'ın baş aşağı olduğunu kendisi
+  algıladı; harita oluştu (800×800 hücre, 5 cm); ilk koldaki duvarlar ve kaya yığını gerçek yerleriyle örtüşüyor.
+  slam_gmapping ~0.33 çekirdek kullandı. Sürüş komutla yapıldı ve kusurluydu: yerinde dönüşler komut edilen açıdan
+  az döndü (skid-steer kayması), robot çapraz gidip duvara çarptı, tekerlekler boşa döndü. Bu yüzden bu koşunun
+  hata sayıları (son konum hatası: EKF 1.06 m, tekerlek 1.16 m, SLAM 0.50 m) çarpışmayı da içeriyor; SLAM'in
+  çarpışmadaki kaymayı yarıya indirdiği görülüyor ama temiz bir ölçüm için sürüş tekrarlanmalı.
+- **Temiz ölçüm (2026-12-13, test tüneli, tek simülasyon):** robot hedef noktalarla kapalı döngüde sürüldü (sürücü
+  yön için gerçek konumu kullandı; EKF ve SLAM kullanmadı): iki kolun sonuna kadar gidip aynı yoldan başlangıca
+  döndü, 41.6 m, 132 s, çarpışma ve tekerlek kayması yok. Harita iki kolu ve iki engeli doğru yerinde gösteriyor.
+
+  | Tahmin | Konum hatası RMS | En büyük | Son (yolun %'si) | Son yön hatası |
+  |---|---|---|---|---|
+  | Sadece tekerlek | 3.60 m | 6.93 m | 6.93 m (%16.7) | −90.5° |
+  | EKF (tekerlek + IMU) | 0.19 m | 0.42 m | 0.30 m (%0.7) | −0.1° |
+  | SLAM (gmapping) | 0.12 m | 0.32 m | 0.03 m (%0.1) | −0.1° |
+
+  slam_gmapping ~0.36 çekirdek. Sonuç: test tünelinde ayarlar yeterli; maden dünyasında tekrar denenecek.
+
+### K-028: Ekran koruyucu animasyonu kapalı
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Uzak masaüstü oturumları boşta kalınca xscreensaver animasyon açıyor (mod `random`, 10 dakikada bir).
+  Ölçümlerde bir animasyon tek başına işlemcinin ~%14–33'ünü kullandı (Kayra'da `ripples`, Yusuf'ta `tessellimage`);
+  bu, simülasyonların payından gidiyordu (K-022, K-023).
+- **Seçenekler:**
+  1. xscreensaver paketini kaldırmak: `setup_vm.sh`'e göre XFCE'nin kendi kilit ekranı CRD ile çalışmadığı için
+     xscreensaver kurulmuştu; kaldırınca XFCE başka bir kilit programı deneyip oturumu bozabilir (tahmin, denenmedi).
+  2. Otomatik başlatmayı kapatmak (`/etc/xdg/autostart/xscreensaver.desktop`): aynı risk.
+  3. Sistem varsayılanında modu `off` yapmak (`/etc/X11/app-defaults/XScreenSaver`): program açık kalır ama hiç
+     animasyon başlatmaz; kimsenin ev klasörüne dokunulmaz.
+- **Karar:** 3. `setup_vm.sh` 6. adımda yapar; makineye 2026-12-13'te uygulandı.
+- **Sonuçları:** Yusuf'un oturumunda hemen etkili oldu (yeniden başlatıldı). Kayra'nın ve Yalın'ın açık oturumları yeni
+  ayarı bir sonraki uzak masaüstü oturumunda (ör. makine yeniden açılınca) alır. Kişisel `~/.xscreensaver` dosyası
+  olan bu ayarı ezer. Ekran kilidi zaten kapalıydı (`*lock: False`); uzak masaüstüne giriş CRD PIN'iyle korunuyor.
+
+### K-029: Kameranın yanda kaçırdığı kazazedeler
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** Kamera sadece öne, 60° bakıyor. Tek yönlü turda 9 kazazedenin 3'ü hiç görüş alanına girmedi (D-09).
 - **Seçenekler:**

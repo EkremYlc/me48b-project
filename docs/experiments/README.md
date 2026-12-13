@@ -272,5 +272,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Kayma nerede oluşuyor?** (`kayma_analizi.py`, 1 s'lik parçalar) Yön hatası en çok 1.9°. Odometri (`/odometry/filtered`) ileri yolu
   kısa ölçüyor: gerçek 43.6 / 44.1 / 43.6 m, odometri 40.3 / 40.3 / 40.9 m. Eksiğin 1.8-1.9 m'si her turda düz giderken birikiyor.
   Neden kısa ölçtüğü araştırılmadı (tekerlek ölçüsü, patinaj ya da hazır EKF ayarı olabilir; tahmin). EKF işi Yusuf'ta.
+  **Karşılaştırma:** Yusuf'un sanal makinedeki ölçümünde (K-027; 41.6 m, aynı tünel, engelsiz sürüş) EKF'in son hatası 0.30 m, en
+  büyüğü 0.42 m. Yani bu kayma genel olmayabilir; fark Mac'teki kurulumdan ya da bizim sürüşten gelebilir (tahmin).
 - **Rotaya bağlılık:** Yeni rotada hesapla 180 kazazedenin 3'ü iki yönde de görünmüyor (eski rotada 0). Dönüşte bakmak tek başına
   garanti değil; her 4 m'de bir tur dönmek hesapta hepsini görüyor.

@@ -14,7 +14,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Kurulum script'ini yeniden çalıştırma (2026-12-12: Xvfb ve kişiye ayrı `ME48B_SIM_DISPLAY`, kamera için): Yusuf ✅, Kayra ✅ (2026-12-13, kamera ~8 Hz), Yalın ✅ (2026-12-13, kamera ~7 Hz) | Yalın |
 | 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf ve Kayra'da çalışıyor; Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
-| ⬜ | Uzak masaüstünde ekran koruyucuyu kapatma: Yusuf'unki (`binaryring`) D-07 sırasında çalışıyordu ve uzak masaüstü 0.9-1.4 çekirdek kullandı, simülasyonları yavaşlatabilir | Yusuf |
+| ✅ | Uzak masaüstünde ekran koruyucuyu kapatma: herkes için animasyon kapalı (2026-12-13, K-028); açık oturumlar bir sonraki uzak masaüstü oturumunda alır | Yusuf |
 | ✅ | GitHub collaborator davetleri: Kayra ve Yalın kabul etti | Yusuf |
 
 ## 2. Ortam (maden dünyası)
@@ -31,7 +31,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
-| 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır | Yusuf |
+| ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
 | ✅ | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu belirgin yavaşlatmıyor (D-08) | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
@@ -39,8 +39,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor). Odometri yolu %6-9 kısa ölçüyor, veri: `docs/experiments` D-12 | Yusuf |
-| ⬜ | SLAM (önce gmapping, gerekirse slam_toolbox) | Yusuf |
+| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor). Yalın'ın Mac'inde EKF yolu %6-9 kısa ölçtü (`docs/experiments` D-12), sanal makinede K-027 ölçümünde böyle bir kayma yok; fark araştırılacak | Yusuf |
+| 🔄 | SLAM (önce gmapping, gerekirse slam_toolbox): test tünelinde çalışıyor, 41.6 m'de son konum hatası 3 cm (K-027); maden dünyasında denenecek | Yusuf |
 | ✅ | Değerlendirme için gerçek konumu (ground truth) kaydetme: `roslaunch me48b_navigation ground_truth.launch` | Yusuf |
 
 ## 5. Navigasyon ve keşif
@@ -56,7 +56,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|
 | ✅ | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor, sanal makinede de doğrulandı (`docs/experiments` D-07); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
 | 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek (uzun turda `odom` ile hata 0.6-1.4 m, D-09) | Yalın |
-| 🔄 | Yanda kalan kazazedeler: dönüşte de aranınca test tünelinde 9/9 bulundu (D-12, K-027); durup dönme ve maden dünyası denenecek | Yalın |
+| 🔄 | Yanda kalan kazazedeler: dönüşte de aranınca test tünelinde 9/9 bulundu (D-12, K-029); durup dönme ve maden dünyası denenecek | Yalın |
 | ✅ | Kazazedeleri RViz'de işaretleme: `/victims` RViz ayarında ekli, görüntüde kontrol edildi (D-09) | Yalın |
 
 ## 7. Görev mantığı

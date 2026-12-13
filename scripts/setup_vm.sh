@@ -225,6 +225,10 @@ if $ON_GCE; then
   # xfce4-terminal: xfce4 paketi bunu kurmuyor; yoksa menüdeki "Terminal Emulator" eski xterm'i açıyor
   # ve xterm Türkçe harfleri (ğ, ü, ş, ...) yazmıyor.
   apt_install xfce4 xfce4-terminal desktop-base dbus-x11 xscreensaver
+  # Ekran koruyucu animasyonu kapalı (herkes için; docs/decisions.md): boşta kalan oturumda animasyon işlemcinin
+  # üçte birine kadar yiyordu. Paket kalıyor (yukarıdaki kilit ekranı sebebi), sadece sistem varsayılanı "off".
+  # Kişisel ~/.xscreensaver dosyası olan bunu ezebilir. Açık oturumlar yeni ayarı bir sonraki oturumda alır.
+  sudo sed -i 's/^\*mode:.*/*mode:\t\t\toff/' /etc/X11/app-defaults/XScreenSaver
 
   # CRD 159 ve sonrası Ubuntu 22.04+ istiyor (glibc >= 2.34; 20.04'te 2.31 var).
   # 157, 20.04 ile uyumlu son sürüm: onu kurup apt'nin yükseltmesini engelliyoruz (hold).

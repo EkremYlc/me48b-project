@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!--
+  RViz for SLAM: same view as me48b_bringup/view.launch plus the gmapping map, with "map" as the fixed frame.
+  Needs a screen (remote desktop). Use it while slam.launch runs; without SLAM there is no "map" frame.
+
+    roslaunch me48b_navigation view_slam.launch
+-->
+<launch>
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(find me48b_navigation)/rviz/slam.rviz"/>
+</launch>

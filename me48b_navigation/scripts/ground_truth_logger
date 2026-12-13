@@ -8,14 +8,16 @@ Inputs:
   /odometry/filtered                  EKF estimate: wheel odometry + IMU, frame "odom"
   /husky_velocity_controller/odom     wheel odometry alone, frame "odom"
   /me48b/spawn_pose/{x,y,yaw}         where sim.launch put the robot
+  TF map -> base_link                 SLAM estimate (only when slam.launch runs; otherwise the SLAM columns stay empty)
 
 Why the spawn pose is needed: the estimates start at (0, 0, 0) where the robot was spawned (the mine entrance is
 the map origin), but Gazebo gives the true pose relative to the Gazebo world. Subtracting the spawn pose puts all
-three in the same frame. (Assumes the EKF was started together with the robot, as sim.launch does.)
+three in the same frame. (Assumes the EKF was started together with the robot, as sim.launch does.) gmapping's map
+frame starts where odom starts, so the SLAM pose is in the same frame too.
 
 Outputs:
   /ground_truth/aligned (nav_msgs/Odometry)  true pose in the start frame, for RViz next to the EKF arrows
-  ~/me48b_results/ground_truth_<date>.csv    one row per 1/rate s: true, EKF and wheel pose (x, y, yaw)
+  ~/me48b_results/ground_truth_<date>.csv    one row per 1/rate s: true, EKF, wheel and SLAM pose (x, y, yaw)
   ~/me48b_results/ground_truth_<date>_summary.txt  the error summary
   a summary in the terminal when the node stops (Ctrl+C)
 
@@ -28,6 +30,7 @@ import os
 import time
 
 import rospy
+import tf2_ros
 from nav_msgs.msg import Odometry
 
 
@@ -90,14 +93,16 @@ class GroundTruthLogger:
         self.distance = 0.0
         self.last_truth_xy = None
         self.t_start = None
-        self.stats = {'ekf': ErrorStats(), 'wheel': ErrorStats()}
+        self.stats = {'ekf': ErrorStats(), 'wheel': ErrorStats(), 'slam': ErrorStats()}
+        self.tf_buffer = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
 
         os.makedirs(out_dir, exist_ok=True)
         self.path = os.path.join(out_dir, time.strftime('ground_truth_%Y%m%d_%H%M%S.csv'))
         self.file = open(self.path, 'w', newline='')
         self.csv = csv.writer(self.file)
         self.csv.writerow(['t', 'true_x', 'true_y', 'true_yaw', 'ekf_x', 'ekf_y', 'ekf_yaw',
-                           'wheel_x', 'wheel_y', 'wheel_yaw'])
+                           'wheel_x', 'wheel_y', 'wheel_yaw', 'slam_x', 'slam_y', 'slam_yaw'])
 
         self.pub = rospy.Publisher('/ground_truth/aligned', Odometry, queue_size=10)
         rospy.Subscriber('/ground_truth/odom', Odometry, self.on_truth, queue_size=10)
@@ -136,6 +141,14 @@ class GroundTruthLogger:
     def on_wheel(self, msg):
         self.wheel = pose2d(msg)
 
+    def slam_pose(self):
+        """SLAM estimate from TF (map -> base_link), or None if SLAM is not running."""
+        try:
+            t = self.tf_buffer.lookup_transform('map', 'base_link', rospy.Time(0))
+        except (tf2_ros.LookupException, tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException):
+            return None
+        return (t.transform.translation.x, t.transform.translation.y, yaw_of(t.transform.rotation))
+
     def on_timer(self, _event):
         if self.truth is None or self.file.closed:
             return
@@ -143,7 +156,7 @@ class GroundTruthLogger:
         if self.t_start is None:
             self.t_start = now
         row = [round(now - self.t_start, 3)] + [round(v, 4) for v in self.truth]
-        for name, est in (('ekf', self.ekf), ('wheel', self.wheel)):
+        for name, est in (('ekf', self.ekf), ('wheel', self.wheel), ('slam', self.slam_pose())):
             if est is None:
                 row += ['', '', '']
             else:
@@ -158,7 +171,8 @@ class GroundTruthLogger:
         duration = (rospy.get_time() - self.t_start) if self.t_start is not None else 0.0
         lines = ['', 'Ground truth summary (%s)' % self.path,
                  '  duration %.1f s (sim time), distance driven %.2f m' % (duration, self.distance)]
-        for name, label in (('ekf', 'EKF (wheel + IMU)'), ('wheel', 'wheel odometry only')):
+        for name, label in (('ekf', 'EKF (wheel + IMU)'), ('wheel', 'wheel odometry only'),
+                            ('slam', 'SLAM (gmapping)')):
             st = self.stats[name]
             if st.n == 0:
                 lines.append('  %-20s no data' % label)
