@@ -1,0 +1,45 @@
+/me48b_victim_detection
+/me48b_victim_localizer
+/rosout
+TRUE box center: 7.0 -1.2 0.15
+      frame_id: "odom"
+    ns: "victims"
+    id: 0
+        x: 6.997976462881478
+        y: -1.199519294686721
+        z: 0.1500516656542721
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      x: 0.3
+      y: 0.3
+      z: 0.3
+    text: ''
+      frame_id: "odom"
+dyld[22257]: symbol not found in flat namespace '__Py_NoneStruct'
+--- found
+victim,frame,x,y,z,measurements,closest_m
+0,odom,6.998,-1.200,0.150,90,2.16
+--- truth file
+cat: /private/tmp/claude-501/s/080694116036/scratchpad/e2e/home/me48b_results/victims_truth.csv: No such file or directory
+--- launch log
+   1 [0m[INFO] [1797168015.191724000]: Loading tag bundle 'victim_box_0'[0m
+   1 [1mprocess[me48b_victim_detection-2]: started with pid [22094][0m
+   1 [1mprocess[me48b_victim_localizer-3]: started with pid [22095][0m
+   1 ]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch
+   1 ]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch http://127.0.0.1:11399
+   1     me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+   1     me48b_victim_localizer (me48b_mission/victim_localizer)
+   1  * /me48b_victim_detection/
+   1  * /me48b_victim_detection/max_hamming_dist: 2
+   1  * /me48b_victim_detection/publish_tag_detections_image: True
+   1  * /me48b_victim_detection/publish_tf: True
+   1  * /me48b_victim_detection/remove_duplicates: True
+   1  * /me48b_victim_detection/standalone_tags: []
+   1  * /me48b_victim_detection/tag_blur: 0.0
+   1  * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+   1  * /me48b_victim_detection/tag_debug: 0
+   1  * /me48b_victim_detection/tag_decimate: 1.0
+   1  * /me48b_victim_detection/tag_family: tag36h11
+   1  * /me48b_victim_detection/tag_refine_edges: 1
+   1  * /me48b_victim_detection/tag_threads: 2

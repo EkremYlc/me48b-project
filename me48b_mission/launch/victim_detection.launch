@@ -17,6 +17,7 @@
   <arg name="image_topic" default="/camera/image_raw"/>
   <arg name="camera_info_topic" default="/camera/camera_info"/>
   <arg name="target_frame" default="odom"/>
+  <arg name="output_file" default="~/me48b_results/victims_found.csv"/>
 
   <node name="me48b_victim_detection" pkg="apriltag_ros" type="apriltag_ros_continuous_node" clear_params="true"
         output="screen">
@@ -29,5 +30,6 @@
 
   <node name="me48b_victim_localizer" pkg="me48b_mission" type="victim_localizer" output="screen">
     <param name="target_frame" value="$(arg target_frame)"/>
+    <param name="output_file" value="$(arg output_file)"/>
   </node>
 </launch>
