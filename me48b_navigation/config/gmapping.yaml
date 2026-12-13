@@ -4,7 +4,10 @@
 #   [L07] ME48B Lecture 07 "Robotic Mapping & SLAM": occupancy grid (slides 7-9), Rao-Blackwellized particle
 #         filter used by gmapping (slides 11-12), TF tree map -> odom -> base_link (slide 14), example launch (slide 15).
 #   [SRC] slam_gmapping source, ros-perception/slam_gmapping, branch melodic-devel, gmapping/src/slam_gmapping.cpp:
-#         parameter names and defaults below are as read there. (wiki.ros.org refuses automated access.)
+#         parameter names and defaults below are as read there.
+#   [WIKI] http://wiki.ros.org/gmapping (read 2026-12-13 in a browser): parameter descriptions. Its defaults match
+#         [SRC] except maxUrange (wiki 80.0; code: maxRange). Upside-down lasers are handled through tf (the
+#         old ~inverted_laser was removed), so our LMS1xx mounted upside down needs no setting.
 # Every value is either the default [SRC], the lecture example [L07], or our own choice with the reason next to it.
 # "tahmin" = an estimate to be checked in the simulator.
 
@@ -23,6 +26,8 @@ map_update_interval: 5.0    # seconds between map publications. Default [SRC] an
 
 # --- Laser (SICK LMS1xx in sim: 270 deg, 720 beams, 0.1-30 m; docs/decisions.md K-010) ---
 maxRange: 30.0              # sensor range [m]. [SRC] default is range_max - 0.01 from the first scan; set explicitly.
+                            # [WIKI]: for areas with no obstacle in range to appear as free space, set
+                            # maxUrange < real sensor range <= maxRange. Here 15 < 30 <= 30.
 maxUrange: 15.0             # range used for the map [m]. Our choice: beams are 270/720 = 0.375 deg = 0.0065 rad
                             # apart, so at 15 m neighbouring beams are ~10 cm (2 cells) apart; farther points are
                             # sparse. Lecture example uses 10 [L07]. tahmin: check in the mine world.
@@ -52,5 +57,6 @@ iterations: 5
 lsigma: 0.075
 ogain: 3.0
 lskip: 0
-minimumScore: 0.0           # default [SRC]. If the pose jumps in long straight tunnels, raising this is the first
-                            # thing to try (docs/plan.md section 5, LiDAR degeneracy).
+minimumScore: 0.0           # default [SRC]. [WIKI]: minimum scan-match score to accept; avoids jumping poses in
+                            # large open spaces; scores go up to 600+, the wiki suggests trying 50. First thing to
+                            # try if the pose jumps in long straight tunnels (docs/plan.md section 5).

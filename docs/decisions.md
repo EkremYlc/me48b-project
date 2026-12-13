@@ -392,9 +392,12 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Harita 2D ve küçük: 100 m × 100 m'lik bir maden 5 cm'de ~4 milyon hücre, ~4 MB (tahmin; madenin boyu
   Kayra'nın dünyasına bağlı). gmapping'de her parçacık kendi haritasını taşıdığı için (Lecture 07 slayt 11–12) asıl
   maliyet parçacık sayısı ve tarama sıklığı (slaytlardan akıl yürütme, ölçülmedi). Varsayılanlar kaynak koddan okundu
-  (ros-perception/slam_gmapping, melodic-devel, `slam_gmapping.cpp`); wiki.ros.org otomatik erişimi engelliyor.
+  (ros-perception/slam_gmapping, melodic-devel, `slam_gmapping.cpp`) ve wiki.ros.org/gmapping ile karşılaştırıldı
+  (tarayıcıda okundu): `maxUrange` dışında hepsi aynı (wiki 80, kod `maxRange`; biz açıkça 15 veriyoruz). Wiki'ye
+  göre `maxUrange` < sensör menzili <= `maxRange` olursa engel olmayan bölgeler haritada boş görünür; bizde 15 < 30 <= 30.
 - **Sonuçları:** SLAM'in konum hatası ground truth node'uyla ölçülür (`frame_id:=map`; K-018). Uzun düz tünellerde
-  konum sıçrarsa ilk denenecek ayar `minimumScore` (`docs/plan.md` bölüm 5); işe yaramazsa yedek `slam_toolbox` (K-003).
+  konum sıçrarsa ilk denenecek ayar `minimumScore` (wiki 50 öneriyor; `docs/plan.md` bölüm 5); işe yaramazsa yedek
+  `slam_toolbox` (K-003). Baş aşağı takılı LiDAR için ayar gerekmiyor: gmapping bunu tf'ten anlıyor (wiki).
 
 ## Bekleyen kararlar
 
