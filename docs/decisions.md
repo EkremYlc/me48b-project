@@ -68,7 +68,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-015 | `TODO.md` kuralları | 2026-12-12 | Kabul edildi |
 | K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Kabul edildi |
 | K-017 | Robot ışığı Yusuf'tan Yalın'a geçti | 2026-12-13 | Kabul edildi |
-| K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Önerildi |
+| K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Kabul edildi |
 | K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
 | K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
 | K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
@@ -246,16 +246,23 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Işığın yeterli olup olmadığını en iyi kazazede tespitini yapan kişi test eder.
 
 ### K-018: Ground truth nasıl alınacak
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Bağlam:** EKF ve SLAM'in doğruluğunu ölçmek için robotun gerçek konumu gerekiyor; robot bunu kullanmaz, sadece
   değerlendirme içindir (`docs/plan.md` bölüm 3).
 - **Seçenekler:**
   1. `/gazebo/model_states`: bütün modellerin konumu, her fizik adımında (1000 Hz) yayınlanır; fazla.
   2. Gazebo P3D eklentisi robot modeline eklenir: robotun gerçek konumu `nav_msgs/Odometry` olarak 50 Hz'de
      `/ground_truth/odom`'a yayınlanır; EKF çıktısıyla aynı mesaj tipi.
-- **Öneri:** 2, artı bir kayıt node'u: başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
+- **Karar:** 2, artı bir kayıt node'u (`me48b_navigation/scripts/ground_truth_logger`): başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
   EKF ve tekerlek odometrisini `~/me48b_results/` altına CSV olarak yazar, kapanınca hata özeti verir.
   Node `me48b_navigation`'a konur (`CLAUDE.md`'deki paket tablosu buna göre güncellenir).
+- **Sonuçları:** `/ground_truth/odom` robotun hiçbir node'u tarafından okunmaz. Hizalanmış gerçek konum
+  `/ground_truth/aligned`'da (RViz'de yeşil oklar). Başlangıç konumu `sim.launch`'tan `/me48b/spawn_pose` parametresiyle
+  gelir; EKF'nin robotla birlikte başladığı varsayılır. SLAM gelince `frame_id:=map` ile haritadaki konum da
+  karşılaştırılacak.
+- **İlk ölçüm (2026-12-13, test tüneli, 4.9 m sürüş, içinde yerinde 2 tur dönüş):** EKF son konum hatası
+  0.13 m (%2.7), yön hatası 0.0°; sadece tekerlek odometrisi 0.33 m (%6.8), yön hatası 33.6°. Skid-steer
+  dönüşündeki kaymanın tekerlek odometrisini bozduğu, IMU'nun yönü düzelttiği görülüyor (K-002).
 
 ### K-019: Kazazede işareti
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın

@@ -42,7 +42,7 @@ tahmin yapılmaz**. Sıra şöyledir:
 | Paket | İçerik |
 |---|---|
 | `me48b_bringup` | Dünyayı, robotu ve sensörleri başlatan launch dosyaları |
-| `me48b_navigation` | SLAM, EKF, navigasyon ve keşif ayarları (YAML) |
+| `me48b_navigation` | SLAM, EKF, navigasyon ve keşif ayarları (YAML); konum değerlendirmesi için ground truth kayıt node'u |
 | `me48b_mission` | Bizim node'larımız: görev durum makinesi, kazazede konumlandırma |
 | `me48b_worlds` | Gazebo dünyaları ve modelleri (maden, enkaz, kazazedeler) |
 
