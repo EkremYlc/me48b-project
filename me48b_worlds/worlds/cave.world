@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+  Candidate world 2: SubT cave (docs/plan.md, section 6).
+  From LTU-RAI/gazebo_cave_world (MIT): a cave built from DARPA SubT tiles, 33 x 102 x 150 m, with vertical shafts.
+  The models are too big for git: fetch them first with
+      bash scripts/download_worlds.sh cave
+  Then: roslaunch me48b_bringup sim.launch world:=$(rospack find me48b_worlds)/worlds/cave.world
+
+  Only the cave and its entrance are taken from the original cave_world.world; the original artifacts (survivor,
+  backpack, extinguisher, AprilTag gate) are left out, our victims come from me48b_worlds/models/victim.
+  Poses are the ones in the <state> of the original file. Shadows are off so the sun lights the inside.
+-->
+<sdf version="1.6">
+  <world name="cave">
+    <!-- No ground plane: the cave floor goes down to z = -6 m and a plane at z = 0 would cut through it. -->
+    <include><uri>model://sun</uri></include>
+
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.5 0.5 0.5 1</ambient>
+    </scene>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <include><static>true</static><pose>0 0 0 0 0 0</pose><uri>model://cave_world</uri></include>
+    <include><static>true</static><pose>3.33102 -20.573 0 0 0 1.57208</pose><uri>model://tunnel_entrance</uri></include>
+  </world>
+</sdf>
