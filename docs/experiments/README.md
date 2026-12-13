@@ -30,7 +30,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
 | D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
-| D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | **30/30 bulundu**, ortalama hata `map` 0.09 m, en büyük 0.30 m; bir turda robot dönerken uç duvara değdi |
 
 ## Ortak ayarlar
 
@@ -381,3 +381,29 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   1. 30 kazazedenin en az 29'u bulunur, hiçbiri iki kez sayılmaz, yanlış kazazede yok.
   2. `map`'e göre ortalama hata 0.2 m'den az, en büyük 0.5 m'den az.
   3. Robot en az 9 turda başlangıca döner.
+- **Sonuç** (`D-16_on_yerlesim/`, commit `adb9ba1`; D-13'teki script ile hesaplandı; RTF 0.99-1.00, tur 191-273 s). Yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | En büyük eğim |
+  |---|---|---|---|---|
+  | 4 | 0.04 / 0.09 m | 0.12 / 0.31 m | 0.08 / 0.26 m | 1.7° |
+  | 5 | 0.30 / 0.13 m | 0.13 / 0.12 m | 0.10 / 0.04 m | 1.4° |
+  | 6 | 0.09 / 0.07 m | 0.16 / 0.33 m | 0.01 / 0.11 m | **19.4°** |
+  | 7 | 0.23 / 0.42 m | 0.17 / 0.69 m | 0.07 / 0.21 m | 1.4° |
+  | 8 | 0.06 / 0.15 m | 0.06 / 0.45 m | 0.06 / 0.38 m | 1.6° |
+  | 9 | 0.13 / 0.21 m | 0.10 / 0.16 m | 0.08 / 0.11 m | 1.2° |
+  | 10 | 0.07 / 0.35 m | 0.15 / 0.80 m | 0.01 / 0.09 m | 2.0° |
+  | 11 | 0.03 / 0.75 m | 0.05 / 0.37 m | 0.02 / 0.98 m | 1.7° |
+  | 12 | 0.07 / 0.52 m | 0.05 / 0.43 m | 0.08 / 0.35 m | 1.9° |
+  | 13 | 0.14 / 0.42 m | 0.12 / 0.24 m | 0.07 / 0.86 m | 1.4° |
+  | **Ortalama / en büyük** | | | **`map` 0.09 / 0.30 m, `odom` 0.35 / 0.98 m** | |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | En az 29/30, iki kez sayılan ya da yanlış kazazede yok | Evet: 30/30, fazladan yok |
+  | 2 | `map` ortalama 0.2 m'den, en büyük 0.5 m'den az | Evet: 0.09 ve 0.30 m |
+  | 3 | Robot en az 9 turda döner | Evet: 10/10 |
+
+- **Temas:** Tohum 6'da robot tünelin sonunda geri dönmek için yerinde dönerken (10.4, 11.5)'te 0.2-0.5 m kayıp büyük olasılıkla uç duvara (y = 12)
+  değdi, 19° eğildi ve kendiliğinden kurtuldu. Dar yerde yerinde dönmek risksiz değil.
+- **Sınırlar:** Rota, kazazedelerin ve engellerin gerçek yeri bilinerek planlandı; navigasyon ve keşif sınanmadı. Dünya küçük ve düz
+  duvarlı test tüneli, maden değil. Ölçüm Mac'te; sanal makinede bu sürüşle henüz tekrarlanmadı.
