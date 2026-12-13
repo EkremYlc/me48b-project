@@ -2,22 +2,42 @@
 <!--
   Our additions to the Husky model. sim.launch passes this file to husky.urdf.xacro as urdf_extras.
 
-  Camera: Husky's own Blackfly option is fixed at 30 FPS and 720x540, which is expensive on a VM without a GPU.
-  We reuse the same camera macro (flir_camera_description, already included by husky.urdf.xacro) with our own
-  settings: 10 FPS and 640x480 are enough to read AprilTags.
+  Camera (camera_enabled): Husky's own Blackfly option is fixed at 30 FPS and 720x540, which is expensive on a VM
+  without a GPU. We reuse the same camera macro (flir_camera_description, already included by husky.urdf.xacro)
+  with our own settings: 10 FPS and 640x480 are enough to read AprilTags (docs/decisions.md K-010).
   Topics: /camera/image_raw, /camera/camera_info. Image frame: camera_optical.
-
   The camera sits above the LiDAR, so it does not block the laser plane, and is tilted down a little to see
   victims lying on the floor.
+
+  Ground truth: Gazebo's P3D plugin publishes the robot's true pose in the Gazebo world on /ground_truth/odom
+  (nav_msgs/Odometry, frame "world", 50 Hz). FOR EVALUATION ONLY: no node of the robot may subscribe to it
+  (docs/plan.md section 3, docs/decisions.md K-018). Note: its twist is in the world frame, not the robot frame.
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
-  <xacro:flir_blackflys frame="camera" name="camera" fps="10" width="640" height="480" near="0.05" far="30"/>
+  <xacro:arg name="camera_enabled" default="true"/>
 
-  <joint name="camera_mount_joint" type="fixed">
-    <parent link="top_plate_link"/>
-    <child link="camera"/>
-    <origin xyz="0.25 0 0.20" rpy="0 0.15 0"/>
-  </joint>
+  <xacro:if value="$(arg camera_enabled)">
+    <xacro:flir_blackflys frame="camera" name="camera" fps="10" width="640" height="480" near="0.05" far="30"/>
+
+    <joint name="camera_mount_joint" type="fixed">
+      <parent link="top_plate_link"/>
+      <child link="camera"/>
+      <origin xyz="0.25 0 0.20" rpy="0 0.15 0"/>
+    </joint>
+  </xacro:if>
+
+  <gazebo>
+    <plugin name="me48b_ground_truth" filename="libgazebo_ros_p3d.so">
+      <alwaysOn>true</alwaysOn>
+      <updateRate>50.0</updateRate>
+      <bodyName>base_link</bodyName>
+      <topicName>ground_truth/odom</topicName>
+      <frameName>world</frameName>
+      <gaussianNoise>0.0</gaussianNoise>
+      <xyzOffsets>0 0 0</xyzOffsets>
+      <rpyOffsets>0 0 0</rpyOffsets>
+    </plugin>
+  </gazebo>
 
 </robot>

@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Records the robot's true pose next to its own estimates, for evaluation only (docs/decisions.md K-018).
+
+The robot never uses the true pose (docs/plan.md section 3). This node only reads it, compares, and writes a log.
+
+Inputs:
+  /ground_truth/odom                  true pose from Gazebo's P3D plugin, frame "world" (me48b_extras.urdf.xacro)
+  /odometry/filtered                  EKF estimate: wheel odometry + IMU, frame "odom"
+  /husky_velocity_controller/odom     wheel odometry alone, frame "odom"
+  /me48b/spawn_pose/{x,y,yaw}         where sim.launch put the robot
+
+Why the spawn pose is needed: the estimates start at (0, 0, 0) where the robot was spawned (the mine entrance is
+the map origin), but Gazebo gives the true pose relative to the Gazebo world. Subtracting the spawn pose puts all
+three in the same frame. (Assumes the EKF was started together with the robot, as sim.launch does.)
+
+Outputs:
+  /ground_truth/aligned (nav_msgs/Odometry)  true pose in the start frame, for RViz next to the EKF arrows
+  ~/me48b_results/ground_truth_<date>.csv    one row per 1/rate s: true, EKF and wheel pose (x, y, yaw)
+  a summary in the terminal when the node stops (Ctrl+C)
+
+Parameters: ~rate (Hz, default 10), ~output_dir (default ~/me48b_results), ~frame_id (default "odom";
+"map" once SLAM runs, because the map origin is also the start pose).
+"""
+import csv
+import math
+import os
+import time
+
+import rospy
+from nav_msgs.msg import Odometry
+
+
+def yaw_of(q):
+    """Heading (rotation about z) from a quaternion."""
+    return math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+
+
+def wrap(angle):
+    """Angle in (-pi, pi]."""
+    return math.atan2(math.sin(angle), math.cos(angle))
+
+
+def pose2d(msg):
+    p = msg.pose.pose
+    return (p.position.x, p.position.y, yaw_of(p.orientation))
+
+
+class ErrorStats:
+    """Position and heading error of one estimate against the true pose."""
+
+    def __init__(self):
+        self.n = 0
+        self.sum_sq = 0.0
+        self.max_pos = 0.0
+        self.last_pos = 0.0
+        self.last_yaw = 0.0
+
+    def add(self, truth, est):
+        pos = math.hypot(est[0] - truth[0], est[1] - truth[1])
+        self.n += 1
+        self.sum_sq += pos * pos
+        self.max_pos = max(self.max_pos, pos)
+        self.last_pos = pos
+        self.last_yaw = wrap(est[2] - truth[2])
+
+    def rms(self):
+        return math.sqrt(self.sum_sq / self.n) if self.n else float('nan')
+
+
+class GroundTruthLogger:
+    def __init__(self):
+        self.frame_id = rospy.get_param('~frame_id', 'odom')
+        rate = rospy.get_param('~rate', 10.0)
+        out_dir = os.path.expanduser(rospy.get_param('~output_dir', '~/me48b_results'))
+
+        # Spawn pose: wait a little for sim.launch to set it, then fall back to the origin.
+        deadline = time.monotonic() + 5.0
+        while not rospy.has_param('/me48b/spawn_pose/x') and time.monotonic() < deadline:
+            time.sleep(0.2)
+        if not rospy.has_param('/me48b/spawn_pose/x'):
+            rospy.logwarn('/me48b/spawn_pose not set (is sim.launch running?); assuming the robot started at 0, 0, 0.')
+        self.x0 = float(rospy.get_param('/me48b/spawn_pose/x', 0.0))
+        self.y0 = float(rospy.get_param('/me48b/spawn_pose/y', 0.0))
+        self.yaw0 = float(rospy.get_param('/me48b/spawn_pose/yaw', 0.0))
+
+        self.truth = None
+        self.ekf = None
+        self.wheel = None
+        self.distance = 0.0
+        self.last_truth_xy = None
+        self.t_start = None
+        self.stats = {'ekf': ErrorStats(), 'wheel': ErrorStats()}
+
+        os.makedirs(out_dir, exist_ok=True)
+        self.path = os.path.join(out_dir, time.strftime('ground_truth_%Y%m%d_%H%M%S.csv'))
+        self.file = open(self.path, 'w', newline='')
+        self.csv = csv.writer(self.file)
+        self.csv.writerow(['t', 'true_x', 'true_y', 'true_yaw', 'ekf_x', 'ekf_y', 'ekf_yaw',
+                           'wheel_x', 'wheel_y', 'wheel_yaw'])
+
+        self.pub = rospy.Publisher('/ground_truth/aligned', Odometry, queue_size=10)
+        rospy.Subscriber('/ground_truth/odom', Odometry, self.on_truth, queue_size=10)
+        rospy.Subscriber('/odometry/filtered', Odometry, self.on_ekf, queue_size=10)
+        rospy.Subscriber('/husky_velocity_controller/odom', Odometry, self.on_wheel, queue_size=10)
+        rospy.Timer(rospy.Duration(1.0 / rate), self.on_timer)
+        rospy.on_shutdown(self.on_shutdown)
+        rospy.loginfo('Ground truth log: %s (start pose x=%.2f y=%.2f yaw=%.2f)', self.path, self.x0, self.y0,
+                      self.yaw0)
+
+    def to_start_frame(self, x, y, yaw):
+        """Gazebo world pose -> pose relative to the spawn pose (rotate by -yaw0 after shifting)."""
+        dx, dy = x - self.x0, y - self.y0
+        c, s = math.cos(-self.yaw0), math.sin(-self.yaw0)
+        return (c * dx - s * dy, s * dx + c * dy, wrap(yaw - self.yaw0))
+
+    def on_truth(self, msg):
+        self.truth = self.to_start_frame(*pose2d(msg))
+        if self.last_truth_xy is not None:
+            self.distance += math.hypot(self.truth[0] - self.last_truth_xy[0], self.truth[1] - self.last_truth_xy[1])
+        self.last_truth_xy = self.truth[:2]
+
+        out = Odometry()
+        out.header.stamp = msg.header.stamp
+        out.header.frame_id = self.frame_id
+        out.child_frame_id = 'ground_truth'
+        out.pose.pose.position.x, out.pose.pose.position.y = self.truth[0], self.truth[1]
+        out.pose.pose.position.z = msg.pose.pose.position.z
+        out.pose.pose.orientation.z = math.sin(self.truth[2] / 2.0)
+        out.pose.pose.orientation.w = math.cos(self.truth[2] / 2.0)
+        self.pub.publish(out)
+
+    def on_ekf(self, msg):
+        self.ekf = pose2d(msg)
+
+    def on_wheel(self, msg):
+        self.wheel = pose2d(msg)
+
+    def on_timer(self, _event):
+        if self.truth is None or self.file.closed:
+            return
+        now = rospy.get_time()
+        if self.t_start is None:
+            self.t_start = now
+        row = [round(now - self.t_start, 3)] + [round(v, 4) for v in self.truth]
+        for name, est in (('ekf', self.ekf), ('wheel', self.wheel)):
+            if est is None:
+                row += ['', '', '']
+            else:
+                row += [round(v, 4) for v in est]
+                self.stats[name].add(self.truth, est)
+        self.csv.writerow(row)
+
+    def on_shutdown(self):
+        if self.file.closed:
+            return
+        self.file.close()
+        duration = (rospy.get_time() - self.t_start) if self.t_start is not None else 0.0
+        lines = ['', 'Ground truth summary (%s)' % self.path,
+                 '  duration %.1f s (sim time), distance driven %.2f m' % (duration, self.distance)]
+        for name, label in (('ekf', 'EKF (wheel + IMU)'), ('wheel', 'wheel odometry only')):
+            st = self.stats[name]
+            if st.n == 0:
+                lines.append('  %-20s no data' % label)
+                continue
+            pct = 100.0 * st.last_pos / self.distance if self.distance > 0.01 else float('nan')
+            lines.append('  %-20s position error: RMS %.3f m, max %.3f m, final %.3f m (%.1f%% of distance); '
+                         'final heading error %.1f deg' % (label, st.rms(), st.max_pos, st.last_pos, pct,
+                                                           math.degrees(st.last_yaw)))
+        print('\n'.join(lines))
+
+
+if __name__ == '__main__':
+    rospy.init_node('me48b_ground_truth')
+    GroundTruthLogger()
+    rospy.spin()

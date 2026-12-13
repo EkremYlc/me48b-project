@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+  Records the true pose from Gazebo next to the EKF and wheel-odometry estimates (evaluation only).
+  Start it after sim.launch; stop it with Ctrl+C to see the error summary.
+
+    roslaunch me48b_navigation ground_truth.launch
+    roslaunch me48b_navigation ground_truth.launch frame_id:=map    # once SLAM runs
+
+  The CSV goes to ~/me48b_results/ on the machine (raw logs are not committed; result tables are).
+  See scripts/ground_truth_logger and docs/decisions.md K-018.
+-->
+<launch>
+  <arg name="frame_id" default="odom"/>
+  <arg name="rate" default="10.0"/>
+  <arg name="output_dir" default="$(env HOME)/me48b_results"/>
+
+  <node pkg="me48b_navigation" type="ground_truth_logger" name="me48b_ground_truth" output="screen">
+    <param name="frame_id" value="$(arg frame_id)"/>
+    <param name="rate" value="$(arg rate)"/>
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+</launch>
