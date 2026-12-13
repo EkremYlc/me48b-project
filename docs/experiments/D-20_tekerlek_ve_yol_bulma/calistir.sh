@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# D-20: both robot models, placements 1 to 5, at most 3 runs at once (D-19). Mac only.
+# D-20: both robot models, placements 1 to 5, at most 2 runs at once, stops when less than 30 % cpu stays idle. Mac only.
 #   bash docs/experiments/D-20_tekerlek_ve_yol_bulma/calistir.sh        (ROS environment, root of the repository)
 export HERE="$(cd "$(dirname "$0")" && pwd)" ME48B_PARALLEL=1
 NEW="husky_xacro:=$(dirname "$HERE")/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2"
@@ -19,8 +19,8 @@ export -f one mine
     c=$(top -l 2 -n 0 -s 5 | awk '/CPU usage/ {v=$7} END {sub("%","",v); print int(v)}')
     f=$(memory_pressure | awk '/free percentage/ {gsub("%","",$NF); print $NF}')
     echo "$(date +%H:%M:%S),$c,$f,$(pgrep -f gzserver.real | wc -l | tr -d ' ')" >> "$HERE/kaynak.csv"
-    if [ "$c" -lt 20 ] || [ "$f" -lt 25 ]; then low=$((low+1)); else low=0; fi
+    if [ "$c" -lt 30 ] || [ "$f" -lt 25 ]; then low=$((low+1)); else low=0; fi
     if [ $low -ge 3 ]; then touch "$HERE/durdu"; echo "STOPPED: idle cpu $c%, free memory $f%"; pkill -INT -f "run_victim_experiment.*$HERE"; break; fi
   done ) & WATCH=$!
-p=11600; for s in 2 1 3 4 5; do for m in yeni eski; do echo "$m $s $p"; p=$((p+2)); done; done | xargs -P 3 -L 1 bash -c 'one "$@"' _
+p=11600; for s in 2 1 3 4 5; do for m in yeni eski; do echo "$m $s $p"; p=$((p+2)); done; done | xargs -P 2 -L 1 bash -c 'one "$@"' _
 kill $WATCH 2>/dev/null; echo "== done"

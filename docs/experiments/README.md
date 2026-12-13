@@ -517,7 +517,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
 - **Yorum:** Düzensizliğin kaynağı simülasyondaki tekerlek sürtünmesi. Dönerken tekerlekler yana kaymak zorunda; yana ve ileri
   sürtünme eşitken robot bazen tutunup kalıyor. Yana sürtünme düşünce tutarlı dönüyor. Payın 1.00 yerine 1.56 olması kontrolcünün
-  `wheel_separation_multiplier: 1.875` ayarından (Husky'nin dönememesini telafi ediyor); 1.875 / 1.56 = 1.20 denenecek.
+  `wheel_separation_multiplier: 1.875` ayarından (Husky'nin dönememesini telafi ediyor); 1.875 / 1.56 = 1.20 ile 54 ölçümün hepsi %100-108, neredeyse hepsi %100 (`mac_sur_yanakaygan_1.2`).
 - **Karar kuralına göre** şimdiki modelde ortalaması iki yönde %90'a ulaşan bir hız seçilebilir (0.8), ama tek tek ölçümler yine
   dağınık. Bu yüzden önce sürtünme modeli düzeltilip yol bulma onunla denenecek (D-20).
 - **Sınır:** 0.3 bizim seçtiğimiz bir değer, gerçek Husky'den ölçülmedi. Model değişikliği EKF ve SLAM sonuçlarını da (K-027) etkiler.
@@ -563,3 +563,34 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. `yeni` ile eğim hep 5°'den az (robot kimsenin üstüne çıkmaz).
   3. `yeni` ile `map`'e göre ortalama kazazede hatası 0.15 m'den az ve odometri hatası `eski`den küçük.
   4. Risk: boş plan sorunu ("empty transformed plan") sürtünmeyle ilgili olmayabilir ve `yeni`de de çıkabilir.
+- **Sonuç** (`sonuc.txt`, `ozet.py`; 2026-12-14 02:34-02:49):
+
+  | Model | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `yeni` | 5/5 | 15/15 | 0.085 / 0.25 m | 0.27 m | 0.10 m | 0.0° |
+  | `eski` | 5/5 | 15/15 | 0.091 / 0.26 m | 0.46 m | 0.11 m | 3.0° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `yeni` en az 4/5, `eski` en çok 3/5 | Yarısı: `yeni` 5/5, ama **`eski` de 5/5** |
+  | 2 | `yeni` ile eğim 5°'den az | Evet (0°) |
+  | 3 | `yeni` ile ortalama hata 0.15 m'den az, odometri `eski`den iyi | Evet |
+  | 4 | Boş plan `yeni`de de çıkabilir | Evet: 2-5 kez, robotu durdurmadı; `eski` yerleşim 5'te 208 kez, 2 kurtarma hareketiyle devam etti |
+
+- **Yorum:** Takılmanın sebebinin düzensiz dönüş olduğu **gösterilemedi**; aynı ayarla deneme 6'da (D-17 sonrası) yerleşim 2'de yatan
+  eski model bu sefer orayı tamamladı, yani sonuç turdan tura değişiyor. Yeni modelin odometrisi beş yerleşimin dördünde daha iyi.
+  Tamamlanma farkı için daha çok yerleşim gerekli (D-21).
+- **Not:** Uzaklık ölçüsüne göre (`D-17_move_base/uzaklik.py`) iki modelde de gövde, kişinin sınır kutusuna bazen giriyor (en çok 0.24 m,
+  `yeni` yerleşim 3). Kutu, kişinin kendisinden büyüktür; eğim 0° olduğu için üstüne çıkmadı, ama pay az.
+
+## D-21: Aynı karşılaştırma, hiç kullanılmamış 10 yerleşimde
+
+- **Soru:** Yeni tekerlek modeli yol bulmada gerçekten fark ediyor mu? Ayarlar sadece bildiğimiz yerleşimlerde mi çalışıyor?
+- **Yöntem:** D-20'nin aynısı, yerleşim 21-30 (daha önce hiç kullanılmadı), iki model, 20 tur, aynı anda 2 (`paralel.sh`,
+  `D-21_yeni_yerlesimler/ayarlar.txt`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `yeni` en az 9/10, `eski` en az 7/10 tamamlar; `yeni` `eski`den az tamamlamaz.
+  2. `yeni` ile odometri RMS'i `eski`den küçük (10 yerleşimin en az 7'sinde).
+  3. `yeni` ile eğim hep 2°'den az.
+  4. İki modelde de bulunan kazazede en az 28/30, ortalama hata 0.15 m'den az.
+- **Karar kuralı:** 1 ve 2 tutarsa yeni model takıma önerilir (K-031'den sonraki kayıt); tutmazsa Husky'nin kendi modeli kalır.
