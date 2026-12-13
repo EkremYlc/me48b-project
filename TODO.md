@@ -40,7 +40,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor) | Yusuf |
-| ⬜ | SLAM (önce gmapping, gerekirse slam_toolbox) | Yusuf |
+| 🔄 | SLAM (önce gmapping, gerekirse slam_toolbox): test tünelinde çalışıyor, 41.6 m'de son konum hatası 3 cm (K-027); maden dünyasında denenecek | Yusuf |
 | ✅ | Değerlendirme için gerçek konumu (ground truth) kaydetme: `roslaunch me48b_navigation ground_truth.launch` | Yusuf |
 
 ## 5. Navigasyon ve keşif
