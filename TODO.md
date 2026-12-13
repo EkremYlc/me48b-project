@@ -57,7 +57,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor, sanal makinede de doğrulandı (`docs/experiments` D-07); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
 | 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek (uzun turda `odom` ile hata 0.6-1.4 m, D-09) | Yalın |
 | ⬜ | Kamera sadece öne baktığı için yandaki kazazedeler kaçıyor (D-09: 9'da 3): robot arada dönüp baksın mı, kamera mı genişlesin? Karar verilecek | Yalın |
-| 🔄 | Kazazedeleri RViz'de işaretleme: `/victims` yayınlanıyor, RViz ayarında ekli ve RViz'e ulaşıyor; gözle bakılacak | Yalın |
+| ✅ | Kazazedeleri RViz'de işaretleme: `/victims` RViz ayarında ekli, görüntüde kontrol edildi (D-09) | Yalın |
 
 ## 7. Görev mantığı
 

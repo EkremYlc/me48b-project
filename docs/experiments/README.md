@@ -185,4 +185,6 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   reddedilir. SLAM gelince `target_frame:=map` ile tekrarlanmalı.
 - **Tekrar, RViz açıkken** (`rviz_seed_1/`, tohum 1; asıl üç turun parçası değil): yine aynı iki kazazede bulundu, ama ikinci
   koldakinin hatası 0.83 yerine **1.4 m** oldu. Kayma turdan tura değişiyor, yani yukarıdaki 0.99 m üst sınır değil.
-  `/victims` işaretleri RViz'e ulaşıyor; ekran görüntüsü alınamadı, gözle kontrol bekliyor.
+  RViz görüntüsüne bakıldı (`rviz_ustten.png`, `rviz_yakin.png`; `rviz_shot.cpp` ile kaydedildi): iki işaret ve adları
+  görünüyor, Kazazede 1 lazerin gördüğü insan ve sandığın yanında, Kazazede 2 birinci kolda. Bu, işaretlerin doğru
+  çizildiğini gösterir; odometri kaymasını göstermez, çünkü robot ve işaret birlikte kayıyor.
