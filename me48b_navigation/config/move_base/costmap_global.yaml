@@ -4,5 +4,6 @@ track_unknown_space: true       # unknown is not the same as free; needed for ex
 plugins:
   - {name: static, type: "costmap_2d::StaticLayer"}         # the map from gmapping
   - {name: obstacles, type: "costmap_2d::ObstacleLayer"}    # what is not in the map yet (it comes every 5 s)
+  - {name: low_obstacles, type: "costmap_2d::ObstacleLayer"}
   - {name: inflation, type: "costmap_2d::InflationLayer"}
 static: {map_topic: /map, subscribe_to_updates: true}

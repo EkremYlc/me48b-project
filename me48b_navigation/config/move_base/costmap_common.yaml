@@ -17,6 +17,13 @@ obstacles:
   laser: {data_type: LaserScan, topic: /front/scan, marking: true, clearing: true, inf_is_valid: true,
           obstacle_range: 5.5, raytrace_range: 6.0}     # [HUSKY]
 
+# The low laser (K-031) has its own layer: in a common one the main LiDAR, which looks over the legs, would clear them.
+# Without that laser (sim.launch low_laser:=false) the layer stays empty.
+low_obstacles:
+  observation_sources: low_laser
+  low_laser: {data_type: LaserScan, topic: /front/scan_low, marking: true, clearing: true, inf_is_valid: true,
+              obstacle_range: 2.5, raytrace_range: 3.0}     # short: further away it would hit the floor on slopes
+
 inflation:
   inflation_radius: 1.0         # [HUSKY]; reaches almost to the middle of a 3 m tunnel, so paths stay away from walls
   cost_scaling_factor: 3.0      # default 10 [CFG] drops too fast to keep the path in the middle; tahmin

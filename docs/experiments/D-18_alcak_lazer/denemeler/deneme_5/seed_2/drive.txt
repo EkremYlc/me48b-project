@@ -1,0 +1,60 @@
+camera: 7.8 Hz (real time), 7.8 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.17, -1.18, 0.97), horizontal error 0.035 m, height error 0.024 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.15, -1.15, 0.96), horizontal error 0.002 m, height error 0.012 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (6.97, -1.15, 0.96), horizontal error 0.188 m, height error 0.007 m
+9 m: victim 0 not found
+9 m: victim 1 not found
+9 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+12 m: victim 0 not found
+12 m: victim 1 not found
+12 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+15 m: victim 0 not found
+15 m: victim 1 at (11.38, 8.81, 0.96), horizontal error 0.338 m, height error 0.014 m
+15 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+18 m: victim 0 not found
+18 m: victim 1 at (11.37, 8.81, 0.96), horizontal error 0.344 m, height error 0.010 m
+18 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+21 m: victim 0 not found
+21 m: victim 1 at (11.37, 8.81, 0.96), horizontal error 0.344 m, height error 0.010 m
+21 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+24 m: victim 0 not found
+24 m: victim 1 at (11.37, 8.81, 0.96), horizontal error 0.344 m, height error 0.010 m
+24 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+27 m: victim 0 not found
+27 m: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+27 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+30 m: victim 0 not found
+30 m: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+30 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+move_base: Goal reached.
+end of tour: victim 0 not found
+end of tour: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+end of tour: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+back 3 m: victim 0 not found
+back 3 m: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+back 3 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+back 6 m: victim 0 not found
+back 6 m: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+back 6 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+back 9 m: victim 0 not found
+back 9 m: victim 1 at (11.32, 8.76, 0.97), horizontal error 0.398 m, height error 0.018 m
+back 9 m: victim 2 at (6.76, -1.13, 0.96), horizontal error 0.392 m, height error 0.005 m
+move_base: Failed to find a valid control. Even after executing recovery behaviors.
+largest tilt: 1.0 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 172, in tour
+    follow(path[::-1], "back ")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up

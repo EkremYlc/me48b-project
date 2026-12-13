@@ -17,3 +17,4 @@ obstacles:
 
 start: {x: 0.0, y: 0.0}                 # where the robot starts
 tour_goal: {x: 10.5, y: 11.0}           # end of the second leg, for tour_route.py
+navigation_goal: {x: 10.5, y: 9.8}      # the same for move_base, further from the end wall (experiment D-17)

@@ -162,7 +162,8 @@ class DriveTest:
         """To the far end of the tunnel, and with back also the same way home."""
         with open(AREAS) as f:
             config = yaml.safe_load(f)
-        path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people, turn=back)
+        goal = config["navigation_goal" if style == "navigate" else "tour_goal"]
+        path = plan((0.0, 0.0), (goal["x"], goal["y"]), config, self.people, turn=back)
         follow = {"curves": self.follow, "stop-turn": self.follow_corners, "navigate": self.follow_navigation}[style]
         follow(path, "")
         self.report("end of tour")

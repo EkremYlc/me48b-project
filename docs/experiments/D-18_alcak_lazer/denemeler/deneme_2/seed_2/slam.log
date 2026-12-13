@@ -1,0 +1,134 @@
+[0m[INFO] [1797199087.890896000, 15.345000000]: Laser is mounted upside down.[0m
+ -maxUrange 15 -maxUrange 30 -sigma     0.05 -kernelSize 1 -lstep 0.05 -lobsGain 3 -astep 0.05
+ -srr 0.1 -srt 0.2 -str 0.1 -stt 0.2
+ -linearUpdate 1 -angularUpdate 0.5 -resampleThreshold 0.5
+ -xmin -20 -xmax 20 -ymin -20 -ymax 20 -delta 0.05 -particles 30
+[0m[INFO] [1797199087.891962000, 15.346000000]: Initialization complete[0m
+update frame 0
+update ld=0 ad=0
+Laser Pose= 0.337007 1.00137e-05 2.97138e-05
+m_count 0
+Registering First Scan
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 15.415000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+update frame 1699
+update ld=1.00232 ad=0.190724
+Laser Pose= 1.32359 0.108111 0.164919
+m_count 1
+Average Scan Matching Score=690.593
+neff= 29.9636
+Registering Scans:Done
+update frame 2073
+update ld=1.0011 ad=0.290047
+Laser Pose= 2.25783 0.416871 0.328987
+m_count 2
+Average Scan Matching Score=587.867
+neff= 13.8944
+*************RESAMPLE***************
+Deleting Nodes: 1 3 5 6 7 8 9 11 13 17 20 22 26 27 28 29 Done
+Deleting old particles...Done
+Copying Particles and  Registering  scans... Done
+update frame 2415
+update ld=1.00055 ad=0.457974
+Laser Pose= 3.23469 0.358754 -0.128701
+m_count 3
+Average Scan Matching Score=687.103
+neff= 29.6445
+Registering Scans:Done
+update frame 2711
+update ld=1.00072 ad=0.477393
+Laser Pose= 3.96763 -0.24765 -0.591998
+m_count 4
+Average Scan Matching Score=649.657
+neff= 29.6657
+Registering Scans:Done
+update frame 2948
+update ld=0.889574 ad=0.502369
+Laser Pose= 4.74451 -0.45848 -0.0896516
+m_count 5
+Average Scan Matching Score=578.745
+neff= 27.1258
+Registering Scans:Done
+update frame 3120
+update ld=1.00265 ad=0.237635
+Laser Pose= 5.73286 -0.333404 0.1369
+m_count 6
+Average Scan Matching Score=707.347
+neff= 26.046
+Registering Scans:Done
+update frame 3387
+update ld=1.0062 ad=0.309008
+Laser Pose= 6.65445 0.0153459 0.417777
+m_count 7
+Average Scan Matching Score=599.116
+neff= 23.3488
+Registering Scans:Done
+update frame 3512
+update ld=1.00229 ad=0.0296023
+Laser Pose= 7.56765 0.428014 0.415574
+m_count 8
+Average Scan Matching Score=680.728
+neff= 22.6171
+Registering Scans:Done
+update frame 3645
+update ld=1.00075 ad=0.180504
+Laser Pose= 8.52208 0.711812 0.279788
+m_count 9
+Average Scan Matching Score=604.651
+neff= 22.1441
+Registering Scans:Done
+~GridSlamProcessor: Start
+~GridSlamProcessor: Deleting tree
+... logging to /Users/yalinb/.ros/log/3b300be0-f740-11f1-805b-0e4ac04ca94f/roslaunch-Yaln-MBP.home-75996.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/slam.launch
+[1mstarted roslaunch server http://127.0.0.1:61356/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_slam/angularUpdate: 0.5
+ * /me48b_slam/astep: 0.05
+ * /me48b_slam/base_frame: base_link
+ * /me48b_slam/delta: 0.05
+ * /me48b_slam/iterations: 5
+ * /me48b_slam/kernelSize: 1
+ * /me48b_slam/linearUpdate: 1.0
+ * /me48b_slam/lsigma: 0.075
+ * /me48b_slam/lskip: 0
+ * /me48b_slam/lstep: 0.05
+ * /me48b_slam/map_frame: map
+ * /me48b_slam/map_update_interval: 5.0
+ * /me48b_slam/maxRange: 30.0
+ * /me48b_slam/maxUrange: 15.0
+ * /me48b_slam/minimumScore: 0.0
+ * /me48b_slam/odom_frame: odom
+ * /me48b_slam/ogain: 3.0
+ * /me48b_slam/particles: 30
+ * /me48b_slam/resampleThreshold: 0.5
+ * /me48b_slam/sigma: 0.05
+ * /me48b_slam/srr: 0.1
+ * /me48b_slam/srt: 0.2
+ * /me48b_slam/str: 0.1
+ * /me48b_slam/stt: 0.2
+ * /me48b_slam/temporalUpdate: -1.0
+ * /me48b_slam/xmax: 20.0
+ * /me48b_slam/xmin: -20.0
+ * /me48b_slam/ymax: 20.0
+ * /me48b_slam/ymin: -20.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_slam (gmapping/slam_gmapping)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11399[0m
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/slam.launch http://127.0.0.1:11399
+[1mprocess[me48b_slam-1]: started with pid [76008][0m
+[me48b_slam-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
