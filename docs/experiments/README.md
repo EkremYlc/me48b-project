@@ -27,7 +27,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
 | D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
-| D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
 
 ## Ortak ayarlar
 
@@ -289,3 +289,25 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. `map`'e göre bütün hatalar 0.4 m'den az (K-027'de SLAM'in en büyük hatası 0.32 m + tanıma hatası birkaç cm).
   3. Aynı sürüşte `odom`'a göre hatalar daha büyük.
   4. Robot üç turda da başlangıca döner.
+- **Sonuç** (`D-13_slam_haritasi/`, `slam_karsilastirma.py`). Aynı sürüşte yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 |
+  |---|---|---|---|
+  | 1 | 0.38 / 0.85 m | 0.39 / 1.15 m | 0.25 / 0.12 m |
+  | 2 | 0.57 / 0.74 m | 0.61 / 1.21 m | 0.31 / 0.42 m |
+  | 3 | 0.40 / 1.46 m | 0.44 / 1.32 m | 0.24 / 1.26 m |
+  | **Ortalama / en büyük** | | | **`map` 0.40 / 0.61 m, `odom` 0.95 / 1.46 m** |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `map`'e göre 9/9, her biri bir kez | Evet |
+  | 2 | `map`'e göre bütün hatalar 0.4 m'den az | **Hayır:** 9'un 4'ü 0.40-0.61 m |
+  | 3 | `odom`'a göre hatalar daha büyük | 9'un 8'inde evet |
+  | 4 | Robot başlangıca döner | Evet (eğim en çok 1.9°) |
+
+- **Kalan hata nereden?** SLAM'in robot konumundan: RMS 0.38 / 0.53 / 0.43 m, en büyük 0.96 m. Hata neredeyse hep birinci kolun
+  boyunca (x): SLAM ilk kolu ~0.4 m kısa tutuyor, haritada iki uçtaki duvar çift çiziliyor (`haritalar.png`).
+- **Yusuf'un ölçümüyle fark:** Aynı gmapping ayarıyla sanal makinede SLAM RMS 0.12 m, EKF RMS 0.19 m idi (K-027). Bizde EKF RMS
+  0.87-1.07 m. Fark Mac'teki kurulumdan, kazazedelerin arasından kıvrılarak sürüşten ya da başka bir şeyden gelebilir
+  (tahmin). Ayırmak için bu deneyin aynısı sanal makinede çalıştırılmalı.
+- **Not:** Mac'te `map_server` yok; haritalar `harita_kaydet.py` ile, sürüş sırasında aralıklı kaydedildi.
