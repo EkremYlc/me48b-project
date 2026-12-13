@@ -398,6 +398,12 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** SLAM'in konum hatası ground truth node'uyla ölçülür (`frame_id:=map`; K-018). Uzun düz tünellerde
   konum sıçrarsa ilk denenecek ayar `minimumScore` (wiki 50 öneriyor; `docs/plan.md` bölüm 5); işe yaramazsa yedek
   `slam_toolbox` (K-003). Baş aşağı takılı LiDAR için ayar gerekmiyor: gmapping bunu tf'ten anlıyor (wiki).
+- **İlk test (2026-12-13, test tüneli, makinede tek simülasyon):** gmapping LiDAR'ın baş aşağı olduğunu kendisi
+  algıladı; harita oluştu (800×800 hücre, 5 cm); ilk koldaki duvarlar ve kaya yığını gerçek yerleriyle örtüşüyor.
+  slam_gmapping ~0.33 çekirdek kullandı. Sürüş komutla yapıldı ve kusurluydu: yerinde dönüşler komut edilen açıdan
+  az döndü (skid-steer kayması), robot çapraz gidip duvara çarptı, tekerlekler boşa döndü. Bu yüzden bu koşunun
+  hata sayıları (son konum hatası: EKF 1.06 m, tekerlek 1.16 m, SLAM 0.50 m) çarpışmayı da içeriyor; SLAM'in
+  çarpışmadaki kaymayı yarıya indirdiği görülüyor ama temiz bir ölçüm için sürüş tekrarlanmalı.
 
 ## Bekleyen kararlar
 
