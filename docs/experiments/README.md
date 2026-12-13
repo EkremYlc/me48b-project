@@ -24,7 +24,8 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
 | D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | Ortalama fark küçük (RTF 0.94 → 0.91); D-07'deki yavaşlığın sebebi ışık değil |
 | D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
-| D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
+| D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -202,3 +203,31 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. Her kazazede bir kez sayılır, yanlış kazazede yok.
   3. Konum hatası yine odometri kaymasından gelir: dönüşte bulunanlarda 0.5 m'den büyük olabilir (sınır konmadı, ölçülecek).
   4. Robot üç turda da başlangıca döner.
+- **Sonuç** (`D-10_gidis_donus/`, commit `18438ca`; RTF 0.99-1.00, kamera 7.8-8.3 Hz). Yatay hata, tur sonunda:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 |
+  |---|---|---|---|
+  | 1 | 0.74 m (dönüşte bulundu) | 0.61 m | **1.10 m** (giderken 0.15 m idi) |
+  | 2 | 0.07 m (dönüşte bulundu) | 0.64 m | 0.07 m |
+  | 3 | 0.54 m | 0.40 m (dönüşte bulundu) | 0.23 m |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 9/9 bulunur, kaçan üçü dönüşte bulunur | Evet |
+  | 2 | Her biri bir kez, yanlış kazazede yok | Evet |
+  | 3 | Hata odometri kaymasından gelir | Kısmen: tohum 1, kazazede 2'de kod iyi konumu bozdu |
+  | 4 | Robot başlangıca döner | Evet |
+
+- **Bulunan hata:** Tohum 1'de kazazede 2 giderken iyi ölçülmüştü. Dönüşte odometri 1.5 m kadar kaymıştı; uzaktan gelen 6
+  ölçüm kapının dışında ama birbiriyle tutarlıydı ve kod konumu onlardan yeniden başlattı. Artık yeni ölçümlerin toplam
+  ağırlığı eskisinden az olmamalı (`victim_tracker.py`; testi eski kodda kalıyor).
+- **Odometri:** Yön hatası hep 1°'den az, ama konum 1.6 m'ye kadar kayıyor ve turdan tura değişiyor. Sebebi bilinmiyor.
+
+## D-11: D-10'un düzeltilmiş kodla tekrarı
+
+- **Soru:** Yeni kural iyi bir konumu dönüşte koruyor mu, bulma oranını bozuyor mu?
+- **Yöntem:** D-10 ile aynı, sadece `victim_tracker.py` değişti.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 9/9 bulunur, her biri bir kez.
+  2. Giderken bulunan hiçbir kazazedenin hatası dönüşte 0.3 m'den fazla artmaz.
+- **Dikkat:** Kayma her turda farklı olduğu için hatayı doğuran durum bu turlarda hiç oluşmayabilir; onu birim testi sınıyor.

@@ -26,8 +26,10 @@ class Victim:
     grows with the 4th power of the distance (arXiv 2404.13767, section IV-C); its scale cancels out.
 
     A measurement further than `gate` from the estimate is not averaged in, but kept aside. If `min_count` of those
-    agree with each other and nothing has matched the estimate since, the estimate is the wrong one (or the map has
-    moved), and the victim starts again from them. The first estimate is made the same way.
+    agree with each other, nothing has matched the estimate since, and together they weigh at least as much as the
+    estimate, the estimate is the wrong one, and the victim starts again from them. Without the weight, a few far
+    measurements after odometry drift replaced a good estimate (docs/experiments, D-10). The first estimate is made
+    the same way.
     """
 
     def __init__(self, gate, min_count):
@@ -37,7 +39,7 @@ class Victim:
         self.count = 0
         self.closest = float("inf")     # m, distance of the nearest measurement used
         self._weight = 0.0
-        self._aside = deque(maxlen=4 * min_count)
+        self._aside = deque(maxlen=40 * min_count)
 
     def add(self, position, distance):
         """Returns True if the estimate changed."""
@@ -65,6 +67,8 @@ class Victim:
         median = np.median([p for p, _ in self._aside], axis=0)
         agreeing = [(p, d) for p, d in self._aside if np.linalg.norm(p - median) <= self.gate]
         if len(agreeing) < self.min_count or 2 * len(agreeing) <= len(self._aside):
+            return False
+        if sum(d ** -4.0 for _, d in agreeing) < self._weight * (1 - 1e-9):
             return False
         self.position, self._weight, self.count, self.closest = None, 0.0, 0, float("inf")
         for p, d in agreeing:

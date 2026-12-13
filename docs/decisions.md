@@ -299,6 +299,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Mesafe eşiği yakın iki kazazedeyi tek sayabilir (tahmin). Ağırlıklı ortalama yakın ölçümlere daha çok
   güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
 - **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
+- **Düzeltme (2026-12-13, D-10):** Konum baştan başlatılırken yeni ölçümlerin toplam ağırlığı eskisinden az olmamalı;
+  yoksa odometri kayınca uzaktan gelen birkaç ölçüm iyi konumu siliyordu.
 
 ### K-022: İşlemcinin kullanıcılar arasında paylaşılması
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf (takıma bildirildi)
