@@ -106,6 +106,25 @@ Adaylar (kontrol: Noetic'te açılıyor mu, Husky tünellere sığıyor mu, penc
 kapalı geçitler, rastgele yerleşimli AprilTag'li kazazedeler. Nesneler `.world` dosyasında koordinatla
 yerleştirilir; gerekirse model (mesh) Blender'da hazırlanıp `.dae` olarak verilir.
 
+### Deneme sonuçları (Kayra, 2026-12-13, `me48b-sim`, Gazebo penceresiz)
+
+Dünya dosyaları `me48b_worlds/worlds/` altında, modeller `scripts/download_worlds.sh` ile indirilir (Git'e girmez).
+
+| | Test tüneli (karşılaştırma) | Maden (`mine.world`) | Mağara (`cave.world`) |
+|---|---|---|---|
+| Açılış süresi | – | 19 sn | 8–21 sn |
+| RTF (ort. / en düşük) | 0.98 | 0.79 / 0.66 | ölçülecek (ilk ölçüm 0.58, başka bir simülasyonla çakıştığı için geçersiz) |
+| Makine yükü | 2.5 / 4 çekirdek | – | ölçülecek |
+| Zemin | düz | engebeli: eğim medyanı ~9°, en fazla 31° | girişte düz |
+| 2D LiDAR | – | eğik ölçümlerin 2/3'ünde yeri duvar görüyor | girişte 6 m içinde yan duvar yok (geniş) |
+
+- **Maden:** gerçek bir taramadan geldiği için zemin engebeli; Husky ve 2D LiDAR için uygun görünmüyor, aday
+  olmaktan çıkarıldı. Asıl dosyadaki drone eklentisi ve eksik modeller çıkarıldı, gölgeler kapalı.
+- **Mağara:** açılıyor ve giriş bölgesi düz; girişe robotun dışarı çıkmaması için duvar eklendi. Kalanlar: tek başına
+  RTF ölçümü, derin bölgeler (dikey bacalar, eğimler), aydınlatma (K-020: hedef karanlık ortam).
+- **Not:** Husky URDF'inde `front_laser` 180° ters takılı. TF kullanan paketleri etkilemez, ham açıyla çalışan kodu
+  etkiler.
+
 ## 7. Uzantılar (zaman kalırsa)
 
 - Simüle iletişim kısıtı ve röle bırakma (DARPA SubT'deki gibi)

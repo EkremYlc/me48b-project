@@ -20,9 +20,10 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | Kayra |
-| ⬜ | Seçilen dünya için indirme script'i | Kayra |
+| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? Maden elendi (engebeli zemin, 2D LiDAR yeri duvar görüyor); mağaranın girişi denendi, RTF ölçümü ve derin bölgeler kaldı (sonuçlar `docs/plan.md` bölüm 6) | Kayra |
+| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` iki adayı da indiriyor (sürüm sabit, bütünlük kontrolü var); dünya seçilince sadeleştirilecek | Kayra |
 | ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
+| ⬜ | Robot ışığı hazır olunca seçilen dünyayı karartmak (K-020) | Kayra |
 | 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: etiketli kutu modeli yazıldı (`victim_box_0`), Gazebo'da deneniyor; rastgele yerleşimde gerçek konumlar dosyaya yazılacak | Yalın |
 
 ## 3. Robot ve sensörler
