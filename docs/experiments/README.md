@@ -24,6 +24,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
 | D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | Ortalama fark küçük (RTF 0.94 → 0.91); D-07'deki yavaşlığın sebebi ışık değil |
 | D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
+| D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -188,3 +189,16 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   RViz görüntüsüne bakıldı (`rviz_ustten.png`, `rviz_yakin.png`; `rviz_shot.cpp` ile kaydedildi): iki işaret ve adları
   görünüyor, Kazazede 1 lazerin gördüğü insan ve sandığın yanında, Kazazede 2 birinci kolda. Bu, işaretlerin doğru
   çizildiğini gösterir; odometri kaymasını göstermez, çünkü robot ve işaret birlikte kayıyor.
+
+## D-10: Üç kazazede, gidiş-dönüş
+
+- **Soru:** D-09'da kaçan üç kazazedeyi robot girişe dönerken bulur mu?
+- **Ön hesap** (`D-10_gidis_donus/gorus_hesabi.py`, simülasyon değil): 60 yerleşim, 180 kazazede. Planlanan yolda 5 m içinde ve ±27°'de
+  görünmeyen kazazede: sadece giderken 48, gidiş ve dönüşte 0.
+- **Yöntem:** D-09 ile aynı tünel ve tohumlar (1, 2, 3); robot tünelin sonunda olduğu yerde döner ve aynı yoldan başlangıca gelir
+  (`run_victim_experiment --round-trip <klasör> 1 2 3`). Konumlar yine `odom`'a göre.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 9/9 kazazede bulunur; D-09'da kaçan üçü dönüşte bulunur.
+  2. Her kazazede bir kez sayılır, yanlış kazazede yok.
+  3. Konum hatası yine odometri kaymasından gelir: dönüşte bulunanlarda 0.5 m'den büyük olabilir (sınır konmadı, ölçülecek).
+  4. Robot üç turda da başlangıca döner.

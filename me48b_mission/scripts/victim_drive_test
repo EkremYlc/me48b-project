@@ -4,7 +4,7 @@
 Needs a running sim.launch and victim_detection.launch, and victims placed with place_victims. Normally started by
 run_victim_experiment. The route suits the first leg of the test tunnel: 3 m forward with a slight weave, then a
 full turn. With --tour the robot drives through both legs to the far end instead, around everything in the way
-(tour_route.py; a stand-in for navigation that uses the true positions). Writes drive.csv and camera.png to the folder
+(tour_route.py; a stand-in for navigation that uses the true positions); with --round-trip it also drives back. Writes drive.csv and camera.png to the folder
 given with --out.
 
 True positions come from Gazebo and from victims_truth.csv; they are used only for this comparison.
@@ -111,11 +111,21 @@ class DriveTest:
         data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
         PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
 
-    def tour(self):
-        """Follows the planned route: always steers at the point 0.6 m ahead on it."""
+    def tour(self, back):
+        """To the far end of the tunnel, and with back also the same way home."""
         with open(AREAS) as f:
             config = yaml.safe_load(f)
-        path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people)
+        path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people, turn=back)
+        self.follow(path, "")
+        self.report("end of tour")
+        self.photo()
+        if back:
+            self.follow(path[::-1], "back ")
+            self.report("back at start")
+        self.save()
+
+    def follow(self, path, label):
+        """Always steers at the point 0.6 m ahead on the path."""
         rate, at, next_report, msg = rospy.Rate(10), 0, 3.0, Twist()
         end = rospy.Time.now() + rospy.Duration(240)
         while not rospy.is_shutdown():
@@ -135,22 +145,19 @@ class DriveTest:
             self.cmd.publish(msg)
             driven = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path[:at], path[1:at + 1]))
             if driven >= next_report:
-                self.report("{:.0f} m".format(next_report))
+                self.report("{}{:.0f} m".format(label, next_report))
                 next_report += 3.0
             rate.sleep()
         self.cmd.publish(Twist())
         rospy.sleep(1.0)
-        self.report("end of tour")
-        self.photo()
-        self.save()
 
-    def run(self, tour):
+    def run(self, tour, back):
         while (self.odom is None or self.image is None) and not rospy.is_shutdown():
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
         if tour:
-            return self.tour()
+            return self.tour(back)
         self.drive(0.5, 0, 3)
         self.report("1.5 m")
         self.drive(0.5, -0.1, 1.5)
@@ -166,7 +173,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", required=True, help="existing folder for the results")
     parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
+    parser.add_argument("--round-trip", action="store_true", help="like --tour, then back to the start")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")
-    DriveTest(args.truth, args.out).run(args.tour)
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip)

@@ -10,25 +10,26 @@ from victim_placement import footprint, gap
 
 CELL = 0.1          # m
 MARGIN = 0.50       # m, robot center to walls, obstacles and people (the Husky is ~0.69 m wide)
+TURN_MARGIN = 0.75  # m, the same where the robot turns around on the spot (it is ~1 m long, half diagonal ~0.6 m)
 
 
-def _blocked(x, y, config, victims):
+def _blocked(x, y, config, victims, margin=MARGIN):
     rooms = config["areas"] + config.get("passages", [])
 
     def inside(px, py):
         return any(r["x"][0] <= px <= r["x"][1] and r["y"][0] <= py <= r["y"][1] for r in rooms)
 
-    if not all(inside(x + MARGIN * math.cos(a), y + MARGIN * math.sin(a)) for a in
+    if not all(inside(x + margin * math.cos(a), y + margin * math.sin(a)) for a in
                (k * math.pi / 8 for k in range(16))):
         return True
-    if any(math.hypot(x - o["x"], y - o["y"]) < o["radius"] + MARGIN for o in config.get("obstacles") or []):
+    if any(math.hypot(x - o["x"], y - o["y"]) < o["radius"] + margin for o in config.get("obstacles") or []):
         return True
-    return any(gap((x, x, y, y), footprint(*v)) < MARGIN for v in victims)
+    return any(gap((x, x, y, y), footprint(*v)) < margin for v in victims)
 
 
-def plan(start, goal, config, victims):
+def plan(start, goal, config, victims, turn=False):
     """[(x, y)] from start to the free place nearest to the goal (a victim may lie on the goal itself), at most
-    1.5 m from it. victims: [(x, y, yaw of the person)]."""
+    1.5 m from it. victims: [(x, y, yaw of the person)]. With turn the robot has room to turn around there."""
     def cell(p):
         return round(p[0] / CELL), round(p[1] / CELL)
 
@@ -41,7 +42,8 @@ def plan(start, goal, config, victims):
 
     reach = int(1.5 / CELL)
     near = [(last[0] + i, last[1] + j) for i in range(-reach, reach + 1) for j in range(-reach, reach + 1)
-            if math.hypot(i, j) <= reach and free((last[0] + i, last[1] + j))]
+            if math.hypot(i, j) <= reach and free((last[0] + i, last[1] + j))
+            and not (turn and _blocked((last[0] + i) * CELL, (last[1] + j) * CELL, config, victims, TURN_MARGIN))]
     if not near:
         raise ValueError("no free place near the goal of the tour")
     last = min(near, key=lambda c: math.hypot(c[0] - last[0], c[1] - last[1]))

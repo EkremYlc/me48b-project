@@ -7,12 +7,14 @@
 #
 #     rosrun me48b_mission run_victim_experiment --tour ~/me48b_results/D-09 1 2 3
 #
+# --round-trip instead of --tour also drives back to the start.
+#
 # First argument: folder for the results (must not exist yet). The rest: seeds for place_victims, one run each.
 # 1. reading distance (measure_tag_range)  2. for each seed: place a victim, drive past it, compare with the truth.
 # Copy the folder to docs/experiments/ afterwards and write the result there. Check kim-var before starting.
 
 TOUR=""; COUNT="--count 1"
-if [ "$1" = "--tour" ]; then TOUR="--tour"; COUNT=""; shift; fi
+if [ "$1" = "--tour" ] || [ "$1" = "--round-trip" ]; then TOUR="$1"; COUNT=""; shift; fi
 OUT="$1"; shift
 if [ -z "$OUT" ] || [ $# -eq 0 ]; then echo "usage: run_victim_experiment FOLDER SEED..."; exit 1; fi
 if [ -e "$OUT" ]; then echo "$OUT already exists; choose a new folder so that nothing is overwritten"; exit 1; fi

@@ -23,6 +23,8 @@ class Tour(unittest.TestCase):
             victims = [(x, y, person) for x, y, _, _, person in place(3, config, seed)]
             try:
                 path = tour_route.plan((0.0, 0.0), goal, config, victims)
+                turn = tour_route.plan((0.0, 0.0), goal, config, victims, turn=True)[-1]
+                self.assertFalse(tour_route._blocked(*turn, config, victims, tour_route.TURN_MARGIN))
             except ValueError:
                 blocked.append(seed)
                 continue
