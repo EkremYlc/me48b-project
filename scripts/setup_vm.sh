@@ -83,6 +83,22 @@ echo "Çalışan ROS / Gazebo süreçleri (kullanıcı, süre, program):"
 procs=$(ps -eo user:12,etime,comm --no-headers \
   | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" | sort -u -k1,1 -k3,3)
 if [ -n "$procs" ]; then echo "$procs"; else echo "  yok"; fi
+echo
+echo "İşlemci kullanımı (son 2 saniye; makinede $(nproc) çekirdek var, adil payda herkes eşit):"
+# systemd-cgtop kullanıcı başına (user-<UID>.slice) ölçer: SSH ve uzak masaüstündeki her şey dahil.
+# İlk turda yüzde yoktur ("-"); ikinci turun değeri alınır. %100 = 1 çekirdek.
+cpu=$(systemd-cgtop -b -n 2 -d 2 2> /dev/null \
+  | awk '$1 ~ /^\/user\.slice\/user-[0-9]+\.slice$/ && $3 ~ /^[0-9.]+$/ {
+           u = $1; sub(/.*user-/, "", u); sub(/\.slice$/, "", u); c[u] = $3 / 100 }
+         END { for (u in c) if (c[u] >= 0.01) print u, c[u] }' | sort -k2 -nr)
+if [ -n "$cpu" ]; then
+  echo "$cpu" | while read -r uid cores; do
+    name=$(getent passwd "$uid" | cut -d: -f1)
+    printf "  %-10s %4.2f çekirdek\n" "${name:-uid $uid}" "$cores"
+  done
+else
+  echo "  yok"
+fi
 EOF
   sudo chmod 755 /usr/local/bin/kim-var
 
