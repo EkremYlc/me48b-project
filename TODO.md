@@ -23,7 +23,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | Kayra |
 | ⬜ | Seçilen dünya için indirme script'i | Kayra |
 | ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
-| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: kutu modeli Gazebo'da doğru görünüyor, `place_victims` yazıldı ve Gazebo'suz denendi; insan modeli ve maden dünyası için alan dosyası eksik | Yalın |
+| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: `place_victims` oturan insan, sandık ve kutuyu yerleştiriyor; maden dünyası için alan dosyası eksik (dünya seçilince) | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -31,7 +31,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır | Yusuf |
-| ⬜ | Robot ışığı: karanlıkta 5 m'deki AprilTag okunabilmeli (Yusuf'tan Yalın'a geçti) | Yalın |
+| 🔄 | Robot ışığı: eklendi, karanlıkta 5 m'deki AprilTag her açıda okunuyor (Yalın'ın Mac'inde Gazebo); sanal makinede kamera hızı kontrol edilecek | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
 ## 4. Lokalizasyon ve haritalama
@@ -53,8 +53,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | AprilTag tespiti (apriltag_ros): Gazebo'da çalışıyor, aydınlık tünelde 3 m'ye kadar her açıda okuyor; 5 m için robot ışığı gerekiyor; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
-| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` yazıldı, Gazebo'suz denendi; Gazebo'da denenecek (hedef frame `odom`, SLAM gelince `target_frame:=map`) | Yalın |
+| 🔄 | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor; sanal makinede tekrarlanacak; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
+| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek | Yalın |
 | 🔄 | Kazazedeleri RViz'de işaretleme: `/victims` yayınlanıyor, RViz ayarına eklenip bakılacak | Yalın |
 
 ## 7. Görev mantığı

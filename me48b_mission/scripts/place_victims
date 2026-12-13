@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Puts the victim boxes at random places in the running simulation and writes down where they really are.
+"""Puts the victims at random places in the running simulation and writes down where they really are.
+
+A victim is a seated person next to a crate (model victim_person) with that victim's tag box (victim_box_N) on it.
 
     rosrun me48b_mission place_victims --seed 1              # every victim_box_N model, in the test tunnel
     rosrun me48b_mission place_victims --seed 2 --count 1    # only the first one
     rosrun me48b_mission place_victims --seed 1 --dry-run    # only print the places, no simulation needed
 
-The same seed always gives the same places, so an experiment can be repeated. Running it again moves the boxes.
+The same seed always gives the same places, so an experiment can be repeated. Running it again moves the victims.
 
 The true positions (world frame, box center) go to ~/me48b_results/victims_truth.csv. They are only for
 evaluation; the robot never reads them. More boxes: me48b_worlds/scripts/make_victim_box.py.
@@ -24,7 +26,8 @@ from victim_placement import place
 HERE = os.path.dirname(os.path.realpath(__file__))
 MODELS = os.path.join(HERE, "..", "..", "me48b_worlds", "models")
 AREAS = os.path.join(HERE, "..", "config", "victim_areas_test_tunnel.yaml")
-BOX_CENTER = 0.15       # m above the floor
+CRATE = 0.8             # m, height of the crate in the victim_person model
+BOX_CENTER = 0.15       # m above the crate
 
 
 def box_numbers():
@@ -42,14 +45,14 @@ def spawn(boxes):
     existing = rospy.ServiceProxy("/gazebo/get_world_properties", GetWorldProperties)().model_names
     delete = rospy.ServiceProxy("/gazebo/delete_model", DeleteModel)
     for name in existing:
-        if re.match(r"victim_box_\d+$", name):
+        if re.match(r"victim_(box|person)_\d+$", name):
             result = delete(name)
             if not result.success:
                 raise RuntimeError("could not remove {}: {}".format(name, result.status_message))
     spawn_model = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
-    for number, (x, y, z, yaw) in boxes:
-        name = "victim_box_{}".format(number)
-        with open(os.path.join(MODELS, name, "model.sdf")) as f:
+
+    def add(model, name, x, y, z, yaw):
+        with open(os.path.join(MODELS, model, "model.sdf")) as f:
             sdf = f.read()
         pose = Pose()
         pose.position.x, pose.position.y, pose.position.z = x, y, z
@@ -57,6 +60,10 @@ def spawn(boxes):
         result = spawn_model(name, sdf, "", pose, "world")
         if not result.success:
             raise RuntimeError("could not add {}: {}".format(name, result.status_message))
+
+    for number, (x, y, z, yaw, person_yaw) in boxes:
+        add("victim_person", "victim_person_{}".format(number), x, y, z, person_yaw)
+        add("victim_box_{}".format(number), "victim_box_{}".format(number), x, y, z + CRATE, yaw)
 
 
 def main():
@@ -75,7 +82,7 @@ def main():
             len(numbers), count))
     with open(args.areas) as f:
         boxes = list(zip(numbers, place(count, yaml.safe_load(f), args.seed)))
-    for number, (x, y, _, yaw) in boxes:
+    for number, (x, y, _, yaw, _) in boxes:
         print("victim {}: x = {:.2f}, y = {:.2f}, turned {:.0f} deg".format(number, x, y, math.degrees(yaw)))
     if args.dry_run:
         return
@@ -86,8 +93,8 @@ def main():
     with open(path, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(("victim", "x", "y", "z", "yaw", "seed"))
-        for number, (x, y, z, yaw) in boxes:
-            writer.writerow((number, "{:.3f}".format(x), "{:.3f}".format(y), "{:.3f}".format(z + BOX_CENTER),
+        for number, (x, y, z, yaw, _) in boxes:
+            writer.writerow((number, "{:.3f}".format(x), "{:.3f}".format(y), "{:.3f}".format(z + CRATE + BOX_CENTER),
                              "{:.3f}".format(yaw), args.seed))
     print("true positions: " + path)
 

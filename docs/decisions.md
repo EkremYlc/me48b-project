@@ -73,6 +73,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
 | K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
 | K-022 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Önerildi |
+| K-023 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Önerildi |
+| K-024 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Önerildi |
 
 ## Kayıtlar
 
@@ -302,11 +304,31 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Kayra ile). Gerçek konumlar
   `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
 
+### K-023: Kazazede modeli ve kutunun yüksekliği
+- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Bağlam:** LiDAR yerden 0.44 m'de yatay ölçüyor (URDF'ten hesap); 0.30 m'lik kutuyu yerde göremez, robot çarpabilir.
+  Yerde, oturan insanın (0.73 m) yanında duran kutuyu insan bir yönden tamamen kapatır.
+- **Seçenekler:**
+  1. Kutu yerde, insanın yanında: en doğal, ama yukarıdaki iki sorun var.
+  2. Kutu insanın önünde, yola doğru: her yönden görünür, ama geçişi daraltır ve LiDAR görmez.
+  3. Kutu, insanın yanındaki 0.8 m'lik sandığın üstünde: insanın başının üstünden görünür, LiDAR sandığı ve insanı görür.
+- **Öneri:** 3 (`me48b_worlds/models/victim_person`). İnsan modeli: OpenRobotics "Rescue Randy Sitting", CC0
+  ([Fuel](https://app.gazebosim.org/OpenRobotics/fuel/models/Rescue%20Randy%20Sitting)), 2 MB.
+- **Sonuçları:** K-019'daki kutu ve numaralar aynı, sadece yüksekliği değişti. Gazebo'da LiDAR'ın sandığı ve insanı
+  gördüğü kontrol edildi (2026-12-13).
+
+### K-024: Robot ışığı
+- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Seçenekler:** Kameranın üstünde öne bakan tek spot ya da iki yanda iki far (gölgeleri yumuşatır, daha çok işlem
+  gücü ister; denenmedi).
+- **Öneri:** Tek spot, kameranın 7 cm üstünde, gölgesiz (`me48b_bringup/urdf/me48b_extras.urdf.xacro`).
+- **Gerekçe (ölçüm, 2026-12-13, karanlık test tüneli, Yalın'ın Mac'inde Gazebo):** etiket 5 m'de bütün açılarda 20/20
+  okundu; ayrıntı `docs/kazazede_tespiti.md` bölüm 2.
+- **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinedeki kamera hızına etkisi
+  henüz ölçülmedi.
+
 ## Bekleyen kararlar
 
-- **LiDAR kutuyu göremeyebilir:** kutu 0.30 m yüksek, LiDAR yerden ~0.43 m'de yatay ölçüyor (hesap, ölçülmedi). Robot
-  kutuya çarpabilir. Seçenekler: daha yüksek kutu, kutuyu bir şeyin üstüne koymak, bulunan kazazedeyi navigasyona engel
-  olarak eklemek. Navigasyon başlamadan karar verilmeli.
 - **Aynı anda kaç simülasyon?** `CLAUDE.md` "aynı anda tek simülasyon" diyor, ama üç kişi paralel çalışıyor.
   Penceresiz bir simülasyon toplam ~1.5 çekirdek kullanıyor, makinede 4 çekirdek var. Seçenekler: sırayla
   çalışmak, iki simülasyonu aynı anda deneyip ölçmek, makineyi büyütmek (kredi; takım kararı).

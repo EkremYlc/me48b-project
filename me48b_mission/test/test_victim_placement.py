@@ -22,18 +22,25 @@ class Placement(unittest.TestCase):
         self.assertNotEqual(vp.place(4, self.config, 7), vp.place(4, self.config, 8))
 
     def test_places_are_allowed(self):
-        half_diagonal = 0.15 * math.sqrt(2)
+        half_diagonal = 0.18 * math.sqrt(2) - 0.01      # crate
         legs = set()
         for seed in range(500):
             places = vp.place(4, self.config, seed)
             self.assertEqual(len(places), 4)
-            for i, (x, y, z, _) in enumerate(places):
+            for i, (x, y, z, _, person_yaw) in enumerate(places):
                 inside = [k for k, a in enumerate(self.config["areas"])
                           if a["x"][0] + half_diagonal < x < a["x"][1] - half_diagonal
                           and a["y"][0] + half_diagonal < y < a["y"][1] - half_diagonal]
                 self.assertEqual(len(inside), 1, (seed, x, y))
                 legs.update(inside)
                 self.assertEqual(z, 0.0)
+                # The person (corners measured from the mesh, in the model frame) must be inside the tunnel too.
+                area = self.config["areas"][inside[0]]
+                c, s = math.cos(person_yaw), math.sin(person_yaw)
+                for px in (-1.13, -0.37):
+                    for py in (-0.82, 0.21):
+                        self.assertTrue(area["x"][0] < x + c * px - s * py < area["x"][1], (seed, x, y))
+                        self.assertTrue(area["y"][0] < y + s * px + c * py < area["y"][1], (seed, x, y))
                 self.assertGreaterEqual(math.hypot(x, y), vp.START_GAP)
                 for o in self.config["obstacles"]:
                     self.assertGreaterEqual(math.hypot(x - o["x"], y - o["y"]), o["radius"] + vp.OBSTACLE_GAP)
