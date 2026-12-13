@@ -14,7 +14,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Kurulum script'ini yeniden çalıştırma (2026-12-12: Xvfb ve kişiye ayrı `ME48B_SIM_DISPLAY`, kamera için): Yusuf ✅, Kayra ✅ (2026-12-13, kamera ~8 Hz), Yalın ✅ (2026-12-13, kamera ~7 Hz) | Yalın |
 | 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf ve Kayra'da çalışıyor; Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
-| ⬜ | Uzak masaüstünde ekran koruyucuyu kapatma: Yusuf'unki (`binaryring`) D-07 sırasında çalışıyordu ve uzak masaüstü 0.9-1.4 çekirdek kullandı, simülasyonları yavaşlatabilir | Yusuf |
+| ✅ | Uzak masaüstünde ekran koruyucuyu kapatma: herkes için animasyon kapalı (2026-12-13, K-028); açık oturumlar bir sonraki uzak masaüstü oturumunda alır | Yusuf |
 | ✅ | GitHub collaborator davetleri: Kayra ve Yalın kabul etti | Yusuf |
 
 ## 2. Ortam (maden dünyası)
@@ -31,7 +31,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
-| 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır | Yusuf |
+| ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
 | 🔄 | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu yavaşlatıp yavaşlatmadığı makine boşken ölçülecek (D-08) | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
