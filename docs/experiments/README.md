@@ -448,3 +448,30 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Diğer turlarda da pay az:** robotun gövdesi kazazedenin sınır kutusuna 0-13 cm yaklaşıyor, bazen 4-10 cm içine giriyor.
 - **Sonuçları:** (1) Alçak engelleri görecek bir sensör gerekli. (2) Filtrenin `move_base` ile yararı kanıtlanmadı, K-030 "Önerildi"
   kalır. (3) Hedef uç duvardan daha uzakta seçilmeli.
+- **D-17'den sonraki denemeler** (`sonraki_denemeler/`, ölçüm değil: beklentileri önceden yazılmadı, her ayar tek turla denendi).
+  Hepsinde alçak lazer (K-031) açık, yerleşim 2 (deneme 3'te ayrıca yerleşim 3); deneme 2-5 filtreli, 6 filtresiz:
+
+  | Deneme | Sonuç |
+  |---|---|
+  | 2 | Yarıda kaldı: yol açıkken durdu, plan boş geldi ("empty transformed plan") |
+  | 3 | Yerleşim 2 sütunun yanında sıkıştı; yerleşim 3 **tamamlandı** |
+  | 4 | Yarıda kaldı: yine boş plan. Costmap'te bacaklar ve önündeki boşluk doğruydu |
+  | 5 | İlk hedefe vardı, dönüşte uç duvarda sıkıştı |
+  | 6 (filtresiz) | İlk hedefe vardı, dönüşte kazazede 1'in bacaklarına çıktı (eğim 30°) |
+
+  Kayıtlardan (`donus_takibi.py`, 2 s'lik pencereler): yerinde 0.3-0.4 rad/s komutunda robot istenen dönüşün %27'sini (filtreli) ve
+  %49'unu (filtresiz) yaptı, 0.5-0.6'da %97 ve %91'ini. Yerinde dönerken saniyede 5-8 cm kaydı, odometri bunu görmedi.
+  Deneme 6'da ilk temas gövdenin ön sol köşesinde (`bacak_uzakligi.py`); alçak lazer ±1.5 rad gördüğü için orası kör noktada.
+
+## D-18: Robot yerinde hangi hızda gerçekten dönüyor?
+
+- **Soru:** DWA'nın en düşük dönüş hızı (`min_vel_theta`, şimdi 0.3 rad/s) kaç olmalı? Dönerken fark edilmeyen kayma hıza bağlı mı?
+- **Yöntem:** Mac, karanlık tünel, kazazede yok. 0.2'den 1.0 rad/s'e 9 hız, sağa ve sola, 3'er tekrar (54 ölçüm), karışık sırayla.
+  Her ölçümden önce robot başlangıca konur, 5 s döner; ilk 1 s (hızlanma) sayılmaz. Gerçek konum Gazebo'dan. Script'ler
+  `D-18_donus_hizi/` içinde: `calistir.sh`, `donus_hizi.py`.
+- **Beklenti (2026-12-14, deneyden önce; D-17 kayıtlarına bakılarak):**
+  1. 0.3 rad/s ve altında robot istenen dönüşün yarısından azını yapar.
+  2. 0.6 rad/s ve üstünde en az %90'ını yapar.
+  3. Sağa ve sola dönüş arasında belirgin fark yoktur (ortalamalar arası 10 puandan az).
+  4. 90° dönüş başına fark edilmeyen kayma, hız arttıkça azalır.
+- **Karar kuralı:** `min_vel_theta`, iki yönde de ortalama en az %90'a ulaşan en düşük hız olur.
