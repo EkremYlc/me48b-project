@@ -27,6 +27,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
 | D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
+| D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -276,3 +277,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   büyüğü 0.42 m. Yani bu kayma genel olmayabilir; fark Mac'teki kurulumdan ya da bizim sürüşten gelebilir (tahmin).
 - **Rotaya bağlılık:** Yeni rotada hesapla 180 kazazedenin 3'ü iki yönde de görünmüyor (eski rotada 0). Dönüşte bakmak tek başına
   garanti değil; her 4 m'de bir tur dönmek hesapta hepsini görüyor.
+
+## D-13: Kazazede konumları SLAM haritasında
+
+- **Soru:** Konumları `odom` yerine Yusuf'un gmapping'inin verdiği `map`'e göre hesaplamak, D-12'deki 1 m'lik hatayı düşürüyor mu?
+- **Yöntem:** D-12 ile aynı üç yerleşim ve rota, ek olarak `slam.launch` (K-027 ayarları, değiştirilmedi). Aynı sürüşte iki
+  `victim_localizer` çalışır: biri `map`'e, biri `odom`'a göre (`run_victim_experiment --slam --round-trip <klasör> 1 2 3`).
+  Robotun SLAM'e göre konumu `track.csv`'ye, harita `map.pgm`'ye yazılır.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. `map`'e göre 9/9 kazazede bulunur, her biri bir kez.
+  2. `map`'e göre bütün hatalar 0.4 m'den az (K-027'de SLAM'in en büyük hatası 0.32 m + tanıma hatası birkaç cm).
+  3. Aynı sürüşte `odom`'a göre hatalar daha büyük.
+  4. Robot üç turda da başlangıca döner.
