@@ -51,10 +51,11 @@ konumu güncellenir.
 - Mevcut tahminden 1 m'den uzağa düşen ölçüm ortalamaya katılmaz (bizim başlangıç önerimiz).
 - En az 5 ölçüm birikmeden kazazede raporlanmaz (bizim başlangıç önerimiz).
 - Sınır: bu yöntem SLAM'den gelen konum hatasını düzeltmez.
-- İlk tahmin tek bir ölçüme dayanmamalı (ör. ilk 5 ölçümün medyanı). Gazebo dışında hesaplanan ideal görüntülerde
-  (2026-12-13) 5 m'deki ortalama hata 5 cm'nin altındaydı, ama 6 m'de köşeden bakışta tek tük ölçümler 12 m'ye kadar
-  saptı. Böyle bir ölçüm ilk gelirse 1 m kuralı doğru ölçümleri eler. Gazebo'da tekrar ölçülecek
-  (`rosrun me48b_mission measure_tag_range`).
+- Kameranın arkasında çıkan ölçüm (kamera çerçevesinde z ≤ 0) hemen atılır. Gazebo dışında hesaplanan ideal görüntülerde
+  (2026-12-13) 1920 ölçümün 32'si 12-16 m saptı; hepsinde kutu kameranın arkasında görünüyordu. Hepsi iki yüz birden
+  görünürken çıktı (6 m/45°, 7 m/40°, 8 m/50°) ve bu konumlarda ölçümlerin yaklaşık dörtte biriydi.
+- İlk tahmin yine de tek ölçüme dayanmasın: ilk 5 geçerli ölçümün medyanı alınır (öneri).
+- İkisi de Gazebo'da kontrol edilecek (`rosrun me48b_mission measure_tag_range`).
 
 ## 5. Karanlıkta tespit
 
