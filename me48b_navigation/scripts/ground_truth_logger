@@ -16,6 +16,7 @@ three in the same frame. (Assumes the EKF was started together with the robot, a
 Outputs:
   /ground_truth/aligned (nav_msgs/Odometry)  true pose in the start frame, for RViz next to the EKF arrows
   ~/me48b_results/ground_truth_<date>.csv    one row per 1/rate s: true, EKF and wheel pose (x, y, yaw)
+  ~/me48b_results/ground_truth_<date>_summary.txt  the error summary
   a summary in the terminal when the node stops (Ctrl+C)
 
 Parameters: ~rate (Hz, default 10), ~output_dir (default ~/me48b_results), ~frame_id (default "odom";
@@ -166,7 +167,11 @@ class GroundTruthLogger:
             lines.append('  %-20s position error: RMS %.3f m, max %.3f m, final %.3f m (%.1f%% of distance); '
                          'final heading error %.1f deg' % (label, st.rms(), st.max_pos, st.last_pos, pct,
                                                            math.degrees(st.last_yaw)))
-        print('\n'.join(lines))
+        text = '\n'.join(lines)
+        # Also saved next to the CSV: the terminal output can be lost when roslaunch stops the node.
+        with open(self.path[:-4] + '_summary.txt', 'w') as f:
+            f.write(text.lstrip('\n') + '\n')
+        print(text, flush=True)
 
 
 if __name__ == '__main__':
