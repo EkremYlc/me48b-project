@@ -78,6 +78,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-025 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Kabul edildi |
 | K-026 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
+| K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -415,6 +416,22 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   | SLAM (gmapping) | 0.12 m | 0.32 m | 0.03 m (%0.1) | −0.1° |
 
   slam_gmapping ~0.36 çekirdek. Sonuç: test tünelinde ayarlar yeterli; maden dünyasında tekrar denenecek.
+
+### K-028: Ekran koruyucu animasyonu kapalı
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Uzak masaüstü oturumları boşta kalınca xscreensaver animasyon açıyor (mod `random`, 10 dakikada bir).
+  Ölçümlerde bir animasyon tek başına işlemcinin ~%14–33'ünü kullandı (Kayra'da `ripples`, Yusuf'ta `tessellimage`);
+  bu, simülasyonların payından gidiyordu (K-022, K-023).
+- **Seçenekler:**
+  1. xscreensaver paketini kaldırmak: `setup_vm.sh`'e göre XFCE'nin kendi kilit ekranı CRD ile çalışmadığı için
+     xscreensaver kurulmuştu; kaldırınca XFCE başka bir kilit programı deneyip oturumu bozabilir (tahmin, denenmedi).
+  2. Otomatik başlatmayı kapatmak (`/etc/xdg/autostart/xscreensaver.desktop`): aynı risk.
+  3. Sistem varsayılanında modu `off` yapmak (`/etc/X11/app-defaults/XScreenSaver`): program açık kalır ama hiç
+     animasyon başlatmaz; kimsenin ev klasörüne dokunulmaz.
+- **Karar:** 3. `setup_vm.sh` 6. adımda yapar; makineye 2026-12-13'te uygulandı.
+- **Sonuçları:** Yusuf'un oturumunda hemen etkili oldu (yeniden başlatıldı). Kayra'nın ve Yalın'ın açık oturumları yeni
+  ayarı bir sonraki uzak masaüstü oturumunda (ör. makine yeniden açılınca) alır. Kişisel `~/.xscreensaver` dosyası
+  olan bu ayarı ezer. Ekran kilidi zaten kapalıydı (`*lock: False`); uzak masaüstüne giriş CRD PIN'iyle korunuyor.
 
 ## Bekleyen kararlar
 
