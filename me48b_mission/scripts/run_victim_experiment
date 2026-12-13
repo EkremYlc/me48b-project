@@ -13,6 +13,7 @@
 #   --stop-turn             the same route, but turn on the spot and then drive straight
 #   --navigate              move_base drives to the far end and back; needs --slam
 #   --navigate-unfiltered   the same without me48b_turn_filter
+# ME48B_WORLD=test_cave uses the made-up cave with junctions instead of the L-shaped tunnel (only with --explore).
 # ME48B_SIM_ARGS="..." gives sim.launch more arguments. ME48B_PARALLEL=1 allows other simulations next to this one; each
 # needs its own ROS_MASTER_URI and GAZEBO_MASTER_URI.
 #   --explore               the robot explores on its own and comes back (exploration.launch); needs --slam --round-trip
@@ -36,7 +37,8 @@ if [ -e "$OUT" ]; then echo "$OUT already exists; choose a new folder so that no
 if [ -z "$ME48B_PARALLEL" ] && pgrep -x gzserver > /dev/null; then echo "a simulation is already running on this machine (see kim-var)"; exit 1; fi
 mkdir -p "$OUT" && OUT="$(cd "$OUT" && pwd)"
 SRC="$(dirname "$(rospack find me48b_mission)")"
-DARK="$SRC/me48b_worlds/worlds/test_tunnel_dark.world"
+WORLD="${ME48B_WORLD:-test_tunnel}"
+DARK="$SRC/me48b_worlds/worlds/${WORLD}_dark.world"; AREAS="$SRC/me48b_mission/config/victim_areas_$WORLD.yaml"
 SIM=""; DETECT=""; EXTRA=""
 
 stop() {    # roslaunch shuts its nodes down on SIGINT
@@ -52,7 +54,7 @@ wait_for() { for _ in $(seq 60); do rostopic list 2>/dev/null | grep -qx "$1" &&
   echo "commit: $(git -C "$SRC" rev-parse --short HEAD) ($(git -C "$SRC" rev-parse --abbrev-ref HEAD))"
   echo "uncommitted changes: $(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')"
   echo "apriltag_ros: $(rosversion apriltag_ros)"; echo "gazebo: $(gzserver --version 2>/dev/null | head -1)"
-  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; } | tee "$OUT/info.txt"
+  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "world: $WORLD"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; } | tee "$OUT/info.txt"
 set -m      # background jobs get their own process group, so that they do receive SIGINT
 
 if [ -z "$TOUR" ]; then
@@ -68,7 +70,7 @@ for seed in "$@"; do
   run="$OUT/seed_$seed"; mkdir -p "$run"
   roslaunch me48b_bringup sim.launch world:="$DARK" $LOW $ME48B_SIM_ARGS > "$run/sim.log" 2>&1 & SIM=$!
   wait_for /odometry/filtered; wait_for /camera/image_raw; sleep 10
-  rosrun me48b_mission place_victims --seed "$seed" $COUNT --truth "$run/victims_truth.csv" 2>&1 | tee "$run/place.txt"
+  rosrun me48b_mission place_victims --seed "$seed" $COUNT --areas "$AREAS" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/place.txt"
   if [ -n "$SLAM" ]; then
     roslaunch me48b_navigation slam.launch > "$run/slam.log" 2>&1 & EXTRA=$!
     wait_for /map; sleep 5
@@ -82,7 +84,7 @@ for seed in "$@"; do
   roslaunch me48b_mission victim_detection.launch target_frame:=$FRAME output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!
   wait_for /victims; sleep 5
   if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
-  rosrun me48b_mission victim_drive_test $TOUR $STYLE --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
+  rosrun me48b_mission victim_drive_test $TOUR $STYLE --areas "$AREAS" --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
   if [ -n "$SLAM" ]; then timeout 30 rosrun map_server map_saver -f "$run/map" > "$run/map_saver.log" 2>&1; fi
   top -bn1 2>/dev/null | head -15 > "$run/top.txt"
   stop

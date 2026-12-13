@@ -1,0 +1,21 @@
+# Where place_victims may put victims in test_cave_dark.world. Made by me48b_worlds/scripts/make_test_cave.py.
+areas:
+  - {x: [-2, 5], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
+  - {x: [5, 8], y: [1.5, 7], z: 0.0, walls: [x_min, x_max]}
+  - {x: [-1, 5], y: [7, 10], z: 0.0, walls: [y_min, y_max]}
+  - {x: [8, 14], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
+  - {x: [14, 17], y: [-7.8, -1.5], z: 0.0, walls: [x_min, x_max]}
+  - {x: [1, 6], y: [-11, -6], z: 0.0, walls: [x_min, y_min, y_max]}
+passages:
+  - {x: [5, 8], y: [-1.5, 1.5]}
+  - {x: [5, 8], y: [7, 10]}
+  - {x: [14, 17], y: [-1.5, 1.5]}
+  - {x: [14, 17], y: [-10, -7.8]}
+  - {x: [6, 14], y: [-10, -7.8]}
+obstacles:
+  - {x: 2.2, y: 1.2, radius: 0.35}
+  - {x: 9.3, y: -1.2, radius: 0.4}
+  - {x: 7.7, y: 6.8, radius: 0.35}
+  - {x: 16.6, y: -1.9, radius: 0.35}
+  - {x: 1.7, y: -10.4, radius: 0.45}
+start: {x: 0.0, y: 0.0}
