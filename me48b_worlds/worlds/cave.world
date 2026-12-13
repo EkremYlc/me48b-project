@@ -28,5 +28,18 @@
 
     <include><static>true</static><pose>6.43376 -21.2842 0 0 0 0</pose><uri>model://cave_world</uri></include>
     <include><static>true</static><pose>3.33102 -20.573 0 0 0 1.57208</pose><uri>model://tunnel_entrance</uri></include>
+
+    <!-- Closes the entrance behind the start, so the robot cannot drive out of the cave: there is no ground
+         outside (the original world had a small asphalt plane there). The cave floor here is at z = 0 and
+         the inside of the cave is at x < 4. Start the robot at x:=2 y:=-20 yaw:=3.14 (looking into the cave). -->
+    <model name="entrance_wall">
+      <static>true</static>
+      <pose>4.6 -20.5 4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.4 16 8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 16 8</size></box></geometry>
+          <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+    </model>
   </world>
 </sdf>
