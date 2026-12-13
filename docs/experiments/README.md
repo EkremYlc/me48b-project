@@ -407,3 +407,6 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   değdi, 19° eğildi ve kendiliğinden kurtuldu. Dar yerde yerinde dönmek risksiz değil.
 - **Sınırlar:** Rota, kazazedelerin ve engellerin gerçek yeri bilinerek planlandı; navigasyon ve keşif sınanmadı. Dünya küçük ve düz
   duvarlı test tüneli, maden değil. Ölçüm Mac'te; sanal makinede bu sürüşle henüz tekrarlanmadı.
+- **Yerleşimler** (`D-16_on_yerlesim/kroki.png`): 12 kazazede birinci, 18'i ikinci kolda. Yerleştirme kuralındaki boşluklar (başlangıç,
+  engeller, uçlar) yüzünden hepsi dört dar bölgeye düşüyor: birinci kolda x = 2.3-2.4 ve 6.8-7.5, ikinci kolda y = 2.7-3.5 ve
+  9.1-10.7. Yani 30 kazazede 30 farklı durum değil; sonuç bu dört bölge için geçerli.
