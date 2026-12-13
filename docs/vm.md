@@ -52,6 +52,15 @@ roslaunch me48b_bringup view.launch
 
 # Herhangi bir terminalde: klavyeyle sürüş (WASD ya da ok tuşları, basılı tutun; boşluk dur, r/f hız)
 roslaunch me48b_bringup teleop.launch
+
+# Harita çıkarmak (SLAM): sim.launch açıkken
+roslaunch me48b_navigation slam.launch
+roslaunch me48b_navigation view_slam.launch     # view.launch yerine: RViz'de harita, sabit frame "map"
+rosrun map_server map_saver -f ~/me48b_results/harita    # haritayı .pgm + .yaml olarak kaydet
+
+# Konum hatasını ölçmek (ground truth; ölçüm işi, tek başına: CLAUDE.md)
+roslaunch me48b_navigation ground_truth.launch                  # SLAM yokken
+roslaunch me48b_navigation ground_truth.launch frame_id:=map    # SLAM açıkken
 ```
 
 - Varsayılan dünya `me48b_worlds/worlds/test_tunnel.world`: maden dünyası seçilene kadar kullanılan L şeklinde

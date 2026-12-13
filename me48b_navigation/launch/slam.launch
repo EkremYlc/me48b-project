@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+  2D LiDAR SLAM with gmapping (Rao-Blackwellized particle filter; ME48B Lecture 07, slides 11-15).
+  Start it after sim.launch. It builds the map on /map and publishes map -> odom (the EKF publishes odom -> base_link).
+
+    roslaunch me48b_navigation slam.launch
+    roslaunch me48b_navigation view_slam.launch          # RViz with the map (remote desktop)
+
+  Save the map (Lecture 07, slide 16): rosrun map_server map_saver -f <file without extension>
+  Settings and their reasons: config/gmapping.yaml, docs/decisions.md K-027.
+-->
+<launch>
+  <node pkg="gmapping" type="slam_gmapping" name="me48b_slam" output="screen">
+    <remap from="scan" to="front/scan"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/gmapping.yaml"/>
+  </node>
+</launch>
