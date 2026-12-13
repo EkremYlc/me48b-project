@@ -21,7 +21,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-04 | Etiket okuma, karanlık tünel, robot ışığı | Mac, Gazebo | 2026-12-13 | **5 m'de bütün açılarda 20/20** |
 | D-05 | Sürüş sırasında kazazede konumu | Mac, Gazebo | 2026-12-13 | Hata 6 cm, bir kez sayıldı |
 | D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
-| D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | (bekliyor) |
+| D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
 
 ## Ortak ayarlar
 
@@ -107,3 +107,17 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. 5 m'de bütün açılarda 20/20, ortalama hata 10 cm'den az.
   3. Tohum 4 ve 24 (kazazede birinci kolda): tek kazazede, yatay hata 15 cm'den az.
   4. Tohum 6 (kazazede ikinci kolda, duvarın arkasında): robot onu göremez, **hiç kazazede raporlanmamalı** (yanlış alarm testi).
+- **Sonuç** (`D-07_sanal_makine/`, commit `c3d9b54`, 16:50-16:58):
+
+  | # | Beklenti | Ölçülen | Tuttu mu? |
+  |---|---|---|---|
+  | 1 | Kamera en az 6 Hz, RTF en az 0.9 | Gerçek zamanda 4.1-4.3 Hz, RTF 0.55-0.56 (simülasyon zamanında 7.4-7.7 Hz) | **Hayır** |
+  | 2 | 5 m'de bütün açılarda 20/20, ortalama hata 10 cm'den az | 20/20; hata 7.3 / 2.0 / 1.3 cm (0° / 20° / 45°) | Evet |
+  | 3 | Tohum 4 ve 24: tek kazazede, yatay hata 15 cm'den az | Birer kazazede; sonda 5.8 cm ve 3.4 cm (en fazla 12.9 cm, ilk ölçümlerde) | Evet |
+  | 4 | Tohum 6: kazazede raporlanmaz | Raporlanmadı | Evet |
+
+- **Hız neden düştü?** Kesin bilinmiyor. Deney boyunca makine doluydu (4 çekirdekte yük 11-16, `D-07_load.txt`): Yusuf'un uzak
+  masaüstü tek başına 0.9-1.4 çekirdek kullandı ve ekran koruyucusu (`binaryring`) çalışıyordu; Kayra'nın uzak masaüstü
+  ~0.4 çekirdek. Işığın payı bu deneyden ayrılamaz. **Hız ölçümü makine boşken, ışıklı ve ışıksız tekrarlanmalı (D-08).**
+- **Notlar:** 8 ve 10 m'de 45°'de 34 ölçüm kameranın arkasında çıktı ve atıldı. 5 m'nin üstündeki sonuçlar Mac'tekiyle aynı
+  düzeyde. `kim-var` "simülasyon yok" dese de makine boş olmayabilir; deneyden önce işlemci kullanımına da bakılmalı.

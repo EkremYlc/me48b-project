@@ -14,6 +14,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Kurulum script'ini yeniden çalıştırma (2026-12-12: Xvfb ve kişiye ayrı `ME48B_SIM_DISPLAY`, kamera için): Yusuf ✅, Kayra ✅ (2026-12-13, kamera ~8 Hz), Yalın ✅ (2026-12-13, kamera ~7 Hz) | Yalın |
 | 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf ve Kayra'da çalışıyor; Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
+| ⬜ | Uzak masaüstünde ekran koruyucuyu kapatma: Yusuf'unki (`binaryring`) D-07 sırasında çalışıyordu ve uzak masaüstü 0.9-1.4 çekirdek kullandı, simülasyonları yavaşlatabilir | Yusuf |
 | ✅ | GitHub collaborator davetleri: Kayra ve Yalın kabul etti | Yusuf |
 
 ## 2. Ortam (maden dünyası)
@@ -31,7 +32,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır | Yusuf |
-| 🔄 | Robot ışığı: eklendi, karanlıkta 5 m'deki AprilTag her açıda okunuyor (Yalın'ın Mac'inde Gazebo); sanal makinede kamera hızı kontrol edilecek | Yalın |
+| 🔄 | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu yavaşlatıp yavaşlatmadığı makine boşken ölçülecek (D-08) | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
 ## 4. Lokalizasyon ve haritalama
@@ -53,7 +54,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor; sanal makinede tekrarlanacak; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
+| ✅ | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor, sanal makinede de doğrulandı (`docs/experiments` D-07); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
 | 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek | Yalın |
 | 🔄 | Kazazedeleri RViz'de işaretleme: `/victims` yayınlanıyor, RViz ayarına eklenip bakılacak | Yalın |
 

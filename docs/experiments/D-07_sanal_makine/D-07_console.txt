@@ -1,0 +1,58 @@
+date: 2026-12-13 16:50 +0300
+machine: me48b-sim, Linux x86_64
+commit: c3d9b54 (yalin/victim-detection)
+uncommitted changes: 0
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 4 24 6
+== reading distance
+distance  angle  found    dropped  mean error  max error
+   2.0 m    0     20/20       0       0.054 m    0.060 m
+   2.0 m   20     20/20       0       0.044 m    0.059 m
+   2.0 m   45     20/20       0       0.037 m    0.041 m
+   3.0 m    0     20/20       0       0.028 m    0.029 m
+   3.0 m   20     20/20       0       0.019 m    0.023 m
+   3.0 m   45     20/20       0       0.004 m    0.004 m
+   4.0 m    0     20/20       0       0.019 m    0.043 m
+   4.0 m   20     20/20       0       0.006 m    0.007 m
+   4.0 m   45     20/20       0       0.006 m    0.006 m
+   5.0 m    0     20/20       0       0.073 m    0.079 m
+   5.0 m   20     20/20       0       0.020 m    0.030 m
+   5.0 m   45     20/20       0       0.013 m    0.016 m
+   6.0 m    0     20/20       0       0.067 m    0.070 m
+   6.0 m   20     20/20       0       0.011 m    0.012 m
+   6.0 m   45     20/20       0       0.014 m    0.018 m
+   7.0 m    0     20/20       0       0.062 m    0.067 m
+   7.0 m   20     20/20       0       0.067 m    0.083 m
+   7.0 m   45     20/20       0       0.025 m    0.033 m
+   8.0 m    0     20/20       0       0.168 m    0.173 m
+   8.0 m   20     20/20       0       0.114 m    0.142 m
+   8.0 m   45      6/20      14       0.066 m    0.075 m
+  10.0 m    0     20/20       0       0.309 m    0.338 m
+  10.0 m   20     20/20       0       0.238 m    0.308 m
+  10.0 m   45      0/20      20         nan m      nan m
+== drive, seed 4
+victim 0: x = 7.09, y = -1.17, turned 108 deg
+true positions: /home/yalin/me48b_results/D-07/seed_4/victims_truth.csv
+camera: 4.1 Hz (real time), 7.4 Hz (simulation time); real time factor: 0.55
+start: victim 0 at (6.99, -1.25, 0.96), horizontal error 0.129 m, height error 0.013 m
+1.5 m: victim 0 at (7.04, -1.21, 0.96), horizontal error 0.072 m, height error 0.014 m
+3 m: victim 0 at (7.04, -1.18, 0.96), horizontal error 0.058 m, height error 0.010 m
+full turn: victim 0 at (7.04, -1.17, 0.96), horizontal error 0.058 m, height error 0.009 m
+== drive, seed 24
+victim 0: x = 7.79, y = -1.11, turned 110 deg
+true positions: /home/yalin/me48b_results/D-07/seed_24/victims_truth.csv
+camera: 4.3 Hz (real time), 7.7 Hz (simulation time); real time factor: 0.56
+start: victim 0 at (7.82, -1.11, 0.96), horizontal error 0.027 m, height error 0.009 m
+1.5 m: victim 0 at (7.81, -1.10, 0.96), horizontal error 0.020 m, height error 0.010 m
+3 m: victim 0 at (7.77, -1.09, 0.96), horizontal error 0.027 m, height error 0.010 m
+full turn: victim 0 at (7.76, -1.09, 0.96), horizontal error 0.034 m, height error 0.008 m
+== drive, seed 6
+victim 0: x = 11.66, y = 3.46, turned -109 deg
+true positions: /home/yalin/me48b_results/D-07/seed_6/victims_truth.csv
+camera: 4.3 Hz (real time), 7.7 Hz (simulation time); real time factor: 0.56
+start: victim 0 not found
+1.5 m: victim 0 not found
+3 m: victim 0 not found
+full turn: victim 0 not found
+== done: /home/yalin/me48b_results/D-07
