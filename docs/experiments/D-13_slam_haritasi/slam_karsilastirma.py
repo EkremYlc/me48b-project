@@ -9,7 +9,7 @@ for d in sorted(glob.glob(sys.argv[1]+'/seed_*')):
         e={r['victim']:math.hypot(float(r['x'])-T[r['victim']][0],float(r['y'])-T[r['victim']][1]) for r in rd(d+'/'+f)}
         al[n]+=e.values(); print(d[-6:],n,{k:round(v,2) for k,v in sorted(e.items())})
     r=np.array([[float(v) for v in q.values()] for q in rd(d+'/track.csv')])
-    t,x,y,yw,tilt,ox,oy,oyw,mx,my,myw=r.T
+    t,x,y,yw,tilt,ox,oy,oyw,mx,my,myw=r.T[:11]
     for n,a,b,c in (('map',mx,my,myw),('odom',ox,oy,oyw)):
         e=np.hypot(a-x,b-y); print('   robot %-4s RMS %.2f  en buyuk %.2f  son %.2f  yon en buyuk %.1f'%(n,np.sqrt(np.nanmean(e**2)),np.nanmax(e),e[-1],np.nanmax(np.abs((c-yw+180)%360-180))))
     h=np.radians(yw); ex,ey=mx-x,my-y

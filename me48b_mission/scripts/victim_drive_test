@@ -26,7 +26,7 @@ from sensor_msgs.msg import Image
 from visualization_msgs.msg import MarkerArray
 import yaml
 
-from tour_route import plan
+from tour_route import corners, plan
 
 AREAS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "config", "victim_areas_test_tunnel.yaml")
 BASE_HEIGHT = 0.132     # m, base_link above the floor (URDF); z = 0 of the odom frame is at this height
@@ -43,6 +43,7 @@ class DriveTest:
         self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in rows}
         self.people = [tuple(float(r[k]) for k in ("x", "y", "person_yaw")) for r in rows]
         self.out, self.rows, self.track = out, [], []
+        self.sent = Twist()
         self.markers, self.odom, self.image, self.images = {}, None, None, 0
         self.tf = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf)
@@ -113,7 +114,7 @@ class DriveTest:
             with open(os.path.join(self.out, "track.csv"), "w", newline="") as f:
                 writer = csv.writer(f)
                 writer.writerow(("time", "robot_x", "robot_y", "robot_yaw", "tilt", "odom_x", "odom_y", "odom_yaw",
-                                 "map_x", "map_y", "map_yaw"))
+                                 "map_x", "map_y", "map_yaw", "cmd_forward", "cmd_turn"))
                 writer.writerows([["{:.3f}".format(v) for v in t] for t in self.track])
 
     def photo(self):
@@ -121,16 +122,17 @@ class DriveTest:
         data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
         PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
 
-    def tour(self, back):
+    def tour(self, back, stop_turn):
         """To the far end of the tunnel, and with back also the same way home."""
         with open(AREAS) as f:
             config = yaml.safe_load(f)
         path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people, turn=back)
-        self.follow(path, "")
+        follow = self.follow_corners if stop_turn else self.follow
+        follow(path, "")
         self.report("end of tour")
         self.photo()
         if back:
-            self.follow(path[::-1], "back ")
+            follow(path[::-1], "back ")
             self.report("back at start")
         self.save()
 
@@ -146,7 +148,7 @@ class DriveTest:
         q = pose.orientation
         tilt = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q.x ** 2 + q.y ** 2)))))
         self.track.append([rospy.Time.now().to_sec(), pose.position.x, pose.position.y, yaw(q), tilt,
-                           self.odom.position.x, self.odom.position.y, yaw(self.odom.orientation)] + self.map_pose())
+                           self.odom.position.x, self.odom.position.y, yaw(self.odom.orientation)] + self.map_pose() + [self.sent.linear.x, self.sent.angular.z])
         if tilt > 25:
             self.save()
             raise RuntimeError("the robot leans {:.0f} degrees at ({:.2f}, {:.2f}): it hit something".format(
@@ -171,6 +173,7 @@ class DriveTest:
             turn = math.atan2(math.sin(turn), math.cos(turn))
             msg.linear.x = 0.4 * max(0.0, 1 - abs(turn) / 0.8)
             msg.angular.z = max(-0.6, min(0.6, 1.2 * turn))
+            self.sent = msg
             self.cmd.publish(msg)
             driven = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path[:at], path[1:at + 1]))
             if driven >= next_report:
@@ -180,13 +183,55 @@ class DriveTest:
         self.cmd.publish(Twist())
         rospy.sleep(1.0)
 
-    def run(self, tour, back):
+    def follow_corners(self, path, label):
+        """Turns on the spot towards the next corner of the path, then drives there straight; never both at once,
+        apart from small corrections (docs/experiments, D-15)."""
+        rate, msg, turning = rospy.Rate(10), Twist(), True
+        end, driven, next_report, last = rospy.Time.now() + rospy.Duration(360), 0.0, 3.0, None
+        for tx, ty in corners(path)[1:]:
+            turning = True
+            while not rospy.is_shutdown():
+                if rospy.Time.now() > end:
+                    self.save()
+                    raise RuntimeError("the robot did not finish the tour in 360 s")
+                pose = self.get_state("husky", "world").pose
+                self.record(pose)
+                x, y = pose.position.x, pose.position.y
+                if last:
+                    driven += math.hypot(x - last[0], y - last[1])
+                last = x, y
+                left = math.hypot(tx - x, ty - y)
+                if left < 0.12:
+                    break
+                turn = math.atan2(ty - y, tx - x) - math.radians(yaw(pose.orientation))
+                turn = math.atan2(math.sin(turn), math.cos(turn))
+                if abs(turn) > 0.25 and left > 0.3:
+                    turning = True
+                elif abs(turn) < 0.04:
+                    turning = False
+                msg = Twist()
+                if turning:
+                    msg.angular.z = math.copysign(max(0.3, min(0.6, 1.5 * abs(turn))), turn)
+                else:
+                    msg.linear.x = min(0.4, max(0.1, 0.8 * left))
+                    msg.angular.z = max(-0.1, min(0.1, 0.8 * turn))
+                self.sent = msg
+                self.cmd.publish(msg)
+                if driven >= next_report:
+                    self.report("{}{:.0f} m".format(label, next_report))
+                    next_report += 3.0
+                rate.sleep()
+            self.sent = Twist()
+            self.cmd.publish(self.sent)
+            rospy.sleep(0.5)
+
+    def run(self, tour, back, stop_turn):
         while (self.odom is None or self.image is None) and not rospy.is_shutdown():
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
         if tour:
-            return self.tour(back)
+            return self.tour(back, stop_turn)
         self.drive(0.5, 0, 3)
         self.report("1.5 m")
         self.drive(0.5, -0.1, 1.5)
@@ -203,7 +248,8 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="existing folder for the results")
     parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
     parser.add_argument("--round-trip", action="store_true", help="like --tour, then back to the start")
+    parser.add_argument("--stop-turn", action="store_true", help="on a tour, turn on the spot and then drive straight")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")
-    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip)
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.stop_turn)

@@ -39,7 +39,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor). Kazazede turlarında EKF 1-2 m kayıyor, sanal makinede de (D-14); düz sürüşte kaymıyor, kıvrılarak sürüşte kayıyor; sebep araştırılacak | Yusuf |
+| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor). Kazazede turlarında EKF 1-2 m kayıyor, sanal makinede de (D-14); düz sürüşte kaymıyor, kıvrılarak sürüşte kayıyor; önce dönüp sonra düz gidince hata %42 azalıyor (D-15); kalanı araştırılacak | Yusuf |
 | 🔄 | SLAM (önce gmapping, gerekirse slam_toolbox): test tünelinde çalışıyor, 41.6 m'de son konum hatası 3 cm (K-027); maden dünyasında denenecek | Yusuf |
 | ✅ | Değerlendirme için gerçek konumu (ground truth) kaydetme: `roslaunch me48b_navigation ground_truth.launch` | Yusuf |
 
@@ -47,7 +47,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | move_base ayarları (global planlayıcı, DWA) | |
+| ⬜ | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | |
 | ⬜ | Frontier keşfi (explore_lite) | |
 
 ## 6. Kazazede tespiti
@@ -55,7 +55,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor, sanal makinede de doğrulandı (`docs/experiments` D-07); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
-| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: SLAM haritasında (`target_frame:=map`) çalışıyor, 9/9 bulundu, sanal makinede ortalama hata 0.31 m, en büyük 0.81 m (D-14); maden dünyasında denenecek | Yalın |
+| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: SLAM haritasında (`target_frame:=map`) çalışıyor, 9/9 bulundu, sanal makinede ortalama hata 0.31 m, en büyük 0.81 m (D-14); dönüp sonra düz giden sürüşle 0.08 m (Mac, D-15); maden dünyasında denenecek | Yalın |
 | 🔄 | Yanda kalan kazazedeler: dönüşte de aranınca test tünelinde 9/9 bulundu (D-12, K-029); durup dönme ve maden dünyası denenecek | Yalın |
 | ✅ | Kazazedeleri RViz'de işaretleme: `/victims` RViz ayarında ekli, görüntüde kontrol edildi (D-09) | Yalın |
 
@@ -71,7 +71,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ⬜ | Ölçütler: keşfedilen alan, bulunan kazazede, konum hatası, görev süresi, çarpışma | |
-| ⬜ | Farklı kazazede yerleşimleriyle tekrarlı deneyler | |
+| 🔄 | Farklı kazazede yerleşimleriyle tekrarlı deneyler: test tünelinde 10 yerleşim, 30/30 bulundu, ortalama hata 0.09 m (D-16); navigasyon ve maden dünyası gelince tekrarlanacak | Yalın |
 
 ## 9. Uzantılar (zaman kalırsa)
 

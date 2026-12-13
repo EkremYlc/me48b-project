@@ -29,6 +29,8 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
+| D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
+| D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | **30/30 bulundu**, ortalama hata `map` 0.09 m, en büyük 0.30 m; bir turda robot dönerken uç duvara değdi |
 
 ## Ortak ayarlar
 
@@ -344,3 +346,67 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   yol kısa ölçülüyor. Sınamak için: önce yerinde dönüp sonra düz giden sürüşle aynı deney.
 - **Sonuçları:** Bu, D-12 ve D-13'teki "Mac'ten olabilir" ihtimalini eler. Yorum doğruysa navigasyon ayarlarında (DWA) ilerlerken
   dönüş hızının sınırlanması gerekir.
+
+## D-15: Önce yerinde dön, sonra düz git
+
+- **Soru:** Kayma, ilerlerken aynı anda dönmekten mi geliyor (D-14'teki tahmin)?
+- **Yöntem:** D-13 ile aynı (Mac, tohum 1, 2, 3, gidiş-dönüş, SLAM), sadece sürüş farklı: yol düz parçalara bölünür, robot köşede
+  durup döner, sonra düz gider; düz giderken düzeltme en çok 0.1 rad/s (`run_victim_experiment --stop-turn --slam --round-trip`).
+  Gönderilen hız komutları da artık `track.csv`'de. Karşılaştırma: D-13 (aynı makine, kıvrılarak sürüş).
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Tahmin doğruysa EKF'in RMS hatası D-13'teki 0.87-1.07 m'den en az yarıya iner. İnmezse tahmin yanlıştır.
+  2. `map`'e göre bütün kazazede hataları 0.4 m'den az.
+  3. 9/9 bulunur, her biri bir kez; robot üç turda da döner.
+- **Sonuç** (`D-15_don_sonra_git/`). Yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | EKF RMS (D-13 → D-15) | SLAM RMS (D-13 → D-15) | Süre (D-13 → D-15) |
+  |---|---|---|---|---|---|---|
+  | 1 | 0.31 / 1.06 m | 0.13 / 0.51 m | 0.05 / 0.46 m | 0.87 → 0.69 m | 0.38 → 0.16 m | 137 → 203 s |
+  | 2 | 0.02 / 0.50 m | 0.03 / 0.11 m | 0.01 / 0.13 m | 0.93 → 0.39 m | 0.53 → 0.09 m | 144 → 249 s |
+  | 3 | 0.08 / 0.50 m | 0.05 / 0.50 m | 0.07 / 0.14 m | 1.07 → 0.58 m | 0.43 → 0.10 m | 134 → 196 s |
+
+  1. EKF hatası en az yarıya iner: **kısmen.** Ortalama 0.96 → 0.55 m (%42 azaldı); sadece 2. tohumda yarıdan fazla azaldı.
+     Kıvrılarak sürüş kaymanın büyük bir sebebi, ama tek sebebi değil.
+  2. `map`'e göre bütün kazazede hataları 0.4 m'den az: **tuttu** (ortalama 0.08, en büyük 0.31 m).
+  3. 9/9, her biri bir kez; robot döndü: **tuttu** (eğim en çok 1.9°).
+- **Sonuçları:** Aynı tespit koduyla hata beşte bire indi, yani konum hatası sürüş biçimine bağlı. Bedeli: tur %40-75 uzun sürüyor.
+  Navigasyon ayarlanırken (DWA) ilerlerken dönüş hızının sınırlanması denenmeli. Sürüş başına sadece 3 tur var.
+
+## D-16: 10 yeni yerleşim
+
+- **Soru:** D-15'teki sonuç başka kazazede yerleşimlerinde de tutuyor mu? Robot hangi kazazedeleri kaçırıyor?
+- **Yöntem:** D-15 ile aynı komut, tohum 4-13 (daha önce üç kazazedeyle hiç denenmedi), 30 kazazede.
+- **Ön hesap** (`gorus_hesabi.py`, deney klasöründe): 30 kazazedenin hepsi gidişte ya da dönüşte en az 0.7 m boyunca görüş alanında.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 30 kazazedenin en az 29'u bulunur, hiçbiri iki kez sayılmaz, yanlış kazazede yok.
+  2. `map`'e göre ortalama hata 0.2 m'den az, en büyük 0.5 m'den az.
+  3. Robot en az 9 turda başlangıca döner.
+- **Sonuç** (`D-16_on_yerlesim/`, commit `adb9ba1`; D-13'teki script ile hesaplandı; RTF 0.99-1.00, tur 191-273 s). Yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | En büyük eğim |
+  |---|---|---|---|---|
+  | 4 | 0.04 / 0.09 m | 0.12 / 0.31 m | 0.08 / 0.26 m | 1.7° |
+  | 5 | 0.30 / 0.13 m | 0.13 / 0.12 m | 0.10 / 0.04 m | 1.4° |
+  | 6 | 0.09 / 0.07 m | 0.16 / 0.33 m | 0.01 / 0.11 m | **19.4°** |
+  | 7 | 0.23 / 0.42 m | 0.17 / 0.69 m | 0.07 / 0.21 m | 1.4° |
+  | 8 | 0.06 / 0.15 m | 0.06 / 0.45 m | 0.06 / 0.38 m | 1.6° |
+  | 9 | 0.13 / 0.21 m | 0.10 / 0.16 m | 0.08 / 0.11 m | 1.2° |
+  | 10 | 0.07 / 0.35 m | 0.15 / 0.80 m | 0.01 / 0.09 m | 2.0° |
+  | 11 | 0.03 / 0.75 m | 0.05 / 0.37 m | 0.02 / 0.98 m | 1.7° |
+  | 12 | 0.07 / 0.52 m | 0.05 / 0.43 m | 0.08 / 0.35 m | 1.9° |
+  | 13 | 0.14 / 0.42 m | 0.12 / 0.24 m | 0.07 / 0.86 m | 1.4° |
+  | **Ortalama / en büyük** | | | **`map` 0.09 / 0.30 m, `odom` 0.35 / 0.98 m** | |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | En az 29/30, iki kez sayılan ya da yanlış kazazede yok | Evet: 30/30, fazladan yok |
+  | 2 | `map` ortalama 0.2 m'den, en büyük 0.5 m'den az | Evet: 0.09 ve 0.30 m |
+  | 3 | Robot en az 9 turda döner | Evet: 10/10 |
+
+- **Temas:** Tohum 6'da robot tünelin sonunda geri dönmek için yerinde dönerken (10.4, 11.5)'te 0.2-0.5 m kayıp büyük olasılıkla uç duvara (y = 12)
+  değdi, 19° eğildi ve kendiliğinden kurtuldu. Dar yerde yerinde dönmek risksiz değil.
+- **Sınırlar:** Rota, kazazedelerin ve engellerin gerçek yeri bilinerek planlandı; navigasyon ve keşif sınanmadı. Dünya küçük ve düz
+  duvarlı test tüneli, maden değil. Ölçüm Mac'te; sanal makinede bu sürüşle henüz tekrarlanmadı.
+- **Yerleşimler** (`D-16_on_yerlesim/kroki.png`): 12 kazazede birinci, 18'i ikinci kolda. Yerleştirme kuralındaki boşluklar (başlangıç,
+  engeller, uçlar) yüzünden hepsi dört dar bölgeye düşüyor: birinci kolda x = 2.3-2.4 ve 6.8-7.5, ikinci kolda y = 2.7-3.5 ve
+  9.1-10.7. Yani 30 kazazede 30 farklı durum değil; sonuç bu dört bölge için geçerli.
