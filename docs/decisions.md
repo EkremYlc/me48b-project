@@ -312,7 +312,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   büyüklüğü bilinmiyor.
 
 ### K-023: Aynı anda kaç simülasyon
-- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf (takıma bildirilecek)
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Takım (onaylandı)
 - **Bağlam:** `CLAUDE.md` "aynı anda tek simülasyon" diyordu, ama üç kişi paralel çalışıyor.
 - **Ölçüm** (2026-12-13, test tüneli, penceresiz, K-022 açık; kamera değerleri tek 8 s'lik ölçüm, gürültülü):
   1 simülasyon RTF 0.99, kamera 8.1 Hz; 2 simülasyon RTF ~0.93, kamera 2–3 Hz; 3 simülasyon RTF ~0.75, kamera ~4 Hz.
