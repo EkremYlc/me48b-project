@@ -4,8 +4,8 @@
 Needs a running sim.launch and victim_detection.launch, and victims placed with place_victims. Normally started by
 run_victim_experiment. The route suits the first leg of the test tunnel: 3 m forward with a slight weave, then a
 full turn. With --tour the robot drives through both legs to the far end instead, around everything in the way
-(tour_route.py; a stand-in for navigation that uses the true positions); with --round-trip it also drives back. Writes drive.csv and camera.png to the folder
-given with --out.
+(tour_route.py; a stand-in for navigation that uses the true positions); with --round-trip it also drives back.
+Writes drive.csv, camera.png and, for a tour, track.csv to the folder given with --out.
 
 True positions come from Gazebo and from victims_truth.csv; they are used only for this comparison.
 """
@@ -17,6 +17,7 @@ import time
 
 import numpy as np
 import rospy
+import tf2_ros
 from gazebo_msgs.srv import GetModelState
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
@@ -43,6 +44,8 @@ class DriveTest:
         self.people = [tuple(float(r[k]) for k in ("x", "y", "person_yaw")) for r in rows]
         self.out, self.rows, self.track = out, [], []
         self.markers, self.odom, self.image, self.images = {}, None, None, 0
+        self.tf = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf)
         self.cmd = rospy.Publisher("/cmd_vel", Twist, queue_size=1)
         self.get_state = rospy.ServiceProxy("/gazebo/get_model_state", GetModelState)
         rospy.Subscriber("/victims", MarkerArray, self.on_victims)
@@ -109,7 +112,8 @@ class DriveTest:
             print("largest tilt: {:.1f} degrees".format(max(t[4] for t in self.track)), flush=True)
             with open(os.path.join(self.out, "track.csv"), "w", newline="") as f:
                 writer = csv.writer(f)
-                writer.writerow(("time", "robot_x", "robot_y", "robot_yaw", "tilt", "odom_x", "odom_y", "odom_yaw"))
+                writer.writerow(("time", "robot_x", "robot_y", "robot_yaw", "tilt", "odom_x", "odom_y", "odom_yaw",
+                                 "map_x", "map_y", "map_yaw"))
                 writer.writerows([["{:.3f}".format(v) for v in t] for t in self.track])
 
     def photo(self):
@@ -130,12 +134,19 @@ class DriveTest:
             self.report("back at start")
         self.save()
 
+    def map_pose(self):
+        try:
+            t = self.tf.lookup_transform("map", "base_link", rospy.Time(0)).transform
+        except tf2_ros.TransformException:
+            return [float("nan")] * 3
+        return [t.translation.x, t.translation.y, yaw(t.rotation)]
+
     def record(self, pose):
-        """True and odometry pose, and how far the robot leans: more than a few degrees means it drove onto something."""
+        """True, odometry and (if SLAM runs) map pose, and how far the robot leans: more than a few degrees means it drove onto something."""
         q = pose.orientation
         tilt = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q.x ** 2 + q.y ** 2)))))
         self.track.append([rospy.Time.now().to_sec(), pose.position.x, pose.position.y, yaw(q), tilt,
-                           self.odom.position.x, self.odom.position.y, yaw(self.odom.orientation)])
+                           self.odom.position.x, self.odom.position.y, yaw(self.odom.orientation)] + self.map_pose())
         if tilt > 25:
             self.save()
             raise RuntimeError("the robot leans {:.0f} degrees at ({:.2f}, {:.2f}): it hit something".format(
