@@ -77,7 +77,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-024 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Kabul edildi |
 | K-025 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Kabul edildi |
 | K-026 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
-| K-027 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Önerildi |
+| K-027 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -381,14 +381,14 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   hıza etkisi küçük: ortalama RTF 0.94 → 0.91, kamera 7.1 → 6.8 Hz (`docs/experiments` D-08).
 
 ### K-027: Kameranın yanda kaçırdığı kazazedeler
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** Kamera sadece öne, 60° bakıyor. Tek yönlü turda 9 kazazedenin 3'ü hiç görüş alanına girmedi (D-09).
 - **Seçenekler:**
   1. Girişe dönerken de aramak: ek süre ve donanım yok; robot aynı yoldan dönmezse eksik kalır.
   2. Belli yerlerde durup bir tur dönmek: hesapta hepsini görüyor, ama süre alır.
   3. Daha geniş açılı kamera ya da yan kameralar: aynı çözünürlükte etiket daha az piksel kaplar; ek kamera işlemciyi
      yorar (denenmedi).
-- **Öneri:** 1; kavşaklarda ve tünel sonlarında ayrıca 2.
+- **Karar:** 1; kavşaklarda ve tünel sonlarında ayrıca 2.
 - **Gerekçe (ölçüm, 2026-12-13):** Gidiş-dönüş turlarında 9/9 bulundu (D-10, D-11, D-12). Hesapta 180 kazazedenin sadece
   giderken 48-49'u, gidiş-dönüşte rotaya göre 0-3'ü görünmüyor.
 - **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
