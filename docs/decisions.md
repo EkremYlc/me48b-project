@@ -257,6 +257,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   `/ground_truth/aligned`'da (RViz'de yeşil oklar). Başlangıç konumu `sim.launch`'tan `/me48b/spawn_pose` parametresiyle
   gelir; EKF'nin robotla birlikte başladığı varsayılır. SLAM gelince `frame_id:=map` ile haritadaki konum da
   karşılaştırılacak.
+- **İlk ölçüm (2026-12-13, test tüneli, 4.9 m sürüş, içinde yerinde 2 tur dönüş):** EKF son konum hatası
+  0.13 m (%2.7), yön hatası 0.0°; sadece tekerlek odometrisi 0.33 m (%6.8), yön hatası 33.6°. Skid-steer
+  dönüşündeki kaymanın tekerlek odometrisini bozduğu, IMU'nun yönü düzelttiği görülüyor (K-002).
 
 ## Bekleyen kararlar
 
