@@ -70,7 +70,11 @@ konumu güncellenir.
   (2026-12-13) 1920 ölçümün 32'si 12-16 m saptı; hepsinde kutu kameranın arkasında görünüyordu. Hepsi iki yüz birden
   görünürken çıktı (6 m/45°, 7 m/40°, 8 m/50°) ve bu konumlarda ölçümlerin yaklaşık dörtte biriydi.
 - İlk tahmin yine de tek ölçüme dayanmasın: ilk 5 geçerli ölçümün medyanı alınır (öneri).
-- İkisi de Gazebo'da kontrol edilecek (`rosrun me48b_mission measure_tag_range`).
+- Kod: `me48b_mission/scripts/victim_localizer` (ROS) ve `victim_tracker.py` (hesap). Başlamak için birbirine yakın en az 5
+  ölçüm ve bunların çoğunlukta olması gerekir. Tahmin baştan yanlışsa ve 5 yeni ölçüm başka bir yerde birleşirse,
+  kazazede o yerden yeniden başlar.
+- Deneme (2026-12-13, Gazebo'suz, gerçek `apriltag_ros`, hareket eden sahte kamera, aydınlık, robot konumu kusursuz):
+  90 ölçümden sonra konum hatası 2 mm. Gazebo'da, karanlıkta ve gerçek odometriyle henüz denenmedi.
 
 ## 5. Karanlıkta tespit
 

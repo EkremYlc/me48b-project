@@ -23,7 +23,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | Kayra |
 | ⬜ | Seçilen dünya için indirme script'i | Kayra |
 | ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
-| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: etiketli kutu modeli yazıldı (`victim_box_0`), Gazebo'da doğru görünüyor; rastgele yerleşimde gerçek konumlar dosyaya yazılacak | Yalın |
+| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: kutu modeli Gazebo'da doğru görünüyor, `place_victims` yazıldı ve Gazebo'suz denendi; insan modeli ve maden dünyası için alan dosyası eksik | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -54,8 +54,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | 🔄 | AprilTag tespiti (apriltag_ros): Gazebo'da çalışıyor, aydınlık tünelde 3 m'ye kadar her açıda okuyor; 5 m için robot ışığı gerekiyor; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
-| ⬜ | Tespiti harita koordinatına çevirme (hedef frame parametre: önce `odom`, SLAM gelince `map`), aynı kazazedeyi tekrar saymama | Yalın |
-| ⬜ | Kazazedeleri RViz'de işaretleme | Yalın |
+| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` yazıldı, Gazebo'suz denendi; Gazebo'da denenecek (hedef frame `odom`, SLAM gelince `target_frame:=map`) | Yalın |
+| 🔄 | Kazazedeleri RViz'de işaretleme: `/victims` yayınlanıyor, RViz ayarına eklenip bakılacak | Yalın |
 
 ## 7. Görev mantığı
 

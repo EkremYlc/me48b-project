@@ -72,6 +72,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
 | K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
 | K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
+| K-022 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Önerildi |
 
 ## Kayıtlar
 
@@ -288,8 +289,24 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
 - **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
 
+### K-022: Kazazedelerin rastgele yerleşimi
+- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Bağlam:** Deneyler farklı kazazede yerleşimleriyle tekrarlanacak (`docs/plan.md` bölüm 3).
+- **Seçenekler:**
+  1. Tünelin her yerine rastgele: kutu yolun ortasına gelip geçişi daraltabilir.
+  2. Duvar dibine rastgele (duvardan 0.25–0.45 m).
+  3. Elle yazılmış sabit konumlar: rastgele değil.
+- **Öneri:** 2. `me48b_mission/scripts/place_victims --seed N`; aynı N her zaman aynı yerleri verir. Her dünya için izin
+  verilen alanlar bir YAML dosyasında (`me48b_mission/config/victim_areas_test_tunnel.yaml`).
+- **Gerekçe:** Yol açık kalır, deney aynen tekrarlanabilir. Mesafeler tahmin, deneyle kontrol edilecek.
+- **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Kayra ile). Gerçek konumlar
+  `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
+
 ## Bekleyen kararlar
 
+- **LiDAR kutuyu göremeyebilir:** kutu 0.30 m yüksek, LiDAR yerden ~0.43 m'de yatay ölçüyor (hesap, ölçülmedi). Robot
+  kutuya çarpabilir. Seçenekler: daha yüksek kutu, kutuyu bir şeyin üstüne koymak, bulunan kazazedeyi navigasyona engel
+  olarak eklemek. Navigasyon başlamadan karar verilmeli.
 - **Aynı anda kaç simülasyon?** `CLAUDE.md` "aynı anda tek simülasyon" diyor, ama üç kişi paralel çalışıyor.
   Penceresiz bir simülasyon toplam ~1.5 çekirdek kullanıyor, makinede 4 çekirdek var. Seçenekler: sırayla
   çalışmak, iki simülasyonu aynı anda deneyip ölçmek, makineyi büyütmek (kredi; takım kararı).
