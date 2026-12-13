@@ -9,15 +9,13 @@
   The camera sits above the LiDAR, so it does not block the laser plane, and is tilted down a little to see
   victims lying on the floor.
 
-<<<<<<< HEAD
   Headlight: the mine is dark (docs/decisions.md, K-020), so the camera only sees what this light reaches. It sits
   just above the camera and covers its whole field of view (60 deg). It is attached to base_link and not to a link
   of its own, because Gazebo merges fixed links into base_link. Pose: from base_link; the camera is at (0.40, 0, 0.45).
-=======
+
   Ground truth: Gazebo's P3D plugin publishes the robot's true pose in the Gazebo world on /ground_truth/odom
   (nav_msgs/Odometry, frame "world", 50 Hz). FOR EVALUATION ONLY: no node of the robot may subscribe to it
   (docs/plan.md section 3, docs/decisions.md K-018). Note: its twist is in the world frame, not the robot frame.
->>>>>>> 89d771ba1934fa125e80310b5931c51929f9c9d5
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
