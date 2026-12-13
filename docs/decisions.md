@@ -404,6 +404,17 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   az döndü (skid-steer kayması), robot çapraz gidip duvara çarptı, tekerlekler boşa döndü. Bu yüzden bu koşunun
   hata sayıları (son konum hatası: EKF 1.06 m, tekerlek 1.16 m, SLAM 0.50 m) çarpışmayı da içeriyor; SLAM'in
   çarpışmadaki kaymayı yarıya indirdiği görülüyor ama temiz bir ölçüm için sürüş tekrarlanmalı.
+- **Temiz ölçüm (2026-12-13, test tüneli, tek simülasyon):** robot hedef noktalarla kapalı döngüde sürüldü (sürücü
+  yön için gerçek konumu kullandı; EKF ve SLAM kullanmadı): iki kolun sonuna kadar gidip aynı yoldan başlangıca
+  döndü, 41.6 m, 132 s, çarpışma ve tekerlek kayması yok. Harita iki kolu ve iki engeli doğru yerinde gösteriyor.
+
+  | Tahmin | Konum hatası RMS | En büyük | Son (yolun %'si) | Son yön hatası |
+  |---|---|---|---|---|
+  | Sadece tekerlek | 3.60 m | 6.93 m | 6.93 m (%16.7) | −90.5° |
+  | EKF (tekerlek + IMU) | 0.19 m | 0.42 m | 0.30 m (%0.7) | −0.1° |
+  | SLAM (gmapping) | 0.12 m | 0.32 m | 0.03 m (%0.1) | −0.1° |
+
+  slam_gmapping ~0.36 çekirdek. Sonuç: test tünelinde ayarlar yeterli; maden dünyasında tekrar denenecek.
 
 ## Bekleyen kararlar
 
