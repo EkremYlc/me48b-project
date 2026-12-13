@@ -20,6 +20,7 @@
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
   <xacro:arg name="camera_enabled" default="true"/>
+  <xacro:arg name="headlight" default="true"/>
 
   <xacro:if value="$(arg camera_enabled)">
     <xacro:flir_blackflys frame="camera" name="camera" fps="10" width="640" height="480" near="0.05" far="30"/>
@@ -44,25 +45,27 @@
     </plugin>
   </gazebo>
 
-  <gazebo reference="base_link">
-    <light name="headlight" type="spot">
-      <pose>0.42 0 0.52 0 0 0</pose>
-      <direction>1 0 0</direction>
-      <diffuse>1 1 1 1</diffuse>
-      <specular>0.1 0.1 0.1 1</specular>
-      <attenuation>
-        <range>20</range>
-        <constant>0.3</constant>
-        <linear>0.1</linear>
-        <quadratic>0.01</quadratic>
-      </attenuation>
-      <spot>
-        <inner_angle>0.9</inner_angle>
-        <outer_angle>1.4</outer_angle>
-        <falloff>1</falloff>
-      </spot>
-      <cast_shadows>false</cast_shadows>
-    </light>
-  </gazebo>
+  <xacro:if value="$(arg headlight)">
+    <gazebo reference="base_link">
+      <light name="headlight" type="spot">
+        <pose>0.42 0 0.52 0 0 0</pose>
+        <direction>1 0 0</direction>
+        <diffuse>1 1 1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+        <attenuation>
+          <range>20</range>
+          <constant>0.3</constant>
+          <linear>0.1</linear>
+          <quadratic>0.01</quadratic>
+        </attenuation>
+        <spot>
+          <inner_angle>0.9</inner_angle>
+          <outer_angle>1.4</outer_angle>
+          <falloff>1</falloff>
+        </spot>
+        <cast_shadows>false</cast_shadows>
+      </light>
+    </gazebo>
+  </xacro:if>
 
 </robot>

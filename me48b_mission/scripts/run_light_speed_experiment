@@ -1,0 +1,32 @@
+#!/bin/bash
+# Does the robot's headlight slow the simulation down? Same dark tunnel with the light on and off, in turns, so that
+# other work on the machine affects both. No detector running, only something that reads the camera.
+#
+#     rosrun me48b_mission run_light_speed_experiment ~/me48b_results/D-08 3      # 3 rounds of off and on
+#
+# Writes speed.csv (one line per run). Start it only when nobody else uses the machine (docs/decisions.md, K-023).
+
+OUT="$1"; ROUNDS="${2:-3}"
+if [ -z "$OUT" ]; then echo "usage: run_light_speed_experiment FOLDER [ROUNDS]"; exit 1; fi
+if [ -e "$OUT" ]; then echo "$OUT already exists; choose a new folder so that nothing is overwritten"; exit 1; fi
+if pgrep -x gzserver > /dev/null; then echo "a simulation is already running on this machine (see kim-var)"; exit 1; fi
+mkdir -p "$OUT" && OUT="$(cd "$OUT" && pwd)"
+SRC="$(dirname "$(rospack find me48b_mission)")"
+SIM=""
+stop() { [ -n "$SIM" ] && kill -INT "$SIM" 2>/dev/null && wait "$SIM" 2>/dev/null; SIM=""; pkill -u "$USER" -x gzserver; sleep 4; }
+trap 'stop; exit 1' INT TERM
+{ echo "date: $(date '+%Y-%m-%d %H:%M %z')"; echo "machine: $(hostname), $(uname -sm)"
+  echo "commit: $(git -C "$SRC" rev-parse --short HEAD)"; echo "rounds: $ROUNDS"; } | tee "$OUT/info.txt"
+echo "round,headlight,rtf,camera_hz_real,camera_hz_sim,own_cores,other_cores,load_1min" | tee "$OUT/speed.csv"
+set -m
+for round in $(seq "$ROUNDS"); do
+  for light in false true; do
+    roslaunch me48b_bringup sim.launch headlight:=$light world:="$SRC/me48b_worlds/worlds/test_tunnel_dark.world" \
+      > "$OUT/sim_${round}_${light}.log" 2>&1 & SIM=$!
+    for _ in $(seq 60); do rostopic list 2>/dev/null | grep -qx /camera/image_raw && break; sleep 1; done
+    sleep 12
+    rosrun me48b_mission measure_speed --label "$round,$light" | tee -a "$OUT/speed.csv"
+    stop
+  done
+done
+echo "done: $OUT"

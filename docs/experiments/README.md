@@ -22,6 +22,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-05 | Sürüş sırasında kazazede konumu | Mac, Gazebo | 2026-12-13 | Hata 6 cm, bir kez sayıldı |
 | D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
+| D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -121,3 +122,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   ~0.4 çekirdek. Işığın payı bu deneyden ayrılamaz. **Hız ölçümü makine boşken, ışıklı ve ışıksız tekrarlanmalı (D-08).**
 - **Notlar:** 8 ve 10 m'de 45°'de 34 ölçüm kameranın arkasında çıktı ve atıldı. 5 m'nin üstündeki sonuçlar Mac'tekiyle aynı
   düzeyde. `kim-var` "simülasyon yok" dese de makine boş olmayabilir; deneyden önce işlemci kullanımına da bakılmalı.
+
+## D-08: Robot ışığı simülasyonu yavaşlatıyor mu?
+
+- **Soru:** D-07'de RTF 0.55'e düştü. Sebep ışık mı, makinedeki diğer işler mi?
+- **Yöntem:** Aynı karanlık tünel, ışık kapalı ve açık, sırayla 3'er kez (`run_light_speed_experiment <klasör> 3`). Robot
+  duruyor, etiket tanıma kapalı, kamera okunuyor. Her ölçüm 30 s; diğer kullanıcıların işlemci kullanımı da yazılıyor.
+- **Karşılaştırma:** K-023 ölçümü (aydınlık test tüneli, ışık yok, tek simülasyon): RTF 0.99, kamera 8.1 Hz.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Işık kapalıyken RTF en az 0.95, kamera en az 7 Hz (K-023 ile aynı düzey).
+  2. Işık açıkken RTF farkı 0.05'ten, kamera farkı 1 Hz'den az; yani D-07'deki yavaşlığın sebebi ışık değil.
