@@ -13,7 +13,8 @@
 
   Sensors: SICK LMS1xx 2D LiDAR (/front/scan, 270 deg, 30 m), camera (/camera/image_raw, see
   urdf/me48b_extras.urdf.xacro), IMU (/imu/data). The Husky model also has a GPS plugin (/navsat/fix);
-  this project is GPS-denied, so nothing may subscribe to it.
+  this project is GPS-denied, so nothing may subscribe to it. /ground_truth/odom is the true pose from Gazebo,
+  for evaluation only (see me48b_navigation/launch/ground_truth.launch).
 -->
 <launch>
   <arg name="world" default="$(find me48b_worlds)/worlds/test_tunnel.world"/>
@@ -61,11 +62,17 @@
 
   <!-- Robot model. Arguments given to xacro here win over any HUSKY_* environment variables. -->
   <arg name="husky_xacro" value="$(find husky_description)/urdf/husky.urdf.xacro"/>
-  <param if="$(arg camera)" name="robot_description"
+  <param name="robot_description"
          command="$(find xacro)/xacro '$(arg husky_xacro)' laser_enabled:=$(arg laser)
-                  urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro"/>
-  <param unless="$(arg camera)" name="robot_description"
-         command="$(find xacro)/xacro '$(arg husky_xacro)' laser_enabled:=$(arg laser)"/>
+                  urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro camera_enabled:=$(arg camera)"/>
+
+  <!-- Start pose, for the ground truth logger (me48b_navigation): the robot's estimates start at (0, 0, 0) here,
+       so the true pose is shifted by this to be comparable. -->
+  <group ns="me48b/spawn_pose">
+    <param name="x" value="$(arg x)"/>
+    <param name="y" value="$(arg y)"/>
+    <param name="yaw" value="$(arg yaw)"/>
+  </group>
 
   <!-- Controllers (from husky_control/control.launch) -->
   <rosparam command="load" file="$(find husky_control)/config/control.yaml"/>

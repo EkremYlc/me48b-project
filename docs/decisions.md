@@ -68,13 +68,18 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-015 | `TODO.md` kuralları | 2026-12-12 | Kabul edildi |
 | K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Kabul edildi |
 | K-017 | Robot ışığı Yusuf'tan Yalın'a geçti | 2026-12-13 | Kabul edildi |
-| K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Önerildi |
+| K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Kabul edildi |
 | K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
 | K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
 | K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
-| K-022 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Önerildi |
-| K-023 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Önerildi |
-| K-024 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Önerildi |
+<<<<<<< HEAD
+| K-022 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Kabul edildi |
+| K-023 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Kabul edildi |
+| K-024 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
+=======
+| K-022 | İşlemci kişi başına adil paylaşılır (systemd `CPUWeight`, sert sınır yok) | 2026-12-13 | Kabul edildi |
+| K-023 | Aynı anda en fazla 2 simülasyon; kameraya ya da ölçüme bağlı işler tek başına | 2026-12-13 | Kabul edildi |
+>>>>>>> 89d771ba1934fa125e80310b5931c51929f9c9d5
 
 ## Kayıtlar
 
@@ -249,16 +254,23 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Işığın yeterli olup olmadığını en iyi kazazede tespitini yapan kişi test eder.
 
 ### K-018: Ground truth nasıl alınacak
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Bağlam:** EKF ve SLAM'in doğruluğunu ölçmek için robotun gerçek konumu gerekiyor; robot bunu kullanmaz, sadece
   değerlendirme içindir (`docs/plan.md` bölüm 3).
 - **Seçenekler:**
   1. `/gazebo/model_states`: bütün modellerin konumu, her fizik adımında (1000 Hz) yayınlanır; fazla.
   2. Gazebo P3D eklentisi robot modeline eklenir: robotun gerçek konumu `nav_msgs/Odometry` olarak 50 Hz'de
      `/ground_truth/odom`'a yayınlanır; EKF çıktısıyla aynı mesaj tipi.
-- **Öneri:** 2, artı bir kayıt node'u: başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
+- **Karar:** 2, artı bir kayıt node'u (`me48b_navigation/scripts/ground_truth_logger`): başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
   EKF ve tekerlek odometrisini `~/me48b_results/` altına CSV olarak yazar, kapanınca hata özeti verir.
   Node `me48b_navigation`'a konur (`CLAUDE.md`'deki paket tablosu buna göre güncellenir).
+- **Sonuçları:** `/ground_truth/odom` robotun hiçbir node'u tarafından okunmaz. Hizalanmış gerçek konum
+  `/ground_truth/aligned`'da (RViz'de yeşil oklar). Başlangıç konumu `sim.launch`'tan `/me48b/spawn_pose` parametresiyle
+  gelir; EKF'nin robotla birlikte başladığı varsayılır. SLAM gelince `frame_id:=map` ile haritadaki konum da
+  karşılaştırılacak.
+- **İlk ölçüm (2026-12-13, test tüneli, 4.9 m sürüş, içinde yerinde 2 tur dönüş):** EKF son konum hatası
+  0.13 m (%2.7), yön hatası 0.0°; sadece tekerlek odometrisi 0.33 m (%6.8), yön hatası 33.6°. Skid-steer
+  dönüşündeki kaymanın tekerlek odometrisini bozduğu, IMU'nun yönü düzelttiği görülüyor (K-002).
 
 ### K-019: Kazazede işareti
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
@@ -291,8 +303,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
 - **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
 
+<<<<<<< HEAD
 ### K-022: Kazazedelerin rastgele yerleşimi
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** Deneyler farklı kazazede yerleşimleriyle tekrarlanacak (`docs/plan.md` bölüm 3).
 - **Seçenekler:**
   1. Tünelin her yerine rastgele: kutu yolun ortasına gelip geçişi daraltabilir.
@@ -305,7 +318,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
 
 ### K-023: Kazazede modeli ve kutunun yüksekliği
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** LiDAR yerden 0.44 m'de yatay ölçüyor (URDF'ten hesap); 0.30 m'lik kutuyu yerde göremez, robot çarpabilir.
   Yerde, oturan insanın (0.73 m) yanında duran kutuyu insan bir yönden tamamen kapatır.
 - **Seçenekler:**
@@ -318,7 +331,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   gördüğü kontrol edildi (2026-12-13).
 
 ### K-024: Robot ışığı
-- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yalın
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Seçenekler:** Kameranın üstünde öne bakan tek spot ya da iki yanda iki far (gölgeleri yumuşatır, daha çok işlem
   gücü ister; denenmedi).
 - **Öneri:** Tek spot, kameranın 7 cm üstünde, gölgesiz (`me48b_bringup/urdf/me48b_extras.urdf.xacro`).
@@ -326,12 +339,47 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   okundu; ayrıntı `docs/kazazede_tespiti.md` bölüm 2.
 - **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinedeki kamera hızına etkisi
   henüz ölçülmedi.
+=======
+### K-022: İşlemcinin kullanıcılar arasında paylaşılması
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf (takıma bildirildi)
+- **Bağlam:** Üç kişi aynı 4 çekirdekli makinede paralel çalışıyor. İki simülasyon aynı anda açıkken yük 11'e çıktı;
+  bir kişinin fazla iş açması herkesi yavaşlatıyordu.
+- **Seçenekler:**
+  1. systemd `CPUWeight` (adil pay): her kullanıcının süreçleri tek paket sayılır, işlemci kişi başına eşit bölünür;
+     sınır sabit değil, tek kişi varsa bütün çekirdekleri kullanır.
+  2. systemd `CPUQuota` (sert sınır): her kişiye sabit tavan (ör. 1.33 çekirdek); makine boşken bile tavan aşılamaz.
+  3. `taskset` ile çekirdek ayırma: herkese sabit çekirdekler; boş çekirdekler başkasına geçmez, elle yönetilir.
+  4. Sırayla çalışma: paylaşım sorunu olmaz ama herkes bekler ve makine daha uzun açık kalır (kredi).
+  5. Makineyi büyütmek: saatlik maliyet yaklaşık iki katı; takım kararı gerektirir.
+- **Karar:** 1. `/etc/systemd/system/user-.slice.d/50-me48b-cpu.conf` (`CPUAccounting=yes`, `CPUWeight=100`);
+  `scripts/setup_vm.sh` 1. adımda kurar. `kim-var` kimin kaç çekirdek kullandığını gösterir.
+- **Gerekçe:** Esnek: boş çekirdek boşa gitmez, kalabalıkta herkes eşit pay alır. Uzak masaüstü oturumu da
+  `user-<UID>.slice` altında çalışıyor (systemd-cgls ile kontrol edildi), yani oradan açılan simülasyon da adil
+  paylaşıma dahil. Ölçüm (2026-12-13, sahte kullanıcı payları ile): bir kişi 2, diğeri 1 simülasyon açınca çift
+  açanınki RTF 0.52–0.59'a düştü, tek açanınki 0.82'de kaldı; fazla iş açan kendi payını bölüyor.
+- **Sonuçları:** Makine cgroup v1 kullanıyor (`CPUWeight=100` → `cpu.shares=1024`). `systemd-cgtop` bu makinede CPU
+  sütununu doldurmuyor; `kim-var` sayacı doğrudan okuyor. Ayar olmadan aynı durumlar ölçülmedi, yani farkın tam
+  büyüklüğü bilinmiyor.
+
+### K-023: Aynı anda kaç simülasyon
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Takım (onaylandı)
+- **Bağlam:** `CLAUDE.md` "aynı anda tek simülasyon" diyordu, ama üç kişi paralel çalışıyor.
+- **Ölçüm** (2026-12-13, test tüneli, penceresiz, K-022 açık; kamera değerleri tek 8 s'lik ölçüm, gürültülü):
+  1 simülasyon RTF 0.99, kamera 8.1 Hz; 2 simülasyon RTF ~0.93, kamera 2–3 Hz; 3 simülasyon RTF ~0.75, kamera ~4 Hz.
+- **Seçenekler:**
+  1. Tek simülasyon: en iyi hız ve güvenilir ölçüm, ama herkes bekler ve makine daha uzun açık kalır.
+  2. En fazla 2: LiDAR / SLAM / EKF işleri için RTF 0.93 yeterli; kamera 2–3 Hz'e düşüyor.
+  3. Sınır yok (3): bekleme yok, ama her şey ~%25 yavaş ve ölçümler güvenilmez.
+  4. Kamerası gerekmeyen kişinin `camera:=false` ile çalışması: yükü azaltabilir (tahmin, ölçülmedi).
+- **Karar:** 2. Ek kural: kameraya ya da ölçüme bağlı işler (AprilTag ayarı, robot ışığı testi, RTF ve doğruluk
+  ölçümleri, değerlendirme deneyleri) tek başına çalıştırılır ve öncesinde gruba yazılır. Seçenek 4 uygulanmadı.
+- **Gerekçe:** İşlerin çoğu kameraya bağlı değil; kameranın düşmesi ise kazazede tespitini doğrudan bozar.
+- **Sonuçları:** `CLAUDE.md` kredi kuralları ve `docs/vm.md` güncellendi. Simülasyon başlatmadan önce `kim-var`.
+  Ölçümler kısa; final deneylerinden önce tekrar bakılabilir.
+>>>>>>> 89d771ba1934fa125e80310b5931c51929f9c9d5
 
 ## Bekleyen kararlar
 
-- **Aynı anda kaç simülasyon?** `CLAUDE.md` "aynı anda tek simülasyon" diyor, ama üç kişi paralel çalışıyor.
-  Penceresiz bir simülasyon toplam ~1.5 çekirdek kullanıyor, makinede 4 çekirdek var. Seçenekler: sırayla
-  çalışmak, iki simülasyonu aynı anda deneyip ölçmek, makineyi büyütmek (kredi; takım kararı).
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
   sorulacak.
 - **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).

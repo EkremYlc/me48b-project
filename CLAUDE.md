@@ -42,7 +42,7 @@ tahmin yapılmaz**. Sıra şöyledir:
 | Paket | İçerik |
 |---|---|
 | `me48b_bringup` | Dünyayı, robotu ve sensörleri başlatan launch dosyaları |
-| `me48b_navigation` | SLAM, EKF, navigasyon ve keşif ayarları (YAML) |
+| `me48b_navigation` | SLAM, EKF, navigasyon ve keşif ayarları (YAML); konum değerlendirmesi için ground truth kayıt node'u |
 | `me48b_mission` | Bizim node'larımız: görev durum makinesi, kazazede konumlandırma |
 | `me48b_worlds` | Gazebo dünyaları ve modelleri (maden, enkaz, kazazedeler) |
 
@@ -58,8 +58,8 @@ ki `rosdep install` her makinede eksiksiz kursun.
   5 dakikalık uyarı gelmişse, yani kapanma başlamışsa, `uyanik-kal` onu da iptal eder. Daha uzun çalışacaksanız
   1 saat sonra tekrar yazın. Uyarı sadece açık terminal pencerelerine yazılır, masaüstünde ayrı bir bildirim
   çıkmaz; geç çalışacaksanız önceden yazın.
-- Makineyi **durdurmadan önce** terminalde `kim-var` yazın: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini
-  gösterir. Başka biri çalışıyorsa durdurmayın, takıma yazın. Konsoldaki **Reset** düğmesini kullanmayın: fişi çekmek
+- Makineyi **durdurmadan önce** terminalde `kim-var` yazın: bağlı kullanıcıları, çalışan ROS/Gazebo süreçlerini ve
+  kimin kaç çekirdek kullandığını gösterir. Başka biri çalışıyorsa durdurmayın, takıma yazın. Konsoldaki **Reset** düğmesini kullanmayın: fişi çekmek
   gibidir, herkesin kaydedilmemiş işi gider.
 - Herkesin ROS master ve Gazebo portu ayrıdır (kendi portunuzu `echo $ROS_MASTER_URI` ile görün; Lab 3, Part 2'deki
   yalıtımın aynısı). Bu yüzden birbirinizin topic'lerini görmez, birbirinizin robotunu yanlışlıkla sürmezsiniz.
@@ -67,7 +67,13 @@ ki `rosdep install` her makinede eksiksiz kursun.
 - Herkes makineye **kendi Linux kullanıcısıyla** bağlanır (`gcloud compute ssh <isim>@me48b-sim`, ör. `yusuf@`,
   `kayra@`, `yalin@`) ve GitHub'a kendi hesabıyla `gh auth login` yapar. Böylece herkesin dosyaları, GitHub girişi
   ve commit'leri ayrı kalır. Kurulum script'ini her kişi kendi kullanıcısıyla bir kez çalıştırır.
-- **Aynı anda tek simülasyon** çalışsın; 4 çekirdek birden fazla Gazebo'yu kaldırmaz.
+- **Aynı anda en fazla 2 simülasyon** çalışır (`docs/decisions.md` K-023). Simülasyon başlatmadan önce `kim-var` ile
+  kaç simülasyon açık olduğuna bakın; 2 açıksa birinin bitmesini bekleyin.
+- **Kameraya ya da ölçüme bağlı işler tek başına** çalıştırılır: AprilTag ayarı, robot ışığı testi, hız (RTF) ve
+  doğruluk ölçümleri, değerlendirme deneyleri. İki simülasyon açıkken kamera ~8 Hz'den 2–3 Hz'e düşüyor. Bu işlerden
+  önce gruba "ölçüm yapıyorum, ~20 dk tek kalayım" gibi bir mesaj yazılır.
+- İşlemci kişi başına **adil paylaşılır** (`docs/decisions.md` K-022): herkesin bütün süreçleri tek paket sayılır;
+  makinede tek kişi varsa bütün çekirdekleri kullanabilir. Fazla iş açan kişi sadece kendi payını böler.
 - Makineyi büyütmek, yeni makine açmak ya da GPU eklemek takımca karar verilmeden yapılmaz.
 - Bütçe uyarıları 25 ve 45 dolardadır. 45 dolar uyarısı gelirse takıma haber verin.
 - Sanal makine geçicidir: kod, ayar ve kurulum adımları her zaman GitHub'a gönderilir.
