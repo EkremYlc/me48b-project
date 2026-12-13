@@ -53,7 +53,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | AprilTag tespiti (apriltag_ros); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
+| 🔄 | AprilTag tespiti (apriltag_ros): launch ve ölçüm script'i yazıldı, sanal makinede denenecek; kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
 | ⬜ | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama | Yalın |
 | ⬜ | Kazazedeleri RViz'de işaretleme | Yalın |
 
