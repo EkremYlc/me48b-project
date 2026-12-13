@@ -1,7 +1,8 @@
 # Proje planı: maden kazası sonrası arama robotu
 
 Bu dosya projenin ne yapacağını, hangi yöntemlerin neden seçildiğini ve bilinen riskleri toplar.
-İş listesi ve kimin ne yaptığı `TODO.md` dosyasındadır; makineye bağlanma `docs/vm.md` dosyasındadır.
+İş listesi ve kimin ne yaptığı `TODO.md` dosyasındadır; makineye bağlanma `docs/vm.md` dosyasındadır;
+alınan kararlar ve seçenekleri `docs/decisions.md` dosyasındadır.
 `CLAUDE.md`'deki teorik bilgi kuralı gereği her gerekçenin yanında kaynağı yazılıdır.
 
 Son güncelleme: 2026-12-13.
