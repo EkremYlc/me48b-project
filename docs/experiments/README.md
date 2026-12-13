@@ -31,7 +31,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
 | D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
 | D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | **30/30 bulundu**, ortalama hata `map` 0.09 m, en büyük 0.30 m; bir turda robot dönerken uç duvara değdi |
-| D-17 | Robot yolunu kendisi buluyor (`move_base`), filtreli ve filtresiz | Mac, Gazebo | 2026-12-14 | (bekliyor) |
+| D-17 | Robot yolunu kendisi buluyor (`move_base`), filtreli ve filtresiz | Mac, Gazebo | 2026-12-14 | 6 turun 4'ü tamamlandı. **2. yerleşimde iki halde de kaldı:** birinde LiDAR'ın görmediği bacaklara çıktı. Filtrenin yararı görülmedi |
 
 ## Ortak ayarlar
 
@@ -426,3 +426,25 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. Filtreli turlarda 9/9 kazazede, `map`'e göre ortalama hata 0.2 m'den az.
   3. Filtresiz turlarda ortalama hata daha büyük, süre daha kısa.
   4. Risk: LiDAR kazazedenin bacaklarını görmediği için robot bacakların üstünden geçebilir (bkz. K-030); gövdeye uzaklık ölçülecek.
+- **Sonuç** (`D-17_move_base/`; uzaklıklar `uzaklik.py`, hatalar D-13'teki script ile). Hata `map`'e göre ortalama / en büyük:
+
+  | Tohum | Filtreli | Filtresiz |
+  |---|---|---|
+  | 1 | Tamam, 216 s, 3/3, 0.17 / 0.30 m, eğim 0.7° | Tamam, 219 s, 3/3, 0.25 / 0.65 m, eğim 5.6° |
+  | 2 | **Yarıda kaldı** (ilk hedefe varamadı), 3/3, 0.06 / 0.11 m | **Yarıda kaldı** (yolun başında), 1/3, 3.22 m |
+  | 3 | Tamam, 224 s, 3/3, 0.34 / 0.38 m, eğim 3.8° | Tamam, 173 s, 3/3, 0.05 / 0.07 m, eğim 1.1° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Filtreli üç turda iki hedefe varır, eğim 5°'den az | **Hayır:** 3 turun 2'si (eğim beklentisi tuttu) |
+  | 2 | Filtreli 9/9, ortalama hata 0.2 m'den az | Evet (0.19 m), ama 2. tur yarım |
+  | 3 | Filtresiz daha hatalı, daha hızlı | **Görülmedi:** tamamlanan 1. ve 3. tohumlarda ortalama filtreli 0.26 m, filtresiz 0.15 m |
+  | 4 | Risk: bacakların üstünden geçme | **Oldu** (filtresiz, tohum 2) |
+
+- **Filtresiz, tohum 2:** Robot (2.3, -0.3)'te kazazede 0'ın bacaklarına çıktı (eğim 11.7°). LiDAR yerden 0.44 m'de olduğu için bacaklar
+  haritada ve costmap'te yok. Tekerlekler boşa döndü, odometri 10 m saydı, harita bozuldu.
+- **Filtreli, tohum 2:** Bu turda harita ikinci kolda ~0.6 m kısa kaldı. Hedef gerçek koordinatla verildiği için haritadaki uç duvara
+  çok yakın düştü; robot duvara 0.05 m kala sıkıştı. Keşifte hedefler haritadan seçileceği için bu kısmen deneyin kurgusundan gelir.
+- **Diğer turlarda da pay az:** robotun gövdesi kazazedenin sınır kutusuna 0-13 cm yaklaşıyor, bazen 4-10 cm içine giriyor.
+- **Sonuçları:** (1) Alçak engelleri görecek bir sensör gerekli. (2) Filtrenin `move_base` ile yararı kanıtlanmadı, K-030 "Önerildi"
+  kalır. (3) Hedef uç duvardan daha uzakta seçilmeli.
