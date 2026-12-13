@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  A seated person and the crate that carries the tag box (docs/decisions.md, K-023).
+  Origin: on the floor, at the center of the crate. The wall is on the +y side; the legs point to -y.
+
+  Why a crate: the 0.30 m box alone is lower than the LiDAR plane (about 0.43 m), and on the floor the person
+  (0.73 m high) would hide it from a robot coming from that side. On the crate it is above both.
+-->
+<sdf version="1.6">
+  <model name="victim_person">
+    <static>true</static>
+    <link name="link">
+      <collision name="crate">
+        <pose>0 0 0.4 0 0 0</pose>
+        <geometry><box><size>0.36 0.36 0.8</size></box></geometry>
+      </collision>
+      <visual name="crate">
+        <pose>0 0 0.4 0 0 0</pose>
+        <geometry><box><size>0.36 0.36 0.8</size></box></geometry>
+        <material><ambient>0.35 0.25 0.15 1</ambient><diffuse>0.35 0.25 0.15 1</diffuse></material>
+      </visual>
+      <!-- The mesh floats 0.618 m above its own origin. -->
+      <collision name="person">
+        <pose>-0.65 -0.1 -0.618 0 0 0</pose>
+        <geometry><mesh><uri>model://victim_person/meshes/rescue_randy.dae</uri></mesh></geometry>
+      </collision>
+      <visual name="person">
+        <pose>-0.65 -0.1 -0.618 0 0 0</pose>
+        <geometry><mesh><uri>model://victim_person/meshes/rescue_randy.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

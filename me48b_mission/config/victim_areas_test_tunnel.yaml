@@ -1,0 +1,14 @@
+# Where place_victims may put victims in test_tunnel.world. Coordinates are in the world frame, in meters.
+# Every world needs its own file like this one.
+
+# Straight pieces of tunnel. Victims lie along the walls named here.
+areas:
+  - {x: [-2.0, 9.0], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}     # first leg
+  - {x: [9.0, 12.0], y: [1.5, 12.0], z: 0.0, walls: [x_min, x_max]}     # second leg
+
+# Circles around the things that are already there.
+obstacles:
+  - {x: 5.0, y: 0.7, radius: 0.57}      # rock pile
+  - {x: 10.0, y: 6.0, radius: 0.3}      # column
+
+start: {x: 0.0, y: 0.0}                 # where the robot starts

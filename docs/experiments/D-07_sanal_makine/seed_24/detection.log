@@ -1,0 +1,54 @@
+[0m[INFO] [1797170147.610802088]: Initializing nodelet with 4 worker threads.[0m
+[0m[INFO] [1797170147.959092407, 14.298000000]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797170147.959225226, 14.298000000]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797170147.959251045, 14.298000000]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797170147.959276325, 14.298000000]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797170147.959294959, 14.298000000]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[WARN] [1797170149.936780, 15.407000]: victim seen, but its position in odom is unknown: Lookup would require extrapolation 0.228000000s into the past.  Requested time 14.945000000 but the earliest data is at time 15.173000000, when looking up transform from frame [camera_optical] to frame [odom]
+[INFO] [1797170150.992452, 16.069000]: victim 0 found at x = 7.82, y = -1.11 in odom
+... logging to /home/yalin/.ros/log/d75415be-f6fc-11f1-a80c-3dab4d13aaea/roslaunch-me48b-sim-31121.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://me48b-sim:46807/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /home/yalin/me48b...
+ * /me48b_victim_localizer/target_frame: odom
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch http://localhost:11314
+[1mprocess[me48b_victim_detection-1]: started with pid [31159][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [31160][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Puts the victims at random places in the running simulation and writes down where they really are.
+
+A victim is a seated person next to a crate (model victim_person) with that victim's tag box (victim_box_N) on it.
+
+    rosrun me48b_mission place_victims --seed 1              # every victim_box_N model, in the test tunnel
+    rosrun me48b_mission place_victims --seed 2 --count 1    # only the first one
+    rosrun me48b_mission place_victims --seed 1 --dry-run    # only print the places, no simulation needed
+
+The same seed always gives the same places, so an experiment can be repeated. Running it again moves the victims.
+
+The true positions (world frame, box center) go to ~/me48b_results/victims_truth.csv. They are only for
+evaluation; the robot never reads them. More boxes: me48b_worlds/scripts/make_victim_box.py.
+"""
+import argparse
+import csv
+import math
+import os
+import re
+import sys
+
+import yaml
+
+from victim_placement import place
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+MODELS = os.path.join(HERE, "..", "..", "me48b_worlds", "models")
+AREAS = os.path.join(HERE, "..", "config", "victim_areas_test_tunnel.yaml")
+CRATE = 0.8             # m, height of the crate in the victim_person model
+BOX_CENTER = 0.15       # m above the crate
+
+
+def box_numbers():
+    matches = [re.match(r"victim_box_(\d+)$", name) for name in os.listdir(MODELS)]
+    return sorted(int(m.group(1)) for m in matches if m)
+
+
+def spawn(boxes):
+    import rospy
+    from gazebo_msgs.srv import DeleteModel, GetWorldProperties, SpawnModel
+    from geometry_msgs.msg import Pose
+
+    rospy.init_node("me48b_place_victims")
+    rospy.wait_for_service("/gazebo/spawn_sdf_model", timeout=30)
+    existing = rospy.ServiceProxy("/gazebo/get_world_properties", GetWorldProperties)().model_names
+    delete = rospy.ServiceProxy("/gazebo/delete_model", DeleteModel)
+    for name in existing:
+        if re.match(r"victim_(box|person)_\d+$", name):
+            result = delete(name)
+            if not result.success:
+                raise RuntimeError("could not remove {}: {}".format(name, result.status_message))
+    spawn_model = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
+
+    def add(model, name, x, y, z, yaw):
+        with open(os.path.join(MODELS, model, "model.sdf")) as f:
+            sdf = f.read()
+        pose = Pose()
+        pose.position.x, pose.position.y, pose.position.z = x, y, z
+        pose.orientation.z, pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+        result = spawn_model(name, sdf, "", pose, "world")
+        if not result.success:
+            raise RuntimeError("could not add {}: {}".format(name, result.status_message))
+
+    for number, (x, y, z, yaw, person_yaw) in boxes:
+        add("victim_person", "victim_person_{}".format(number), x, y, z, person_yaw)
+        add("victim_box_{}".format(number), "victim_box_{}".format(number), x, y, z + CRATE, yaw)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--seed", type=int, required=True, help="number that decides the places")
+    parser.add_argument("--count", type=int, help="number of victims (default: every box model)")
+    parser.add_argument("--areas", default=AREAS, help="YAML file with the allowed areas of the world")
+    parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv", help="file for the true positions")
+    parser.add_argument("--dry-run", action="store_true", help="print the places and stop")
+    args = parser.parse_args([a for a in sys.argv[1:] if not re.match(r"__\w+:=", a)])
+
+    numbers = box_numbers()
+    count = len(numbers) if args.count is None else args.count
+    if not 0 < count <= len(numbers):
+        parser.error("{} box model(s) exist, {} asked for; make more with make_victim_box.py".format(
+            len(numbers), count))
+    with open(args.areas) as f:
+        boxes = list(zip(numbers, place(count, yaml.safe_load(f), args.seed)))
+    for number, (x, y, _, yaw, _) in boxes:
+        print("victim {}: x = {:.2f}, y = {:.2f}, turned {:.0f} deg".format(number, x, y, math.degrees(yaw)))
+    if args.dry_run:
+        return
+
+    spawn(boxes)
+    path = os.path.expanduser(args.truth)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(("victim", "x", "y", "z", "yaw", "seed"))
+        for number, (x, y, z, yaw, _) in boxes:
+            writer.writerow((number, "{:.3f}".format(x), "{:.3f}".format(y), "{:.3f}".format(z + CRATE + BOX_CENTER),
+                             "{:.3f}".format(yaw), args.seed))
+    print("true positions: " + path)
+
+
+if __name__ == "__main__":
+    main()

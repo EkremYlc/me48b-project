@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Drives a fixed route past the victims and compares the positions from victim_localizer with the true ones.
+
+Needs a running sim.launch and victim_detection.launch, and victims placed with place_victims. Normally started by
+run_victim_experiment. The route suits the first leg of the test tunnel: 3 m forward with a slight weave, then a
+full turn. Writes drive.csv and camera.png to the folder given with --out.
+
+True positions come from Gazebo and from victims_truth.csv; they are used only for this comparison.
+"""
+import argparse
+import csv
+import math
+import os
+import time
+
+import numpy as np
+import rospy
+from gazebo_msgs.srv import GetModelState
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from PIL import Image as PilImage
+from sensor_msgs.msg import Image
+from visualization_msgs.msg import MarkerArray
+
+BASE_HEIGHT = 0.132     # m, base_link above the floor (URDF); z = 0 of the odom frame is at this height
+
+
+def yaw(q):
+    return math.degrees(math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2)))
+
+
+class DriveTest:
+    def __init__(self, truth, out):
+        with open(os.path.expanduser(truth)) as f:
+            self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in csv.DictReader(f)}
+        self.out, self.rows = out, []
+        self.markers, self.odom, self.image, self.images = {}, None, None, 0
+        self.cmd = rospy.Publisher("/cmd_vel", Twist, queue_size=1)
+        self.get_state = rospy.ServiceProxy("/gazebo/get_model_state", GetModelState)
+        rospy.Subscriber("/victims", MarkerArray, self.on_victims)
+        rospy.Subscriber("/odometry/filtered", Odometry, self.on_odom)
+        rospy.Subscriber("/camera/image_raw", Image, self.on_image, queue_size=1, buff_size=2 ** 22)
+
+    def on_victims(self, msg):
+        self.markers = {m.id: m.pose.position for m in msg.markers if m.ns == "victims"}
+
+    def on_odom(self, msg):
+        self.odom = msg.pose.pose
+
+    def on_image(self, msg):
+        self.image = msg
+        self.images += 1
+
+    def rates(self, seconds=10):
+        """Camera rate and simulation speed over some seconds of real time."""
+        images, sim, wall = self.images, rospy.Time.now().to_sec(), time.time()
+        time.sleep(seconds)
+        wall = time.time() - wall
+        sim = rospy.Time.now().to_sec() - sim
+        count = self.images - images
+        print("camera: {:.1f} Hz (real time), {:.1f} Hz (simulation time); real time factor: {:.2f}".format(
+            count / wall, count / sim, sim / wall), flush=True)
+
+    def drive(self, forward, turn, seconds):
+        msg = Twist()
+        msg.linear.x, msg.angular.z = forward, turn
+        end, rate = rospy.Time.now() + rospy.Duration(seconds), rospy.Rate(20)
+        while rospy.Time.now() < end and not rospy.is_shutdown():
+            self.cmd.publish(msg)
+            rate.sleep()
+        self.cmd.publish(Twist())
+        rospy.sleep(1.0)
+
+    def report(self, stage):
+        robot, odom = self.get_state("husky", "world").pose, self.odom
+        base = [stage] + ["{:.3f}".format(v) for v in (
+            robot.position.x, robot.position.y, yaw(robot.orientation),
+            odom.position.x, odom.position.y, yaw(odom.orientation))]
+        extra = set(self.markers) - set(self.truth)
+        for n in sorted(set(self.truth) | extra):
+            p, t = self.markers.get(n), self.truth.get(n)
+            row = base + [n] + (["{:.3f}".format(v) for v in t] if t else ["", "", ""])
+            if p is None:
+                row += ["", "", "", "", ""]
+                print("{}: victim {} not found".format(stage, n), flush=True)
+            else:
+                z = p.z + BASE_HEIGHT
+                row += ["{:.3f}".format(v) for v in (p.x, p.y, z)]
+                row += ["{:.3f}".format(math.hypot(p.x - t[0], p.y - t[1])), "{:.3f}".format(z - t[2])] if t else ["", ""]
+                print("{}: victim {} at ({:.2f}, {:.2f}, {:.2f}), horizontal error {} m, height error {} m".format(
+                    stage, n, p.x, p.y, z, *(row[-2:] if t else ("?", "?"))), flush=True)
+            self.rows.append(row)
+
+    def save(self):
+        with open(os.path.join(self.out, "drive.csv"), "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(("stage", "robot_x", "robot_y", "robot_yaw", "odom_x", "odom_y", "odom_yaw", "victim",
+                             "true_x", "true_y", "true_z", "found_x", "found_y", "found_z", "error_xy", "error_z"))
+            writer.writerows(self.rows)
+
+    def photo(self):
+        m = self.image
+        data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
+        PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
+
+    def run(self):
+        while (self.odom is None or self.image is None) and not rospy.is_shutdown():
+            rospy.sleep(0.2)
+        self.rates()
+        self.report("start")
+        self.drive(0.5, 0, 3)
+        self.report("1.5 m")
+        self.drive(0.5, -0.1, 1.5)
+        self.drive(0.5, 0.1, 1.5)
+        self.report("3 m")
+        self.photo()
+        self.drive(0, 0.6, 10.5)
+        self.report("full turn")
+        self.save()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--out", required=True, help="existing folder for the results")
+    parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
+    args = parser.parse_args(rospy.myargv()[1:])
+    rospy.init_node("me48b_victim_drive_test")
+    DriveTest(args.truth, args.out).run()

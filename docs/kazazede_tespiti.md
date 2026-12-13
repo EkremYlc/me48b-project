@@ -31,6 +31,37 @@ okunmazsa büyütülecek. Aile: `tag36h11`; 5 m'den okuma yetersiz kalırsa `tag
 - 20 cm etiket 5 m'de, dik bakışta yaklaşık 22 piksel genişliğinde görünür (640 px genişlik, 60° yatay görüş açısı).
   Formül: [gazebo_ros_camera_utils.cpp](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/noetic-devel/gazebo_plugins/src/gazebo_ros_camera_utils.cpp).
 
+**Gazebo ölçümü (2026-12-13, aydınlık test tüneli, konum başına 20 görüntü):**
+
+| Mesafe | 0° | 20° | 45° | Ortalama konum hatası |
+|---|---|---|---|---|
+| 2 m | 20/20 | 20/20 | 20/20 | 2-4 mm |
+| 3 m | 20/20 | 20/20 | 20/20 | 4-5 mm |
+| 4 m | 20/20 | 0/20 | 0/20 | 17 mm (sadece 0°) |
+| 5-10 m | 0/20 | 0/20 | 0/20 | - |
+
+- **5 m hedefi bu ışıkta tutmadı.** Sebep etiketin boyutu değil, ışık: güneş kutunun arkasından geliyor, robota bakan yüz
+  gölgede. Etiketin beyazı ~41/255, yanındaki zemin çok daha parlak.
+- Aynı görüntülerin parlaklığı 4 katına çıkarılınca (bilgisayarda, AprilTag kütüphanesiyle) 5 m ve 7 m'de bütün açılarda
+  okundu; 3 katı yetmedi. Robotun kendi ışığı etikete önden vuracağı için durumu düzeltmesi beklenir (tahmin).
+- Kameranın arkasında çıkan ölçüm (bölüm 4) bu denemede hiç görülmedi.
+
+**Gazebo ölçümü (2026-12-13, karanlık tünel, robotun kendi ışığı, kutu 0.8 m'lik sandık yüksekliğinde, Yalın'ın Mac'i):**
+
+| Mesafe | 0° | 20° | 45° | Ortalama konum hatası |
+|---|---|---|---|---|
+| 2 m | 20/20 | 20/20 | 20/20 | 4-5 cm |
+| 3-4 m | 20/20 | 20/20 | 20/20 | 0.4-3 cm |
+| 5 m | 20/20 | 20/20 | 20/20 | 1-7 cm |
+| 6-7 m | 20/20 | 20/20 | 20/20 | 1-10 cm |
+| 8 m | 20/20 | 20/20 | 0/20 | 14-15 cm |
+| 10 m | 20/20 | 20/20 | 1/20 | 14-30 cm |
+
+- **5 m hedefi karanlıkta tuttu.** Asıl geçerli ölçüm bu; aydınlık tüneldeki tablo sadece ilk kurulum içindi.
+- 8 ve 10 m'de 45°'den bakınca etiket okundu ama 40 ölçümün 39'unda kutu kameranın arkasında çıktı; z ≤ 0 kuralı
+  (bölüm 4) bunları attı. Kural gerekliymiş.
+- 2 m'deki hata 3 m'dekinden büyük; sebebi ışığın yakındaki etiketi fazla parlatması olabilir (tahmin).
+
 ## 3. Aynı kazazedeyi tekrar saymama
 
 - Her kazazedeye ayrı etiket numarası mı verilecek (en basit seçenek), yoksa konum yakınlığına mı bakılacak?
@@ -55,7 +86,14 @@ konumu güncellenir.
   (2026-12-13) 1920 ölçümün 32'si 12-16 m saptı; hepsinde kutu kameranın arkasında görünüyordu. Hepsi iki yüz birden
   görünürken çıktı (6 m/45°, 7 m/40°, 8 m/50°) ve bu konumlarda ölçümlerin yaklaşık dörtte biriydi.
 - İlk tahmin yine de tek ölçüme dayanmasın: ilk 5 geçerli ölçümün medyanı alınır (öneri).
-- İkisi de Gazebo'da kontrol edilecek (`rosrun me48b_mission measure_tag_range`).
+- Kod: `me48b_mission/scripts/victim_localizer` (ROS) ve `victim_tracker.py` (hesap). Başlamak için birbirine yakın en az 5
+  ölçüm ve bunların çoğunlukta olması gerekir. Tahmin baştan yanlışsa ve 5 yeni ölçüm başka bir yerde birleşirse,
+  kazazede o yerden yeniden başlar.
+- Deneme (2026-12-13, Gazebo'suz, gerçek `apriltag_ros`, hareket eden sahte kamera, aydınlık, robot konumu kusursuz):
+  90 ölçümden sonra konum hatası 2 mm. Sonra Gazebo'da karanlıkta, gerçek EKF odometrisiyle denendi (tek
+  yerleşim, robot ~3 m sürüldü ve kendi etrafında döndü): 153 ölçüm, yatay hata 6 cm, kazazede bir kez sayıldı.
+- Raporlanan z, robotun başlangıçtaki `base_link` yüksekliğine (yerden 0.13 m) göredir; yerden yükseklik için 0.13 m
+  eklenir. x ve y etkilenmez.
 
 ## 5. Karanlıkta tespit
 

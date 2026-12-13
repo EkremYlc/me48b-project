@@ -1,0 +1,15 @@
+victim 0: x = 7.09, y = -1.17, turned 108 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/gz/home/me48b_results/victims_truth.csv
+truth [ 7.094 -1.17   0.95 ]
+LiDAR points on the victim, not the wall: 0
+start          robot true (0.00 -0.00    0) odom (0.00 0.00    0) | victim (7.01 -1.20 0.82) error xy 0.089 m z -0.127 1 victim(s)
+driven 1.5 m   robot true (1.48 -0.06   -2) odom (1.50 -0.05   -2) | victim (7.06 -1.18 0.83) error xy 0.036 m z -0.122 1 victim(s)
+driven 3 m     robot true (3.08 -0.10    3) odom (3.00 -0.10    3) | victim (7.04 -1.16 0.82) error xy 0.056 m z -0.126 1 victim(s)
+image 640 480 rgb8 mean 80.8 max 255
+full turn      robot true (3.07 0.03 -150) odom (3.00 -0.10 -149) | victim (7.03 -1.16 0.82) error xy 0.063 m z -0.127 1 victim(s)
+back 1.5 m     robot true (4.04 0.63 -154) odom (4.25 0.63 -154) | victim (7.03 -1.16 0.82) error xy 0.063 m z -0.127 1 victim(s)
+victim,frame,x,y,z,measurements,closest_m
+0,odom,7.032,-1.161,0.823,153,3.79
+victim,x,y,z,yaw,seed
+0,7.094,-1.170,0.950,1.888,4
+done

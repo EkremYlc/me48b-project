@@ -159,6 +159,14 @@ Visualization Manager:
       Transport Hint: raw
       Unreliable: true
       Value: true
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /victims
+      Name: Victims
+      Namespaces:
+        {}
+      Queue Size: 10
+      Value: true
     - Class: rviz/InteractiveMarkers
       Enable Transparency: true
       Enabled: true
