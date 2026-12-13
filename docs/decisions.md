@@ -1,0 +1,299 @@
+# Kararlar
+
+Projede alınan bütün kararlar burada tutulur: neye karar verildi, hangi seçenekler arasında kalındı, neden bu
+seçildi. Amaç, aylar sonra (rapor yazarken, sunumda soru gelince ya da bir şeyi değiştirmek isterken) "bunu neden
+böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı tekrar açmamak.
+
+## Bu dosyanın kullanım kuralları
+
+1. **Ne zaman yazılır?** Şunlardan biri olduğunda:
+   - birden fazla seçenek arasından seçim yapıldığında,
+   - geri alması zor ya da pahalı bir şey yapıldığında (kurulum, kredi harcayan ayar, paket yapısı),
+   - karar başka bir takım üyesinin işini etkilediğinde (topic adı, frame, klasör, iş paylaşımı),
+   - `docs/plan.md`'den sapıldığında ya da bir kural (`CLAUDE.md`, `TODO.md` kuralları) değiştiğinde.
+
+   Yazılmaz: kodun içindeki küçük tercihler (değişken adı, fonksiyon bölme vb.). Emin değilseniz yazın.
+2. **Ne zaman?** Kararla **aynı dalda ve aynı birleştirmede**. Karar dosyası güncellenmeden iş `main`'e
+   birleştirilmez.
+3. **Numara** sırayla verilir (K-001, K-002, ...) ve **kayıtlar silinmez**. Karar değişirse eski kaydın durumu
+   "Değiştirildi → K-0xx" yapılır ve yeni bir kayıt açılır; böylece geçmiş kaybolmaz.
+4. **Durum** şunlardan biridir:
+   - **Önerildi:** henüz onaylanmadı; onaylanınca "Kabul edildi" yapılır.
+   - **Kabul edildi:** geçerli karar.
+   - **Değiştirildi → K-0xx:** yerine yeni bir karar geldi.
+   - **Vazgeçildi:** önerildi ama uygulanmadı (neden vazgeçildiği yazılır).
+5. **Gerekçe kaynaklı olur:** teorik bir gerekçe varsa `CLAUDE.md`'deki teorik bilgi kuralı geçerlidir (ders notu,
+   lab, kitap bölümü ya da web adresi). Ölçüme dayanıyorsa ölçüm ve tarihi yazılır. **Tahmin ya da varsayım
+   varsa açıkça "tahmin" diye belirtilir.**
+6. **Kısa tutulur.** Ayrıntı başka bir dosyadaysa (`docs/plan.md`, `docs/vm.md`, kod yorumu) oraya bağlantı verilir,
+   tekrar yazılmaz.
+7. **Takımı etkileyen kararlar** gruba da yazılır; "Kim" alanına kararı veren kişi ya da "Takım" yazılır.
+8. **Yeni bir öneri yapmadan önce** bu dosyaya bakılır: aynı konu daha önce karara bağlanmışsa ya ona uyulur ya da
+   bilerek değiştirilir (kural 3).
+9. **Özet tablosu** her yeni kayıtta güncellenir. Henüz karara bağlanmamış konular en alttaki "Bekleyen kararlar"
+   listesinde durur; karara bağlanınca oradan silinip kayıt açılır.
+
+### Kayıt şablonu
+
+```markdown
+### K-0xx: Kısa başlık
+- **Tarih:** YYYY-AA-GG · **Durum:** Kabul edildi · **Kim:** isim ya da Takım
+- **Bağlam:** Neden bir karar gerekti? (1–2 cümle)
+- **Seçenekler:**
+  1. Seçenek A: artısı / eksisi
+  2. Seçenek B: artısı / eksisi
+- **Karar:** Hangisi seçildi.
+- **Gerekçe:** Neden; kaynak ya da ölçüm. Tahmin varsa "tahmin" diye belirt.
+- **Sonuçları:** Neyi etkiler, neye dikkat edilmeli, ne olursa yeniden bakılır.
+```
+
+## Özet
+
+| No | Karar | Tarih | Durum |
+|---|---|---|---|
+| K-001 | Proje konusu: maden kazası sonrası arama robotu (yedek: hastane teslimat) | ≤ 2026-12-02 | Kabul edildi |
+| K-002 | Robot: Clearpath Husky (yedek: Jackal) | ≤ 2026-12-02 | Kabul edildi |
+| K-003 | Yöntemler: EKF, gmapping, move_base + DWA, explore_lite, AprilTag | ≤ 2026-12-02 | Kabul edildi |
+| K-004 | Simülasyon makinesi: Google Cloud e2-standard-4, GPU'suz | 2026-12-02 | Kabul edildi |
+| K-005 | Gece otomatik kapanma makinenin içindeki cron ile | 2026-12-02 | Kabul edildi |
+| K-006 | Herkese ayrı Linux kullanıcısı, ayrı ROS master ve Gazebo portu | 2026-12-02 | Kabul edildi |
+| K-007 | Uzak masaüstü: XFCE + Chrome Remote Desktop 157 (sabitlendi), klavye yalnız Türkçe Q | 2026-12-02 | Kabul edildi |
+| K-008 | Gazebo varsayılan olarak penceresiz, görselleştirme RViz'de | 2026-12-02 | Kabul edildi |
+| K-009 | Kendi `sim.launch` dosyamız (Husky'nin hazır launch'ı yerine) | 2026-12-12 | Kabul edildi |
+| K-010 | Sensörler: LMS1xx LiDAR, kendi kamera ayarımız (10 FPS, 640×480), Husky IMU'su | 2026-12-12 | Kabul edildi |
+| K-011 | Penceresiz Gazebo'da kamera için kişiye ayrı Xvfb ekranı | 2026-12-12 | Kabul edildi |
+| K-012 | Maden dünyası seçilene kadar L şeklinde test tüneli | 2026-12-12 | Kabul edildi |
+| K-013 | Klavye sürüşü için kendi WASD node'umuz | 2026-12-12 | Kabul edildi |
+| K-014 | Git akışı: kişisel kısa ömürlü dallar, `main`'e onayla birleştirme | ≤ 2026-12-02 | Kabul edildi |
+| K-015 | `TODO.md` kuralları | 2026-12-12 | Kabul edildi |
+| K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Kabul edildi |
+| K-017 | Robot ışığı Yusuf'tan Yalın'a geçti | 2026-12-13 | Kabul edildi |
+| K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Önerildi |
+| K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
+| K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
+| K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
+
+## Kayıtlar
+
+### K-001: Proje konusu
+- **Tarih:** ≤ 2026-12-02 (tam tarih kayıtlı değil) · **Durum:** Kabul edildi · **Kim:** Takım
+- **Bağlam:** Dönem projesi için gerçek bir problemi çözen, 3 kişi için yapılabilir ve internette hazır kaynağı
+  (Gazebo dünyası, model, Noetic paketi) bol bir konu gerekiyordu.
+- **Seçenekler** (filtreden geçen 5 konu):
+  1. Maden kazası sonrası arama robotu
+  2. Hastane UV dezenfeksiyon robotu
+  3. Hastane ilaç ve numune teslimat robotu
+  4. Tarlada yabani ot tespiti (Field Robot Event `virtual_maize_field`)
+  5. Uzun tünelde lokalizasyon (UWB + EKF)
+
+  Elenenler: grizu/gaz kaynağı bulma (GADEN artık ROS 2'de), drone içeren her şey (3 kişi için zor), tünel
+  deformasyon denetimi ve taşıma filosu (kaynak az), yarış/BARN/formasyon (somut problem çözmüyor), insan takibi
+  (Gazebo'daki insan modelleri tepkisiz, GPU gerekebilir).
+- **Karar:** 1, maden arama robotu. Yedek: 3, hastane teslimat robotu.
+- **Gerekçe:** Gerçek bir problem (Soma 2014, Amasra 2022), DARPA SubT sayesinde hazır kaynak ve dünya var.
+  Ayrıntı: `docs/plan.md` bölüm 1–2.
+- **Sonuçları:** Paket yapısı projeye bağlı değil; yedek projeye geçmek gerekirse paketler aynen kalır. Geçen yıl
+  yapılmış "tabela okuyarak konum bulma" projesine benzememesi için lokalizasyon "katkı" olarak sunulmaz.
+
+### K-002: Robot
+- **Tarih:** ≤ 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Takım
+- **Seçenekler:**
+  1. Clearpath Husky: gerçek yeraltı aramalarında kullanılmış, Noetic'te apt ile kuruluyor.
+  2. TurtleBot3: LiDAR'ı (LDS-01) en fazla 3.5 m ölçüyor, tünel için kısa.
+  3. Clearpath Jackal: Husky'den küçük.
+- **Karar:** Husky; tüneller dar çıkarsa Jackal.
+- **Gerekçe ve kaynaklar:** `docs/plan.md` bölüm 4, "Neden Husky?" (NeBula, arXiv 2103.11470; ROBOTIS e-Manual).
+- **Sonuçları:** Husky skid-steer: dönerken tekerlekler kayar, tekerlek odometrisi tek başına güvenilmez
+  (Siegwart §2.3.2.3, s. 42). Bu yüzden IMU ve EKF gerekli (K-003). Simülasyonda `diff_drive_controller` ile
+  diferansiyel sürüş gibi kontrol edilir.
+
+### K-003: Yöntemler
+- **Tarih:** ≤ 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Takım
+- **Karar:** Lokalizasyon `robot_localization` EKF (tekerlek + IMU), SLAM `gmapping` (yedek `slam_toolbox`),
+  navigasyon `move_base` + DWA, keşif `explore_lite`, kazazede tespiti AprilTag + `apriltag_ros`, görev mantığı
+  kendi durum makinemiz.
+- **Seçenekler, gerekçeler ve kaynaklar:** `docs/plan.md` bölüm 4 (tablo ve "Gerekçeler ve kaynaklar").
+- **Sonuçları:** Kazazede yerine AprilTag kullanmak tespiti basitleştirir; ileride renk ya da YOLO'ya geçilebilir.
+
+### K-004: Simülasyon makinesi
+- **Tarih:** 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Takım (kredi Yalın'ın)
+- **Bağlam:** ROS Noetic Ubuntu 20.04 istiyor; takımın bilgisayarlarında ortak bir ortam yok.
+- **Seçenekler:**
+  1. Google Cloud sanal makinesi (Yalın'ın 50 USD eğitim kredisi): herkes aynı ortamda, ama GPU yok.
+  2. Yusuf'un bilgisayarında WSL2 + Ubuntu 20.04: RTX 3050 ile hızlı Gazebo, ama C: diskinde ~17 GB boş
+     (20–30 GB gerekir) ve diğerleri kullanamaz.
+  3. GPU'lu bulut makinesi: kredi hızla biter.
+- **Karar:** 1. `me48b-sim`: europe-west1-b, e2-standard-4 (4 çekirdek, 16 GB), 50 GB pd-balanced, GPU'suz.
+  Ubuntu 20.04 imajı deprecated olduğu için `ubuntu-2004-focal-v20250606` adıyla sabitlendi.
+- **Gerekçe:** Takımın ortak ortamı olur; maliyet saatte ~0.13–0.15 USD, yani 50 USD ile yaklaşık 300 saat
+  (tahmin: kurulum sırasında yapılan hesap, fatura ile doğrulanmadı).
+- **Sonuçları:** GPU olmadığı için Gazebo penceresi yavaş (K-008). Kredi biterse `scripts/setup_vm.sh` yerel bir
+  Ubuntu 20.04 / WSL2'de çalıştırılır. Makineyi büyütmek ya da GPU eklemek takım kararıdır (`CLAUDE.md`).
+
+### K-005: Gece otomatik kapanma
+- **Tarih:** 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  1. Google'ın instance schedule özelliği: Yusuf'un Editor rolü gereken izni veremiyor.
+  2. Makinenin içinde cron: 01:55–06:55 her saat kontrol, `uyanik-kal` ile 1 saat erteleme.
+- **Karar:** 2. Ayrıntı: `CLAUDE.md` kredi kuralları ve `docs/vm.md`.
+
+### K-006: Kişiye ayrı kullanıcı ve portlar
+- **Tarih:** 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  1. Herkes aynı Linux kullanıcısı: GitHub girişi, commit'ler ve dosyalar karışır.
+  2. Herkes kendi kullanıcısı, ortak ROS master: aynı anda çalışanlar birbirinin topic'lerini görür, aynı adlı
+     node'lar birbirini kapatır (HW2: "Two nodes with the same name kill each other").
+  3. Herkes kendi kullanıcısı ve kendi ROS master / Gazebo portu.
+- **Karar:** 3. `ROS_MASTER_URI` portu 11311 + UID − 1000, `GAZEBO_MASTER_URI` portu 11345 + UID − 1000.
+- **Gerekçe:** Ders Lab 3, Part 2'deki `ROS_MASTER_URI` yalıtımının aynısı.
+
+### K-007: Uzak masaüstü
+- **Tarih:** 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Karar:** XFCE + Chrome Remote Desktop. CRD 159 glibc 2.34 istediği için (Ubuntu 20.04'te 2.31) 157 sürümü
+  kurulup `apt-mark hold` ile sabitlendi. Terminal `xfce4-terminal`, klavye düzeni yalnızca Türkçe Q.
+- **Gerekçe:** "tr,us" düzeninde aktif grup US'te kalıyordu ve Türkçe harfler yazılmıyordu; eski xterm de Türkçe
+  harf yazmıyordu. Ayrıntı: `docs/vm.md`.
+
+### K-008: Gazebo varsayılan olarak penceresiz
+- **Tarih:** 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  1. Gazebo penceresi (gzclient) her zaman açık.
+  2. Gazebo penceresiz, robot ve harita RViz'de izlenir; pencere gerektiğinde `gui:=true` ile açılır.
+- **Karar:** 2.
+- **Gerekçe (ölçüm, 2026-12-02, boş dünya, pencere açık):** gzclient %202 CPU, gzserver %63, RTF 0.92, pencere
+  3 FPS'nin altında. Penceresiz (2026-12-12, test tüneli): RTF 0.98–1.00, gzserver ~1 çekirdek.
+
+### K-009: Kendi sim.launch dosyamız
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  1. `husky_gazebo/empty_world.launch`: pencere hep açık, joystick node'u joystick olmadığı için hata veriyor,
+     sensörler sadece `HUSKY_*` ortam değişkenleriyle açılıyor.
+  2. Kendi `me48b_bringup/launch/sim.launch` dosyamız: `husky_control/control.launch`'taki node'lar, joystick'siz;
+     sensörler xacro argümanıyla açılır.
+- **Karar:** 2.
+- **Gerekçe:** Robot her makinede aynı olur (ortam değişkenine bağlı değil), pencere seçimli olur.
+- **Sonuçları:** EKF şimdilik Husky'nin `localization.yaml` ayarıyla çalışıyor (`enable_ekf` argümanı); kendi EKF
+  ayarımız `me48b_navigation`'a taşınacak.
+
+### K-010: Sensör seçimi ve kamera ayarı
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  - LiDAR: Husky'nin SICK LMS1xx seçeneği (270°, 0.1–30 m, 50 Hz) ya da Hokuyo UST10 (menzili incelenmedi).
+  - Kamera: Husky'nin Blackfly seçeneği (30 FPS, 720×540, değiştirilemiyor), Realsense D435 (derinlik de var,
+    daha ağır) ya da aynı Blackfly makrosuyla kendi ayarımız.
+- **Karar:** LMS1xx; kamera `me48b_bringup/urdf/me48b_extras.urdf.xacro` ile 10 FPS, 640×480, LiDAR'ın üstünde
+  ve 0.15 rad aşağı eğik; IMU Husky'nin kendi `/imu/data`'sı.
+- **Gerekçe:** Tünel için uzun menzil; GPU'suz makinede kamera maliyetini düşürmek; AprilTag için 640×480 yeterli
+  (tahmin; Yalın'ın testleriyle doğrulanacak).
+- **Sonuçları:** Husky modelinde GPS eklentisi var (`/navsat/fix`); proje GPS'siz olduğu için kullanılmaz.
+
+### K-011: Penceresiz Gazebo'da kamera için Xvfb
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Ekran yokken gzserver kamera sensörünü hiç oluşturmuyor; `/camera/image_raw` yayınlanmıyor (LiDAR
+  çalışıyor). SSH oturumunda ekran yok.
+- **Seçenekler:**
+  1. Simülasyonu sadece uzak masaüstünde çalıştırmak.
+  2. Her seferinde `xvfb-run` ile elle başlatmak.
+  3. `sim.launch`'un kendisi görünmez bir ekran (Xvfb) açsın; numara kişiye ayrı.
+- **Karar:** 3. Ekran numarası `ME48B_SIM_DISPLAY` = :(90 + UID − 1000), `setup_vm.sh` yazar.
+- **Sonuçları:** Görüntü işlemcide çizildiği için kamera ~7–8 Hz (10 istenir). Herkes `setup_vm.sh`'i yeniden
+  çalıştırdı (2026-12-13).
+
+### K-012: Test tüneli
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Karar:** Maden dünyası seçilene kadar `me48b_worlds/worlds/test_tunnel.world` (3 m genişlik, L şeklinde, bir kaya
+  yığını ve bir sütun) varsayılan dünya. Konum, harita ve kazazede tespiti işleri bunda geliştirilir.
+- **Sonuçları:** Ayarlar gerçek maden dünyasında yeniden denenmeli (özellikle gmapping; uzun düz tünel riski,
+  `docs/plan.md` bölüm 5).
+
+### K-013: Kendi klavye sürüş node'umuz
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Seçenekler:**
+  1. `teleop_twist_keyboard`: tuşları sabit (U I O / J K L / M , .); Türkçe düzende "i" tuşu "ı", "m"den sonraki
+     tuşlar "ö" ve "ç" yazıyor, yarısı çalışmıyor.
+  2. Kendi node'umuz (`me48b_bringup/scripts/teleop_keyboard`): WASD ve ok tuşları.
+- **Karar:** 2. Tuş basılıyken sürer, bırakınca 0.8 s sonra durur; boştayken yayın yapmaz.
+- **Gerekçe:** WASD ve ok tuşları Türkçe ve İngilizce düzende aynı yerde. Boştayken yayın yapmaması, `twist_mux`'ta
+  düşük öncelikli navigasyon komutlarını engellememesi için.
+
+### K-014: Git iş akışı
+- **Tarih:** ≤ 2026-12-02 · **Durum:** Kabul edildi · **Kim:** Takım
+- **Karar:** Herkes kendi `isim/konu` dalında çalışır; dallar kısa ömürlüdür; `main`'e birleştirme o kişinin
+  onayıyla yapılır; takım arkadaşı incelemesi beklenmez. Ayrıntı: `CLAUDE.md` GitHub kuralları.
+
+### K-015: TODO.md kuralları
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Bir takım arkadaşının yapması gereken iş (kurulum script'ini yeniden çalıştırma) TODO'ya yazılmadan
+  unutulmuştu.
+- **Karar:** İşe başlamadan TODO okunur; durum işle aynı dalda güncellenir; takım arkadaşlarının işleri satır olarak
+  eklenir; Claude hatırlatır. Ayrıntı: `CLAUDE.md` TODO.md kuralları.
+
+### K-016: İş paylaşımı
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Takım
+- **Karar:**
+  - Kayra: maden dünyası (TODO bölüm 2, satır 1–3), klasör `me48b_worlds/worlds/`, `scripts/`.
+  - Yalın: kazazede modeli ve tespiti (bölüm 2 satır 4, bölüm 6), klasör `me48b_worlds/models/`, `me48b_mission/`.
+  - Yusuf: konum ve harita (bölüm 4, sensör gürültüsü), klasör `me48b_navigation/`.
+- **Gerekçe:** Üç iş birbirini beklemeden test tünelinde geliştirilebilir ve her biri ayrı klasörde olduğu için
+  dosyalar çakışmaz.
+- **Sonuçları:** Ortak arayüzler sabit kalmalı: `/front/scan`, `/camera/image_raw`, frame'ler
+  `map → odom → base_link` (REP 105). Yalın'ın tespiti SLAM gelene kadar `odom` frame'inde çalışır.
+
+### K-017: Robot ışığı Yalın'a geçti
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Karar:** Robot ışığı ayrı bir TODO satırı oldu ve Yusuf'tan Yalın'a geçti. Ölçüt: karanlıkta 5 m'deki AprilTag
+  okunabilmeli.
+- **Gerekçe:** Işığın yeterli olup olmadığını en iyi kazazede tespitini yapan kişi test eder.
+
+### K-018: Ground truth nasıl alınacak
+- **Tarih:** 2026-12-13 · **Durum:** Önerildi · **Kim:** Yusuf
+- **Bağlam:** EKF ve SLAM'in doğruluğunu ölçmek için robotun gerçek konumu gerekiyor; robot bunu kullanmaz, sadece
+  değerlendirme içindir (`docs/plan.md` bölüm 3).
+- **Seçenekler:**
+  1. `/gazebo/model_states`: bütün modellerin konumu, her fizik adımında (1000 Hz) yayınlanır; fazla.
+  2. Gazebo P3D eklentisi robot modeline eklenir: robotun gerçek konumu `nav_msgs/Odometry` olarak 50 Hz'de
+     `/ground_truth/odom`'a yayınlanır; EKF çıktısıyla aynı mesaj tipi.
+- **Öneri:** 2, artı bir kayıt node'u: başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
+  EKF ve tekerlek odometrisini `~/me48b_results/` altına CSV olarak yazar, kapanınca hata özeti verir.
+  Node `me48b_navigation`'a konur (`CLAUDE.md`'deki paket tablosu buna göre güncellenir).
+
+### K-019: Kazazede işareti
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Seçenekler:**
+  1. Göğüste yukarı bakan tek etiket: en doğal görünen, ama alçaktaki kameradan 5 m'de çok yatık görünür.
+  2. Kazazedenin yanlarında dik etiketler: tek yüze konursa diğer yönden gelen robot göremez.
+  3. Kazazedenin yanında dört yan yüzü etiketli kutu: her yönden görünür, ama daha yapay.
+- **Karar:** 3. Kutu 30 cm, etiket 20 cm, aile `tag36h11`. Kazazede N'nin numaraları 4N–4N+3; dördü
+  `apriltag_ros`'ta tek grup ("tag bundle"), konum kutunun merkezi için hesaplanır.
+- **Gerekçe:** Robotun hangi yönden yaklaşacağı bilinmiyor. Yüzlerin numaraları farklı, çünkü `apriltag_ros` bir
+  görüntüde iki kez gördüğü numarayı siler (kaynak: `docs/plan.md` bölüm 4).
+- **Sonuçları:** Kutular `me48b_worlds/scripts/make_victim_box.py` ile üretilir. Okuma yetersiz kalırsa etiket
+  büyütülür ya da `tagStandard41h12` denenir.
+
+### K-020: Okuma mesafesi ve karanlık
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın (5 m), Takım (karanlık ortam)
+- **Seçenekler:**
+  1. Yakından okuma (2–3 m): küçük etiket yeter, ama robot kazazedenin yanından geçip kaçırabilir (tahmin).
+  2. Uzaktan okuma (5 m): büyük etiket gerekir, uzak ölçümlerin konum hatası daha fazla.
+- **Karar:** 2. Hedef karanlıkta, robotun kendi ışığıyla doğrulanacak; aydınlık tünel sadece ilk kurulum için.
+- **Gerekçe:** Uzaktan okunan etiket yakından da okunur; konum yakın ölçümlerle iyileştirilir (K-021).
+- **Sonuçları:** Robot ışığı (K-017) 5 m'yi aydınlatmalı; ışık gelince maden dünyası karartılmalı (Kayra).
+
+### K-021: Kazazede sayımı ve konumu
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Seçenekler:** Tekrar saymama için kutuya özel numara ya da mesafe eşiği; konum için düz ortalama, medyan ya da
+  ağırlıklı ortalama.
+- **Karar:** Her kutu tek kazazede. Konum `1/σ²` ağırlıklı ortalama; kameranın arkasında çıkan ölçüm (z ≤ 0) atılır.
+- **Gerekçe:** Mesafe eşiği yakın iki kazazedeyi tek sayabilir (tahmin). Ağırlıklı ortalama yakın ölçümlere daha çok
+  güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
+- **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
+
+## Bekleyen kararlar
+
+- **Aynı anda kaç simülasyon?** `CLAUDE.md` "aynı anda tek simülasyon" diyor, ama üç kişi paralel çalışıyor.
+  Penceresiz bir simülasyon toplam ~1.5 çekirdek kullanıyor, makinede 4 çekirdek var. Seçenekler: sırayla
+  çalışmak, iki simülasyonu aynı anda deneyip ölçmek, makineyi büyütmek (kredi; takım kararı).
+- **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
+  sorulacak.
+- **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).
+- **Maden dünyası** (Kayra'nın denemeleri; `docs/plan.md` bölüm 6).

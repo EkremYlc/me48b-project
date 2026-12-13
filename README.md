@@ -34,7 +34,8 @@ bash ~/catkin_ws/src/scripts/setup_vm.sh
 ```
 
 Team rules (Git workflow, cloud credit, sourcing theory) are in [CLAUDE.md](CLAUDE.md), the task list
-is in [TODO.md](TODO.md) and the project plan (methods, sources, risks) is in [docs/plan.md](docs/plan.md).
+is in [TODO.md](TODO.md), the project plan (methods, sources, risks) is in [docs/plan.md](docs/plan.md)
+and every decision with the options considered is in [docs/decisions.md](docs/decisions.md).
 
 ## Quick start
 

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+  Detects the victims' tag boxes in the camera image (apriltag_ros). Start it next to sim.launch:
+
+    roslaunch me48b_mission victim_detection.launch
+
+  Output: /tag_detections (pose of the box center in the camera frame, one detection per box) and
+  /tag_detections_image (camera image with the detected tags outlined, to look at in RViz or rqt_image_view).
+
+  The simulated camera has no lens distortion (flir_blackflys.urdf.xacro), so the raw image is used directly and
+  no image_proc is needed.
+-->
+<launch>
+  <arg name="image_topic" default="/camera/image_raw"/>
+  <arg name="camera_info_topic" default="/camera/camera_info"/>
+
+  <node name="me48b_victim_detection" pkg="apriltag_ros" type="apriltag_ros_continuous_node" clear_params="true"
+        output="screen">
+    <remap from="image_rect" to="$(arg image_topic)"/>
+    <remap from="camera_info" to="$(arg camera_info_topic)"/>
+    <param name="publish_tag_detections_image" type="bool" value="true"/>
+    <rosparam command="load" file="$(find me48b_mission)/config/apriltag_settings.yaml"/>
+    <rosparam command="load" file="$(find me48b_mission)/config/apriltag_tags.yaml"/>
+  </node>
+</launch>
