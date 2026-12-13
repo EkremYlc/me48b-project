@@ -20,10 +20,10 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | |
-| ⬜ | Seçilen dünya için indirme script'i | |
-| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | |
-| ⬜ | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim | |
+| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? | Kayra |
+| ⬜ | Seçilen dünya için indirme script'i | Kayra |
+| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
+| ⬜ | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -31,15 +31,15 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır; kamera için ışık maden dünyasıyla eklenecek | Yusuf |
-| ⬜ | Sensör gürültüsü ayarları | |
+| ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
 ## 4. Lokalizasyon ve haritalama
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization) | |
-| ⬜ | SLAM (önce gmapping, gerekirse slam_toolbox) | |
-| ⬜ | Değerlendirme için gerçek konumu (ground truth) kaydetme | |
+| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor) | Yusuf |
+| ⬜ | SLAM (önce gmapping, gerekirse slam_toolbox) | Yusuf |
+| ⬜ | Değerlendirme için gerçek konumu (ground truth) kaydetme | Yusuf |
 
 ## 5. Navigasyon ve keşif
 
@@ -52,9 +52,9 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | AprilTag tespiti (apriltag_ros) | |
-| ⬜ | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama | |
-| ⬜ | Kazazedeleri RViz'de işaretleme | |
+| ⬜ | AprilTag tespiti (apriltag_ros) | Yalın |
+| ⬜ | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama | Yalın |
+| ⬜ | Kazazedeleri RViz'de işaretleme | Yalın |
 
 ## 7. Görev mantığı
 
