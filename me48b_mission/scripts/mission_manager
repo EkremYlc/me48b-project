@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Runs the mission: explore with explore_lite, start it once more when it finds nothing left, then drive home.
+
+Starts and stops explore_lite itself, because that package has no switch: after "Exploration stopped" it never goes on,
+and while it runs it would send its own goals against ours. Publishes the state on /mission_state (std_msgs/String).
+The start is where the robot is in the map frame when the mission begins. The decisions are in mission_states.py.
+"""
+import actionlib
+from actionlib_msgs.msg import GoalStatus
+from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
+from rosgraph_msgs.msg import Log
+import roslaunch
+import rospy
+from std_msgs.msg import String
+from std_srvs.srv import Empty
+import tf2_ros
+
+from mission_states import DONE, FAILED, Mission
+
+EXPLORER = "me48b_explore"
+
+
+class Manager:
+    def __init__(self):
+        self.mission = Mission(rospy.get_param("~time_limit", 600.0), rospy.get_param("~checks", 1))
+        self.launcher = roslaunch.scriptapi.ROSLaunch()
+        self.launcher.start()
+        self.explorer, self.nothing_left = None, False
+        self.state = rospy.Publisher("/mission_state", String, queue_size=5, latch=True)
+        rospy.Subscriber("/rosout", Log, self.on_log, queue_size=100)
+        self.move_base = actionlib.SimpleActionClient("move_base", MoveBaseAction)
+        self.move_base.wait_for_server()
+        self.tf = tf2_ros.Buffer()
+        tf2_ros.TransformListener(self.tf)
+        self.home = self.tf.lookup_transform("map", "base_link", rospy.Time(0), rospy.Duration(30)).transform.translation
+
+    def on_log(self, msg):
+        if msg.name == "/" + EXPLORER and "Exploration stopped" in msg.msg:
+            self.nothing_left = True
+
+    def explore(self):
+        self.stop_exploring()
+        self.nothing_left = False
+        # its parameters are under /me48b_explore (exploration.launch)
+        self.explorer = self.launcher.launch(roslaunch.core.Node("explore_lite", "explore", name=EXPLORER))
+
+    def stop_exploring(self):
+        if self.explorer:
+            self.explorer.stop()
+            self.explorer = None
+            self.move_base.cancel_all_goals()
+            rospy.sleep(1.0)
+
+    def go_home(self):
+        self.stop_exploring()
+        try:
+            rospy.ServiceProxy("/move_base/clear_costmaps", Empty)()
+        except rospy.ServiceException as e:
+            rospy.logwarn("clear_costmaps: %s", e)
+        goal = MoveBaseGoal()
+        goal.target_pose.header.frame_id = "map"
+        goal.target_pose.header.stamp = rospy.Time.now()
+        goal.target_pose.pose.position = self.home
+        goal.target_pose.pose.orientation.w = 1.0
+        self.going_home = True
+        self.move_base.send_goal(goal)
+
+    def home_result(self):
+        if not getattr(self, "going_home", False):
+            return None
+        state = self.move_base.get_state()
+        if state in (GoalStatus.PENDING, GoalStatus.ACTIVE):
+            return None
+        self.going_home = False
+        return state == GoalStatus.SUCCEEDED
+
+    def run(self):
+        rate, last = rospy.Rate(2), None
+        while not rospy.is_shutdown():
+            order = self.mission.step(rospy.Time.now().to_sec(), self.nothing_left, self.home_result())
+            if order == "explore":
+                rospy.loginfo("exploring (%s)", "start" if last is None else "checking once more")
+                self.explore()
+            elif order == "home":
+                rospy.loginfo("going home: %s", self.mission.reason)
+                self.go_home()
+            if self.mission.state != last:
+                last = self.mission.state
+                self.state.publish(last)
+                rospy.loginfo("mission state: %s", last)
+            if last in (DONE, FAILED):
+                rospy.spin()
+            rate.sleep()
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_mission_manager")
+    manager = Manager()
+    rospy.on_shutdown(lambda: manager.explorer and manager.explorer.stop())
+    manager.run()

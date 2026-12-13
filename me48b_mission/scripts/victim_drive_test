@@ -23,9 +23,10 @@ from actionlib_msgs.msg import GoalStatus
 from gazebo_msgs.srv import GetModelState
 from geometry_msgs.msg import Twist
 from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import OccupancyGrid, Odometry
 from PIL import Image as PilImage
 from sensor_msgs.msg import Image
+from std_msgs.msg import String
 from visualization_msgs.msg import MarkerArray
 import yaml
 
@@ -158,6 +159,52 @@ class DriveTest:
             self.save()
             raise RuntimeError("move_base gave up")
 
+    def follow_mission(self, limit):
+        """Only watches: mission_manager explores and comes back. Saves the final map and how much of the tunnel it shows."""
+        rospy.Subscriber("/cmd_vel", Twist, lambda msg: setattr(self, "sent", msg))
+        state = []
+        rospy.Subscriber("/mission_state", String, lambda msg: state.append(msg.data))
+        rate, next_report, start, shown = rospy.Rate(10), 30.0, rospy.Time.now(), 0
+        problem = None
+        while not rospy.is_shutdown():
+            seconds = (rospy.Time.now() - start).to_sec()
+            for s in state[shown:]:
+                print("mission at {:.0f} s: {}".format(seconds, s), flush=True)
+                shown += 1
+            if state and state[-1] in ("DONE", "FAILED"):
+                break
+            if seconds > limit:
+                problem = "the mission did not end in {} s".format(limit)
+                break
+            try:
+                self.record(self.get_state("husky", "world").pose)
+            except RuntimeError as e:
+                problem = str(e)
+                break
+            if seconds >= next_report:
+                self.report("{:.0f} s".format(next_report))
+                next_report += 30.0
+            rate.sleep()
+        self.report("end")
+        grid = rospy.wait_for_message("/map", OccupancyGrid, 30)
+        info, cells = grid.info, np.array(grid.data, np.int8).reshape(grid.info.height, grid.info.width)
+        np.savez_compressed(os.path.join(self.out, "map.npz"), cells=cells, resolution=info.resolution,
+                            origin=(info.origin.position.x, info.origin.position.y))
+        with open(AREAS) as f:
+            config = yaml.safe_load(f)
+        step, seen, total = 0.1, 0, 0
+        for a in config["areas"] + config.get("passages", []):
+            for x in np.arange(a["x"][0] + step / 2, a["x"][1], step):
+                for y in np.arange(a["y"][0] + step / 2, a["y"][1], step):
+                    i = int((y - info.origin.position.y) / info.resolution)
+                    j = int((x - info.origin.position.x) / info.resolution)
+                    total += 1
+                    seen += 0 <= i < info.height and 0 <= j < info.width and cells[i, j] >= 0
+        print("known part of the tunnel floor: {:.0f} %".format(100.0 * seen / total), flush=True)
+        self.save()
+        if problem:
+            raise RuntimeError(problem)
+
     def tour(self, back, style):
         """To the far end of the tunnel, and with back also the same way home."""
         with open(AREAS) as f:
@@ -267,6 +314,8 @@ class DriveTest:
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
+        if style == "explore":
+            return self.follow_mission(900)
         if tour:
             return self.tour(back, style)
         self.drive(0.5, 0, 3)
@@ -285,8 +334,9 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="existing folder for the results")
     parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
     parser.add_argument("--round-trip", action="store_true", help="like --tour, then back to the start")
-    parser.add_argument("--style", choices=("curves", "stop-turn", "navigate"), default="curves",
-                        help="how to drive a tour: in curves, turn on the spot and then straight, or with move_base")
+    parser.add_argument("--style", choices=("curves", "stop-turn", "navigate", "explore"), default="curves",
+                        help="how to drive a tour: in curves, turn on the spot and then straight, or with move_base; "
+                             "explore: only watch mission_manager")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")

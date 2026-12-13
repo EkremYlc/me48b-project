@@ -15,6 +15,7 @@
 #   --navigate-unfiltered   the same without me48b_turn_filter
 # ME48B_SIM_ARGS="..." gives sim.launch more arguments. ME48B_PARALLEL=1 allows other simulations next to this one; each
 # needs its own ROS_MASTER_URI and GAZEBO_MASTER_URI.
+#   --explore               the robot explores on its own and comes back (exploration.launch); needs --slam --round-trip
 # --low-laser after that turns on the laser on the bumper (K-031).
 #
 # First argument: folder for the results (must not exist yet). The rest: seeds for place_victims, one run each.
@@ -23,8 +24,9 @@
 
 TOUR=""; COUNT="--count 1"; SLAM=""; FRAME="odom"; STYLE=""
 if [ "$1" = "--stop-turn" ]; then STYLE="--style stop-turn"; shift; fi
-NAV=""; case "$1" in --navigate) NAV="true";; --navigate-unfiltered) NAV="false";; esac
-if [ -n "$NAV" ]; then STYLE="--style navigate"; shift; fi
+NAV=""; case "$1" in --navigate) NAV="true";; --navigate-unfiltered|--explore) NAV="false";; esac
+EXPLORE=""; [ "$1" = "--explore" ] && EXPLORE="yes"
+if [ -n "$NAV" ]; then STYLE="--style navigate"; shift; fi; if [ -n "$EXPLORE" ]; then STYLE="--style explore"; fi
 LOW=""; if [ "$1" = "--low-laser" ]; then LOW="low_laser:=true"; shift; fi
 if [ "$1" = "--slam" ]; then SLAM="yes"; FRAME="map"; shift; fi
 if [ "$1" = "--tour" ] || [ "$1" = "--round-trip" ]; then TOUR="$1"; COUNT=""; shift; fi
@@ -79,6 +81,7 @@ for seed in "$@"; do
   fi
   roslaunch me48b_mission victim_detection.launch target_frame:=$FRAME output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!
   wait_for /victims; sleep 5
+  if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
   rosrun me48b_mission victim_drive_test $TOUR $STYLE --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
   if [ -n "$SLAM" ]; then timeout 30 rosrun map_server map_saver -f "$run/map" > "$run/map_saver.log" 2>&1; fi
   top -bn1 2>/dev/null | head -15 > "$run/top.txt"

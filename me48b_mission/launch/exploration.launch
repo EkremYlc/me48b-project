@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  The robot explores on its own and comes back to the start (mission_manager + explore_lite).
+  Start it after sim.launch, slam.launch and move_base.launch; it starts driving at once.
+
+    roslaunch me48b_mission exploration.launch
+    rostopic echo /mission_state        # EXPLORE, RETURN, DONE or FAILED
+-->
+<launch>
+  <arg name="time_limit" default="600"/>    <!-- s; then the robot turns back -->
+
+  <!-- explore_lite. Values of its own explore.launch (github.com/hrnr/m-explore, noetic-devel). It goes to the border
+       between free and unknown cells (frontier; Yamauchi 1997, doi.org/10.1109/CIRA.1997.613851). -->
+  <rosparam ns="me48b_explore">
+    robot_base_frame: base_link
+    costmap_topic: map
+    costmap_updates_topic: map_updates
+    visualize: true
+    planner_frequency: 0.33
+    progress_timeout: 30.0      # s without progress, then this place goes on the list of places to skip
+    potential_scale: 3.0        # weight of the distance
+    orientation_scale: 0.0
+    gain_scale: 1.0             # weight of the size of the frontier
+    transform_tolerance: 0.5    # theirs: 0.3; like move_base
+    min_frontier_size: 0.75     # m
+  </rosparam>
+
+  <node pkg="me48b_mission" type="mission_manager" name="me48b_mission_manager" output="screen">
+    <param name="time_limit" value="$(arg time_limit)"/>
+  </node>
+</launch>
