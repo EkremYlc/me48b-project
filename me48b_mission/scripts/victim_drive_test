@@ -3,7 +3,9 @@
 
 Needs a running sim.launch and victim_detection.launch, and victims placed with place_victims. Normally started by
 run_victim_experiment. The route suits the first leg of the test tunnel: 3 m forward with a slight weave, then a
-full turn. Writes drive.csv and camera.png to the folder given with --out.
+full turn. With --tour the robot drives through both legs to the far end instead, around everything in the way
+(tour_route.py; a stand-in for navigation that uses the true positions). Writes drive.csv and camera.png to the folder
+given with --out.
 
 True positions come from Gazebo and from victims_truth.csv; they are used only for this comparison.
 """
@@ -21,7 +23,11 @@ from nav_msgs.msg import Odometry
 from PIL import Image as PilImage
 from sensor_msgs.msg import Image
 from visualization_msgs.msg import MarkerArray
+import yaml
 
+from tour_route import plan
+
+AREAS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "config", "victim_areas_test_tunnel.yaml")
 BASE_HEIGHT = 0.132     # m, base_link above the floor (URDF); z = 0 of the odom frame is at this height
 
 
@@ -32,7 +38,9 @@ def yaw(q):
 class DriveTest:
     def __init__(self, truth, out):
         with open(os.path.expanduser(truth)) as f:
-            self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in csv.DictReader(f)}
+            rows = list(csv.DictReader(f))
+        self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in rows}
+        self.people = [tuple(float(r[k]) for k in ("x", "y", "person_yaw")) for r in rows]
         self.out, self.rows = out, []
         self.markers, self.odom, self.image, self.images = {}, None, None, 0
         self.cmd = rospy.Publisher("/cmd_vel", Twist, queue_size=1)
@@ -103,11 +111,46 @@ class DriveTest:
         data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
         PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
 
-    def run(self):
+    def tour(self):
+        """Follows the planned route: always steers at the point 0.6 m ahead on it."""
+        with open(AREAS) as f:
+            config = yaml.safe_load(f)
+        path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people)
+        rate, at, next_report, msg = rospy.Rate(10), 0, 3.0, Twist()
+        end = rospy.Time.now() + rospy.Duration(240)
+        while not rospy.is_shutdown():
+            if rospy.Time.now() > end:
+                raise RuntimeError("the robot did not finish the tour in 240 s")
+            pose = self.get_state("husky", "world").pose
+            x, y, heading = pose.position.x, pose.position.y, math.radians(yaw(pose.orientation))
+            ahead = range(at, min(at + 20, len(path)))
+            at = min(ahead, key=lambda i: math.hypot(path[i][0] - x, path[i][1] - y))
+            if at >= len(path) - 3:
+                break
+            tx, ty = path[min(at + 6, len(path) - 1)]
+            turn = math.atan2(ty - y, tx - x) - heading
+            turn = math.atan2(math.sin(turn), math.cos(turn))
+            msg.linear.x = 0.4 * max(0.0, 1 - abs(turn) / 0.8)
+            msg.angular.z = max(-0.6, min(0.6, 1.2 * turn))
+            self.cmd.publish(msg)
+            driven = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(path[:at], path[1:at + 1]))
+            if driven >= next_report:
+                self.report("{:.0f} m".format(next_report))
+                next_report += 3.0
+            rate.sleep()
+        self.cmd.publish(Twist())
+        rospy.sleep(1.0)
+        self.report("end of tour")
+        self.photo()
+        self.save()
+
+    def run(self, tour):
         while (self.odom is None or self.image is None) and not rospy.is_shutdown():
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
+        if tour:
+            return self.tour()
         self.drive(0.5, 0, 3)
         self.report("1.5 m")
         self.drive(0.5, -0.1, 1.5)
@@ -122,7 +165,8 @@ class DriveTest:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", required=True, help="existing folder for the results")
+    parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")
-    DriveTest(args.truth, args.out).run()
+    DriveTest(args.truth, args.out).run(args.tour)

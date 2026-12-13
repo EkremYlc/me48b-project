@@ -23,6 +23,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
 | D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | (bekliyor) |
+| D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -132,3 +133,16 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-13, deneyden önce):**
   1. Işık kapalıyken RTF en az 0.95, kamera en az 7 Hz (K-023 ile aynı düzey).
   2. Işık açıkken RTF farkı 0.05'ten, kamera farkı 1 Hz'den az; yani D-07'deki yavaşlığın sebebi ışık değil.
+
+## D-09: Üç kazazede, bütün tünel boyunca tur
+
+- **Soru:** Robot üç kazazedenin hepsini bulup her birini bir kez sayıyor mu? Uzun yolda konum hatası ne kadar büyüyor?
+- **Yöntem:** Karanlık tünel, 3 kazazede, tohum 1, 2, 3 (`run_victim_experiment --tour <klasör> 1 2 3`). Robot iki kolu da
+  geçip tünelin sonuna gider. Navigasyon henüz yok: yol, gerçek konumlar bilinerek planlanır (`tour_route.py`). Konumlar
+  `odom`'a göre, yani harita düzeltmesi (SLAM) olmadan ölçülür. Bu deney keşfi ve navigasyonu sınamaz.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Her turda üç kazazede de bulunur, her biri bir kez sayılır (toplam 9/9).
+  2. Birinci koldaki kazazedelerin konum hatası 0.3 m'den az.
+  3. İkinci koldakilerin hatası daha büyük ama 0.6 m'den az: robot ilerledikçe ve dönünce odometri kayar.
+  4. Robot hiçbir şeye çarpmadan turu bitirir.
+- **RViz:** İşaretler tur sırasında RViz'de gözle de kontrol edilir (`TODO.md`, RViz satırı).

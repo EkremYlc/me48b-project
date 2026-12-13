@@ -349,6 +349,10 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Yol açık kalır, deney aynen tekrarlanabilir. Mesafeler tahmin, deneyle kontrol edilecek.
 - **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Kayra ile). Gerçek konumlar
   `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
+- **Düzeltme (2026-12-13):** Boşluk sadece kutunun merkezinden ölçülüyordu; üç kazazedeyle 60 yerleşimin 17'sinde insan,
+  kolonla ya da başka bir kazazedeyle birlikte tüneli Husky'ye kapatıyordu (rota planıyla, 0.5 m payla bulundu). Artık
+  insan ve sandık ile engeller ya da diğer kazazedeler arasında en az 1.2 m bırakılıyor; 60 yerleşimin hepsinde yol var
+  (`test_tour_route.py`). Önceki deneylerin tohumları (4, 24, 6; tek kazazede) aynı yerleri veriyor.
 
 ### K-025: Kazazede modeli ve kutunun yüksekliği
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın

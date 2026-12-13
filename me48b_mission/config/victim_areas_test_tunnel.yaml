@@ -6,9 +6,14 @@ areas:
   - {x: [-2.0, 9.0], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}     # first leg
   - {x: [9.0, 12.0], y: [1.5, 12.0], z: 0.0, walls: [x_min, x_max]}     # second leg
 
+# Parts of the tunnel without victims, for tour_route.py: the corner between the two legs.
+passages:
+  - {x: [9.0, 12.0], y: [-1.5, 1.5]}
+
 # Circles around the things that are already there.
 obstacles:
   - {x: 5.0, y: 0.7, radius: 0.57}      # rock pile
   - {x: 10.0, y: 6.0, radius: 0.3}      # column
 
 start: {x: 0.0, y: 0.0}                 # where the robot starts
+tour_goal: {x: 10.5, y: 11.0}           # end of the second leg, for tour_route.py
