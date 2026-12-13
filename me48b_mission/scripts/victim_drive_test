@@ -15,11 +15,14 @@ import math
 import os
 import time
 
+import actionlib
 import numpy as np
 import rospy
 import tf2_ros
+from actionlib_msgs.msg import GoalStatus
 from gazebo_msgs.srv import GetModelState
 from geometry_msgs.msg import Twist
+from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
 from nav_msgs.msg import Odometry
 from PIL import Image as PilImage
 from sensor_msgs.msg import Image
@@ -122,12 +125,45 @@ class DriveTest:
         data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
         PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
 
-    def tour(self, back, stop_turn):
+    def follow_navigation(self, path, label):
+        """Only sends the end of the path as a goal in map; move_base finds the way itself."""
+        client = actionlib.SimpleActionClient("move_base", MoveBaseAction)
+        if not client.wait_for_server(rospy.Duration(30)):
+            raise RuntimeError("move_base is not running")
+        rospy.Subscriber("/cmd_vel", Twist, lambda msg: setattr(self, "sent", msg))
+        goal = MoveBaseGoal()
+        goal.target_pose.header.frame_id = "map"
+        goal.target_pose.header.stamp = rospy.Time.now()
+        goal.target_pose.pose.position.x, goal.target_pose.pose.position.y = path[-1]
+        goal.target_pose.pose.orientation.w = 1.0
+        client.send_goal(goal)
+        rate, driven, next_report, last = rospy.Rate(10), 0.0, 3.0, None
+        end = rospy.Time.now() + rospy.Duration(360)
+        while not rospy.is_shutdown() and client.get_state() in (GoalStatus.PENDING, GoalStatus.ACTIVE):
+            if rospy.Time.now() > end:
+                client.cancel_goal()
+                self.save()
+                raise RuntimeError("the robot did not reach the goal in 360 s")
+            pose = self.get_state("husky", "world").pose
+            self.record(pose)
+            x, y = pose.position.x, pose.position.y
+            driven += math.hypot(x - last[0], y - last[1]) if last else 0.0
+            last = x, y
+            if driven >= next_report:
+                self.report("{}{:.0f} m".format(label, next_report))
+                next_report += 3.0
+            rate.sleep()
+        print("move_base: {}".format(client.get_goal_status_text() or client.get_state()), flush=True)
+        if client.get_state() != GoalStatus.SUCCEEDED:
+            self.save()
+            raise RuntimeError("move_base gave up")
+
+    def tour(self, back, style):
         """To the far end of the tunnel, and with back also the same way home."""
         with open(AREAS) as f:
             config = yaml.safe_load(f)
         path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people, turn=back)
-        follow = self.follow_corners if stop_turn else self.follow
+        follow = {"curves": self.follow, "stop-turn": self.follow_corners, "navigate": self.follow_navigation}[style]
         follow(path, "")
         self.report("end of tour")
         self.photo()
@@ -225,13 +261,13 @@ class DriveTest:
             self.cmd.publish(self.sent)
             rospy.sleep(0.5)
 
-    def run(self, tour, back, stop_turn):
+    def run(self, tour, back, style):
         while (self.odom is None or self.image is None) and not rospy.is_shutdown():
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
         if tour:
-            return self.tour(back, stop_turn)
+            return self.tour(back, style)
         self.drive(0.5, 0, 3)
         self.report("1.5 m")
         self.drive(0.5, -0.1, 1.5)
@@ -248,8 +284,9 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="existing folder for the results")
     parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
     parser.add_argument("--round-trip", action="store_true", help="like --tour, then back to the start")
-    parser.add_argument("--stop-turn", action="store_true", help="on a tour, turn on the spot and then drive straight")
+    parser.add_argument("--style", choices=("curves", "stop-turn", "navigate"), default="curves",
+                        help="how to drive a tour: in curves, turn on the spot and then straight, or with move_base")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")
-    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.stop_turn)
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)

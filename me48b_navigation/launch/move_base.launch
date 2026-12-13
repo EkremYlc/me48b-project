@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+  Drives the robot to goals: global path on the SLAM map (navfn, Dijkstra) and local planner DWA (K-003, K-030).
+  Start it after sim.launch and slam.launch:
+
+    roslaunch me48b_navigation move_base.launch
+    roslaunch me48b_navigation move_base.launch turn_filter:=false     # DWA commands go to the robot unchanged
+
+  Send a goal with "2D Nav Goal" in RViz or through the move_base action.
+-->
+<launch>
+  <arg name="turn_filter" default="true"/>    <!-- slower while turning: less sliding, better map (D-15) -->
+
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <remap from="cmd_vel" to="/cmd_vel_nav" if="$(arg turn_filter)"/>
+    <remap from="odom" to="/odometry/filtered"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/planners.yaml"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="global_costmap"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="local_costmap"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_global.yaml" ns="global_costmap"/>
+    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_local.yaml" ns="local_costmap"/>
+  </node>
+
+  <node pkg="me48b_navigation" type="turn_filter" name="me48b_turn_filter" output="screen" if="$(arg turn_filter)">
+    <remap from="cmd_vel_in" to="/cmd_vel_nav"/>
+    <remap from="cmd_vel_out" to="/cmd_vel"/>
+  </node>
+</launch>

@@ -80,6 +80,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 | K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
+| K-030 | move_base ayarları; dönerken yavaşlatan `me48b_turn_filter` | 2026-12-14 | Önerildi |
 
 ## Kayıtlar
 
@@ -452,6 +453,22 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe (ölçüm, 2026-12-13):** Gidiş-dönüş turlarında 9/9 bulundu (D-10, D-11, D-12). Hesapta 180 kazazedenin sadece
   giderken 48-49'u, gidiş-dönüşte rotaya göre 0-3'ü görünmüyor.
 - **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
+
+### K-030: move_base ayarları ve dönüş filtresi
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (D-17 sonucunu bekliyor) · **Kim:** Yalın
+- **Bağlam:** K-003'te `move_base` + DWA seçilmişti, ayarlar yoktu. D-13 ve D-15'e göre ilerlerken dönmek SLAM hatasını artırıyor.
+  DWA hızı (v, ω) çiftlerinden seçer ve hızlı ilerlemeyi ödüllendirir (Siegwart, 1. baskı, §6.2.2.5, s. 282-284); ikisinin
+  birlikte büyük olmasını sınırlayan bir ayarı yok (kurulu `dwa_local_planner` parametre listesi).
+- **Seçenekler:**
+  1. Sadece DWA: ek kod yok; ilerlerken döner.
+  2. DWA'nın çıkışına filtre: 0.1 rad/s'e kadar dokunmaz, 0.3 rad/s'den sonra ilerlemeyi durdurur, arada orantılı yavaşlatır.
+     Küçük ve testli; ama DWA'nın hesapladığı yay ile gerçek hareket biraz farklı olur.
+  3. Düşük `max_vel_theta`: yerinde dönüşü de yavaşlatır; 0.3 rad/s altında Husky'nin dönüp dönmediği denenmedi.
+  4. TEB (derste var): daha çok ayar ister; K-003'te DWA seçildi.
+- **Öneri:** 2. Ayarlar `me48b_navigation/config/move_base/` içinde, her değerin kaynağı yanında. Temel, Husky'nin resmi ayarları
+  (`husky_navigation`, `noetic-devel`); tahmin olanlar "tahmin" diye işaretli.
+- **Sonuçları:** Hedef göndermek için: `sim.launch`, `slam.launch`, `move_base.launch`. 2D LiDAR yerden 0.44 m'yi görür; yatan
+  bacak gibi alçak şeyleri görmez, yani haritada da costmap'te de yoklar.
 
 ## Bekleyen kararlar
 

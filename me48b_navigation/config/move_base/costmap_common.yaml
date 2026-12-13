@@ -1,0 +1,22 @@
+# Both costmaps (docs/decisions.md K-030). Sources:
+#   [HUSKY] husky_navigation/config, github.com/husky/husky, branch noetic-devel (read 2026-12-14)
+#   [CFG]   parameter list of the installed costmap_2d / dwa_local_planner / move_base (Noetic)
+#   [S]     Siegwart, Introduction to Autonomous Mobile Robots, 1st ed.: 6.2.1 (obstacles inflated by the robot size),
+#           6.2.2.5 (dynamic window, p. 282-284)
+# "tahmin" = our own estimate, to be checked in the simulator.
+footprint: [[-0.5, -0.33], [-0.5, 0.33], [0.5, 0.33], [0.5, -0.33]]     # [HUSKY]
+footprint_padding: 0.05         # [HUSKY] has 0.01; more because the robot slides while turning (experiment D-16)
+robot_base_frame: base_link
+resolution: 0.05                # same as the gmapping map (K-027)
+update_frequency: 5.0
+publish_frequency: 2.0
+transform_tolerance: 0.5        # [HUSKY]
+
+obstacles:
+  observation_sources: laser
+  laser: {data_type: LaserScan, topic: /front/scan, marking: true, clearing: true, inf_is_valid: true,
+          obstacle_range: 5.5, raytrace_range: 6.0}     # [HUSKY]
+
+inflation:
+  inflation_radius: 1.0         # [HUSKY]; reaches almost to the middle of a 3 m tunnel, so paths stay away from walls
+  cost_scaling_factor: 3.0      # default 10 [CFG] drops too fast to keep the path in the middle; tahmin

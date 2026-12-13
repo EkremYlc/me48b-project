@@ -31,6 +31,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
 | D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
 | D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | **30/30 bulundu**, ortalama hata `map` 0.09 m, en büyük 0.30 m; bir turda robot dönerken uç duvara değdi |
+| D-17 | Robot yolunu kendisi buluyor (`move_base`), filtreli ve filtresiz | Mac, Gazebo | 2026-12-14 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -410,3 +411,18 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Yerleşimler** (`D-16_on_yerlesim/kroki.png`): 12 kazazede birinci, 18'i ikinci kolda. Yerleştirme kuralındaki boşluklar (başlangıç,
   engeller, uçlar) yüzünden hepsi dört dar bölgeye düşüyor: birinci kolda x = 2.3-2.4 ve 6.8-7.5, ikinci kolda y = 2.7-3.5 ve
   9.1-10.7. Yani 30 kazazede 30 farklı durum değil; sonuç bu dört bölge için geçerli.
+
+## D-17: Robot yolunu kendisi buluyor (`move_base`)
+
+- **Soru:** `move_base` robotu haritayı önceden bilmeden tünelin sonuna götürüp geri getiriyor mu? `me48b_turn_filter` (K-030) işe
+  yarıyor mu?
+- **Yöntem:** Mac, karanlık tünel, tohum 1, 2, 3. Robota sadece iki hedef verilir: tünelin sonunda boş bir nokta ve başlangıç. Yolu,
+  çıkardığı haritadan kendisi bulur. Hedef noktanın boş olması gerçek konumlardan seçilir; sürüşte gerçek konum kullanılmaz. Aynı
+  üç yerleşim iki kez: filtreli (`--navigate`) ve filtresiz (`--navigate-unfiltered`).
+- **Önce yapılan deneme** (`ilk_deneme/`, tohum 1, filtreli, ölçüm değil; beklentiler bu görüldükten sonra yazıldı): hedefe gitti ve
+  döndü, 190 s, 3/3 kazazede, hata ortalama 0.09 m, en büyük 0.17 m.
+- **Beklenti (2026-12-14, altı turdan önce):**
+  1. Filtreli üç turda da iki hedefe varır, eğim 5°'den az.
+  2. Filtreli turlarda 9/9 kazazede, `map`'e göre ortalama hata 0.2 m'den az.
+  3. Filtresiz turlarda ortalama hata daha büyük, süre daha kısa.
+  4. Risk: LiDAR kazazedenin bacaklarını görmediği için robot bacakların üstünden geçebilir (bkz. K-030); gövdeye uzaklık ölçülecek.

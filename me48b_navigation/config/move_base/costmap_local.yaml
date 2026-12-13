@@ -1,0 +1,7 @@
+global_frame: odom              # smooth: the map frame jumps when SLAM corrects itself (REP 105)
+rolling_window: true
+width: 6.0
+height: 6.0
+plugins:
+  - {name: obstacles, type: "costmap_2d::ObstacleLayer"}
+  - {name: inflation, type: "costmap_2d::InflationLayer"}
