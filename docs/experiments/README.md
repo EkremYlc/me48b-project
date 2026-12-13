@@ -29,6 +29,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
+| D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -344,3 +345,14 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   yol kısa ölçülüyor. Sınamak için: önce yerinde dönüp sonra düz giden sürüşle aynı deney.
 - **Sonuçları:** Bu, D-12 ve D-13'teki "Mac'ten olabilir" ihtimalini eler. Yorum doğruysa navigasyon ayarlarında (DWA) ilerlerken
   dönüş hızının sınırlanması gerekir.
+
+## D-15: Önce yerinde dön, sonra düz git
+
+- **Soru:** Kayma, ilerlerken aynı anda dönmekten mi geliyor (D-14'teki tahmin)?
+- **Yöntem:** D-13 ile aynı (Mac, tohum 1, 2, 3, gidiş-dönüş, SLAM), sadece sürüş farklı: yol düz parçalara bölünür, robot köşede
+  durup döner, sonra düz gider; düz giderken düzeltme en çok 0.1 rad/s (`run_victim_experiment --stop-turn --slam --round-trip`).
+  Gönderilen hız komutları da artık `track.csv`'de. Karşılaştırma: D-13 (aynı makine, kıvrılarak sürüş).
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Tahmin doğruysa EKF'in RMS hatası D-13'teki 0.87-1.07 m'den en az yarıya iner. İnmezse tahmin yanlıştır.
+  2. `map`'e göre bütün kazazede hataları 0.4 m'den az.
+  3. 9/9 bulunur, her biri bir kez; robot üç turda da döner.

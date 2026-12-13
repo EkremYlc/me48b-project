@@ -78,3 +78,20 @@ def plan(start, goal, config, victims, turn=False):
         path.append((here[0] * CELL, here[1] * CELL))
         here = parent[here]
     return path[::-1]
+
+
+def corners(path, tolerance=0.15):
+    """The few points of the path between which straight lines stay within `tolerance` m of it (Douglas-Peucker)."""
+    (ax, ay), (bx, by) = path[0], path[-1]
+    length = math.hypot(bx - ax, by - ay)
+
+    def off(p):
+        if length < 1e-9:
+            return math.hypot(p[0] - ax, p[1] - ay)
+        t = max(0.0, min(1.0, ((p[0] - ax) * (bx - ax) + (p[1] - ay) * (by - ay)) / length ** 2))
+        return math.hypot(p[0] - ax - t * (bx - ax), p[1] - ay - t * (by - ay))
+
+    worst = max(range(len(path)), key=lambda i: off(path[i]))
+    if off(path[worst]) <= tolerance:
+        return [path[0], path[-1]]
+    return corners(path[:worst + 1], tolerance)[:-1] + corners(path[worst:], tolerance)
