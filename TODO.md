@@ -11,10 +11,10 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Bütçe uyarıları (25 / 45 USD) | Yalın |
 | ✅ | Sanal makine `me48b-sim` (europe-west1-b, e2-standard-4, Ubuntu 20.04); bkz. `docs/vm.md` | Yusuf |
 | ✅ | Kurulum script'i (`scripts/setup_vm.sh`): ROS Noetic, Gazebo ve tüm paketler tek komutla | Yusuf |
-| 🔄 | Kurulum script'ini yeniden çalıştırma (2026-12-12: Xvfb ve kişiye ayrı `ME48B_SIM_DISPLAY`, kamera için): Yusuf ✅, Kayra ✅ (2026-12-13, kamera ~8 Hz), Yalın ⬜ | Yalın |
+| ✅ | Kurulum script'ini yeniden çalıştırma (2026-12-12: Xvfb ve kişiye ayrı `ME48B_SIM_DISPLAY`, kamera için): Yusuf ✅, Kayra ✅ (2026-12-13, kamera ~8 Hz), Yalın ✅ (2026-12-13, kamera ~7 Hz) | Yalın |
 | 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf ve Kayra'da çalışıyor; Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
-| 🔄 | GitHub collaborator davetleri: Kayra kabul etti, Yalın'ın kabulü bekleniyor | Yusuf |
+| ✅ | GitHub collaborator davetleri: Kayra ve Yalın kabul etti | Yusuf |
 
 ## 2. Ortam (maden dünyası)
 
@@ -30,7 +30,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
-| 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır; kamera için ışık maden dünyasıyla eklenecek | Yusuf |
+| 🔄 | Sensörler: 2D LiDAR, kamera, IMU hazır | Yusuf |
+| ⬜ | Robot ışığı: karanlıkta 5 m'deki AprilTag okunabilmeli (Yusuf'tan Yalın'a geçti) | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
 ## 4. Lokalizasyon ve haritalama
