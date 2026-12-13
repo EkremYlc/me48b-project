@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Finds where the victims are: turns the tag box detections into one position per victim and shows them in RViz.
+
+Started by victim_detection.launch. The averaging itself is in victim_tracker.py.
+
+Subscribes: /tag_detections (apriltag_ros), TF
+Publishes:  /victims (visualization_msgs/MarkerArray, latched): a box and a label per victim; marker id = victim
+Writes:     the victims found so far to ~output_file, every time a victim is added or at shutdown
+
+Parameters: ~target_frame (odom; map once SLAM runs), ~gate (m), ~min_count, ~output_file ("" = do not write)
+"""
+import csv
+import os
+import threading
+
+import rospy
+import tf2_ros
+from apriltag_ros.msg import AprilTagDetectionArray
+from tf.transformations import quaternion_matrix
+from visualization_msgs.msg import Marker, MarkerArray
+
+from victim_tracker import VictimTracker, victim_number
+
+BOX = 0.30      # m, side of the tag box
+
+
+class VictimLocalizer:
+    def __init__(self):
+        self.frame = rospy.get_param("~target_frame", "odom")
+        self.output = os.path.expanduser(rospy.get_param("~output_file", "~/me48b_results/victims_found.csv"))
+        self.tracker = VictimTracker(rospy.get_param("~gate", 1.0), rospy.get_param("~min_count", 5))
+        self.lock = threading.Lock()
+        self.reported = set()
+        self.buffer = tf2_ros.Buffer()
+        self.listener = tf2_ros.TransformListener(self.buffer)
+        self.markers = rospy.Publisher("/victims", MarkerArray, queue_size=1, latch=True)
+        rospy.on_shutdown(self.write)
+        rospy.Subscriber("/tag_detections", AprilTagDetectionArray, self.on_detections, queue_size=5)
+
+    def on_detections(self, msg):
+        detections = [(victim_number(d.id), d.pose.pose.pose.position) for d in msg.detections]
+        detections = [(n, p) for n, p in detections if n is not None]
+        if not detections:
+            return
+        try:
+            # Where the camera was when the image was taken, not where it is now: the robot may be moving.
+            t = self.buffer.lookup_transform(self.frame, msg.header.frame_id, msg.header.stamp,
+                                             rospy.Duration(0.2)).transform
+        except tf2_ros.TransformException as error:
+            rospy.logwarn_throttle(5, "victim seen, but its position in %s is unknown: %s", self.frame, error)
+            return
+        camera = quaternion_matrix((t.rotation.x, t.rotation.y, t.rotation.z, t.rotation.w))
+        camera[:3, 3] = t.translation.x, t.translation.y, t.translation.z
+        with self.lock:
+            changed = [self.tracker.add(n, (p.x, p.y, p.z), camera) for n, p in detections]
+            found = self.tracker.found()
+        if not any(changed):
+            return
+        self.publish(found)
+        new = set(found) - self.reported
+        for n in sorted(new):
+            rospy.loginfo("victim %d found at x = %.2f, y = %.2f in %s", n, *found[n].position[:2], self.frame)
+        if new:
+            self.reported |= new
+            self.write()
+
+    def publish(self, found):
+        msg = MarkerArray()
+        for n, victim in found.items():
+            box = Marker(ns="victims", id=n, type=Marker.CUBE, action=Marker.ADD)
+            box.scale.x = box.scale.y = box.scale.z = BOX
+            label = Marker(ns="victim_labels", id=n, type=Marker.TEXT_VIEW_FACING, action=Marker.ADD)
+            label.scale.z = 0.4
+            label.text = "Kazazede {}".format(n)
+            for marker, height in ((box, 0.0), (label, 0.6)):
+                marker.header.frame_id = self.frame
+                marker.header.stamp = rospy.Time(0)     # latest transform: the victim stays put in the map
+                marker.pose.position.x, marker.pose.position.y = victim.position[:2]
+                marker.pose.position.z = victim.position[2] + height
+                marker.pose.orientation.w = 1.0
+                marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1.0, 0.4, 0.0, 1.0
+                msg.markers.append(marker)
+        self.markers.publish(msg)
+
+    def write(self):
+        with self.lock:
+            rows = [(n, self.frame) + tuple("{:.3f}".format(c) for c in v.position)
+                    + (v.count, "{:.2f}".format(v.closest)) for n, v in self.tracker.found().items()]
+        if not self.output:
+            return
+        try:
+            folder = os.path.dirname(self.output)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(self.output, "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(("victim", "frame", "x", "y", "z", "measurements", "closest_m"))
+                writer.writerows(rows)
+        except OSError as error:
+            rospy.logerr("could not write %s: %s", self.output, error)
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_victim_localizer")
+    VictimLocalizer()
+    rospy.spin()
