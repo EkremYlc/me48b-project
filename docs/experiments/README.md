@@ -28,7 +28,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
 | D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 | D-13 | D-12, konumlar SLAM haritasında (`map`) | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata 0.95 m'den (`odom`) 0.40 m'ye (`map`) indi, ama **0.4 m beklentisi tutmadı** (en büyük 0.61 m) |
-| D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | (bekliyor) |
+| D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
 
 ## Ortak ayarlar
 
@@ -322,3 +322,25 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. Sebep Mac ise EKF ve SLAM hatası K-027 düzeyine iner (RMS: EKF ~0.2 m, SLAM ~0.1 m) ve `map`'e göre kazazede hataları
      0.4 m'nin altında kalır. İnmezse sebep sürüş ya da ayardır.
   3. RTF en az 0.9 (D-08'de 0.91-0.94; burada ek olarak tanıma ve SLAM çalışıyor, tutmayabilir).
+- **Sonuç** (`D-14_slam_sanal_makine/`, commit `b6d66bd`; D-13'teki script ile hesaplandı). Yatay hata, `map` / `odom`:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 |
+  |---|---|---|---|
+  | 1 | 0.41 / 1.22 m | 0.81 / 1.39 m | 0.24 / 0.11 m |
+  | 2 | 0.17 / 1.06 m | 0.69 / 2.02 m | 0.19 / 0.09 m |
+  | 3 | 0.18 / 1.02 m | 0.06 / 1.24 m | 0.07 / 0.32 m |
+  | **Ortalama / en büyük** | | | **`map` 0.31 / 0.81 m, `odom` 0.94 / 2.02 m** |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 9/9, her biri bir kez; robot döner | Evet (eğim en çok 2.4°) |
+  | 2 | Sebep Mac ise hata K-027 düzeyine iner | **İnmedi:** EKF RMS 0.98-1.49 m, SLAM RMS 0.24-0.64 m. Sebep Mac değil |
+  | 3 | RTF en az 0.9 | **Hayır:** 0.87 (kamera gerçek zamanda 6.5-6.6 Hz) |
+
+- **Kayma ne zaman oluşuyor?** (`hiz_karsilastirma.py`, tohum 3, saniye saniye) İlk 6 s düz sürüşte odometri gerçekle aynı. Sonra bazı
+  anlarda robot düz ve hızlı giderken tekerlek odometrisi yavaşladığını söylüyor (ör. 12. s: gerçek 0.45, odometri 0.19 m/s);
+  hemen ardından robot hızla dönüyor. **Yorum (tahmin, komutlar kaydedilmediği için kanıtlanmadı):** test sürüşü aynı anda hem
+  ilerle hem dön komutu veriyor; Husky yan kayarak döndüğü için dönüş komutuna hemen uymuyor, tekerlekler zeminde kayıyor ve
+  yol kısa ölçülüyor. Sınamak için: önce yerinde dönüp sonra düz giden sürüşle aynı deney.
+- **Sonuçları:** Bu, D-12 ve D-13'teki "Mac'ten olabilir" ihtimalini eler. Yorum doğruysa navigasyon ayarlarında (DWA) ilerlerken
+  dönüş hızının sınırlanması gerekir.
