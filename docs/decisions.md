@@ -72,6 +72,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
 | K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
 | K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
+| K-022 | İşlemci kişi başına adil paylaşılır (systemd `CPUWeight`, sert sınır yok) | 2026-12-13 | Kabul edildi |
+| K-023 | Aynı anda en fazla 2 simülasyon; kameraya ya da ölçüme bağlı işler tek başına | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -295,11 +297,45 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
 - **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
 
+### K-022: İşlemcinin kullanıcılar arasında paylaşılması
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf (takıma bildirildi)
+- **Bağlam:** Üç kişi aynı 4 çekirdekli makinede paralel çalışıyor. İki simülasyon aynı anda açıkken yük 11'e çıktı;
+  bir kişinin fazla iş açması herkesi yavaşlatıyordu.
+- **Seçenekler:**
+  1. systemd `CPUWeight` (adil pay): her kullanıcının süreçleri tek paket sayılır, işlemci kişi başına eşit bölünür;
+     sınır sabit değil, tek kişi varsa bütün çekirdekleri kullanır.
+  2. systemd `CPUQuota` (sert sınır): her kişiye sabit tavan (ör. 1.33 çekirdek); makine boşken bile tavan aşılamaz.
+  3. `taskset` ile çekirdek ayırma: herkese sabit çekirdekler; boş çekirdekler başkasına geçmez, elle yönetilir.
+  4. Sırayla çalışma: paylaşım sorunu olmaz ama herkes bekler ve makine daha uzun açık kalır (kredi).
+  5. Makineyi büyütmek: saatlik maliyet yaklaşık iki katı; takım kararı gerektirir.
+- **Karar:** 1. `/etc/systemd/system/user-.slice.d/50-me48b-cpu.conf` (`CPUAccounting=yes`, `CPUWeight=100`);
+  `scripts/setup_vm.sh` 1. adımda kurar. `kim-var` kimin kaç çekirdek kullandığını gösterir.
+- **Gerekçe:** Esnek: boş çekirdek boşa gitmez, kalabalıkta herkes eşit pay alır. Uzak masaüstü oturumu da
+  `user-<UID>.slice` altında çalışıyor (systemd-cgls ile kontrol edildi), yani oradan açılan simülasyon da adil
+  paylaşıma dahil. Ölçüm (2026-12-13, sahte kullanıcı payları ile): bir kişi 2, diğeri 1 simülasyon açınca çift
+  açanınki RTF 0.52–0.59'a düştü, tek açanınki 0.82'de kaldı; fazla iş açan kendi payını bölüyor.
+- **Sonuçları:** Makine cgroup v1 kullanıyor (`CPUWeight=100` → `cpu.shares=1024`). `systemd-cgtop` bu makinede CPU
+  sütununu doldurmuyor; `kim-var` sayacı doğrudan okuyor. Ayar olmadan aynı durumlar ölçülmedi, yani farkın tam
+  büyüklüğü bilinmiyor.
+
+### K-023: Aynı anda kaç simülasyon
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Takım (onaylandı)
+- **Bağlam:** `CLAUDE.md` "aynı anda tek simülasyon" diyordu, ama üç kişi paralel çalışıyor.
+- **Ölçüm** (2026-12-13, test tüneli, penceresiz, K-022 açık; kamera değerleri tek 8 s'lik ölçüm, gürültülü):
+  1 simülasyon RTF 0.99, kamera 8.1 Hz; 2 simülasyon RTF ~0.93, kamera 2–3 Hz; 3 simülasyon RTF ~0.75, kamera ~4 Hz.
+- **Seçenekler:**
+  1. Tek simülasyon: en iyi hız ve güvenilir ölçüm, ama herkes bekler ve makine daha uzun açık kalır.
+  2. En fazla 2: LiDAR / SLAM / EKF işleri için RTF 0.93 yeterli; kamera 2–3 Hz'e düşüyor.
+  3. Sınır yok (3): bekleme yok, ama her şey ~%25 yavaş ve ölçümler güvenilmez.
+  4. Kamerası gerekmeyen kişinin `camera:=false` ile çalışması: yükü azaltabilir (tahmin, ölçülmedi).
+- **Karar:** 2. Ek kural: kameraya ya da ölçüme bağlı işler (AprilTag ayarı, robot ışığı testi, RTF ve doğruluk
+  ölçümleri, değerlendirme deneyleri) tek başına çalıştırılır ve öncesinde gruba yazılır. Seçenek 4 uygulanmadı.
+- **Gerekçe:** İşlerin çoğu kameraya bağlı değil; kameranın düşmesi ise kazazede tespitini doğrudan bozar.
+- **Sonuçları:** `CLAUDE.md` kredi kuralları ve `docs/vm.md` güncellendi. Simülasyon başlatmadan önce `kim-var`.
+  Ölçümler kısa; final deneylerinden önce tekrar bakılabilir.
+
 ## Bekleyen kararlar
 
-- **Aynı anda kaç simülasyon?** `CLAUDE.md` "aynı anda tek simülasyon" diyor, ama üç kişi paralel çalışıyor.
-  Penceresiz bir simülasyon toplam ~1.5 çekirdek kullanıyor, makinede 4 çekirdek var. Seçenekler: sırayla
-  çalışmak, iki simülasyonu aynı anda deneyip ölçmek, makineyi büyütmek (kredi; takım kararı).
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
   sorulacak.
 - **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).

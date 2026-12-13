@@ -27,7 +27,11 @@ Google makineyi "durdu" sayar ve saatlik ücret biter; `instances stop` ile ayn�
 
 Makinede:
 - `uyanik-kal`: gece otomatik kapanmayı 1 saat erteler, başlamış kapanmayı iptal eder.
-- `kim-var`: bağlı kullanıcıları ve çalışan ROS/Gazebo süreçlerini gösterir.
+- `kim-var`: bağlı kullanıcıları, çalışan ROS/Gazebo süreçlerini ve kimin kaç çekirdek kullandığını gösterir
+  (2 saniye ölçer).
+- İşlemci kişi başına adil paylaşılır (systemd `CPUWeight`, kurulum script'i ayarlar). Aynı anda en fazla
+  2 simülasyon; kameraya ya da ölçüme bağlı işler tek başına (kurallar `CLAUDE.md`, gerekçe `docs/decisions.md`
+  K-022, K-023).
 - Uzak masaüstü: Chrome'da https://remotedesktop.google.com/access → `me48b-sim` → PIN.
   Sadece pencereli programlar (RViz, Gazebo penceresi, rqt) için gerekir; diğer her şey SSH terminalinde yapılır.
 - SSH terminalinde başlattığınız bir program, pencereyi kapatınca ya da bağlantı kopunca durur. Uzun süren işleri
@@ -60,6 +64,8 @@ roslaunch me48b_bringup teleop.launch
 - Ölçüm (2026-12-12, test tüneli, penceresiz): gerçek zaman faktörü 0.98–1.00, gzserver yaklaşık 1 çekirdek,
   LiDAR/IMU/EKF 50 Hz, kamera ~8 Hz (10 Hz istenir; görüntü GPU olmadan işlemcide çiziliyor).
   Pencereli çalışmada (boş dünya, 2026-12-02) gerçek zaman faktörü 0.92 ve pencere 3 FPS'nin altındaydı.
+- Aynı anda birden fazla simülasyon (2026-12-13, adil pay açık): 2 simülasyonda gerçek zaman faktörü ~0.93, kamera
+  2–3 Hz; 3 simülasyonda ~0.75.
 
 ## Her takım üyesi için bir kerelik kurulum
 

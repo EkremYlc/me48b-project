@@ -43,11 +43,11 @@ fi
 echo "Google Cloud sanal makinesi: $ON_GCE"
 
 # -----------------------------------------------------------------------------
-# 1. Saat dilimi ve gece otomatik kapanma (sadece Google Cloud)
+# 1. Saat dilimi, gece otomatik kapanma ve işlemci adil paylaşımı (sadece Google Cloud)
 #    Makine içeriden kapanınca Google'da "durdu" olur ve saatlik ücret biter.
 # -----------------------------------------------------------------------------
 if $ON_GCE; then
-  log "1/7 Saat dilimi (İstanbul) ve gece otomatik kapanma"
+  log "1/7 Saat dilimi (İstanbul), gece otomatik kapanma, işlemci adil paylaşımı"
   sudo timedatectl set-timezone Europe/Istanbul
 
   # Kapatma script'i: son 60 dakikada 'uyanik-kal' çalıştırıldıysa kapatmaz.
@@ -83,6 +83,33 @@ echo "Çalışan ROS / Gazebo süreçleri (kullanıcı, süre, program):"
 procs=$(ps -eo user:12,etime,comm --no-headers \
   | grep -E "rosmaster|roslaunch|gzserver|gzclient|rviz" | sort -u -k1,1 -k3,3)
 if [ -n "$procs" ]; then echo "$procs"; else echo "  yok"; fi
+echo
+echo "İşlemci kullanımı (son 2 saniye; makinede $(nproc) çekirdek var, adil payda herkes eşit):"
+# Kullanıcı başına (user-<UID>.slice; SSH ve uzak masaüstündeki her şey dahil) çekirdeğin CPU sayacı 2 saniye
+# arayla iki kez okunur; fark / 2 s = kullanılan çekirdek. (systemd-cgtop bu makinede, cgroup v1'de, CPU
+# sütununu doldurmuyor.) Sayaç cgroup v1'de nanosaniye (cpuacct.usage), v2'de mikrosaniye (cpu.stat).
+cpu_snapshot() {
+  for d in /sys/fs/cgroup/cpu,cpuacct/user.slice/user-*.slice; do
+    [ -f "$d/cpuacct.usage" ] && echo "${d##*/user-} $(cat "$d/cpuacct.usage")"
+  done
+  for d in /sys/fs/cgroup/user.slice/user-*.slice; do
+    [ -f "$d/cpu.stat" ] && echo "${d##*/user-} $(awk '/^usage_usec/ {printf "%.0f", $2 * 1000}' "$d/cpu.stat")"
+  done
+}
+before=$(cpu_snapshot); sleep 2; after=$(cpu_snapshot)
+cpu=$(printf '%s\n--\n%s\n' "$before" "$after" \
+  | awk '$1 == "--" { second = 1; next }
+         { sub(/\.slice$/, "", $1) }
+         !second { start[$1] = $2; next }
+         ($1 in start) { c = ($2 - start[$1]) / 2e9; if (c >= 0.01) print $1, c }' | sort -k2 -nr)
+if [ -n "$cpu" ]; then
+  echo "$cpu" | while read -r uid cores; do
+    name=$(getent passwd "$uid" | cut -d: -f1)
+    printf "  %-10s %4.2f çekirdek\n" "${name:-uid $uid}" "$cores"
+  done
+else
+  echo "  yok"
+fi
 EOF
   sudo chmod 755 /usr/local/bin/kim-var
 
@@ -90,6 +117,18 @@ EOF
   echo '55 1-6 * * * root /usr/local/sbin/me48b-nightly-shutdown' \
     | sudo tee /etc/cron.d/me48b-nightly-shutdown > /dev/null
   sudo systemctl restart cron   # cron yeni saat dilimini görsün
+
+  # İşlemci adil paylaşımı (docs/decisions.md): her kullanıcının bütün süreçleri (SSH ve uzak masaüstü dahil,
+  # ikisi de user-<UID>.slice altında) tek paket sayılır ve işlemci kişi başına eşit bölünür. Sabit sınır yok:
+  # makinede tek kişi çalışıyorsa bütün çekirdekleri kullanabilir. Tek ayar herkes için geçerlidir.
+  sudo mkdir -p /etc/systemd/system/user-.slice.d
+  printf '[Slice]\nCPUAccounting=yes\nCPUWeight=100\n' \
+    | sudo tee /etc/systemd/system/user-.slice.d/50-me48b-cpu.conf > /dev/null
+  sudo systemctl daemon-reload
+  # Açık oturumlara hemen uygula (yeniden başlatma gerekmez, çalışan programlar kapanmaz)
+  for slice in $(systemctl list-units 'user-*.slice' --no-legend --plain | awk '{print $1}'); do
+    sudo systemctl set-property --runtime "$slice" CPUAccounting=yes CPUWeight=100
+  done
 else
   log "1/7 Google Cloud değil: otomatik kapanma atlandı"
 fi
