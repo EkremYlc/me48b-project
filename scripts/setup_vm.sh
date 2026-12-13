@@ -43,11 +43,11 @@ fi
 echo "Google Cloud sanal makinesi: $ON_GCE"
 
 # -----------------------------------------------------------------------------
-# 1. Saat dilimi ve gece otomatik kapanma (sadece Google Cloud)
+# 1. Saat dilimi, gece otomatik kapanma ve işlemci adil paylaşımı (sadece Google Cloud)
 #    Makine içeriden kapanınca Google'da "durdu" olur ve saatlik ücret biter.
 # -----------------------------------------------------------------------------
 if $ON_GCE; then
-  log "1/7 Saat dilimi (İstanbul) ve gece otomatik kapanma"
+  log "1/7 Saat dilimi (İstanbul), gece otomatik kapanma, işlemci adil paylaşımı"
   sudo timedatectl set-timezone Europe/Istanbul
 
   # Kapatma script'i: son 60 dakikada 'uyanik-kal' çalıştırıldıysa kapatmaz.
@@ -90,6 +90,18 @@ EOF
   echo '55 1-6 * * * root /usr/local/sbin/me48b-nightly-shutdown' \
     | sudo tee /etc/cron.d/me48b-nightly-shutdown > /dev/null
   sudo systemctl restart cron   # cron yeni saat dilimini görsün
+
+  # İşlemci adil paylaşımı (docs/decisions.md): her kullanıcının bütün süreçleri (SSH ve uzak masaüstü dahil,
+  # ikisi de user-<UID>.slice altında) tek paket sayılır ve işlemci kişi başına eşit bölünür. Sabit sınır yok:
+  # makinede tek kişi çalışıyorsa bütün çekirdekleri kullanabilir. Tek ayar herkes için geçerlidir.
+  sudo mkdir -p /etc/systemd/system/user-.slice.d
+  printf '[Slice]\nCPUAccounting=yes\nCPUWeight=100\n' \
+    | sudo tee /etc/systemd/system/user-.slice.d/50-me48b-cpu.conf > /dev/null
+  sudo systemctl daemon-reload
+  # Açık oturumlara hemen uygula (yeniden başlatma gerekmez, çalışan programlar kapanmaz)
+  for slice in $(systemctl list-units 'user-*.slice' --no-legend --plain | awk '{print $1}'); do
+    sudo systemctl set-property --runtime "$slice" CPUAccounting=yes CPUWeight=100
+  done
 else
   log "1/7 Google Cloud değil: otomatik kapanma atlandı"
 fi
