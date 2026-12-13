@@ -1,0 +1,45 @@
+camera: 7.8 Hz (real time), 7.8 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.25, -1.12, 0.96), horizontal error 0.043 m, height error 0.015 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.28, -1.12, 0.96), horizontal error 0.013 m, height error 0.009 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+9 m: victim 0 not found
+9 m: victim 1 not found
+9 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+12 m: victim 0 not found
+12 m: victim 1 not found
+12 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+15 m: victim 0 at (8.51, 9.75, 0.95), horizontal error 0.919 m, height error 0.005 m
+15 m: victim 1 not found
+15 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+18 m: victim 0 at (8.53, 9.74, 0.95), horizontal error 0.896 m, height error 0.003 m
+18 m: victim 1 not found
+18 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+end of tour: victim 0 at (8.53, 9.74, 0.95), horizontal error 0.896 m, height error 0.003 m
+end of tour: victim 1 not found
+end of tour: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+back 3 m: victim 0 at (8.53, 9.74, 0.95), horizontal error 0.896 m, height error 0.003 m
+back 3 m: victim 1 not found
+back 3 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+back 6 m: victim 0 at (8.53, 9.74, 0.95), horizontal error 0.896 m, height error 0.003 m
+back 6 m: victim 1 at (8.91, 2.85, 0.95), horizontal error 0.565 m, height error 0.005 m
+back 6 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+back 9 m: victim 0 at (8.53, 9.74, 0.95), horizontal error 0.896 m, height error 0.003 m
+back 9 m: victim 1 at (8.91, 2.85, 0.95), horizontal error 0.565 m, height error 0.005 m
+back 9 m: victim 2 at (7.16, -1.21, 0.95), horizontal error 0.149 m, height error 0.000 m
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 180, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 160, in run
+    return self.tour(back)
+           ^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 123, in tour
+    self.follow(path[::-1], "back ")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 133, in follow
+    raise RuntimeError("the robot did not finish the tour in 240 s")
+RuntimeError: the robot did not finish the tour in 240 s

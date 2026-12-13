@@ -25,7 +25,8 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | Ortalama fark küçük (RTF 0.94 → 0.91); D-07'deki yavaşlığın sebebi ışık değil |
 | D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
 | D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
-| D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
+| D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
 
@@ -231,3 +232,29 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   1. 9/9 bulunur, her biri bir kez.
   2. Giderken bulunan hiçbir kazazedenin hatası dönüşte 0.3 m'den fazla artmaz.
 - **Dikkat:** Kayma her turda farklı olduğu için hatayı doğuran durum bu turlarda hiç oluşmayabilir; onu birim testi sınıyor.
+- **Sonuç** (`D-11_gidis_donus_duzeltme/`, commit `28a2b5d`). Yatay hata:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | Robot döndü mü? |
+  |---|---|---|---|---|
+  | 1 | 1.02 m (dönüşte) | 0.77 m | 0.18 m | Evet |
+  | 2 | 1.19 m (dönüşte) | 0.68 m | 0.22 m | Evet |
+  | 3 | 0.90 m | 0.57 m (dönüşte, 5 ölçüm) | 0.15 m | **Hayır**, köşede takıldı |
+
+  1. 9/9 bulundu, her biri bir kez: **tuttu**. 3. turda sayı, robot takılana kadar olandır.
+  2. Giderken bulunanların hatası dönüşte en çok 0.04 m arttı: **tuttu** (3. tur yarım).
+- **Takılma:** Robot iç köşede, (9.3, 1.3)'te yaklaşık 45° yan yatmış bulundu (Gazebo'daki gerçek konumdan); 240 s dolunca deney bıraktı,
+  bu yüzden `seed_3/drive.csv` yok (çıktı `drive.txt`'te).
+- **Sebep (test rotası):** `tour_route.py` en kısa yolu 0.5 m payla seçiyordu; yolun yaklaşık yarısı engellere 0.6 m'den yakındı.
+  Husky'nin köşegeninin yarısı da ~0.6 m. Rota artık tünelin ortasını tercih ediyor. D-09 ve D-10'da da sürtünme olmuş
+  olabilir; o deneylerde eğim ve sürekli konum kaydedilmedi, bu yüzden oralardaki kayma değerlerine **güvenilmemeli**.
+
+## D-12: D-11, rota tünelin ortasından
+
+- **Soru:** Robot bir yere değmeden sürülünce odometri ne kadar kayıyor, kazazedelerin konum hatası ne oluyor?
+- **Yöntem:** D-11 ile aynı; rota değişti, gerçek konum, odometri ve eğim 10 Hz'de `track.csv`'ye yazılıyor. Robot 25°'den çok
+  yatarsa tur durur.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Robot üç turda da başlangıca döner; en büyük eğim 5°'den az.
+  2. 9/9 kazazede bulunur, her biri bir kez.
+  3. Kaymanın çoğu sürtünmeden geliyorsa kazazede hatalarının hepsi 0.5 m'nin altına iner. İnmezse sebep başka
+     (ör. Husky'nin hazır EKF ayarı) ve Yusuf'la bakılır.

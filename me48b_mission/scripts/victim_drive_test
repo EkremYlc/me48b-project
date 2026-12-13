@@ -41,7 +41,7 @@ class DriveTest:
             rows = list(csv.DictReader(f))
         self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in rows}
         self.people = [tuple(float(r[k]) for k in ("x", "y", "person_yaw")) for r in rows]
-        self.out, self.rows = out, []
+        self.out, self.rows, self.track = out, [], []
         self.markers, self.odom, self.image, self.images = {}, None, None, 0
         self.cmd = rospy.Publisher("/cmd_vel", Twist, queue_size=1)
         self.get_state = rospy.ServiceProxy("/gazebo/get_model_state", GetModelState)
@@ -105,6 +105,12 @@ class DriveTest:
             writer.writerow(("stage", "robot_x", "robot_y", "robot_yaw", "odom_x", "odom_y", "odom_yaw", "victim",
                              "true_x", "true_y", "true_z", "found_x", "found_y", "found_z", "error_xy", "error_z"))
             writer.writerows(self.rows)
+        if self.track:
+            print("largest tilt: {:.1f} degrees".format(max(t[4] for t in self.track)), flush=True)
+            with open(os.path.join(self.out, "track.csv"), "w", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(("time", "robot_x", "robot_y", "robot_yaw", "tilt", "odom_x", "odom_y", "odom_yaw"))
+                writer.writerows([["{:.3f}".format(v) for v in t] for t in self.track])
 
     def photo(self):
         m = self.image
@@ -124,6 +130,17 @@ class DriveTest:
             self.report("back at start")
         self.save()
 
+    def record(self, pose):
+        """True and odometry pose, and how far the robot leans: more than a few degrees means it drove onto something."""
+        q = pose.orientation
+        tilt = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (q.x ** 2 + q.y ** 2)))))
+        self.track.append([rospy.Time.now().to_sec(), pose.position.x, pose.position.y, yaw(q), tilt,
+                           self.odom.position.x, self.odom.position.y, yaw(self.odom.orientation)])
+        if tilt > 25:
+            self.save()
+            raise RuntimeError("the robot leans {:.0f} degrees at ({:.2f}, {:.2f}): it hit something".format(
+                tilt, pose.position.x, pose.position.y))
+
     def follow(self, path, label):
         """Always steers at the point 0.6 m ahead on the path."""
         rate, at, next_report, msg = rospy.Rate(10), 0, 3.0, Twist()
@@ -133,6 +150,7 @@ class DriveTest:
                 raise RuntimeError("the robot did not finish the tour in 240 s")
             pose = self.get_state("husky", "world").pose
             x, y, heading = pose.position.x, pose.position.y, math.radians(yaw(pose.orientation))
+            self.record(pose)
             ahead = range(at, min(at + 20, len(path)))
             at = min(ahead, key=lambda i: math.hypot(path[i][0] - x, path[i][1] - y))
             if at >= len(path) - 3:

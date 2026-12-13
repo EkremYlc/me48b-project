@@ -1,0 +1,65 @@
+[WARN] [1797176704.380167, 16.727000]: victim seen, but its position in odom is unknown: Lookup would require extrapolation 0.020000000s into the past.  Requested time 16.483000000 but the earliest data is at time 16.503000000, when looking up transform from frame [camera_optical] to frame [odom]
+[0m[INFO] [1797176703.771494000]: Initializing nodelet with 10 worker threads.[0m
+[0m[INFO] [1797176703.831879000]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797176703.831911000]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.831923000]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797176703.831934000]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.831943000]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797176703.831948000]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797176703.831957000]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.831966000]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797176703.831974000]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.831981000]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797176703.831985000]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797176703.831991000]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.831996000]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797176703.832002000]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797176703.832010000]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[INFO] [1797176704.766603, 17.111000]: victim 2 found at x = 7.25, y = -1.14 in odom
+[INFO] [1797176764.120337, 76.203000]: victim 0 found at x = 8.50, y = 9.76 in odom
+[INFO] [1797176798.075922, 110.003000]: victim 1 found at x = 8.91, y = 2.86 in odom
+... logging to /Users/yalinb/.ros/log/1cc69810-f70c-11f1-8e11-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-68144.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://127.0.0.1:54103/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /Users/yalinb/Des...
+ * /me48b_victim_localizer/target_frame: odom
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11399[0m
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch http://127.0.0.1:11399
+[1mprocess[me48b_victim_detection-1]: started with pid [68155][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [68156][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
