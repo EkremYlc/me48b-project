@@ -122,3 +122,16 @@ dışında başlatılıyorsa) hatırlatır.
   script'ini yeniden çalıştırmak, bir daveti kabul etmek) mutlaka yazılır ki unutulmasın.
 - Claude, bir dal `main`'e birleştirilmek üzereyken ilgili `TODO.md` satırı güncellenmemişse bunu **hatırlatır**;
   birleştirme hatırlatmasında olduğu gibi kişi unutsa bile atlamaz.
+
+## Kararlar (`docs/decisions.md`)
+
+Projede alınan **her karar** `docs/decisions.md` dosyasına yazılır: neye karar verildiği, hangi seçenekler arasında
+kalındığı ve neden bu seçildiği. Nasıl yazılacağı (ne zaman, numara, durum, şablon) dosyanın başındaki kurallardadır.
+
+- Birden fazla seçenek arasından seçim yapıldığında, geri alması zor bir şey yapıldığında, karar başka bir takım
+  üyesinin işini etkilediğinde ya da plandan veya bir kuraldan sapıldığında kayıt açılır.
+- Kayıt, kararla **aynı dalda** yazılır ve işle birlikte `main`'e birleştirilir.
+- **Bir öneri yapmadan ya da yeni bir yol seçmeden önce** Claude `docs/decisions.md`'ye bakar: konu daha önce karara
+  bağlandıysa ona uyar ya da değiştirmeyi kullanıcıya açıkça önerir (eski kayıt silinmez, "Değiştirildi" yapılır).
+- Claude bir karar alındığında kaydı yazmayı, bir dal `main`'e birleştirilmek üzereyken kayıt eksikse bunu
+  **hatırlatır**; kişi unutsa bile atlamaz.
