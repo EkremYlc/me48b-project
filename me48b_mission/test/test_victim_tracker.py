@@ -99,6 +99,12 @@ class Tracking(unittest.TestCase):
         self.see(self.box, pose, times=5)
         np.testing.assert_allclose(self.position(), self.box, atol=1e-9)
 
+    def test_few_far_measurements_after_drift_do_not_replace_a_good_position(self):
+        """D-10, seed 1: seen well on the way out, then again from further away after 1.1 m of odometry drift."""
+        self.see(self.box, camera_pose(5.5, 0, 0), times=200)
+        self.see(self.box, camera_pose(4, 0, 0), times=10, error=(-0.9, 0.7, 0))
+        np.testing.assert_allclose(self.position(), self.box, atol=1e-9)
+
     def test_noisy_drive_past(self):
         """Noise as in the Gazebo measurement (about 4 mm at 3 m, growing with the square of the distance), plus
         a quarter of the far measurements wrong by 12 m."""

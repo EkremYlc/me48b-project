@@ -28,6 +28,7 @@
 
   <arg name="laser" default="true"/>
   <arg name="camera" default="true"/>
+  <arg name="headlight" default="true"/>    <!-- the robot's own light; off only to compare -->
   <!-- Husky's EKF (wheel odometry + IMU) publishes odom -> base_link. If you turn it off, something else must
        publish that transform, because the wheel controller does not (enable_odom_tf: false). -->
   <arg name="enable_ekf" default="true"/>
@@ -64,7 +65,7 @@
   <arg name="husky_xacro" value="$(find husky_description)/urdf/husky.urdf.xacro"/>
   <param name="robot_description"
          command="$(find xacro)/xacro '$(arg husky_xacro)' laser_enabled:=$(arg laser)
-                  urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro camera_enabled:=$(arg camera)"/>
+                  urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro camera_enabled:=$(arg camera) headlight:=$(arg headlight)"/>
 
   <!-- Start pose, for the ground truth logger (me48b_navigation): the robot's estimates start at (0, 0, 0) here,
        so the true pose is shifted by this to be comparable. -->

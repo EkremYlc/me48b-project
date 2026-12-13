@@ -32,14 +32,14 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
-| 🔄 | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu yavaşlatıp yavaşlatmadığı makine boşken ölçülecek (D-08) | Yalın |
+| ✅ | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu belirgin yavaşlatmıyor (D-08) | Yalın |
 | ⬜ | Sensör gürültüsü ayarları | Yusuf |
 
 ## 4. Lokalizasyon ve haritalama
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor) | Yusuf |
+| ⬜ | EKF ile odometri + IMU birleştirme (robot_localization; şu an Husky'nin kendi ayarıyla çalışıyor). Yalın'ın Mac'inde EKF yolu %6-9 kısa ölçtü (`docs/experiments` D-12), sanal makinede K-027 ölçümünde böyle bir kayma yok; fark araştırılacak | Yusuf |
 | 🔄 | SLAM (önce gmapping, gerekirse slam_toolbox): test tünelinde çalışıyor, 41.6 m'de son konum hatası 3 cm (K-027); maden dünyasında denenecek | Yusuf |
 | ✅ | Değerlendirme için gerçek konumu (ground truth) kaydetme: `roslaunch me48b_navigation ground_truth.launch` | Yusuf |
 
@@ -55,8 +55,9 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | ✅ | AprilTag tespiti (apriltag_ros): karanlıkta 5 m'den her açıda okuyor, sanal makinede de doğrulandı (`docs/experiments` D-07); kararlar `docs/kazazede_tespiti.md` dosyasında | Yalın |
-| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek | Yalın |
-| 🔄 | Kazazedeleri RViz'de işaretleme: `/victims` yayınlanıyor, RViz ayarına eklenip bakılacak | Yalın |
+| 🔄 | Tespiti harita koordinatına çevirme, aynı kazazedeyi tekrar saymama: `victim_localizer` karanlık tünelde sürüşte 6 cm hatayla çalıştı (`odom`); SLAM gelince `target_frame:=map` ile denenecek (uzun turda `odom` ile hata 0.6-1.4 m, D-09) | Yalın |
+| 🔄 | Yanda kalan kazazedeler: dönüşte de aranınca test tünelinde 9/9 bulundu (D-12, K-029); durup dönme ve maden dünyası denenecek | Yalın |
+| ✅ | Kazazedeleri RViz'de işaretleme: `/victims` RViz ayarında ekli, görüntüde kontrol edildi (D-09) | Yalın |
 
 ## 7. Görev mantığı
 

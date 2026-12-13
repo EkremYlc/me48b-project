@@ -92,10 +92,10 @@ def main():
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(("victim", "x", "y", "z", "yaw", "seed"))
-        for number, (x, y, z, yaw, _) in boxes:
+        writer.writerow(("victim", "x", "y", "z", "yaw", "person_yaw", "seed"))
+        for number, (x, y, z, yaw, person_yaw) in boxes:
             writer.writerow((number, "{:.3f}".format(x), "{:.3f}".format(y), "{:.3f}".format(z + CRATE + BOX_CENTER),
-                             "{:.3f}".format(yaw), args.seed))
+                             "{:.3f}".format(yaw), "{:.3f}".format(person_yaw), args.seed))
     print("true positions: " + path)
 
 

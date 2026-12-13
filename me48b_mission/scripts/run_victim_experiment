@@ -3,10 +3,18 @@
 #
 #     rosrun me48b_mission run_victim_experiment ~/me48b_results/D-07 4 24 6
 #
+# With --tour first, every victim box is placed and the robot drives through the whole tunnel (reading distance skipped):
+#
+#     rosrun me48b_mission run_victim_experiment --tour ~/me48b_results/D-09 1 2 3
+#
+# --round-trip instead of --tour also drives back to the start.
+#
 # First argument: folder for the results (must not exist yet). The rest: seeds for place_victims, one run each.
 # 1. reading distance (measure_tag_range)  2. for each seed: place a victim, drive past it, compare with the truth.
 # Copy the folder to docs/experiments/ afterwards and write the result there. Check kim-var before starting.
 
+TOUR=""; COUNT="--count 1"
+if [ "$1" = "--tour" ] || [ "$1" = "--round-trip" ]; then TOUR="$1"; COUNT=""; shift; fi
 OUT="$1"; shift
 if [ -z "$OUT" ] || [ $# -eq 0 ]; then echo "usage: run_victim_experiment FOLDER SEED..."; exit 1; fi
 if [ -e "$OUT" ]; then echo "$OUT already exists; choose a new folder so that nothing is overwritten"; exit 1; fi
@@ -29,24 +37,26 @@ wait_for() { for _ in $(seq 60); do rostopic list 2>/dev/null | grep -qx "$1" &&
   echo "commit: $(git -C "$SRC" rev-parse --short HEAD) ($(git -C "$SRC" rev-parse --abbrev-ref HEAD))"
   echo "uncommitted changes: $(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')"
   echo "apriltag_ros: $(rosversion apriltag_ros)"; echo "gazebo: $(gzserver --version 2>/dev/null | head -1)"
-  echo "seeds: $*"; } | tee "$OUT/info.txt"
+  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; } | tee "$OUT/info.txt"
 set -m      # background jobs get their own process group, so that they do receive SIGINT
 
+if [ -z "$TOUR" ]; then
 echo "== reading distance"
 roslaunch me48b_mission victim_test.launch > "$OUT/range_launch.log" 2>&1 & SIM=$!
 wait_for /tag_detections; wait_for /camera/image_raw; sleep 15
 rosrun me48b_mission measure_tag_range --csv "$OUT/range.csv" 2>&1 | tee "$OUT/range.txt"
 stop
+fi
 
 for seed in "$@"; do
   echo "== drive, seed $seed"
   run="$OUT/seed_$seed"; mkdir -p "$run"
   roslaunch me48b_bringup sim.launch world:="$DARK" > "$run/sim.log" 2>&1 & SIM=$!
   wait_for /odometry/filtered; wait_for /camera/image_raw; sleep 10
-  rosrun me48b_mission place_victims --seed "$seed" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/place.txt"
+  rosrun me48b_mission place_victims --seed "$seed" $COUNT --truth "$run/victims_truth.csv" 2>&1 | tee "$run/place.txt"
   roslaunch me48b_mission victim_detection.launch output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!
   wait_for /victims; sleep 5
-  rosrun me48b_mission victim_drive_test --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
+  rosrun me48b_mission victim_drive_test $TOUR --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
   top -bn1 2>/dev/null | head -15 > "$run/top.txt"
   stop
 done

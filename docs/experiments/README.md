@@ -22,6 +22,11 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-05 | Sürüş sırasında kazazede konumu | Mac, Gazebo | 2026-12-13 | Hata 6 cm, bir kez sayıldı |
 | D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | Tanıma ve konum beklentileri tuttu; **hız beklentisi tutmadı** (RTF 0.55, makine doluydu) |
+| D-08 | Robot ışığı simülasyonu yavaşlatıyor mu? | Sanal makine | 2026-12-13 | Ortalama fark küçük (RTF 0.94 → 0.91); D-07'deki yavaşlığın sebebi ışık değil |
+| D-09 | Üç kazazede, bütün tünel boyunca tur | Mac, Gazebo | 2026-12-13 | **Beklenti tutmadı:** 9 kazazededen 6'sı bulundu; ikinci kolda hata 0.62-0.99 m (odometri kayması) |
+| D-10 | Üç kazazede, gidiş-dönüş | Mac, Gazebo | 2026-12-13 | **9/9 bulundu**; bir kazazedenin iyi konumu dönüşte bozuldu (kod hatası, düzeltildi) |
+| D-11 | D-10'un düzeltilmiş kodla tekrarı | Mac, Gazebo | 2026-12-13 | Konumlar korundu, 9/9 bulundu; ama **3. turda robot köşeye takıldı** (test rotası duvara çok yakın) |
+| D-12 | D-11, rota tünelin ortasından | Mac, Gazebo | 2026-12-13 | 9/9 bulundu, robot hiçbir yere takılmadı; **hata yine 0.17-1.18 m**: odometri yolu %6-9 kısa ölçüyor |
 
 ## Ortak ayarlar
 
@@ -121,3 +126,153 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   ~0.4 çekirdek. Işığın payı bu deneyden ayrılamaz. **Hız ölçümü makine boşken, ışıklı ve ışıksız tekrarlanmalı (D-08).**
 - **Notlar:** 8 ve 10 m'de 45°'de 34 ölçüm kameranın arkasında çıktı ve atıldı. 5 m'nin üstündeki sonuçlar Mac'tekiyle aynı
   düzeyde. `kim-var` "simülasyon yok" dese de makine boş olmayabilir; deneyden önce işlemci kullanımına da bakılmalı.
+
+## D-08: Robot ışığı simülasyonu yavaşlatıyor mu?
+
+- **Soru:** D-07'de RTF 0.55'e düştü. Sebep ışık mı, makinedeki diğer işler mi?
+- **Yöntem:** Aynı karanlık tünel, ışık kapalı ve açık, sırayla 3'er kez (`run_light_speed_experiment <klasör> 3`). Robot
+  duruyor, etiket tanıma kapalı, kamera okunuyor. Her ölçüm 30 s; diğer kullanıcıların işlemci kullanımı da yazılıyor.
+- **Karşılaştırma:** K-023 ölçümü (aydınlık test tüneli, ışık yok, tek simülasyon): RTF 0.99, kamera 8.1 Hz.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Işık kapalıyken RTF en az 0.95, kamera en az 7 Hz (K-023 ile aynı düzey).
+  2. Işık açıkken RTF farkı 0.05'ten, kamera farkı 1 Hz'den az; yani D-07'deki yavaşlığın sebebi ışık değil.
+- **Sonuç** (`D-08_isik_hizi/speed.csv`, commit `5a098a7`, 17:19'da başladı):
+
+  | Tur | RTF kapalı / açık | Kamera (gerçek Hz) kapalı / açık | Diğer kullanıcılar (çekirdek) kapalı / açık |
+  |---|---|---|---|
+  | 1 | 0.94 / 0.94 | 7.0 / 7.1 | 0.42 / 0.24 |
+  | 2 | 0.95 / 0.94 | 7.1 / 7.0 | 0.30 / 0.27 |
+  | 3 | 0.93 / 0.86 | 7.2 / 6.4 | 0.40 / 0.95 |
+  | Ortalama | 0.94 / 0.91 | 7.1 / 6.8 | 0.37 / 0.49 |
+
+  1. Işık kapalı: kamera tuttu; RTF ortalaması 0.94, 0.95 sınırının **az altında**.
+  2. Ortalama fark 0.03 RTF ve 0.3 Hz: **tuttu**. Üçüncü turda tek başına fark 0.07 RTF; o ölçümde diğer kullanıcılar
+     0.95 çekirdek kullanıyordu, sebebi bu olabilir ama ayrıca sınanmadı.
+- **Karar:** Işık kalır (K-026). D-07'deki 0.55 ışıktan gelmiyor; makinenin doluluğu en olası sebep.
+
+## D-09: Üç kazazede, bütün tünel boyunca tur
+
+- **Soru:** Robot üç kazazedenin hepsini bulup her birini bir kez sayıyor mu? Uzun yolda konum hatası ne kadar büyüyor?
+- **Yöntem:** Karanlık tünel, 3 kazazede, tohum 1, 2, 3 (`run_victim_experiment --tour <klasör> 1 2 3`). Robot iki kolu da
+  geçip tünelin sonuna gider. Navigasyon henüz yok: yol, gerçek konumlar bilinerek planlanır (`tour_route.py`). Konumlar
+  `odom`'a göre, yani harita düzeltmesi (SLAM) olmadan ölçülür. Bu deney keşfi ve navigasyonu sınamaz.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Her turda üç kazazede de bulunur, her biri bir kez sayılır (toplam 9/9).
+  2. Birinci koldaki kazazedelerin konum hatası 0.3 m'den az.
+  3. İkinci koldakilerin hatası daha büyük ama 0.6 m'den az: robot ilerledikçe ve dönünce odometri kayar.
+  4. Robot hiçbir şeye çarpmadan turu bitirir.
+- **RViz:** İşaretler tur sırasında RViz'de gözle de kontrol edilir (`TODO.md`, RViz satırı).
+- **Sonuç** (`D-09_uc_kazazede_tur/`, commit `5e5fa11`, 17:23'te başladı; RTF 0.97-1.00, kamera 8.0-8.7 Hz):
+
+  | Tohum | Birinci kol | İkinci kol | Bulunmayan |
+  |---|---|---|---|
+  | 1 | 2: 0.14 m | 1: 0.83 m | 0 (9.43, 2.95) |
+  | 2 | 2: 0.22 m | 1: 0.62 m | 0 (2.33, -1.08) |
+  | 3 | 2: 0.09 m | 0: 0.99 m | 1 (9.32, 3.24) |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 9/9 bulunur, her biri bir kez | **Hayır:** 6/9 bulundu. Bulunanların hepsi bir kez sayıldı, yanlış kazazede yok |
+  | 2 | Birinci kolda hata 0.3 m'den az | Evet (0.09-0.22 m) |
+  | 3 | İkinci kolda hata 0.6 m'den az | **Hayır** (0.62-0.99 m) |
+  | 4 | Çarpmadan bitirir | Üç turu da bitirdi; çarpma ayrıca ölçülmedi |
+
+- **Neden 3 kazazede bulunmadı?** Kamera sadece öne, 60° bakıyor. Planlanan yol üzerinde geometri hesabı yapıldı (±27°,
+  duvar arkası sayılmadı): bu üç kazazede yol boyunca hiç görüş alanına girmiyor, bulunan altısı giriyor. İkisi köşeyi
+  dönünce hemen yanda, biri başlangıcın yanında kalıyor. Robotun arada durup çevresine bakması ya da kameranın daha
+  geniş olması gerekir; hangisi olacağına karar verilmedi.
+- **Hata neden büyük?** Kazazedelerin hatası, görüldükleri andaki odometri kaymasıyla neredeyse aynı (fark en çok ~5 cm). Yani
+  tanıma doğru, robotun kendi konumu yanlış: odometri 12-15 m'de 0.4-0.9 m kayıyor, yön hatası 1°'den az. Kaymanın ilk
+  0.3-0.4 m'si üç turda da 3. ve 6. metreler arasında (kaya yığınının yanında) oluşuyor; sebebi bilinmiyor.
+- **Dikkat:** Hata 1.0 m'lik kapıya yaklaştı. Robot aynı kazazedeyi daha çok kaydıktan sonra yeniden görürse ölçüm
+  reddedilir. SLAM gelince `target_frame:=map` ile tekrarlanmalı.
+- **Tekrar, RViz açıkken** (`rviz_seed_1/`, tohum 1; asıl üç turun parçası değil): yine aynı iki kazazede bulundu, ama ikinci
+  koldakinin hatası 0.83 yerine **1.4 m** oldu. Kayma turdan tura değişiyor, yani yukarıdaki 0.99 m üst sınır değil.
+  RViz görüntüsüne bakıldı (`rviz_ustten.png`, `rviz_yakin.png`; `rviz_shot.cpp` ile kaydedildi): iki işaret ve adları
+  görünüyor, Kazazede 1 lazerin gördüğü insan ve sandığın yanında, Kazazede 2 birinci kolda. Bu, işaretlerin doğru
+  çizildiğini gösterir; odometri kaymasını göstermez, çünkü robot ve işaret birlikte kayıyor.
+
+## D-10: Üç kazazede, gidiş-dönüş
+
+- **Soru:** D-09'da kaçan üç kazazedeyi robot girişe dönerken bulur mu?
+- **Ön hesap** (`D-10_gidis_donus/gorus_hesabi.py`, simülasyon değil): 60 yerleşim, 180 kazazede. Planlanan yolda 5 m içinde ve ±27°'de
+  görünmeyen kazazede: sadece giderken 48, gidiş ve dönüşte 0. (Rota D-12'de tünelin ortasına alındı; script artık 49 ve 3 verir.)
+- **Yöntem:** D-09 ile aynı tünel ve tohumlar (1, 2, 3); robot tünelin sonunda olduğu yerde döner ve aynı yoldan başlangıca gelir
+  (`run_victim_experiment --round-trip <klasör> 1 2 3`). Konumlar yine `odom`'a göre.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 9/9 kazazede bulunur; D-09'da kaçan üçü dönüşte bulunur.
+  2. Her kazazede bir kez sayılır, yanlış kazazede yok.
+  3. Konum hatası yine odometri kaymasından gelir: dönüşte bulunanlarda 0.5 m'den büyük olabilir (sınır konmadı, ölçülecek).
+  4. Robot üç turda da başlangıca döner.
+- **Sonuç** (`D-10_gidis_donus/`, commit `18438ca`; RTF 0.99-1.00, kamera 7.8-8.3 Hz). Yatay hata, tur sonunda:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 |
+  |---|---|---|---|
+  | 1 | 0.74 m (dönüşte bulundu) | 0.61 m | **1.10 m** (giderken 0.15 m idi) |
+  | 2 | 0.07 m (dönüşte bulundu) | 0.64 m | 0.07 m |
+  | 3 | 0.54 m | 0.40 m (dönüşte bulundu) | 0.23 m |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 9/9 bulunur, kaçan üçü dönüşte bulunur | Evet |
+  | 2 | Her biri bir kez, yanlış kazazede yok | Evet |
+  | 3 | Hata odometri kaymasından gelir | Kısmen: tohum 1, kazazede 2'de kod iyi konumu bozdu |
+  | 4 | Robot başlangıca döner | Evet |
+
+- **Bulunan hata:** Tohum 1'de kazazede 2 giderken iyi ölçülmüştü. Dönüşte odometri 1.5 m kadar kaymıştı; uzaktan gelen 6
+  ölçüm kapının dışında ama birbiriyle tutarlıydı ve kod konumu onlardan yeniden başlattı. Artık yeni ölçümlerin toplam
+  ağırlığı eskisinden az olmamalı (`victim_tracker.py`; testi eski kodda kalıyor).
+- **Odometri:** Yön hatası hep 1°'den az, ama konum 1.6 m'ye kadar kayıyor ve turdan tura değişiyor. Sebebi bilinmiyor.
+
+## D-11: D-10'un düzeltilmiş kodla tekrarı
+
+- **Soru:** Yeni kural iyi bir konumu dönüşte koruyor mu, bulma oranını bozuyor mu?
+- **Yöntem:** D-10 ile aynı, sadece `victim_tracker.py` değişti.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. 9/9 bulunur, her biri bir kez.
+  2. Giderken bulunan hiçbir kazazedenin hatası dönüşte 0.3 m'den fazla artmaz.
+- **Dikkat:** Kayma her turda farklı olduğu için hatayı doğuran durum bu turlarda hiç oluşmayabilir; onu birim testi sınıyor.
+- **Sonuç** (`D-11_gidis_donus_duzeltme/`, commit `28a2b5d`). Yatay hata:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | Robot döndü mü? |
+  |---|---|---|---|---|
+  | 1 | 1.02 m (dönüşte) | 0.77 m | 0.18 m | Evet |
+  | 2 | 1.19 m (dönüşte) | 0.68 m | 0.22 m | Evet |
+  | 3 | 0.90 m | 0.57 m (dönüşte, 5 ölçüm) | 0.15 m | **Hayır**, köşede takıldı |
+
+  1. 9/9 bulundu, her biri bir kez: **tuttu**. 3. turda sayı, robot takılana kadar olandır.
+  2. Giderken bulunanların hatası dönüşte en çok 0.04 m arttı: **tuttu** (3. tur yarım).
+- **Takılma:** Robot iç köşede, (9.3, 1.3)'te yaklaşık 45° yan yatmış bulundu (Gazebo'daki gerçek konumdan); 240 s dolunca deney bıraktı,
+  bu yüzden `seed_3/drive.csv` yok (çıktı `drive.txt`'te).
+- **Sebep (test rotası):** `tour_route.py` en kısa yolu 0.5 m payla seçiyordu; yolun yaklaşık yarısı engellere 0.6 m'den yakındı.
+  Husky'nin köşegeninin yarısı da ~0.6 m. Rota artık tünelin ortasını tercih ediyor. D-09 ve D-10'da da sürtünme olmuş
+  olabilir; o deneylerde eğim ve sürekli konum kaydedilmedi, bu yüzden oralardaki kayma değerlerine **güvenilmemeli**.
+
+## D-12: D-11, rota tünelin ortasından
+
+- **Soru:** Robot bir yere değmeden sürülünce odometri ne kadar kayıyor, kazazedelerin konum hatası ne oluyor?
+- **Yöntem:** D-11 ile aynı; rota değişti, gerçek konum, odometri ve eğim 10 Hz'de `track.csv`'ye yazılıyor. Robot 25°'den çok
+  yatarsa tur durur.
+- **Beklenti (2026-12-13, deneyden önce):**
+  1. Robot üç turda da başlangıca döner; en büyük eğim 5°'den az.
+  2. 9/9 kazazede bulunur, her biri bir kez.
+  3. Kaymanın çoğu sürtünmeden geliyorsa kazazede hatalarının hepsi 0.5 m'nin altına iner. İnmezse sebep başka
+     (ör. Husky'nin hazır EKF ayarı) ve Yusuf'la bakılır.
+- **Sonuç** (`D-12_orta_rota/`, commit `a1fa18a`). Yatay hata, tur sonunda:
+
+  | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | En büyük eğim |
+  |---|---|---|---|---|
+  | 1 | 0.99 m (dönüşte) | 0.77 m | 0.24 m | 1.5° |
+  | 2 | 0.80 m (dönüşte) | 1.18 m | 0.23 m | 1.8° |
+  | 3 | 0.69 m | 0.67 m (dönüşte) | 0.17 m | 2.3° |
+
+  1. Üç turda da döndü, eğim 5°'den az: **tuttu**.
+  2. 9/9, her biri bir kez: **tuttu**.
+  3. Hatalar 0.5 m'nin altına inmedi: **tutmadı**. Kaymanın ana sebebi sürtünme değil (D-11'deki varsayım yanlıştı).
+- **Kayma nerede oluşuyor?** (`kayma_analizi.py`, 1 s'lik parçalar) Yön hatası en çok 1.9°. Odometri (`/odometry/filtered`) ileri yolu
+  kısa ölçüyor: gerçek 43.6 / 44.1 / 43.6 m, odometri 40.3 / 40.3 / 40.9 m. Eksiğin 1.8-1.9 m'si her turda düz giderken birikiyor.
+  Neden kısa ölçtüğü araştırılmadı (tekerlek ölçüsü, patinaj ya da hazır EKF ayarı olabilir; tahmin). EKF işi Yusuf'ta.
+  **Karşılaştırma:** Yusuf'un sanal makinedeki ölçümünde (K-027; 41.6 m, aynı tünel, engelsiz sürüş) EKF'in son hatası 0.30 m, en
+  büyüğü 0.42 m. Yani bu kayma genel olmayabilir; fark Mac'teki kurulumdan ya da bizim sürüşten gelebilir (tahmin).
+- **Rotaya bağlılık:** Yeni rotada hesapla 180 kazazedenin 3'ü iki yönde de görünmüyor (eski rotada 0). Dönüşte bakmak tek başına
+  garanti değil; her 4 m'de bir tur dönmek hesapta hepsini görüyor.

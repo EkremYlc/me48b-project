@@ -79,6 +79,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-026 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
+| K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -301,6 +302,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Mesafe eşiği yakın iki kazazedeyi tek sayabilir (tahmin). Ağırlıklı ortalama yakın ölçümlere daha çok
   güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
 - **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
+- **Düzeltme (2026-12-13, D-10):** Konum baştan başlatılırken yeni ölçümlerin toplam ağırlığı eskisinden az olmamalı;
+  yoksa odometri kayınca uzaktan gelen birkaç ölçüm iyi konumu siliyordu.
 
 ### K-022: İşlemcinin kullanıcılar arasında paylaşılması
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf (takıma bildirildi)
@@ -351,6 +354,10 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe:** Yol açık kalır, deney aynen tekrarlanabilir. Mesafeler tahmin, deneyle kontrol edilecek.
 - **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Kayra ile). Gerçek konumlar
   `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
+- **Düzeltme (2026-12-13):** Boşluk sadece kutunun merkezinden ölçülüyordu; üç kazazedeyle 60 yerleşimin 17'sinde insan,
+  kolonla ya da başka bir kazazedeyle birlikte tüneli Husky'ye kapatıyordu (rota planıyla, 0.5 m payla bulundu). Artık
+  insan ve sandık ile engeller ya da diğer kazazedeler arasında en az 1.2 m bırakılıyor; 60 yerleşimin hepsinde yol var
+  (`test_tour_route.py`). Önceki deneylerin tohumları (4, 24, 6; tek kazazede) aynı yerleri veriyor.
 
 ### K-025: Kazazede modeli ve kutunun yüksekliği
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
@@ -372,8 +379,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Öneri:** Tek spot, kameranın 7 cm üstünde, gölgesiz (`me48b_bringup/urdf/me48b_extras.urdf.xacro`).
 - **Gerekçe (ölçüm, 2026-12-13, karanlık test tüneli, Yalın'ın Mac'inde Gazebo):** etiket 5 m'de bütün açılarda 20/20
   okundu; ayrıntı `docs/kazazede_tespiti.md` bölüm 2.
-- **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinedeki kamera hızına etkisi
-  henüz ölçülmedi.
+- **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinede
+  hıza etkisi küçük: ortalama RTF 0.94 → 0.91, kamera 7.1 → 6.8 Hz (`docs/experiments` D-08).
 
 ### K-027: gmapping ayarları ve harita gösterimi
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
@@ -432,6 +439,19 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Yusuf'un oturumunda hemen etkili oldu (yeniden başlatıldı). Kayra'nın ve Yalın'ın açık oturumları yeni
   ayarı bir sonraki uzak masaüstü oturumunda (ör. makine yeniden açılınca) alır. Kişisel `~/.xscreensaver` dosyası
   olan bu ayarı ezer. Ekran kilidi zaten kapalıydı (`*lock: False`); uzak masaüstüne giriş CRD PIN'iyle korunuyor.
+
+### K-029: Kameranın yanda kaçırdığı kazazedeler
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Bağlam:** Kamera sadece öne, 60° bakıyor. Tek yönlü turda 9 kazazedenin 3'ü hiç görüş alanına girmedi (D-09).
+- **Seçenekler:**
+  1. Girişe dönerken de aramak: ek süre ve donanım yok; robot aynı yoldan dönmezse eksik kalır.
+  2. Belli yerlerde durup bir tur dönmek: hesapta hepsini görüyor, ama süre alır.
+  3. Daha geniş açılı kamera ya da yan kameralar: aynı çözünürlükte etiket daha az piksel kaplar; ek kamera işlemciyi
+     yorar (denenmedi).
+- **Karar:** 1; kavşaklarda ve tünel sonlarında ayrıca 2.
+- **Gerekçe (ölçüm, 2026-12-13):** Gidiş-dönüş turlarında 9/9 bulundu (D-10, D-11, D-12). Hesapta 180 kazazedenin sadece
+  giderken 48-49'u, gidiş-dönüşte rotaya göre 0-3'ü görünmüyor.
+- **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
 
 ## Bekleyen kararlar
 
