@@ -69,6 +69,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Kabul edildi |
 | K-017 | Robot ışığı Yusuf'tan Yalın'a geçti | 2026-12-13 | Kabul edildi |
 | K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Önerildi |
+| K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
+| K-020 | Etiket 5 m'den, karanlıkta robotun kendi ışığıyla okunmalı | 2026-12-13 | Kabul edildi |
+| K-021 | Kazazede sayımı ve konumu: kutu başına tek kazazede, ağırlıklı ortalama | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -253,6 +256,37 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Öneri:** 2, artı bir kayıt node'u: başlangıç konumu farkını çıkarır (maden girişi = orijin), gerçek konum,
   EKF ve tekerlek odometrisini `~/me48b_results/` altına CSV olarak yazar, kapanınca hata özeti verir.
   Node `me48b_navigation`'a konur (`CLAUDE.md`'deki paket tablosu buna göre güncellenir).
+
+### K-019: Kazazede işareti
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Seçenekler:**
+  1. Göğüste yukarı bakan tek etiket: en doğal görünen, ama alçaktaki kameradan 5 m'de çok yatık görünür.
+  2. Kazazedenin yanlarında dik etiketler: tek yüze konursa diğer yönden gelen robot göremez.
+  3. Kazazedenin yanında dört yan yüzü etiketli kutu: her yönden görünür, ama daha yapay.
+- **Karar:** 3. Kutu 30 cm, etiket 20 cm, aile `tag36h11`. Kazazede N'nin numaraları 4N–4N+3; dördü
+  `apriltag_ros`'ta tek grup ("tag bundle"), konum kutunun merkezi için hesaplanır.
+- **Gerekçe:** Robotun hangi yönden yaklaşacağı bilinmiyor. Yüzlerin numaraları farklı, çünkü `apriltag_ros` bir
+  görüntüde iki kez gördüğü numarayı siler (kaynak: `docs/plan.md` bölüm 4).
+- **Sonuçları:** Kutular `me48b_worlds/scripts/make_victim_box.py` ile üretilir. Okuma yetersiz kalırsa etiket
+  büyütülür ya da `tagStandard41h12` denenir.
+
+### K-020: Okuma mesafesi ve karanlık
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın (5 m), Takım (karanlık ortam)
+- **Seçenekler:**
+  1. Yakından okuma (2–3 m): küçük etiket yeter, ama robot kazazedenin yanından geçip kaçırabilir (tahmin).
+  2. Uzaktan okuma (5 m): büyük etiket gerekir, uzak ölçümlerin konum hatası daha fazla.
+- **Karar:** 2. Hedef karanlıkta, robotun kendi ışığıyla doğrulanacak; aydınlık tünel sadece ilk kurulum için.
+- **Gerekçe:** Uzaktan okunan etiket yakından da okunur; konum yakın ölçümlerle iyileştirilir (K-021).
+- **Sonuçları:** Robot ışığı (K-017) 5 m'yi aydınlatmalı; ışık gelince maden dünyası karartılmalı (Kayra).
+
+### K-021: Kazazede sayımı ve konumu
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Seçenekler:** Tekrar saymama için kutuya özel numara ya da mesafe eşiği; konum için düz ortalama, medyan ya da
+  ağırlıklı ortalama.
+- **Karar:** Her kutu tek kazazede. Konum `1/σ²` ağırlıklı ortalama; kameranın arkasında çıkan ölçüm (z ≤ 0) atılır.
+- **Gerekçe:** Mesafe eşiği yakın iki kazazedeyi tek sayabilir (tahmin). Ağırlıklı ortalama yakın ölçümlere daha çok
+  güvenir: Siegwart §5.6.3.1, s. 229-230. Sayılar ve ayrıntılar: `docs/kazazede_tespiti.md` bölüm 4.
+- **Sonuçları:** SLAM'den gelen konum hatasını düzeltmez. Sayılar Gazebo ölçümüyle ayarlanacak.
 
 ## Bekleyen kararlar
 
