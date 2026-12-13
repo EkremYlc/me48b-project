@@ -1,0 +1,56 @@
+# slam_gmapping settings (docs/decisions.md K-027). Loaded by launch/slam.launch.
+#
+# Sources:
+#   [L07] ME48B Lecture 07 "Robotic Mapping & SLAM": occupancy grid (slides 7-9), Rao-Blackwellized particle
+#         filter used by gmapping (slides 11-12), TF tree map -> odom -> base_link (slide 14), example launch (slide 15).
+#   [SRC] slam_gmapping source, ros-perception/slam_gmapping, branch melodic-devel, gmapping/src/slam_gmapping.cpp:
+#         parameter names and defaults below are as read there. (wiki.ros.org refuses automated access.)
+# Every value is either the default [SRC], the lecture example [L07], or our own choice with the reason next to it.
+# "tahmin" = an estimate to be checked in the simulator.
+
+# --- Frames (REP 105; [L07] slide 14): EKF publishes odom -> base_link, gmapping publishes map -> odom ---
+base_frame: base_link
+odom_frame: odom
+map_frame: map
+
+# --- Map ---
+delta: 0.05                 # cell size [m]. Default [SRC] and lecture example [L07]. Husky is 0.69 m wide.
+xmin: -20.0                 # initial map bounds [m] (default +-100 [SRC], lecture +-10 [L07]). The test tunnel
+ymin: -20.0                 # spans about -2..12 m. [SRC] resizes the published map when the map grows, so these are
+xmax: 20.0                  # only the starting size.
+ymax: 20.0
+map_update_interval: 5.0    # seconds between map publications. Default [SRC] and lecture example [L07].
+
+# --- Laser (SICK LMS1xx in sim: 270 deg, 720 beams, 0.1-30 m; docs/decisions.md K-010) ---
+maxRange: 30.0              # sensor range [m]. [SRC] default is range_max - 0.01 from the first scan; set explicitly.
+maxUrange: 15.0             # range used for the map [m]. Our choice: beams are 270/720 = 0.375 deg = 0.0065 rad
+                            # apart, so at 15 m neighbouring beams are ~10 cm (2 cells) apart; farther points are
+                            # sparse. Lecture example uses 10 [L07]. tahmin: check in the mine world.
+
+# --- Particle filter ([L07] slides 11-12) ---
+particles: 30               # number of particles. Default [SRC] and lecture example [L07]. More = more robust but
+                            # each particle carries its own map, so cost grows with it.
+resampleThreshold: 0.5      # default [SRC]
+
+# --- When a scan is processed (defaults [SRC]) ---
+linearUpdate: 1.0           # after the robot moves 1.0 m
+angularUpdate: 0.5          # or turns 0.5 rad
+temporalUpdate: -1.0        # never just because time passed
+
+# --- Odometry noise model used to spread the particles (defaults [SRC]) ---
+srr: 0.1
+srt: 0.2
+str: 0.1
+stt: 0.2
+
+# --- Scan matching (defaults [SRC]) ---
+sigma: 0.05
+kernelSize: 1
+lstep: 0.05
+astep: 0.05
+iterations: 5
+lsigma: 0.075
+ogain: 3.0
+lskip: 0
+minimumScore: 0.0           # default [SRC]. If the pose jumps in long straight tunnels, raising this is the first
+                            # thing to try (docs/plan.md section 5, LiDAR degeneracy).

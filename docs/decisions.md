@@ -77,6 +77,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-024 | Rastgele yerleşim: duvar dibine, tohum (seed) numarasıyla tekrarlanabilir | 2026-12-13 | Kabul edildi |
 | K-025 | Kazazede: oturan insan modeli, etiketli kutu yanındaki 0.8 m'lik sandığın üstünde | 2026-12-13 | Kabul edildi |
 | K-026 | Robot ışığı: kameranın üstünde, öne bakan tek spot | 2026-12-13 | Kabul edildi |
+| K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -372,6 +373,28 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   okundu; ayrıntı `docs/kazazede_tespiti.md` bölüm 2.
 - **Sonuçları:** Işık her dünyada açık. Karanlık tünel `test_tunnel_dark.world`. Sanal makinedeki kamera hızına etkisi
   henüz ölçülmedi.
+
+### K-027: gmapping ayarları ve harita gösterimi
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** SLAM için gmapping seçilmişti (K-003). Ayarları ve haritanın nasıl tutulacağı seçilecekti. Ayrıca
+  derste geçen, gereksiz hücreleri birleştirerek hesabı azaltan "uyarlamalı hücre ayrıştırma" soruldu.
+- **Seçenekler (harita gösterimi):**
+  1. Sabit çözünürlüklü ızgara (occupancy grid): gmapping'in kendisi, `move_base` ve `explore_lite` bunu bekliyor.
+     Eksisi: bellek ortamın boyuyla büyür (Siegwart §5.5.2, s. 206).
+  2. Uyarlamalı hücre ayrıştırma: boş ya da dolu bölgeler büyük hücrede kalır, sadece karışık bölgeler bölünür
+     (Siegwart §5.5.2, s. 204–205, Şekil 5.16). gmapping'de yok; kendi SLAM'imizi yazmayı ve haritayı navigasyon için
+     tekrar ızgaraya çevirmeyi gerektirir.
+- **Karar:** 1. Hesap yükü gmapping'in kendi ayarlarıyla kontrol edilir. Ayarlar `me48b_navigation/config/gmapping.yaml`:
+  `delta` 0.05 m, `particles` 30, `map_update_interval` 5 s (üçü de varsayılan ve ders örneği, Lecture 07 slayt 15);
+  `maxRange` 30 m (LiDAR'ın menzili); `maxUrange` 15 m (bizim seçimimiz: ışınlar 0.375° aralıklı, 15 m'de ~10 cm =
+  2 hücre arayla düşüyor, daha uzağı seyrek; tahmin, maden dünyasında denenecek); başlangıç harita sınırları ±20 m
+  (harita gerekirse büyüyor). Diğer bütün ayarlar varsayılan.
+- **Gerekçe:** Harita 2D ve küçük: 100 m × 100 m'lik bir maden 5 cm'de ~4 milyon hücre, ~4 MB (tahmin; madenin boyu
+  Kayra'nın dünyasına bağlı). gmapping'de her parçacık kendi haritasını taşıdığı için (Lecture 07 slayt 11–12) asıl
+  maliyet parçacık sayısı ve tarama sıklığı (slaytlardan akıl yürütme, ölçülmedi). Varsayılanlar kaynak koddan okundu
+  (ros-perception/slam_gmapping, melodic-devel, `slam_gmapping.cpp`); wiki.ros.org otomatik erişimi engelliyor.
+- **Sonuçları:** SLAM'in konum hatası ground truth node'uyla ölçülür (`frame_id:=map`; K-018). Uzun düz tünellerde
+  konum sıçrarsa ilk denenecek ayar `minimumScore` (`docs/plan.md` bölüm 5); işe yaramazsa yedek `slam_toolbox` (K-003).
 
 ## Bekleyen kararlar
 

@@ -11,4 +11,8 @@
   <!-- Add every package this one needs at run time, so that rosdep can install it on any machine. -->
   <exec_depend>rospy</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>gmapping</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>rviz</exec_depend>
 </package>
