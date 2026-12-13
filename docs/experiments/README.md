@@ -20,7 +20,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-03 | Tanıma ve konum programı, sahte kamera | Mac, Gazebo'suz | 2026-12-13 | Hata 2 mm |
 | D-04 | Etiket okuma, karanlık tünel, robot ışığı | Mac, Gazebo | 2026-12-13 | **5 m'de bütün açılarda 20/20** |
 | D-05 | Sürüş sırasında kazazede konumu | Mac, Gazebo | 2026-12-13 | Hata 6 cm, bir kez sayıldı |
-| D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | (bekliyor) |
+| D-06 | Deney script'inin ilk denemesi | Mac, Gazebo | 2026-12-13 | Çalıştı; D-04 ve D-05 tekrarlandı |
 | D-07 | D-04 ve D-05'in sanal makinede tekrarı | Sanal makine | 2026-12-13 | (bekliyor) |
 
 ## Ortak ayarlar
@@ -95,6 +95,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti:** D-04 ve D-05'e yakın sonuçlar; klasörde `info.txt`, `range.csv` ve her tohum için `drive.csv`, `camera.png`,
   `victims_truth.csv`, `victims_found.csv`.
 - **Yöntem:** `run_victim_experiment <klasör> 4`
+- **Sonuç** (`D-06_script_denemesi_mac/`): Beklenti tuttu. 5 m'de bütün açılarda 20/20 (hata 1-7 cm); kazazede bir kez sayıldı,
+  yatay hata 6 cm; kamera 8.3 Hz, RTF 1.00. Dosyaların hepsi yazıldı (`top.txt` Mac'te boş kalıyor, komut Linux için).
 
 ## D-07: Sanal makinede karanlık deney
 
