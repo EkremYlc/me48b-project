@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+  Detection test: the simulation in the test tunnel, one victim box in front of the robot, and the detector.
+
+    roslaunch me48b_mission victim_test.launch
+    rosrun me48b_mission measure_tag_range          # in a second terminal: how far can the box be read?
+
+  The camera is about 0.3 m in front of the robot's center, so x = 5.3 puts the box about 5 m from the camera.
+  y = -0.6 keeps it clear of the obstacle at (5.0, 0.7).
+-->
+<launch>
+  <arg name="box_x" default="5.3"/>
+  <arg name="box_y" default="-0.6"/>
+  <arg name="gui" default="false"/>
+
+  <include file="$(find me48b_bringup)/launch/sim.launch">
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+  <include file="$(find me48b_mission)/launch/victim_detection.launch"/>
+
+  <!-- Turned by 180 deg so that the side with tag 0 looks at the robot -->
+  <node name="me48b_spawn_victim_box" pkg="gazebo_ros" type="spawn_model"
+        args="-sdf -file $(find me48b_worlds)/models/victim_box_0/model.sdf -model victim_box_0
+              -x $(arg box_x) -y $(arg box_y) -z 0 -Y 3.14159265"/>
+</launch>

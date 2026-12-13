@@ -1,0 +1,11 @@
+# apriltag_ros detector settings (the defaults of apriltag_ros, except where noted).
+tag_family: 'tag36h11'
+tag_threads: 2
+tag_decimate: 1.0         # 1.0 = full resolution. Higher is faster but shortens the detection distance.
+tag_blur: 0.0
+tag_refine_edges: 1
+tag_debug: 0
+max_hamming_dist: 2
+remove_duplicates: true   # a tag ID seen twice in one image is dropped; every side of a box has its own ID
+publish_tf: true          # shows the detected box as a frame in RViz
+transport_hint: "raw"

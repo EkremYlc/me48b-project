@@ -5,7 +5,7 @@ Bu dosya projenin ne yapacağını, hangi yöntemlerin neden seçildiğini ve bi
 alınan kararlar ve seçenekleri `docs/decisions.md` dosyasındadır.
 `CLAUDE.md`'deki teorik bilgi kuralı gereği her gerekçenin yanında kaynağı yazılıdır.
 
-Son güncelleme: 2026-12-02.
+Son güncelleme: 2026-12-13.
 
 ## 1. Problem
 
@@ -43,7 +43,7 @@ Deneyler farklı kazazede yerleşimleriyle tekrarlanır.
 | SLAM | `gmapping` | Harita büyüyünce sorun çıkarsa `slam_toolbox` |
 | Navigasyon | `move_base`: global planlayıcı + DWA | |
 | Keşif | `explore_lite` (frontier tabanlı) | |
-| Kazazede tespiti | AprilTag'li insan modelleri + `apriltag_ros` | İleride renk ya da YOLO |
+| Kazazede tespiti | Kazazedenin yanında dört yanı AprilTag'li kutu + `apriltag_ros` | Ayrıntılar: `docs/kazazede_tespiti.md`. İleride renk ya da YOLO |
 | Görev mantığı | Kendi Python node'umuz: durum makinesi | |
 
 ### Gerekçeler ve kaynaklar
@@ -68,6 +68,12 @@ Deneyler farklı kazazede yerleşimleriyle tekrarlanır.
 - **Kazazede tespiti:** aynı yığını (Noetic, explore_lite, apriltag_ros, kazazede yerine AprilTag) kullanan bir
   çalışma var. Kaynak: [arXiv 2404.13767](https://arxiv.org/html/2404.13767v1), kodu
   [rzhao5659/MRProject](https://github.com/rzhao5659/MRProject).
+- **Aynı kazazedeyi iki kez saymama:** her kazazedenin kutusunda kendine ait dört etiket numarası var (kazazede N:
+  4N–4N+3) ve dördü `apriltag_ros`'ta tek grup ("tag bundle") olarak tanımlı. Aynı grup yeniden görülünce yeni
+  kazazede eklenmez, konumu güncellenir. Mesafe eşiğiyle birleştirme seçilmedi: eşik ayarı ister ve birbirine yakın
+  iki kazazedeyi tek sayabilir. Dört yüzün numaraları farklı, çünkü `apriltag_ros` bir görüntüde iki kez gördüğü
+  numarayı siler. Kaynak:
+  [common_functions.cpp](https://github.com/AprilRobotics/apriltag_ros/blob/master/apriltag_ros/src/common_functions.cpp).
 
 ### Kendi yazacağımız node'lar
 
