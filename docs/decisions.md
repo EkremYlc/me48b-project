@@ -514,7 +514,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 - **Tarih:** 2026-12-14 · **Durum:** Geçerli · **Kim:** Yalın (Kayra'nın satırını devraldı)
 - **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
-  github.com/LTU-RAI/darpa_subt_worlds, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
+  github.com/LTU-RAI/gazebo_cave_world, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
   eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
 - **Özellikleri:** 524 m² zemin, yaklaşık 39 x 35 m, 4 kavşak, bir halka, çıkmazlar; zemin 0 ile 0.66 m arasında hafif inişli çıkışlı. Moodle'a
   verdiğimiz öneriyle (dar geçit, kavşak, çıkmaz, göçük, karanlık, çoğu düz ama yer yer bozuk zemin) uyuşuyor. 5 kazazede (her turda rastgele).
