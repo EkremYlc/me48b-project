@@ -1129,3 +1129,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
   harita ve rapor.
 - **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.
+
+## D-46: Rampa, üç yükseklikte lazerle
+
+- **Soru:** D-40'ta geçilemeyen 5°, 10° ve 15° tümsekler, rampa duvardan ayırt edilince geçilebiliyor mu?
+- **Değişiklik (K-038):** `more_lasers` (önde 0.30 m'ye bir lazer, arkada 0.17 / 0.30 / 0.44 m) ve `slope_filter`: aynı yöne bakan üç ölçümün uzaklığı
+  yükseklikle düzgün artıyorsa (en çok 20° eğim, en az 0.8 m geniş) o noktalar SLAM'e ve costmap'lere verilmez. Duvarda üç uzaklık eşit; bacakta,
+  kutuda biri uymuyor (`slope.py`, birim testleri `test_slope.py`).
+- **Yöntem:** D-40 dünyaları, yerleşim 1, 2, kendi keşif programımız, görevin robot modeli, süre sınırı 900 s; 6 tur, Mac (`D-46_rampa/05`, `10`, `15`).
+  Özet: `rampa_ozet.py`.
+- **Beklenti (2026-12-15, deneyden önce):** (1) 5° ve 10°: 4/4 tur tümseği aşar ve geri döner. (2) 15°: en az 1/2; rampanın başladığı yerde önü kalkarken
+  ölçümler üç lazerde aynı anda değişiyor, en çok buradan sorun bekliyorum. (3) SLAM hatası en çok 0.5 m (D-40'ta 6.5 m'ye kadar).
+  (4) Bütün kazazedeler bulunur (düz kısımlardalar).

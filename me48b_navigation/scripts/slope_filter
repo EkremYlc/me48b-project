@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Leaves the hits on ramps out of the laser scans, so that SLAM and the costmaps do not take a ramp for a wall (slope.py, K-038).
+
+/front/scan -> /front/scan_flat, /front/scan_low -> /front/scan_low_flat, /rear/scan_low -> /rear/scan_low_flat. Helpers that are
+only compared: /front/scan_middle, /rear/scan_middle, /rear/scan_high (sim.launch more_lasers:=true).
+A hit that is left out gets a range beyond range_max: gmapping and costmap_2d then use it neither as an obstacle nor as free space.
+"""
+import math
+import os
+import sys
+import threading
+
+import numpy as np
+import rospy
+from sensor_msgs.msg import LaserScan
+import tf2_ros
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from slope import IGNORED, filter_scans  # noqa: E402
+
+INPUTS = "/front/scan_low", "/front/scan_middle", "/rear/scan_low", "/rear/scan_middle", "/rear/scan_high"
+
+
+class Node:
+    def __init__(self):
+        self.scans, self.poses, self.sent, self.slope_seen = {}, {}, {}, False
+        self.tf = tf2_ros.Buffer()
+        tf2_ros.TransformListener(self.tf)
+        self.lock = threading.Lock()
+        self.pubs = {t: rospy.Publisher(t + "_flat", LaserScan, queue_size=2) for t in ("/front/scan", "/front/scan_low", "/rear/scan_low")}
+        for topic in INPUTS:
+            rospy.Subscriber(topic, LaserScan, lambda msg, topic=topic: self.scans.__setitem__(topic, msg), queue_size=1)
+        rospy.Subscriber("/front/scan", LaserScan, self.on_main, queue_size=1)
+
+    def pose(self, frame):      # the lasers are fixed to the robot: look it up once
+        if frame not in self.poses:
+            t = self.tf.lookup_transform("base_link", frame, rospy.Time(0)).transform
+            q = t.rotation      # -1: mounted upside down, its angles grow clockwise
+            self.poses[frame] = (t.translation.x, t.translation.y, math.atan2(2 * (q.x * q.y + q.w * q.z), 1 - 2 * (q.y ** 2 + q.z ** 2)),
+                                 1 if 1 - 2 * (q.x ** 2 + q.y ** 2) > 0 else -1)
+        return self.poses[frame]
+
+    @staticmethod
+    def ranges(msg):
+        r = np.array(msg.ranges)
+        return np.where(np.isfinite(r) & (r >= msg.range_min) & (r < msg.range_max), r, np.inf)
+
+    def on_main(self, msg):     # 50 Hz; the bumper lasers give 10 Hz
+        if len(self.scans) < len(INPUTS) or not self.lock.acquire(False):
+            return
+        try:
+            s = dict(self.scans)
+            if s["/front/scan_low"].header.stamp == self.sent.get("/front/scan_low"):
+                return
+            try:
+                x, y, yaw, sign = self.pose(msg.header.frame_id)
+                places = [self.pose(s[t].header.frame_id) for t in ("/front/scan_low", "/rear/scan_low")]
+            except tf2_ros.TransformException:
+                return
+            main = self.ranges(msg)
+            a = sign * (msg.angle_min + np.arange(len(main)) * msg.angle_increment) + yaw
+            with np.errstate(invalid="ignore"):
+                points = np.column_stack([x + main * np.cos(a), y + main * np.sin(a)])
+            points[~np.isfinite(main)] = np.nan
+            pairs = []
+            for end, (px, py, pyaw, _), high in (("/front", places[0], None), ("/rear", places[1], "/rear/scan_high")):
+                low = s[end + "/scan_low"]
+                angles = low.angle_min + np.arange(len(low.ranges)) * low.angle_increment
+                pairs.append(((px, py), pyaw, angles, self.ranges(low), self.ranges(s[end + "/scan_middle"]), self.ranges(s[high]) if high else None))
+            slopes, out = filter_scans(pairs, points)
+            self.send("/front/scan", msg, out)
+            for end, slope in zip(("/front", "/rear"), slopes):
+                if s[end + "/scan_low"].header.stamp != self.sent.get(end + "/scan_low"):
+                    self.send(end + "/scan_low", s[end + "/scan_low"], slope)
+            seen = bool(slopes[0].any() or slopes[1].any())
+            if seen and not self.slope_seen:
+                rospy.loginfo_throttle(10, "slope: %d front, %d rear beams; %d main hits left out" % (slopes[0].sum(), slopes[1].sum(), out.sum()))
+            self.slope_seen = seen
+        finally:
+            self.lock.release()
+
+    def send(self, topic, msg, out):
+        ranges = np.array(msg.ranges)
+        ranges[out] = IGNORED
+        flat = LaserScan(msg.header, msg.angle_min, msg.angle_max, msg.angle_increment, msg.time_increment, msg.scan_time,
+                         msg.range_min, msg.range_max, ranges.tolist(), msg.intensities)
+        self.sent[topic] = msg.header.stamp
+        self.pubs[topic].publish(flat)
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_slope_filter")
+    Node()
+    rospy.spin()

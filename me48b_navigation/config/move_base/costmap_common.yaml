@@ -23,6 +23,9 @@ low_obstacles:
   observation_sources: low_laser
   low_laser: {data_type: LaserScan, topic: /front/scan_low, marking: true, clearing: true, inf_is_valid: true,
               obstacle_range: 2.5, raytrace_range: 3.0}     # short: further away it would hit the floor on slopes
+  # Only used with move_base.launch reverse:=true or slopes:=true, which add it to observation_sources (K-038).
+  rear_laser: {data_type: LaserScan, topic: /rear/scan_low, marking: true, clearing: true, inf_is_valid: true,
+               obstacle_range: 2.5, raytrace_range: 3.0}
 
 inflation:
   inflation_radius: 1.0         # [HUSKY]; reaches almost to the middle of a 3 m tunnel, so paths stay away from walls

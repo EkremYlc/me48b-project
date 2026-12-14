@@ -25,6 +25,12 @@
   <!-- true: use the scans of level_scans, which slam.launch level_only:=true starts (D-42). Not together with leg_margin. -->
   <arg name="level_only" default="false"/>
 
+  <!-- true: use the scans of slope_filter, which slam.launch slopes:=true starts (K-038). Not together with the two above. -->
+  <arg name="slopes" default="false"/>
+  <!-- true: the robot may drive backwards; the rear laser shows what is there (K-038). Needs sim.launch more_lasers:=true. -->
+  <arg name="reverse" default="false"/>
+  <arg name="rear" value="$(eval arg('reverse') or arg('slopes'))"/>
+
   <node pkg="move_base" type="move_base" name="move_base" output="screen">
     <remap from="cmd_vel" to="/cmd_vel_nav" if="$(arg turn_filter)"/>
     <remap from="odom" to="/odometry/filtered"/>
@@ -39,6 +45,16 @@
     <param name="local_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_level" if="$(arg level_only)"/>
     <param name="global_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_wide" if="$(eval arg('leg_margin') > 0)"/>
     <param name="local_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_wide" if="$(eval arg('leg_margin') > 0)"/>
+    <param name="global_costmap/obstacles/laser/topic" value="/front/scan_flat" if="$(arg slopes)"/>
+    <param name="local_costmap/obstacles/laser/topic" value="/front/scan_flat" if="$(arg slopes)"/>
+    <param name="global_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_flat" if="$(arg slopes)"/>
+    <param name="local_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_flat" if="$(arg slopes)"/>
+    <param name="global_costmap/low_obstacles/observation_sources" value="low_laser rear_laser" if="$(arg rear)"/>
+    <param name="local_costmap/low_obstacles/observation_sources" value="low_laser rear_laser" if="$(arg rear)"/>
+    <param name="global_costmap/low_obstacles/rear_laser/topic" value="/rear/scan_low_flat" if="$(arg slopes)"/>
+    <param name="local_costmap/low_obstacles/rear_laser/topic" value="/rear/scan_low_flat" if="$(arg slopes)"/>
+    <param name="local_costmap/low_obstacles/rear_laser/clearing" value="$(arg low_clearing)"/>
+    <param name="DWAPlannerROS/min_vel_x" value="-0.2" if="$(arg reverse)"/>
     <param name="local_costmap/low_obstacles/low_laser/clearing" value="$(arg low_clearing)"/>
     <param name="local_costmap/footprint_padding" value="$(arg padding)"/>
   </node>

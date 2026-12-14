@@ -73,7 +73,7 @@ for seed in "$@"; do
   wait_for /odometry/filtered; wait_for /camera/image_raw; sleep 10
   rosrun me48b_mission place_victims --seed "$seed" $COUNT --areas "$AREAS" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/place.txt"
   if [ -n "$SLAM" ]; then
-    LEVEL=""; case "$ME48B_NAV_ARGS" in *level_only:=true*) LEVEL="level_only:=true";; esac
+    LEVEL=""; case "$ME48B_NAV_ARGS" in *level_only:=true*) LEVEL="level_only:=true";; *slopes:=true*) LEVEL="slopes:=true";; esac
     roslaunch me48b_navigation slam.launch $LEVEL > "$run/slam.log" 2>&1 & EXTRA=$!
     wait_for /map; sleep 5
     rosrun me48b_mission victim_localizer __name:=me48b_victim_localizer_odom /victims:=/victims_odom _target_frame:=odom \
