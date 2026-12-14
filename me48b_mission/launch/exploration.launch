@@ -9,9 +9,12 @@
 <launch>
   <arg name="time_limit" default="600"/>    <!-- s; then the robot turns back -->
 
+  <arg name="min_frontier_size" default="0.75"/>   <!-- m; borders shorter than this are left alone -->
+  <arg name="back_up" default="true"/>      <!-- back up when stuck (mission_manager) -->
+
   <!-- explore_lite. Values of its own explore.launch (github.com/hrnr/m-explore, noetic-devel). It goes to the border
        between free and unknown cells (frontier; Yamauchi 1997, doi.org/10.1109/CIRA.1997.613851). -->
-  <rosparam ns="me48b_explore">
+  <rosparam ns="me48b_explore" subst_value="true">
     robot_base_frame: base_link
     costmap_topic: map
     costmap_updates_topic: map_updates
@@ -22,10 +25,11 @@
     orientation_scale: 0.0
     gain_scale: 1.0             # weight of the size of the frontier
     transform_tolerance: 0.5    # theirs: 0.3; like move_base
-    min_frontier_size: 0.75     # m
+    min_frontier_size: $(arg min_frontier_size)
   </rosparam>
 
   <node pkg="me48b_mission" type="mission_manager" name="me48b_mission_manager" output="screen">
     <param name="time_limit" value="$(arg time_limit)"/>
+    <param name="back_up" value="$(arg back_up)"/>
   </node>
 </launch>

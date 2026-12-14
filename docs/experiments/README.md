@@ -700,3 +700,31 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. **Kazazedeler D-23'ten az bulunur** (18'in en çok 13'ü): SLAM 15 m uzağı haritalıyor, etiket ~5 m'den okunuyor; robot ikinci kolun ucuna
      gitmeden "keşif bitti" diyebilir.
 - **Karar kuralı:** 3 tutarsa sonraki deney "kameranın gördüğü yer" haritasıyla keşif olur.
+- **Sonuç, yerleşim 51-52** (kalan dördü D-25'in `temel` ayarı olarak çalıştırıldı):
+
+  | Yerleşim | Keşif bitti | Sonuç | Kazazede | En büyük hata | Haritadaki zemin | Eğim |
+  |---|---|---|---|---|---|---|
+  | 51 | 269 s | eve döndü, 297 s | 3/3 | 0.10 m | %97 | 0° |
+  | 52 | 294 s | **dönemedi** (sütunun yanında) | 3/3 | 0.18 m | %96 | 0° |
+
+- **Beklentiler (iki turla, kesin değil):** 1 yarısı, 2 evet, 3 şimdilik **hayır**: 6/6 kazazede. Robot ikinci kolun ucuna hiç gitmedi
+  (en uzak y = 5.3 ve 7.9 m), kamera yine de gördü.
+- **Görülen iki sorun:**
+  1. **Ulaşılamayan hedefler.** `explore_lite` hedef olarak sınırın ağırlık merkezini veriyor (`explore.cpp`). Sandıkla duvar arasındaki gölge de
+     sınır sayılıyor, merkezi robotun sığmadığı yerde kalıyor. Her biri ~40 s (3 kurtarma adımı, iki kez 360° dönüş) sürüyor.
+  2. **Sıkışma.** Yerleşim 52'de ön sağ köşe sütuna birkaç cm kala kaldı (`yakalama/kesif_52/`): dönüş de ileri gidiş de çarpışma sayılıyor, geri
+     gidiş kapalı. 3 eve dönüş denemesi de aynı yerde bitti.
+
+## D-25: Keşifte çabuk vazgeçme, geri çıkma, küçük gölgeleri saymama
+
+- **Soru:** D-24'ün iki sorunu düzelince robot daha çabuk ve her seferinde eve dönüyor mu? Kazazede kaybı oluyor mu?
+- **Yöntem:** Yerleşim 51-56, üç ayar, 18 tur, aynı anda 2 (`D-25_kesif_hizli/`):
+  - `temel`: D-24'ün aynısı
+  - `hizli`: yol bulamayınca 5 s yerine 2 s bekler, kurtarmada 360° dönüş yok; sıkışınca, yerel haritada arkası boşsa, 0.4 m geri çıkar
+    (`mission_manager`, `back_up.py`; kaydedilen sıkışma anında "sıkıştı, arkası boş" diyor)
+  - `buyuk`: `hizli` + 1.5 m'den kısa sınırlar hedef sayılmaz (varsayılan 0.75 m)
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `hizli` ve `buyuk` en az 5/6 turda eve döner; `temel` daha az.
+  2. Ortalama süre: `temel` ~300 s, `hizli` 200 s'den az, `buyuk` 150 s'den az.
+  3. `buyuk` en az kazazede bulur (360° dönüş ve gölgelere gitme yok); `hizli` `temel`den en çok 1 eksik.
+- **Karar kuralı:** En çok eve dönen ayar seçilir; eşitse en çok kazazede bulan, o da eşitse en kısa süren.

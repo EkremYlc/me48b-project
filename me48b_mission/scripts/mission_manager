@@ -3,11 +3,18 @@
 
 Starts and stops explore_lite itself, because that package has no switch: after "Exploration stopped" it never goes on,
 and while it runs it would send its own goals against ours. Publishes the state on /mission_state (std_msgs/String).
+When the robot stands too close to something to turn (move_base may not drive backwards), it first backs up a little, only
+if the local costmap shows free floor behind it (back_up.py; docs/experiments, D-24).
 The start is where the robot is in the map frame when the mission begins. The decisions are in mission_states.py.
 """
+import math
+
 import actionlib
 from actionlib_msgs.msg import GoalStatus
+from geometry_msgs.msg import Twist
 from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
+from nav_msgs.msg import OccupancyGrid
+import numpy as np
 from rosgraph_msgs.msg import Log
 import roslaunch
 import rospy
@@ -15,9 +22,11 @@ from std_msgs.msg import String
 from std_srvs.srv import Empty
 import tf2_ros
 
+from back_up import room_behind, stuck
 from mission_states import DONE, FAILED, Mission
 
 EXPLORER = "me48b_explore"
+BACK_UP, BACK_UP_SPEED = 0.4, 0.15      # m, m/s; tahmin
 
 
 class Manager:
@@ -26,6 +35,11 @@ class Manager:
         self.launcher = roslaunch.scriptapi.ROSLaunch()
         self.launcher.start()
         self.explorer, self.nothing_left = None, False
+        self.back_up_allowed = rospy.get_param("~back_up", True)
+        self.costmap = None
+        self.cmd = rospy.Publisher("/cmd_vel", Twist, queue_size=1)
+        # full map every time: always_send_full_costmap in costmap_local.yaml
+        rospy.Subscriber("/move_base/local_costmap/costmap", OccupancyGrid, self.on_costmap, queue_size=1)
         self.state = rospy.Publisher("/mission_state", String, queue_size=5, latch=True)
         rospy.Subscriber("/rosout", Log, self.on_log, queue_size=100)
         self.move_base = actionlib.SimpleActionClient("move_base", MoveBaseAction)
@@ -38,8 +52,38 @@ class Manager:
         if msg.name == "/" + EXPLORER and "Exploration stopped" in msg.msg:
             self.nothing_left = True
 
+    def on_costmap(self, msg):
+        self.costmap = msg
+
+    def free_itself(self):
+        """Backs up if the robot is too close to something to turn."""
+        if not self.back_up_allowed or self.costmap is None:
+            return
+        driven = 0.0
+        while driven < BACK_UP and not rospy.is_shutdown():
+            info = self.costmap.info
+            grid = np.array(self.costmap.data, np.int16).reshape(info.height, info.width)
+            t = self.tf.lookup_transform(self.costmap.header.frame_id, "base_link", rospy.Time(0)).transform
+            pose = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+            where = grid, info.resolution, (info.origin.position.x, info.origin.position.y), pose
+            if driven == 0.0 and not stuck(*where):
+                return
+            if not room_behind(*where, distance=BACK_UP - driven):
+                rospy.logwarn("stuck, and no room behind" if driven == 0.0 else "stopped backing up: no room behind")
+                break
+            if driven == 0.0:
+                rospy.loginfo("stuck: backing up")
+            msg = Twist()
+            msg.linear.x = -BACK_UP_SPEED
+            self.cmd.publish(msg)
+            rospy.sleep(0.1)
+            driven += 0.1 * BACK_UP_SPEED
+        self.cmd.publish(Twist())
+        rospy.sleep(0.5)
+
     def explore(self):
         self.stop_exploring()
+        self.free_itself()
         self.nothing_left = False
         # its parameters are under /me48b_explore (exploration.launch)
         self.explorer = self.launcher.launch(roslaunch.core.Node("explore_lite", "explore", name=EXPLORER))
@@ -53,6 +97,7 @@ class Manager:
 
     def go_home(self):
         self.stop_exploring()
+        self.free_itself()
         try:
             rospy.ServiceProxy("/move_base/clear_costmaps", Empty)()
         except rospy.ServiceException as e:

@@ -15,8 +15,8 @@
 #   --navigate-unfiltered   the same without me48b_turn_filter
 # ME48B_WORLD=test_cave uses the made-up cave with junctions instead of the L-shaped tunnel (only with --explore).
 # ME48B_SIM_ARGS="..." and ME48B_NAV_ARGS="..." give sim.launch and move_base.launch more arguments. ME48B_PARALLEL=1
-# allows other simulations next to this one; each
-# needs its own ROS_MASTER_URI and GAZEBO_MASTER_URI.
+# allows other simulations next to this one; each needs its own ROS_MASTER_URI and GAZEBO_MASTER_URI.
+# ME48B_EXPLORE_ARGS="..." does the same for exploration.launch.
 #   --explore               the robot explores on its own and comes back (exploration.launch); needs --slam --round-trip
 # --low-laser after that turns on the laser on the bumper (K-031).
 #
@@ -55,7 +55,7 @@ wait_for() { for _ in $(seq 60); do rostopic list 2>/dev/null | grep -qx "$1" &&
   echo "commit: $(git -C "$SRC" rev-parse --short HEAD) ($(git -C "$SRC" rev-parse --abbrev-ref HEAD))"
   echo "uncommitted changes: $(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')"
   echo "apriltag_ros: $(rosversion apriltag_ros)"; echo "gazebo: $(gzserver --version 2>/dev/null | head -1)"
-  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "world: $WORLD"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; echo "move_base arguments: ${ME48B_NAV_ARGS:-none}"; } | tee "$OUT/info.txt"
+  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "world: $WORLD"; echo "exploration arguments: ${ME48B_EXPLORE_ARGS:-none}"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; echo "move_base arguments: ${ME48B_NAV_ARGS:-none}"; } | tee "$OUT/info.txt"
 set -m      # background jobs get their own process group, so that they do receive SIGINT
 
 if [ -z "$TOUR" ]; then
@@ -84,7 +84,7 @@ for seed in "$@"; do
   fi
   roslaunch me48b_mission victim_detection.launch target_frame:=$FRAME output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!
   wait_for /victims; sleep 5
-  if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
+  if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch $ME48B_EXPLORE_ARGS > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
   rosrun me48b_mission victim_drive_test $TOUR $STYLE --areas "$AREAS" --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
   if [ -n "$SLAM" ]; then timeout 30 rosrun map_server map_saver -f "$run/map" > "$run/map_saver.log" 2>&1; fi
   top -bn1 2>/dev/null | head -15 > "$run/top.txt"
