@@ -1,0 +1,69 @@
+date: 2026-12-14 04:35 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: 049a9b1 (yalin/navigation)
+uncommitted changes: 11
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 45
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: husky_xacro:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/planners.yaml
+== drive, seed 45
+victim 0: x = 9.28, y = 9.14, turned 85 deg
+victim 1: x = 11.73, y = 3.43, turned 90 deg
+victim 2: x = 7.35, y = -1.22, turned 10 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/plan_45/seed_45/victims_truth.csv
+camera: 8.1 Hz (real time), 8.1 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.33, -1.21, 0.95), horizontal error 0.023 m, height error 0.003 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.34, -1.22, 0.95), horizontal error 0.006 m, height error 0.005 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+9 m: victim 0 not found
+9 m: victim 1 at (11.75, 3.38, 0.95), horizontal error 0.047 m, height error 0.004 m
+9 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+12 m: victim 0 not found
+12 m: victim 1 at (11.73, 3.39, 0.95), horizontal error 0.036 m, height error 0.003 m
+12 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+15 m: victim 0 not found
+15 m: victim 1 at (11.73, 3.39, 0.95), horizontal error 0.036 m, height error 0.003 m
+15 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+18 m: victim 0 not found
+18 m: victim 1 at (11.73, 3.39, 0.95), horizontal error 0.036 m, height error 0.003 m
+18 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+move_base: Goal reached.
+end of tour: victim 0 not found
+end of tour: victim 1 at (11.73, 3.39, 0.95), horizontal error 0.036 m, height error 0.003 m
+end of tour: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+back 3 m: victim 0 not found
+back 3 m: victim 1 at (11.75, 3.38, 0.95), horizontal error 0.054 m, height error 0.004 m
+back 3 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+back 6 m: victim 0 not found
+back 6 m: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back 6 m: victim 2 at (7.35, -1.22, 0.95), horizontal error 0.007 m, height error 0.004 m
+back 9 m: victim 0 not found
+back 9 m: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back 9 m: victim 2 at (7.35, -1.23, 0.95), horizontal error 0.014 m, height error 0.004 m
+back 12 m: victim 0 not found
+back 12 m: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back 12 m: victim 2 at (7.33, -1.23, 0.95), horizontal error 0.025 m, height error 0.005 m
+back 15 m: victim 0 not found
+back 15 m: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back 15 m: victim 2 at (7.33, -1.23, 0.95), horizontal error 0.025 m, height error 0.005 m
+back 18 m: victim 0 not found
+back 18 m: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back 18 m: victim 2 at (7.33, -1.23, 0.95), horizontal error 0.025 m, height error 0.005 m
+move_base: Goal reached.
+back at start: victim 0 not found
+back at start: victim 1 at (11.76, 3.37, 0.95), horizontal error 0.071 m, height error 0.005 m
+back at start: victim 2 at (7.33, -1.23, 0.95), horizontal error 0.025 m, height error 0.005 m
+largest tilt: 0.0 degrees
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/plan_45
