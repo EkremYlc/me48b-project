@@ -9,12 +9,13 @@
   Send a goal with "2D Nav Goal" in RViz or through the move_base action.
 -->
 <launch>
+  <arg name="planners" default="$(find me48b_navigation)/config/move_base/planners.yaml"/>
   <arg name="turn_filter" default="true"/>    <!-- slower while turning: less sliding, better map (D-15) -->
 
   <node pkg="move_base" type="move_base" name="move_base" output="screen">
     <remap from="cmd_vel" to="/cmd_vel_nav" if="$(arg turn_filter)"/>
     <remap from="odom" to="/odometry/filtered"/>
-    <rosparam command="load" file="$(find me48b_navigation)/config/move_base/planners.yaml"/>
+    <rosparam command="load" file="$(arg planners)"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="global_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="local_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_global.yaml" ns="global_costmap"/>

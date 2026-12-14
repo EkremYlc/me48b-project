@@ -1,0 +1,39 @@
+date: 2026-12-14 03:18 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: ec55a85 (yalin/navigation)
+uncommitted changes: 33
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 28
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: none
+== drive, seed 28
+victim 0: x = 9.37, y = 9.88, turned -107 deg
+victim 1: x = 11.70, y = 3.20, turned -70 deg
+victim 2: x = 7.52, y = -1.10, turned 98 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_28/seed_28/victims_truth.csv
+camera: 7.6 Hz (real time), 7.6 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.57, -1.10, 0.96), horizontal error 0.042 m, height error 0.009 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.53, -1.10, 0.96), horizontal error 0.007 m, height error 0.006 m
+move_base: Failed to find a valid control. Even after executing recovery behaviors.
+largest tilt: 0.2 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 168, in tour
+    follow(path, "")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_28

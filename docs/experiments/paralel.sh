@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs navigation experiments side by side (Mac only; from the root of the repository, with a ROS environment):
 #   bash docs/experiments/paralel.sh FOLDER "21 22 23"
-# FOLDER/ayarlar.txt has one variant per line:  name | arguments of run_victim_experiment | arguments of sim.launch
+# FOLDER/ayarlar.txt has one variant per line:  name | arguments of run_victim_experiment | arguments of sim.launch | of move_base.launch
 # Results: FOLDER/NAME_SEED/. At most 2 at once; stops everything when less than 30 % of the cpu or 25 % of the memory
 # stays free for ~45 s. Writes FOLDER/kaynak.csv.
 export F="$(cd "$1" && pwd)" ME48B_PARALLEL=1; SEEDS="$2"
@@ -9,9 +9,12 @@ export REPO="$(pwd)"
 mine() { ps -Ao pid=,command= -E | grep "ROS_MASTER_URI=http://127.0.0.1:$1 " | grep ros_noetic | grep -v -e grep -e run_victim -e paralel.sh | awk '{print $1}'; }
 one() {     # name seed port
   [ -e "$F/durdu" ] && return
-  IFS='|' read -r _ args sim < <(grep "^$1 *|" "$F/ayarlar.txt")
-  export ROS_MASTER_URI=http://127.0.0.1:$3 GAZEBO_MASTER_URI=http://127.0.0.1:$(($3+1)) ME48B_SIM_ARGS="$(echo $sim | sed "s|REPO|$REPO|g")"
+  IFS='|' read -r _ args sim nav < <(grep "^$1 *|" "$F/ayarlar.txt")
+  export ROS_MASTER_URI=http://127.0.0.1:$3 GAZEBO_MASTER_URI=http://127.0.0.1:$(($3+1)) ME48B_SIM_ARGS="$(echo $sim | sed "s|REPO|$REPO|g")" ME48B_NAV_ARGS="$(echo $nav | sed "s|REPO|$REPO|g")"
+  mkdir -p "$F/yakalama/$1_$2"      # costmaps and plans whenever move_base gets stuck
+  ( until rostopic list 2>/dev/null | grep -q /move_base/global_costmap/costmap; do sleep 2; done; exec python3 docs/experiments/yakala.py "$F/yakalama/$1_$2" ) > /dev/null 2>&1 & C=$!
   bash me48b_mission/scripts/run_victim_experiment $args "$F/$1_$2" "$2" > "$F/$1_$2.log" 2>&1
+  kill $C 2>/dev/null; rmdir "$F/yakalama/$1_$2" 2>/dev/null
   for p in $(mine "$3"); do kill -KILL "$p" 2>/dev/null; done
   echo "$(date +%H:%M:%S) finished $1 $2"
 }

@@ -13,7 +13,7 @@
 #   --stop-turn             the same route, but turn on the spot and then drive straight
 #   --navigate              move_base drives to the far end and back; needs --slam
 #   --navigate-unfiltered   the same without me48b_turn_filter
-# ME48B_SIM_ARGS="..." gives sim.launch more arguments. ME48B_PARALLEL=1 allows other simulations next to this one; each
+# ME48B_SIM_ARGS="..." and ME48B_NAV_ARGS="..." give sim.launch and move_base.launch more arguments. ME48B_PARALLEL=1 allows other simulations next to this one; each
 # needs its own ROS_MASTER_URI and GAZEBO_MASTER_URI.
 # --low-laser after that turns on the laser on the bumper (K-031).
 #
@@ -50,7 +50,7 @@ wait_for() { for _ in $(seq 60); do rostopic list 2>/dev/null | grep -qx "$1" &&
   echo "commit: $(git -C "$SRC" rev-parse --short HEAD) ($(git -C "$SRC" rev-parse --abbrev-ref HEAD))"
   echo "uncommitted changes: $(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')"
   echo "apriltag_ros: $(rosversion apriltag_ros)"; echo "gazebo: $(gzserver --version 2>/dev/null | head -1)"
-  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; } | tee "$OUT/info.txt"
+  echo "seeds: $*"; echo "tour: ${TOUR:-no}"; echo "slam: ${SLAM:-no}"; echo "driving: ${STYLE:-curves}"; echo "turn filter: ${NAV:-no}"; echo "low laser: ${LOW:-no}"; echo "sim arguments: ${ME48B_SIM_ARGS:-none}"; echo "move_base arguments: ${ME48B_NAV_ARGS:-none}"; } | tee "$OUT/info.txt"
 set -m      # background jobs get their own process group, so that they do receive SIGINT
 
 if [ -z "$TOUR" ]; then
@@ -74,7 +74,7 @@ for seed in "$@"; do
       _output_file:="$run/victims_found_odom.csv" > "$run/localizer_odom.log" 2>&1 & EXTRA="$EXTRA $!"
   fi
   if [ -n "$NAV" ]; then
-    roslaunch me48b_navigation move_base.launch turn_filter:=$NAV > "$run/move_base.log" 2>&1 & EXTRA="$EXTRA $!"
+    roslaunch me48b_navigation move_base.launch turn_filter:=$NAV $ME48B_NAV_ARGS > "$run/move_base.log" 2>&1 & EXTRA="$EXTRA $!"
     wait_for /move_base/global_costmap/costmap
   fi
   roslaunch me48b_mission victim_detection.launch target_frame:=$FRAME output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!

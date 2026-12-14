@@ -1,0 +1,71 @@
+date: 2026-12-14 03:05 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: ec55a85 (yalin/navigation)
+uncommitted changes: 21
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 25
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: none
+== drive, seed 25
+victim 0: x = 9.42, y = 8.83, turned -168 deg
+victim 1: x = 9.37, y = 3.71, turned 67 deg
+victim 2: x = 7.51, y = -1.17, turned 72 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_25/seed_25/victims_truth.csv
+camera: 7.6 Hz (real time), 7.6 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.45, -1.11, 0.99), horizontal error 0.088 m, height error 0.037 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.48, -1.14, 0.97), horizontal error 0.044 m, height error 0.021 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+9 m: victim 0 not found
+9 m: victim 1 not found
+9 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+12 m: victim 0 not found
+12 m: victim 1 not found
+12 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+15 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+15 m: victim 1 not found
+15 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+18 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+18 m: victim 1 not found
+18 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+move_base: Goal reached.
+end of tour: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+end of tour: victim 1 not found
+end of tour: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+back 3 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 3 m: victim 1 not found
+back 3 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+back 6 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 6 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 6 m: victim 2 at (7.37, -1.16, 0.97), horizontal error 0.139 m, height error 0.015 m
+back 9 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 9 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 9 m: victim 2 at (7.36, -1.16, 0.96), horizontal error 0.149 m, height error 0.015 m
+back 12 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 12 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 12 m: victim 2 at (7.23, -1.20, 0.96), horizontal error 0.282 m, height error 0.009 m
+back 15 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 15 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 15 m: victim 2 at (7.23, -1.22, 0.96), horizontal error 0.285 m, height error 0.011 m
+back 18 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 18 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 18 m: victim 2 at (7.23, -1.22, 0.96), horizontal error 0.285 m, height error 0.011 m
+back 21 m: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back 21 m: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back 21 m: victim 2 at (7.23, -1.22, 0.96), horizontal error 0.285 m, height error 0.011 m
+move_base: Goal reached.
+back at start: victim 0 at (9.22, 8.83, 0.96), horizontal error 0.200 m, height error 0.009 m
+back at start: victim 1 at (9.12, 3.67, 0.96), horizontal error 0.246 m, height error 0.011 m
+back at start: victim 2 at (7.23, -1.22, 0.96), horizontal error 0.285 m, height error 0.011 m
+largest tilt: 0.9 degrees
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_25
