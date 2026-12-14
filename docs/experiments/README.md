@@ -1124,8 +1124,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
 ## D-45: Final sınavı (K-037)
 
-- **Yöntem:** D-44'ün ayarları, kod dondurulmuş, yerleşim 101-120 (hiç kullanılmadı), 20 tur, 100 kazazede, müdahale yok. 101-114 ortak makinede
-  (ikişer ikişer), 115-120 Mac'te tek tek. Başlayan her tur sayılır. D-44'ün bulut turlarının hepsi temizse (eve dönüş, 5/5) kendiliğinden başlar.
+- **Yöntem:** D-44'ün ayarları, kod dondurulmuş, yerleşim 101-120 (hiç kullanılmadı), 20 tur, 100 kazazede, müdahale yok. hepsi ortak makinede, ikişer
+  ikişer. Başlayan her tur sayılır. D-44'ün bulut turlarının hepsi temizse (eve dönüş, 5/5) kendiliğinden başlar.
 - **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
   harita ve rapor.
 - **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.
