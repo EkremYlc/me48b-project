@@ -81,6 +81,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 | K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
 | K-030 | move_base ayarları; dönerken yavaşlatan `me48b_turn_filter` | 2026-12-14 | Önerildi |
+| K-031 | Yerden 0.17 m'de ikinci, alçak lazer (yatan bacaklar için) | 2026-12-14 | Önerildi |
+| K-032 | Keşif: hazır `explore_lite` yerine kendi keşif programımız | 2026-12-14 | Önerildi |
 
 ## Kayıtlar
 
@@ -469,6 +471,41 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   (`husky_navigation`, `noetic-devel`); tahmin olanlar "tahmin" diye işaretli.
 - **Sonuçları:** Hedef göndermek için: `sim.launch`, `slam.launch`, `move_base.launch`. 2D LiDAR yerden 0.44 m'yi görür; yatan
   bacak gibi alçak şeyleri görmez, yani haritada da costmap'te de yoklar.
+
+### K-031: Alçak lazer
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (robot modelini etkiliyor; Yusuf'a sorulacak) · **Kim:** Yalın
+- **Bağlam:** Ana LiDAR yerden 0.44 m'yi görüyor; oturan kişinin bacakları (en çok 0.15-0.25 m yükseklikte) haritada yok, robot üstlerine
+  çıkıyordu (D-17).
+- **Seçenekler:** (1) ön tampona, 0.17 m'ye küçük bir 2D lazer; (2) kişilerden uzak durmak için sadece payı büyütmek; (3) kazazedenin bilinen
+  konumunun çevresini kapatmak: sadece etiket okunduktan sonra işe yarar.
+- **Öneri:** 1. Sadece costmap'lere girer, SLAM'e girmez. `sim.launch low_laser:=true` ile açılır, varsayılan kapalı.
+- **Sonuçları:** Temas azaldı ama bitmedi: lazer ±86° gördüğü için ön köşeler kör nokta (D-28'deki çizim, D-30).
+
+### K-032: Keşifte hazır `explore_lite` yerine kendi programımız
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (kendi programımızın sonucunu bekliyor, D-32; K-003'ün keşif kısmını değiştirir) · **Kim:** Yalın
+- **Bağlam:** K-003'te keşif için hazır paket `explore_lite` seçilmişti: bilinen boş alanla bilinmeyenin sınırına (frontier) gider (Yamauchi 1997,
+  doi.org/10.1109/CIRA.1997.613851; [wiki.ros.org/explore_lite](http://wiki.ros.org/explore_lite)). Önce onu denedik ve 82 tur boyunca
+  etrafını düzelttik (D-24...D-31, 2026-12-14).
+- **Neler düzeldi:** yol bulucunun hatası (D-22), ulaşılamayan hedeften çabuk vazgeçme (D-25), sıkışınca geri çıkma (D-26, D-28), robotun
+  sığmadığı yerleri haritada kapatma (D-30). Son 42 turun 42'sinde robot girişe döndü.
+- **Neler düzelmedi** (dışarıdan ayarla düzeltilemiyor, paketin çalışma biçiminden geliyor; kaynak kodu `explore.cpp`, `frontier_search.cpp`,
+  github.com/hrnr/m-explore, `712bdd4`):
+  1. **Kamerayı bilmiyor.** Sadece haritaya bakıyor. Lazer 15 m'yi haritalıyor, etiket 5 m'den okunuyor (D-04): lazerin uzaktan gördüğü yer
+     "bitti" sayılıyor, kamera oraya hiç bakmamış oluyor. Son 42 turda 126 kazazedenin 99'u (%79) bulundu. D-30 ve D-31'de bulunamayan 17
+     kazazedenin 8'i kameranın önüne hiç gelmedi, 5'i sadece 2-4 s geldi.
+  2. **Hedefi sınırın ağırlık merkezi.** Merkez duvarın içine ya da robotun sığmadığı yere düşebiliyor.
+  3. **Gidemediği hedefi kalıcı siliyor** (`frontier_blacklist_`). Robot geçici olarak sıkışınca açık tünel de siliniyor. 82 turun 10'unda
+     robot zeminin %80'inden azını gördü; bunların 9'unda "keşif bitti" deyip girişe döndü, yani görev başarılı görünüyor ama eksik.
+- **Seçenekler:**
+  1. `explore_lite`'ı etrafına ekler yaparak kullanmak: 2 için harita, 3 için yeniden başlatma denendi, yetmedi; 1 için paketin içi değişmeli.
+  2. Paketin kaynak kodunu değiştirmek (BSD lisansı izin veriyor): C++ kodunun bakımı bize kalır, her makinede derlenmesi gerekir.
+  3. Kendi küçük programımız (Python, `me48b_mission`): üç sorunu baştan çözer; yazması, testi ve bakımı bize ait.
+- **Öneri:** 3. Yöntem "sıradaki en iyi bakış noktası" (next-best-view): robotun gidebildiği noktalar arasından g(q) = A(q)·e^(−λL(q)) puanı en
+  yüksek olan seçilir. A(q): o noktadan görülecek yeni alan, L(q): oraya yolun uzunluğu (González-Baños ve Latombe, "Navigation Strategies for
+  Exploring Indoor Environments", IJRR 21(10-11), 2002, bölüm 4.3, denklem 1; ai.stanford.edu/~latombe/cs326/2002/nbv.pdf).
+  **Bizim farkımız:** A(q) lazerin değil **kameranın** göreceği yeni alandır (60°, 4 m); böylece kameranın bakmadığı yer bitmiş sayılmaz.
+- **Sonuçları:** `mission_manager`'ın eve dönme ve geri çıkma kısmı aynen kalır. Turların uzaması bekleniyor (tahmin). `explore_lite` karşılaştırma
+  için `exploration.launch explorer:=explore_lite` ile çalışmaya devam eder. Kendi programımız daha iyi çıkmazsa `explore_lite`'ta kalınır.
 
 ## Bekleyen kararlar
 
