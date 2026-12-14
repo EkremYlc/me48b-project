@@ -47,8 +47,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | |
-| ⬜ | Frontier keşfi (explore_lite) | |
+| 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15); `yalin/navigation` dalında | Yalın |
+| 🔄 | Frontier keşfi: `explore_lite` ile kendi yazdığımız program karşılaştırılıyor, hangisinin kullanılacağı sonuca göre belli olacak; `yalin/exploration` dalında | Yalın |
 
 ## 6. Kazazede tespiti
 
@@ -63,7 +63,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş | |
+| 🔄 | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş (keşif ve dönüş çalışıyor, inceleme ve raporlama yok); `yalin/exploration` dalında | Yalın |
 | ⬜ | Süre sınırı ve keşif bitti kararı | |
 
 ## 8. Değerlendirme
