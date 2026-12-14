@@ -30,8 +30,8 @@ position error of the victims, mission time, and contacts.
 
 Our main observations are:
 \begin{itemize}
-\item Choosing goals by what the LiDAR has mapped misses victims, because the LiDAR maps a wall from far away while the camera can only
-read a marker within \SI{5}{m}. Planning for the camera raises the share of floor the camera sees and the victims found, at the price of a
+\item Choosing goals by what the LiDAR has mapped misses victims, because the LiDAR maps \SI{15}{m} in front and beside the robot
+while the camera looks only ahead and reads markers reliably up to about \SI{7}{m}. Planning for the camera raises the share of floor the camera sees and the victims found, at the price of a
 longer mission.
 \item Many failures during development came not from the planner but from small geometric details: legs below the LiDAR plane, obstacle traces
 smeared by odometry drift, and a robot that may not turn where it stopped. Simple recovery behaviors removed most of them.
@@ -49,7 +49,8 @@ Victims carry AprilTags \cite{olson2011,wang2016}, which replaces person detecti
 \subsection{Robot and Simulation}
 We use the Clearpath Husky in Gazebo~11 \cite{koenig2004}. Its sensors are a 2D LiDAR \SI{0.44}{m} above the floor (\SI{270}{\degree}), a
 second short-range 2D laser on the bumper at \SI{0.17}{m}, a $640\times480$ pixel camera with a \SI{60}{\degree} horizontal field of view and a
-spot light above it, an IMU, and wheel encoders. The low laser feeds only the costmaps: the legs of a sitting person are below the plane of
+spot light above it, an IMU, and wheel encoders. The noise of the main LiDAR is set to
+the statistical error of its data sheet, \SI{12}{mm} \cite{sick}. The low laser feeds only the costmaps: the legs of a sitting person are below the plane of
 the main LiDAR, and in early runs the robot drove onto them.
 
 With the original wheel model the robot turned unpredictably: after driving, the ratio of actual to commanded turning rate was
@@ -74,7 +75,8 @@ counting a person twice.
 \section{Exploration for the Camera}
 \subsection{Choosing the Next Viewpoint}
 From the map we keep a coarse grid of \SI{10}{cm} cells and mark the floor that the camera has already seen, i.e.\ cells within its field of
-view, not hidden by a wall, between \SI{1.8}{m} and \SI{4.5}{m} away. Nearer tags leave the image at the top, farther ones are unreadable. Every
+view, not hidden by a wall, between \SI{1.8}{m} and \SI{4.5}{m} away. Nearer tags leave the image at the top; the far limit
+is a reserve, since in our tests tags were read at every angle up to \SI{7}{m}. Every
 \SI{0.4}{m} in the reachable free space, the planner evaluates viewing directions and picks the pose $q$ with the highest
 \begin{equation}
 g(q) = A(q)\,e^{-\lambda L(q)},
@@ -83,7 +85,14 @@ g(q) = A(q)\,e^{-\lambda L(q)},
 where $L(q)$ is the length of the path and $A(q)$ the area seen for the first time. Equation~\eqref{eq:g} is the criterion of
 Gonz\'alez-Ba\~nos and Latombe \cite{gonzalez2002}; the difference is that $A$ refers to the camera. We use $\lambda=\SI{0.15}{m^{-1}}$. Goals with
 less than \SI{0.7}{m^2} of new floor, plus \SI{0.1}{m^2} per meter of path, are ignored. Goals with \SI{0.95}{m} of clearance are preferred so
-that the robot can turn there. When no goal is left, the mission is over.
+that the robot can turn there. 
+
+\subsection{Checking the Walls}
+The rule leaves small patches of floor unseen, and a person can sit in one of them: in one run the camera had seen \SI{96}{\percent} of the
+floor and still missed a victim. Victims sit against walls. When no floor goal is left, the planner therefore collects the wall cells that have never been
+in the image and applies \eqref{eq:g} once more with the length of unseen wall as $A$, until less than \SI{0.3}{m} of wall is visible
+from any reachable pose. In a simplified simulation of the mine without physics (nine placements, 45 victims), the number of victims that never entered the image fell from four to
+zero, while the path grew from 289 to \SI{441}{m}.
 
 \subsection{Mission Manager}
 A small state machine runs the mission: \textsc{explore}, \textsc{return}, then \textsc{done} or \textsc{failed}. The robot returns when nothing is left to see or
