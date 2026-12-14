@@ -631,3 +631,39 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. `geri`de "DWA failed" yüzünden yarıda kalan tur en çok 1.
   4. Kazazede ve hata D-21 `yeni`den kötü olmaz (28/30; 0.06 m).
 - **Sınır:** Bu yerleşimler artık ayar için kullanıldı; seçilen ayar yeni yerleşimlerde doğrulanmalı.
+- **Sonuç** (`D-22_planlayici/sonuc.txt`; boş işlemci ortalama %67, en az %39):
+
+  | Ayar | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | Ortalama süre |
+  |---|---|---|---|---|---|---|
+  | D-21 `yeni` (navfn) | 7/10 | 28/30 | 0.061 / 0.16 m | 0.27 m | 0.08 m | - |
+  | `plan` | **9/10** | 29/30 | 0.062 / 0.20 m | 0.29 m | 0.07 m | 193 s |
+  | `geri` | **7/10** | 24/30 | 0.080 / 0.19 m | 0.72 m | 0.33 m | 238 s |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Boş plan bloğu olmaz | Evet, 20 turda 0 |
+  | 2 | `plan` en az 7/10, `geri` en az 9/10 | `plan` evet, `geri` **hayır** |
+  | 3 | `geri`de yarıda kalan en çok 1 | **Hayır**, 3 tur (23, 29, 30) |
+  | 4 | Kazazede ve hata kötüleşmez | `plan` evet, `geri` **hayır** |
+
+- **Geri gidebilme bırakıldı:** odometri ve SLAM hatasını büyüttü (tur 27'de SLAM 2.5 m kaydı), daha az tur tamamlandı. Sebebi araştırılmadı.
+- **Yeni sorun:** `GlobalPlanner` her turda 65-300 satır "NO PATH!" yazıyor, yol açıkken de; 5 s üst üste olunca kurtarma hareketi başlıyor, robot
+  bekliyor. `plan` 30 "Failed to find a valid plan" ile bitti. **Sebep:** varsayılan ayarda (`old_navfn_behavior: false`) arama,
+  robotun hücresi yerine komşu dört hücreye, robotun hücre içindeki yerine göre farklı başlangıç değerleri yazıyor (`dijkstra.cpp`,
+  `setPreciseStart`); en küçük değer robotun hücresinde değilse yolu geri izleyen kod (`grid_path.cpp`) robotun hücresine hiç uğramadan
+  dönüp duruyor ve sınırı aşınca vazgeçiyor (kaynak: github.com/ros-planning/navigation, `noetic-devel`).
+- **Simülasyonsuz doğrulama** (`D-22_planlayici/yol_yok/`): planlayıcının kendi kaynak dosyaları, kaydedilen 4 haritada, robot hücre içinde 400
+  farklı yerdeyken çalıştırıldı. Varsayılan ayar 155-210 yerde yol bulamadı; `old_navfn_behavior: true` **hiçbirinde** başarısız olmadı.
+  Sınır: kaydedilen anlık konum, planın yapıldığı andaki konumla birebir aynı değil (robot hareket halinde); bu yüzden tek tek anlar değil oran
+  gösterildi.
+
+## D-23: Düzeltilmiş planlayıcı, hiç kullanılmamış 10 yerleşimde
+
+- **Soru:** D-22'nin `plan` ayarı `old_navfn_behavior: true` ile yeni yerleşimlerde de çalışıyor mu?
+- **Yöntem:** D-22 `plan` + bu tek değişiklik, yerleşim 41-50 (hiç kullanılmadı), yeni tekerlek modeli, aynı anda 2
+  (`D-23_planlayici_dogrulama/`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. "NO PATH!" hiç çıkmaz.
+  2. En az 9/10 tur tamamlanır.
+  3. En az 28/30 kazazede, ortalama hata 0.10 m'den az; eğim 2°'den az.
+- **Karar kuralı:** Üçü de tutarsa bu ayar ana `planners.yaml`'a geçer ve keşif denemeleri onunla yapılır.

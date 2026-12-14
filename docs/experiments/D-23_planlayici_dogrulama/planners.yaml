@@ -1,0 +1,36 @@
+# Sources: see costmap_common.yaml.
+base_global_planner: global_planner/GlobalPlanner       # Dijkstra on the global costmap
+base_local_planner: dwa_local_planner/DWAPlannerROS     # K-003
+controller_frequency: 10.0
+planner_frequency: 1.0          # plan again every second: the map grows while the robot drives
+planner_patience: 5.0
+controller_patience: 10.0
+oscillation_timeout: 20.0       # s without moving oscillation_distance before recovery starts; tahmin
+oscillation_distance: 0.3
+
+GlobalPlanner:
+  allow_unknown: true           # goals may lie in unexplored tunnel
+  use_dijkstra: true
+  use_grid_path: true           # from cell to cell; the gradient path of navfn got caught in a loop near the goal (D-21)
+  old_navfn_behavior: true      # start the search in one cell; the default spreads it over four and the path tracing misses the start (D-22)
+
+DWAPlannerROS:
+  max_vel_x: 0.4                # m/s, the speed of our experiments so far (D-09 to D-16)
+  min_vel_x: 0.0                # no driving backwards: nothing looks behind the robot
+  max_vel_trans: 0.4
+  min_vel_trans: 0.1
+  max_vel_y: 0.0
+  min_vel_y: 0.0
+  max_vel_theta: 0.6            # rad/s, as in D-15
+  min_vel_theta: 0.3            # slower turns on the spot do not move the Husky (D-15 used the same)
+  acc_lim_x: 2.5                # [HUSKY]
+  acc_lim_y: 0.0
+  acc_lim_theta: 3.2            # [HUSKY]
+  xy_goal_tolerance: 0.25
+  yaw_goal_tolerance: 3.14      # any heading is fine at a goal
+  latch_xy_goal_tolerance: true
+  sim_time: 2.0                 # [HUSKY] (commented there)
+  vx_samples: 6                 # [HUSKY]
+  vy_samples: 1
+  vth_samples: 20
+  occdist_scale: 0.02           # default 0.01 [CFG]; tahmin
