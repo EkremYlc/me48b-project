@@ -26,17 +26,26 @@ th,td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:now
 #mac text{font-size:12px;fill:var(--ink2)}.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-bottom:6px}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap}
 .note{font-size:13px;color:var(--ink2);max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;align-items:start}
+.two .box{max-width:none}.huge{font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.long{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 6px}.long i{display:block;height:100%;background:var(--s0);border-radius:6px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.job .bar{width:90px;margin:0}.job b{text-align:right;font-variant-numeric:tabular-nums}.job small,.can small{color:var(--ink2);font-size:13px;display:block}
+.can{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.can>span{font-weight:700;font-size:16px}
+h3{font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 6px}h3:first-child{margin-top:0}
+.exam{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}.exam div{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}.exam .off{opacity:.5}
 </style></head><body>
 <header><h1 id="title"></h1><span class="dim" id="clock">bağlanıyor…</span></header>
 <div id="warn" hidden></div>
+<div id="project"></div>
 <div id="variants"></div>
 <p class="note">Haritada renkli çizgi robotun gittiği yol, ok robotun kendisi. Dolu yeşil nokta bulunan, içi boş nokta henüz bulunmayan kazazede. Aynı sütundaki turlarda kazazedeler aynı yerde.</p>
 <section><div class="head"><h2>Önceki deneyler</h2><span class="dim">Robota hedef biz verdik: tünelin ucuna git, geri dön</span></div><div class="box scroll"><table id="history"></table></div></section>
 <section><div class="head"><h2>Mac ne kadar rahat?</h2><span class="dim">Boş işlemci bir süre %30'un altında kalırsa deney kendiliğinden durur</span></div>
 <div id="mac" class="box"><div class="legend"><span><i class="key" style="background:var(--cpu)"></i>Boş işlemci <b id="c"></b></span><span><i class="key" style="background:var(--mem)"></i>Boş bellek <b id="m"></b></span></div><div id="plot"></div><div id="tip" hidden></div></div></section>
 <script>
-const NAMES={elle:["Elle sürüş","yolu biz veriyoruz, navigasyon yok"],ust:["Hazır program, tek lazer","sadece ana lazer"],alcak:["Hazır program, iki lazer","ana lazer ve yere yakın lazer"],kisa:["Bizimki, düzeltilmiş","uzaktaki ufak köşelere geri gitmez"],yakin:["Bizimki, düzeltilmiş + önce yakına bak","yakındaki yerleri bitirmeden uzağa gitmez"],kendi:["Kendi programımız","kameranın görmediği yere bakmaya gider"],hazir:["Hazır program","explore_lite; sadece haritanın sınırlarına gider"],harita:["Dar yerler kapalı","robotun sığmadığı yerler hedef olmaz"],guvenli:["Dar yerler kapalı + kişiden uzak","ayakları haritadan silmez, çevresinde daha geniş pay bırakır"],erken:["Hızlı + hemen geri çıkma","sıkışınca hedef iptal olmadan geri çıkar"],temel:["Temel","ilk keşif ayarı"],hizli:["Hızlı","çabuk vazgeçer, sıkışınca geri çıkar"],buyuk:["Hızlı + küçük boşlukları sayma","1,5 metreden dar boşluklara gitmez"]};
-const WHAT={"D-20 eski":"Eski tekerlek, eski yol bulucu","D-20 yeni":"Yeni tekerlek, eski yol bulucu","D-21 eski":"Eski tekerlek, eski yol bulucu, yeni yerleşimler","D-21 yeni":"Yeni tekerlek, eski yol bulucu, yeni yerleşimler","D-22 plan":"Yeni tekerlek, yeni yol bulucu","D-22 geri":"Yeni tekerlek, yeni yol bulucu, robot geri de gidebilir","D-23 plan":"Yeni yol bulucu, hatası düzeltilmiş, yeni yerleşimler"};
+const NAMES={son:["Son kod","kendi programımız; bitirmeden önce duvar diplerine de bakar"],final:["Son sınav, Mac'teki turlar","dondurulmuş kod, müdahale yok"],elle:["Elle sürüş","yolu biz veriyoruz, navigasyon yok"],ust:["Hazır program, tek lazer","sadece ana lazer"],alcak:["Hazır program, iki lazer","ana lazer ve yere yakın lazer"],kisa:["Bizimki, düzeltilmiş","uzaktaki ufak köşelere geri gitmez"],yakin:["Bizimki, düzeltilmiş + önce yakına bak","yakındaki yerleri bitirmeden uzağa gitmez"],kendi:["Kendi programımız","kameranın görmediği yere bakmaya gider"],hazir:["Hazır program","explore_lite; sadece haritanın sınırlarına gider"],harita:["Dar yerler kapalı","robotun sığmadığı yerler hedef olmaz"],guvenli:["Dar yerler kapalı + kişiden uzak","ayakları haritadan silmez, çevresinde daha geniş pay bırakır"],erken:["Hızlı + hemen geri çıkma","sıkışınca hedef iptal olmadan geri çıkar"],temel:["Temel","ilk keşif ayarı"],hizli:["Hızlı","çabuk vazgeçer, sıkışınca geri çıkar"],buyuk:["Hızlı + küçük boşlukları sayma","1,5 metreden dar boşluklara gitmez"]};
+const WHAT={"D-44 son":"Son kod","D-20 eski":"Eski tekerlek, eski yol bulucu","D-20 yeni":"Yeni tekerlek, eski yol bulucu","D-21 eski":"Eski tekerlek, eski yol bulucu, yeni yerleşimler","D-21 yeni":"Yeni tekerlek, eski yol bulucu, yeni yerleşimler","D-22 plan":"Yeni tekerlek, yeni yol bulucu","D-22 geri":"Yeni tekerlek, yeni yol bulucu, robot geri de gidebilir","D-23 plan":"Yeni yol bulucu, hatası düzeltilmiş, yeni yerleşimler"};
 const ICON={"eve döndü":["✓","--good"],"dönemedi":["✕","--bad"],"yarıda kaldı":["✕","--bad"]},$=id=>document.getElementById(id);
 let F=[],O=[],X0=0,Y1=0,K=10,VB="";
 function world(d){F=d.floor;O=d.obstacles;const x0=Math.min(...F.map(f=>f[0])),x1=Math.max(...F.map(f=>f[1])),y0=Math.min(...F.map(f=>f[2])),y1=Math.max(...F.map(f=>f[3]));
@@ -53,8 +62,20 @@ function card(r,k){
   const i=ICON[r.state]||["",null],err=r.victims.filter(v=>v.error!=null).map(v=>v.error);
   return `<div class="run ${r.state=="sırada"?"waiting":""}"><div class="top"><span class="dim">Yerleşim ${r.place}</span><span class="state">${i[0]?`<span style="color:var(${i[1]})">${i[0]}</span> `:""}${r.state[0].toLocaleUpperCase("tr")+r.state.slice(1)}</span></div>${map(r,k)}
   <dl><dt>Kazazede</dt><dd>${r.victims.length?err.length+" / "+r.victims.length:"–"}</dd><dt>Ortalama hata</dt><dd>${err.length?Math.round(100*err.reduce((a,b)=>a+b)/err.length)+" cm":"–"}</dd><dt>Haritadaki zemin</dt><dd>${r.known!=null?"%"+r.known:"–"}</dd><dt>En çok eğim</dt><dd>${r.tilt!=null?r.tilt.toLocaleString("tr")+"°":"–"}</dd><dt>Süre</dt><dd>${r.seconds!=null?r.seconds+" sn":"–"}</dd></dl></div>`}
+function project(p){
+  if(!p)return;
+  const G={var:["✓","var(--good)"],deneniyor:["…","var(--s1)"],yok:["✕","var(--bad)"]},T={var:"Yapabiliyor",deneniyor:"Deneniyor",yok:"Yapamıyor"},E=p.sinav,
+  end=E.filter(r=>["eve döndü","dönemedi","yarıda kaldı"].includes(r.durum)),sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+  let h=`<section class="two"><div class="box"><h2>Proje ne kadar bitti?</h2><div style="margin-top:12px" class="huge">%${p.yuzde}</div><div class="long"><i style="width:${p.yuzde}%"></i></div><p class="note" style="margin:0 0 10px">İşlerin ağırlıklı ortalaması. Yüzdeler tahmin; yalnız sınav satırı biten turlardan sayılır.</p>
+  ${p.isler.map(j=>`<div class="job"><span>${j.ad}<small>Kalan: ${j.kalan}</small></span><span class="bar"><i style="width:${j.yuzde}%"></i></span><b>%${j.yuzde}</b></div>`).join("")}</div>
+  <div class="box"><h2 style="margin-bottom:12px">Robot neler yapabiliyor?</h2>${["var","deneniyor","yok"].map(k=>`<h3>${T[k]}</h3>${p.yetenekler.filter(y=>y.durum==k).map(y=>`<div class="can"><span style="color:${G[k][1]}" aria-label="${T[k]}">${G[k][0]}</span><div>${y.ad}<small>${y.kanit}</small></div></div>`).join("")}`).join("")}</div></section>
+  <section><div class="head"><h2>Son sınav</h2><span class="dim">20 tur, 100 kazazede; hedef 100'ünü de bulmak ve en az 19 turda girişe dönmek</span></div><div class="box" style="max-width:none">`;
+  h+=E.length?`<span class="big">${end.length} / 20</span> <span class="dim">tur bitti. Biten turlarda ${sum(end,"bulunan")} / ${sum(end,"kisi")} kazazede bulundu, ${end.filter(r=>r.durum=="eve döndü").length} turda robot döndü.</span>`:`<span class="dim">Henüz başlamadı. Deneme turları temiz biterse kendiliğinden başlar.</span>`;
+  h+=`<div class="exam">${Array.from({length:20},(_,i)=>{const r=E.find(r=>r.yer==101+i);if(!r)return `<div class="off"><b>${i+1}. tur</b><br><span class="dim">Sırada</span></div>`;
+    const ic=ICON[r.durum]||["",null];return `<div><b>${i+1}. tur</b><br>${ic[0]?`<span style="color:var(${ic[1]})">${ic[0]}</span> `:""}${r.durum[0].toLocaleUpperCase("tr")+r.durum.slice(1)}<br><span class="dim">${r.bulunan} / ${r.kisi} kişi, ${Math.round(r.sure/60)} dk</span></div>`}).join("")}</div></div></section>`;
+  $("project").innerHTML=h}
 function show(d){
-  world(d);
+  project(d.project);world(d);
   clock.textContent="Son güncelleme "+d.time;$("title").textContent=d.title;warn.hidden=!d.stopped;warn.textContent="Deney durduruldu: bilgisayar zorlandı.";
   d.variants.forEach((v,k)=>{
     let el=$("v_"+v);if(!el){el=document.createElement("section");el.id="v_"+v;$("variants").append(el)}

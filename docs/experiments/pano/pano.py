@@ -163,8 +163,25 @@ class Experiment:
                             "victims": int(found), "error": float(e)})
         return out
 
+    def project(self):
+        """durum.json (kept by hand) and, if ME48B_SINAV names one, the JSON of sinav_ozet.py with the runs of the final evaluation."""
+        try:
+            with open(os.path.join(HERE, "durum.json")) as f:
+                status = json.load(f)
+            exam = json.loads(read(os.environ.get("ME48B_SINAV", "")) or "[]")
+        except ValueError:
+            return None
+        ended = [r for r in exam if r["durum"] in ("eve döndü", "dönemedi", "yarıda kaldı")]
+        for job in status["isler"]:
+            if job.get("sinav"):        # preparing it counts 10 %, the 20 runs the rest
+                job["yuzde"] = 10 + round(90 * len(ended) / 20)
+        status["yuzde"] = round(sum(j["agirlik"] * j["yuzde"] for j in status["isler"]) / sum(j["agirlik"] for j in status["isler"]))
+        status["sinav"] = exam
+        return status
+
     def data(self):
-        return {"time": time.strftime("%H:%M:%S"), "title": self.title, "variants": self.variants,
+        return {"project": self.project(),
+                "time": time.strftime("%H:%M:%S"), "title": self.title, "variants": self.variants,
                 "floor": self.floor, "obstacles": self.obstacles,
                 "stopped": os.path.exists(os.path.join(self.folder, "durdu")),
                 "runs": [self.describe(r) for r in self.runs], "history": self.history(),
