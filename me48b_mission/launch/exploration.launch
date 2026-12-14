@@ -11,6 +11,7 @@
 
   <!-- own: our explorer (K-032); explore_lite: the ready-made package, for comparison. The next three only matter for that. -->
   <arg name="explorer" default="own"/>
+  <arg name="report_folder" default="~/me48b_results/mission"/>    <!-- map with the victims and a short text at the end; "" = none -->
   <arg name="distance_weight" default="0.15"/>    <!-- own explorer: higher = rather look around nearby first (view_planner.py) -->
   <arg name="min_frontier_size" default="0.75"/>   <!-- m; borders shorter than this are left alone -->
   <arg name="back_up" default="true"/>      <!-- back up when stuck (mission_manager) -->
@@ -42,6 +43,7 @@
 
   <node pkg="me48b_mission" type="mission_manager" name="me48b_mission_manager" output="screen">
     <param name="explorer" value="$(arg explorer)"/>
+    <param name="report_folder" value="$(arg report_folder)"/>
     <param name="distance_weight" value="$(arg distance_weight)"/>
     <param name="time_limit" value="$(arg time_limit)"/>
     <param name="back_up" value="$(arg back_up)"/>

@@ -1,0 +1,12 @@
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/Users/yalinb/.ros/log/66b15482-f7ee-11f1-a76f-0e4ac04ca94f' -> '/Users/yalinb/.ros/log/latest'
+/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_bringup/scripts/virtual_display: line 18: exec: Xvfb: not found
+[31m[me48b_virtual_display-2] process has died [pid 18531, exit code 127, cmd /private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_bringup/scripts/virtual_display :99 __name:=me48b_virtual_display __log:=/Users/yalinb/.ros/log/66b15482-f7ee-11f1-a76f-0e4ac04ca94f/me48b_virtual_display-2.log].
+log file: /Users/yalinb/.ros/log/66b15482-f7ee-11f1-a76f-0e4ac04ca94f/me48b_virtual_display-2*.log[0m
+[33m[WARN] [1797273876.412947000, 0.250000000]: Failed to meet update rate! Took 0.25[0m
+[33m[WARN] [1797273876.413808000, 0.252000000]: Failed to meet update rate! Took 0.23200000000000001177[0m
+[31m[ERROR] [1797273878.232239000, 0.252000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_left_wheel[0m
+[31m[ERROR] [1797273878.232862000, 0.252000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_right_wheel[0m
+[31m[ERROR] [1797273878.233182000, 0.252000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_left_wheel[0m
+[31m[ERROR] [1797273878.233576000, 0.252000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_right_wheel[0m
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 14.823000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp

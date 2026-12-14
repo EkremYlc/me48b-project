@@ -84,7 +84,7 @@ for seed in "$@"; do
   fi
   roslaunch me48b_mission victim_detection.launch target_frame:=$FRAME output_file:="$run/victims_found.csv" > "$run/detection.log" 2>&1 & DETECT=$!
   wait_for /victims; sleep 5
-  if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch $ME48B_EXPLORE_ARGS > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
+  if [ -n "$EXPLORE" ]; then roslaunch me48b_mission exploration.launch report_folder:="$run/report" $ME48B_EXPLORE_ARGS > "$run/exploration.log" 2>&1 & EXTRA="$! $EXTRA"; fi
   rosrun me48b_mission victim_drive_test $TOUR $STYLE --areas "$AREAS" --out "$run" --truth "$run/victims_truth.csv" 2>&1 | tee "$run/drive.txt"
   if [ -n "$SLAM" ]; then timeout 30 rosrun map_server map_saver -f "$run/map" > "$run/map_saver.log" 2>&1; fi
   top -bn1 2>/dev/null | head -15 > "$run/top.txt"

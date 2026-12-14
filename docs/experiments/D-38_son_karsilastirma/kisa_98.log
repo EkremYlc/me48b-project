@@ -1,0 +1,62 @@
+date: 2026-12-14 20:43 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 7f1506d (yalin/exploration)
+uncommitted changes: 22
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 98
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=own back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-32_kendi_kesif/planners_bakis.yaml low_clearing:=false
+== drive, seed 98
+victim 0: x = 7.03, y = -1.09, turned -37 deg
+victim 1: x = 11.75, y = 9.02, turned 141 deg
+victim 2: x = 11.73, y = 3.14, turned -175 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-38_son_karsilastirma/kisa_98/seed_98/victims_truth.csv
+camera: 8.4 Hz (real time), 8.4 Hz (simulation time); real time factor: 1.00
+start: victim 0 at (7.03, -1.04, 0.96), horizontal error 0.052 m, height error 0.009 m
+start: victim 1 not found
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 at (7.03, -1.07, 0.96), horizontal error 0.018 m, height error 0.007 m
+30 s: victim 1 not found
+30 s: victim 2 not found
+60 s: victim 0 at (7.03, -1.09, 0.96), horizontal error 0.005 m, height error 0.005 m
+60 s: victim 1 not found
+60 s: victim 2 not found
+90 s: victim 0 at (7.04, -1.07, 0.95), horizontal error 0.025 m, height error 0.004 m
+90 s: victim 1 not found
+90 s: victim 2 not found
+120 s: victim 0 at (7.04, -1.07, 0.95), horizontal error 0.025 m, height error 0.004 m
+120 s: victim 1 at (11.70, 8.88, 0.96), horizontal error 0.151 m, height error 0.011 m
+120 s: victim 2 at (11.73, 3.08, 0.95), horizontal error 0.065 m, height error 0.003 m
+150 s: victim 0 at (7.04, -1.07, 0.95), horizontal error 0.023 m, height error 0.004 m
+150 s: victim 1 at (11.85, 8.97, 0.96), horizontal error 0.110 m, height error 0.007 m
+150 s: victim 2 at (11.73, 3.08, 0.95), horizontal error 0.065 m, height error 0.003 m
+180 s: victim 0 at (7.04, -1.07, 0.95), horizontal error 0.023 m, height error 0.004 m
+180 s: victim 1 at (11.81, 8.94, 0.95), horizontal error 0.098 m, height error 0.005 m
+180 s: victim 2 at (11.73, 3.08, 0.95), horizontal error 0.065 m, height error 0.003 m
+mission at 180 s: RETURN
+210 s: victim 0 at (7.04, -1.07, 0.95), horizontal error 0.023 m, height error 0.004 m
+210 s: victim 1 at (11.81, 8.94, 0.95), horizontal error 0.098 m, height error 0.005 m
+210 s: victim 2 at (11.76, 3.08, 0.95), horizontal error 0.073 m, height error 0.004 m
+240 s: victim 0 at (7.02, -1.08, 0.95), horizontal error 0.017 m, height error 0.004 m
+240 s: victim 1 at (11.81, 8.94, 0.95), horizontal error 0.098 m, height error 0.005 m
+240 s: victim 2 at (11.75, 3.07, 0.95), horizontal error 0.072 m, height error 0.005 m
+270 s: victim 0 at (7.02, -1.08, 0.95), horizontal error 0.017 m, height error 0.004 m
+270 s: victim 1 at (11.81, 8.94, 0.95), horizontal error 0.098 m, height error 0.005 m
+270 s: victim 2 at (11.75, 3.07, 0.95), horizontal error 0.072 m, height error 0.005 m
+mission at 271 s: DONE
+end: victim 0 at (7.02, -1.08, 0.95), horizontal error 0.017 m, height error 0.004 m
+end: victim 1 at (11.81, 8.94, 0.95), horizontal error 0.098 m, height error 0.005 m
+end: victim 2 at (11.75, 3.07, 0.95), horizontal error 0.072 m, height error 0.005 m
+known part of the tunnel floor: 98 %
+camera has seen: 98 %
+largest tilt: 0.0 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-38_son_karsilastirma/kisa_98

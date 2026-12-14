@@ -76,6 +76,17 @@ class OwnExplorer:
         msg.data = np.where(p.cells != FREE, -1, np.where(p.seen, 0, 100)).astype(int).ravel().tolist()
         self.seen.publish(msg)
 
+    def seen_like(self, shape, resolution, origin):
+        """What the camera has seen, on the grid of a map (shape, resolution, origin)."""
+        with self.lock:
+            p = self.planner
+            if p.seen is None:
+                return None
+            y = ((origin[1] + (np.arange(shape[0]) + 0.5) * resolution - p.origin[1]) / CELL).astype(int)
+            x = ((origin[0] + (np.arange(shape[1]) + 0.5) * resolution - p.origin[0]) / CELL).astype(int)
+            inside = np.outer((y >= 0) & (y < p.seen.shape[0]), (x >= 0) & (x < p.seen.shape[1]))
+            return inside & p.seen[np.ix_(y.clip(0, p.seen.shape[0] - 1), x.clip(0, p.seen.shape[1] - 1))]
+
     def tick(self):
         """Call about twice a second while exploring. Returns True when nothing is left."""
         pose = self.pose()

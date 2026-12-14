@@ -73,9 +73,18 @@ class Experiment:
             self.variants = [line.split("|")[0].strip() for line in f if line.strip()]
         self.runs = [(v, s) for s in seeds for v in self.variants]       # same order and ports as paralel.sh
         self.ports = {run: 11700 + 2 * i for i, run in enumerate(self.runs)}
-        with open(os.path.join(HERE, "..", "..", "..", "me48b_mission", "config", "victim_areas_%s.yaml" % world)) as f:
-            c = yaml.safe_load(f)
-        self.floor = [[*a["x"], *a["y"]] for a in c["areas"] + c.get("passages", [])]
+        mission = os.path.join(HERE, "..", "..", "..", "me48b_mission")
+        sys.path.insert(0, os.path.join(mission, "scripts"))
+        from victim_placement import load_config
+        c = load_config(os.path.join(mission, "config", "victim_areas_%s.yaml" % world))
+        self.floor = [[*a["x"], *a["y"]] for a in c.get("areas", []) + c.get("passages", [])]
+        if "floor" in c:        # a strip of floor for every 0.2 m
+            r, (ox, oy) = c["floor"]["resolution"], c["floor"]["origin"]
+            for i, row in enumerate(c["floor"]["heights"][::2]):
+                on = [False] + [h == h for h in row] + [False]
+                ends = [j for j in range(len(on) - 1) if on[j] != on[j + 1]]
+                self.floor += [[round(ox + a * r, 2), round(ox + b * r, 2), round(oy + 2 * i * r, 2), round(oy + (2 * i + 2) * r, 2)]
+                               for a, b in zip(ends[::2], ends[1::2])]
         self.obstacles = [[o["x"], o["y"], o["radius"]] for o in c.get("obstacles", [])]
         self.finished = {}
         self.trails, self.listeners = {run: [] for run in self.runs}, {}

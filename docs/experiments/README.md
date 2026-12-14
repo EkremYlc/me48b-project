@@ -1025,3 +1025,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   aşar (yaklaştıkça yanlış duvar geri çekilir ve silinir), 15°'yi aşamaz; 10° belirsiz. (4) `alcak` üç açıda da aşamaz, çünkü rampayı engel sayıp
   silmiyor. (5) `elle`de SLAM konum hatası en fazla 0.5 m.
 - **Özet script'i:** `rampa_ozet.py`.
+
+## D-41: Maden dünyasında ilk turlar, ortak sanal makine
+
+- **Soru:** Şimdiye kadar kendi yaptığımız düz duvarlı dünyalarda çalışan sistem, gerçek maden biçimli dünyada da (K-033) çalışıyor mu?
+- **Yöntem:** `hazir` ve `kisa` (D-38 ayarları, keşif süresi en çok 1500 s), yerleşim 1-4, 5 kazazede, 8 tur; 8 çekirdekli sanal makinede iki tur yan yana.
+  Bu dünyada daha önce hiç tur atılmadı. Yeni: iki kez geri çıkıp kurtulamazsa haritaları temizleme (D-37 sırasında yazıldı, simülasyonda ilk kez),
+  görev sonunda otomatik rapor (`report/report.md` ve harita).
+- **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) `kisa` en az 18/20, `hazir` en az 15/20 kazazede. (3) Ortalama konum hatası en fazla
+  0.30 m (daha uzun yol, halka). (4) Süre `hazir` ~600 s, `kisa` ~1000 s. (5) Kimse 60 s'den uzun yerinde kalmaz. (6) Zemin inişli çıkışlı
+  olduğu için alçak lazer yer yer zemini engel sanabilir; en çok buradan sorun bekliyorum. (7) RTF en az 0.7.

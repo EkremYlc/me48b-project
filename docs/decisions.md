@@ -510,9 +510,23 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   ile %71-97'sini gördü. Ama kendi programımız yaklaşık 1.7 kat uzun sürdü ve bir turda (eve dönüşte) bir kazazedenin bacağına çıkıldı. `explore_lite` bu
   yerleşimlerde önceki turlardan (%79) çok daha iyiydi: yukarıdaki 1. gerekçe raporda bu sayıyla birlikte verilmeli. Karar D-34 ve D-35'e kaldı.
 
+### K-033: Final deneylerinin dünyası: gerçek maden biçimli tünelin bir parçası
+
+- **Tarih:** 2026-12-14 · **Durum:** Geçerli · **Kim:** Yalın (Kayra'nın satırını devraldı)
+- **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
+  github.com/LTU-RAI/darpa_subt_worlds, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
+  eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
+- **Özellikleri:** 524 m² zemin, yaklaşık 39 x 35 m, 4 kavşak, bir halka, çıkmazlar; zemin 0 ile 0.66 m arasında hafif inişli çıkışlı. Moodle'a
+  verdiğimiz öneriyle (dar geçit, kavşak, çıkmaz, göçük, karanlık, çoğu düz ama yer yer bozuk zemin) uyuşuyor. 5 kazazede (her turda rastgele).
+- **Seçenekler:**
+  1. Kendi yaptığımız tünel ve mağara: basit, ama duvarları düz; "gerçek maden" demek zor.
+  2. LTU modelinin tamamı: 2150 m²; bir tur saatler sürer, deney tekrarı yapılamaz.
+  3. LTU modelinden bir parça (seçilen).
+- **Neden 3:** Gerçekçi biçim, tur başına makul süre. Eski dünyalar geliştirme ve ayar için kalır; bu dünyada hiçbir ayar yapılmamıştı, yani sonuç dürüst
+  bir sınavdır. Bu dünyada ayar değiştirirsek final değerlendirmesi yine hiç kullanılmamış yerleşimlerde yapılır.
+
 ## Bekleyen kararlar
 
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
   sorulacak.
 - **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).
-- **Maden dünyası** (Kayra'nın denemeleri; `docs/plan.md` bölüm 6).

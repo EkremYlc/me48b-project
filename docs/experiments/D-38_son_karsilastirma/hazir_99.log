@@ -1,0 +1,46 @@
+date: 2026-12-14 20:48 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 7f1506d (yalin/exploration)
+uncommitted changes: 24
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 99
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=explore_lite back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false
+== drive, seed 99
+victim 0: x = 11.73, y = 8.51, turned 64 deg
+victim 1: x = 7.22, y = -1.18, turned -151 deg
+victim 2: x = 9.26, y = 2.89, turned -9 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-38_son_karsilastirma/hazir_99/seed_99/victims_truth.csv
+camera: 8.1 Hz (real time), 8.2 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 at (7.22, -1.17, 0.95), horizontal error 0.011 m, height error 0.005 m
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 at (7.21, -1.20, 0.95), horizontal error 0.028 m, height error 0.004 m
+30 s: victim 2 not found
+60 s: victim 0 not found
+60 s: victim 1 at (7.22, -1.20, 0.95), horizontal error 0.023 m, height error 0.004 m
+60 s: victim 2 not found
+90 s: victim 0 not found
+90 s: victim 1 at (7.23, -1.19, 0.95), horizontal error 0.013 m, height error 0.003 m
+90 s: victim 2 not found
+mission at 118 s: RETURN
+120 s: victim 0 not found
+120 s: victim 1 at (7.23, -1.19, 0.95), horizontal error 0.013 m, height error 0.003 m
+120 s: victim 2 not found
+mission at 149 s: DONE
+end: victim 0 not found
+end: victim 1 at (7.23, -1.19, 0.95), horizontal error 0.013 m, height error 0.003 m
+end: victim 2 not found
+known part of the tunnel floor: 65 %
+largest tilt: 0.0 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-38_son_karsilastirma/hazir_99

@@ -48,6 +48,22 @@ class Placement(unittest.TestCase):
                     self.assertGreaterEqual(math.hypot(x - other[0], y - other[1]), vp.VICTIM_GAP)
         self.assertEqual(legs, {0, 1})
 
+    def test_mine(self):
+        """In the mine the tunnels are not straight: crate and person stand on floor, people are apart from each other."""
+        config = vp.load_config(os.path.join(HERE, "..", "config", "victim_areas_mine.yaml"))
+        self.assertEqual(vp.place(5, config, 3), vp.place(5, config, 3))
+        for seed in range(100):
+            places = vp.place(5, config, seed)
+            for i, (x, y, z, _, yaw) in enumerate(places):
+                self.assertAlmostEqual(z, vp.floor_height(config, x, y))
+                self.assertGreaterEqual(math.hypot(x, y), vp.START_GAP)
+                c, s = math.cos(yaw), math.sin(yaw)
+                for px in (-1.13, 0.18):
+                    for py in (-0.82, 0.21):
+                        self.assertFalse(math.isnan(vp.floor_height(config, x + c * px - s * py, y + s * px + c * py)), (seed, x, y))
+                for other in places[:i]:
+                    self.assertGreaterEqual(math.hypot(x - other[0], y - other[1]), vp.VICTIM_GAP)
+
     def test_too_many(self):
         with self.assertRaises(ValueError):
             vp.place(100, self.config, 1)

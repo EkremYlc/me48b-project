@@ -7,6 +7,7 @@ and while it runs it would send its own goals against ours. Publishes the state 
 When the robot stands too close to something to turn (move_base may not drive backwards), it first backs up a little, only
 if the local costmap shows free floor behind it (back_up.py; docs/experiments, D-24). It does so as soon as move_base finds no
 way to drive, before move_base gives up: a goal that fails while the robot is stuck would be skipped for good (D-26).
+When the mission ends it writes the map with the victims and a short text to ~report_folder (mission_report.py).
 The start is where the robot is in the map frame when the mission begins. The decisions are in mission_states.py.
 """
 import math
@@ -23,8 +24,10 @@ import rospy
 from std_msgs.msg import String
 from std_srvs.srv import Empty
 import tf2_ros
+from visualization_msgs.msg import MarkerArray
 
 from back_up import room_behind, stuck
+from mission_report import save as save_report
 from mission_states import DONE, EXPLORE, FAILED, Mission
 from own_explorer import OwnExplorer
 
@@ -48,6 +51,9 @@ class Manager:
         self.cmd = rospy.Publisher("/back_up/cmd_vel", Twist, queue_size=1)
         # full map every time: always_send_full_costmap in costmap_local.yaml
         rospy.Subscriber("/move_base/local_costmap/costmap", OccupancyGrid, self.on_costmap, queue_size=1)
+        self.map, self.victims, self.path, self.began = None, {}, [], None
+        rospy.Subscriber("/map", OccupancyGrid, lambda m: setattr(self, "map", m), queue_size=1)
+        rospy.Subscriber("/victims", MarkerArray, self.on_victims, queue_size=1)
         self.state = rospy.Publisher("/mission_state", String, queue_size=5, latch=True)
         rospy.Subscriber("/rosout", Log, self.on_log, queue_size=100)
         self.move_base = actionlib.SimpleActionClient("move_base", MoveBaseAction)
@@ -64,6 +70,29 @@ class Manager:
         except tf2_ros.TransformException:
             return None
         return t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+
+    def on_victims(self, msg):
+        self.victims = {m.id: (m.pose.position.x, m.pose.position.y) for m in msg.markers if m.ns == "victims"}
+
+    def remember_path(self):
+        pose = self.pose()
+        if pose and (not self.path or math.hypot(pose[0] - self.path[-1][0], pose[1] - self.path[-1][1]) > 0.1):
+            self.path.append(pose[:2])
+
+    def report(self):
+        folder = rospy.get_param("~report_folder", "~/me48b_results/mission")
+        if not folder or self.map is None:
+            return
+        info = self.map.info
+        grid = np.array(self.map.data, np.int8).reshape(info.height, info.width)
+        origin = info.origin.position.x, info.origin.position.y
+        seen = self.own.seen_like(grid.shape, info.resolution, origin) if self.own else None
+        try:
+            save_report(folder, self.mission.state, self.mission.reason, rospy.Time.now().to_sec() - self.began, grid,
+                        info.resolution, origin, self.victims, self.path, seen)
+            rospy.loginfo("report with %d victims written to %s", len(self.victims), folder)
+        except Exception as e:      # the mission itself is over and must not fail because of a full disk or a missing font
+            rospy.logerr("could not write the report: %s", e)
 
     def on_log(self, msg):
         if msg.name == "/" + EXPLORER and "Exploration stopped" in msg.msg:
@@ -167,6 +196,7 @@ class Manager:
 
     def run(self):
         rate, last = rospy.Rate(2), None
+        self.began = rospy.Time.now().to_sec()
         while not rospy.is_shutdown():
             order = self.mission.step(rospy.Time.now().to_sec(), self.nothing_left, self.home_result())
             if order == "explore":
@@ -180,7 +210,9 @@ class Manager:
                 self.state.publish(last)
                 rospy.loginfo("mission state: %s", last)
             if last in (DONE, FAILED):
+                self.report()
                 rospy.spin()
+            self.remember_path()
             self.watch_out()
             if self.own and last == EXPLORE:
                 self.nothing_left = self.own.tick()

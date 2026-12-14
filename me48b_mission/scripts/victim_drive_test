@@ -31,6 +31,7 @@ from visualization_msgs.msg import MarkerArray
 import yaml
 
 from tour_route import corners, plan
+from victim_placement import load_config
 
 AREAS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "config", "victim_areas_test_tunnel.yaml")
 BASE_HEIGHT = 0.132     # m, base_link above the floor (URDF); z = 0 of the odom frame is at this height
@@ -159,7 +160,7 @@ class DriveTest:
             self.save()
             raise RuntimeError("move_base gave up")
 
-    def follow_mission(self, limit):
+    def follow_mission(self, way_home=600):
         """Only watches: mission_manager explores and comes back. Saves the final map and how much of the tunnel it shows."""
         rospy.Subscriber("/cmd_vel", Twist, lambda msg: setattr(self, "sent", msg))
         state = []
@@ -173,8 +174,9 @@ class DriveTest:
                 shown += 1
             if state and state[-1] in ("DONE", "FAILED"):
                 break
+            limit = rospy.get_param("/me48b_mission_manager/time_limit", 900) + way_home
             if seconds > limit:
-                problem = "the mission did not end in {} s".format(limit)
+                problem = "the mission did not end in {:.0f} s".format(limit)
                 break
             try:
                 self.record(self.get_state("husky", "world").pose)
@@ -190,16 +192,19 @@ class DriveTest:
         info, cells = grid.info, np.array(grid.data, np.int8).reshape(grid.info.height, grid.info.width)
         np.savez_compressed(os.path.join(self.out, "map.npz"), cells=cells, resolution=info.resolution,
                             origin=(info.origin.position.x, info.origin.position.y))
-        with open(self.areas) as f:
-            config = yaml.safe_load(f)
-        step, seen, total = 0.1, 0, 0
-        for a in config["areas"] + config.get("passages", []):
-            for x in np.arange(a["x"][0] + step / 2, a["x"][1], step):
-                for y in np.arange(a["y"][0] + step / 2, a["y"][1], step):
-                    i = int((y - info.origin.position.y) / info.resolution)
-                    j = int((x - info.origin.position.x) / info.resolution)
-                    total += 1
-                    seen += 0 <= i < info.height and 0 <= j < info.width and cells[i, j] >= 0
+        config, step, seen, points = load_config(self.areas), 0.1, 0, []
+        if "floor" in config:
+            f = config["floor"]
+            points = [(f["origin"][0] + (j + 0.5) * f["resolution"], f["origin"][1] + (i + 0.5) * f["resolution"])
+                      for i, j in np.argwhere(~np.isnan(f["heights"]))]
+        for a in config.get("areas", []) + config.get("passages", []):
+            points += [(x, y) for x in np.arange(a["x"][0] + step / 2, a["x"][1], step)
+                       for y in np.arange(a["y"][0] + step / 2, a["y"][1], step)]
+        total = len(points)
+        for x, y in points:
+            i = int((y - info.origin.position.y) / info.resolution)
+            j = int((x - info.origin.position.x) / info.resolution)
+            seen += 0 <= i < info.height and 0 <= j < info.width and cells[i, j] >= 0
         print("known part of the tunnel floor: {:.0f} %".format(100.0 * seen / total), flush=True)
         try:        # only our own explorer publishes it
             m = rospy.wait_for_message("/camera_seen", OccupancyGrid, 2)
@@ -323,7 +328,7 @@ class DriveTest:
         self.rates()
         self.report("start")
         if style == "explore":
-            return self.follow_mission(1400)
+            return self.follow_mission()
         if tour:
             return self.tour(back, style)
         self.drive(0.5, 0, 3)
