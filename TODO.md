@@ -21,10 +21,11 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Dünyayı seçme ve hazırlama: engcang madeni elendi (engebeli, 2D LiDAR yeri duvar görüyor); LTU mağarasının hızı ölçülecek; olmazsa kendi madenimiz (Sal 15) | Yalın (Kayra'dan devralındı) |
-| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` hazır (`kayra/mine-world`), dünya seçilince sadeleşecek | Yalın (Kayra'dan devralındı) |
-| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler, hafif eğim (Sal 15) | Yalın (Kayra'dan devralındı) |
-| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: `place_victims` oturan insan, sandık ve kutuyu yerleştiriyor; maden dünyası için alan dosyası eksik (dünya seçilince) | Yalın |
+| ✅ | Final dünyası: LTU mağara modelinden 524 m²'lik parça, göçükler ve kaya yığınlarıyla (`mine_dark.world`, K-033); ilk turlarda 5/5 kazazede | Yalın (Kayra'dan devralındı) |
+| ✅ | İndirme script'i gerekmedi: final dünyası 0.3 MB, depoda duruyor (`make_mine.py` üretir); `download_worlds.sh` diğer dünyalar için kalıyor | Yalın (Kayra'dan devralındı) |
+| ✅ | Eğimli zemin: robot 15°'ye çıkıyor ama 2D LiDAR 5°'yi bile duvar görüyor; final dünyasında rampa yok (D-40, K-035) | Yalın |
+| 🔄 | Kaza sonrası sahne: göçükle kapalı geçitler ve kaya yığınları ✅; yer yer bozuk zemin deneniyor (`mine_uneven_dark.world`, D-42) | Yalın (Kayra'dan devralındı) |
+| ✅ | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim; madende 5 kişi, duvar dibinde, her seferinde farklı yerde (`place_victims`) | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -33,7 +34,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
 | ✅ | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu belirgin yavaşlatmıyor (D-08) | Yalın |
-| ⬜ | Sensör gürültüsü ayarları (Çar 16) | Yalın (Yusuf'tan devralındı) |
+| 🔄 | Sensör gürültüsü: ana lazer veri sayfasındaki 12 mm (K-036), diğerlerinde vardı; etkisi deneniyor (D-44) | Yalın (Yusuf'tan devralındı) |
 
 ## 4. Lokalizasyon ve haritalama
 
@@ -47,8 +48,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15); `yalin/navigation` dalında | Yalın |
-| 🔄 | Frontier keşfi: `explore_lite` ile kendi yazdığımız program karşılaştırılıyor, hangisinin kullanılacağı sonuca göre belli olacak; `yalin/exploration` dalında | Yalın |
+| 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | Yalın |
+| 🔄 | Frontier keşfi: kendi programımız 29/30, hazır program 26/30 kazazede, ama bizimki 1.47 kat yavaş (sınır 1.4; D-38, D-39). Madende son karşılaştırma sürüyor (D-41, K-032) | Yalın |
 
 ## 6. Kazazede tespiti
 
@@ -63,14 +64,14 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş (keşif ve dönüş çalışıyor, inceleme ve raporlama yok); `yalin/exploration` dalında | Yalın |
+| 🔄 | Durum makinesi: keşif, girişe dönüş, sonunda rapor (harita + konumlar) çalışıyor; `roslaunch me48b_mission mission.launch` her şeyi başlatır. İlk tam görevde 5/5 kazazede ve dönüş (D-43). İnceleme (yaklaşıp bakma) isteğe bağlı | Yalın |
 | 🔄 | Süre sınırı ve keşif bitti kararı (`mission_manager` içinde çalışıyor) | Yalın |
 
 ## 8. Değerlendirme
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Ölçütler: keşfedilen alan, bulunan kazazede, konum hatası, görev süresi, çarpışma (Çar 16) | Yalın |
+| ✅ | Ölçütler: alan, kazazede, konum hatası, süre, yol, takılma, dokunma: `rosrun me48b_mission evaluate_runs KLASÖR --world mine` | Yalın |
 | 🔄 | Farklı kazazede yerleşimleriyle tekrarlı deneyler: test tünelinde 10 yerleşim, 30/30 bulundu, ortalama hata 0.09 m (D-16); navigasyon ve maden dünyası gelince tekrarlanacak | Yalın |
 
 ## 9. Uzantılar (zaman kalırsa)
@@ -87,5 +88,5 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
 | ⬜ | Video demo | 20 Aralık | Yalın |
-| ⬜ | IEEE formatında rapor | 19 Aralık | Yalın |
+| 🔄 | IEEE formatında rapor (`report/main.tex`, taslak; final sonuçları ve sonuç bölümü bekliyor) | 19 Aralık | Yalın |
 | ⬜ | Final sunumu ve canlı demo (hazırlık 20 Aralık'ta biter; son teslim 21 Aralık) | 21 Aralık | Takım |
