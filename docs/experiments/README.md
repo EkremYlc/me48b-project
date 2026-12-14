@@ -728,3 +728,36 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. Ortalama süre: `temel` ~300 s, `hizli` 200 s'den az, `buyuk` 150 s'den az.
   3. `buyuk` en az kazazede bulur (360° dönüş ve gölgelere gitme yok); `hizli` `temel`den en çok 1 eksik.
 - **Karar kuralı:** En çok eve dönen ayar seçilir; eşitse en çok kazazede bulan, o da eşitse en kısa süren.
+- **Sonuç** (boş işlemci ortalama %63, en az %46):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Ortalama süre | En çok eğim |
+  |---|---|---|---|---|---|
+  | `temel` | 2/6 | 14/18 | 0.045 / 0.11 m | 244 s | 0° |
+  | `hizli` | **6/6** | **18/18** | 0.061 / 0.17 m | 215 s | 0° |
+  | `buyuk` | 3/6 | 17/18 | 0.061 / 0.22 m | 148 s | 0.2° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `hizli` ve `buyuk` en az 5/6, `temel` daha az | `hizli` evet, `buyuk` **hayır** |
+  | 2 | Süre ~300 / <200 / <150 s | `temel` 244, `hizli` 215 (**hayır**), `buyuk` 148 (evet) |
+  | 3 | `buyuk` en az kazazede bulur; `hizli` en çok 1 eksik | **Hayır**, en azı `temel` (yarıda kaldığı için); `hizli` hepsini buldu |
+
+- **Karar kuralına göre `hizli` seçilir.** Ama 6/6'nın bir kısmı şans olabilir: `buyuk` aynı geri çıkma kodunu kullandığı halde 51, 54 ve 56'da
+  sütunun önünde kaldı ve hiç geri çıkmadı. **Sebep:** "sıkıştı" sınırı 0.12 m idi, robot engele 0.12-0.20 m kala duruyor. Sınır 0.25 m
+  yapıldı; D-24 ve D-25'te kaydedilen 9 uzun sıkışmanın (`nopath_110`) 9'unda kural artık "sıkıştı, arkası boş" diyor.
+
+## D-26: Düzeltilmiş geri çıkma, hiç kullanılmamış 6 yerleşim
+
+- **Yöntem:** D-25'in `hizli` ve `buyuk` ayarları, geri çıkma sınırı 0.25 m, yerleşim 57-62, L tünel, 12 tur (`D-26_kesif_geri_cikma/`).
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da en az 5/6 eve döner. (2) `hizli` en az 16/18, `buyuk` en az 15/18 kazazede.
+  (3) `buyuk` daha kısa sürer. (4) Eğim 2°'den az.
+- **Karar kuralı:** D-25'teki ile aynı.
+
+## D-27: Kavşaklı sahte mağara
+
+- **Soru:** Keşif iki kavşak, iki çıkmaz, dar geçit (2.2 m) ve oda olan bir yerde de çalışıyor mu?
+- **Yöntem:** `test_cave` dünyası (`make_test_cave.py`; duvarlar eğri büğrü, zemin düz), D-26'nın iki ayarı, yerleşim 1-4, 8 tur
+  (`D-27_kesif_magara/`). Dünya ilk kez simülasyonda kullanılıyor. Süre sınırı 600 s, sonra robot eve döner.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Tünelden kötü olur: ayar başına en az 2/4 eve döner. (2) Zeminin en az %85'i haritada.
+  (3) Kazazedelerin en az 8/12'si; `buyuk` `hizli`den az bulur. (4) Eksik kazazedelerin sebebi çoğunlukla kameranın o yöne bakmaması olur.
+- **Karar kuralı:** 3 tutmazsa ya da 4 tutarsa sıradaki iş "kameranın gördüğü yer" haritası.

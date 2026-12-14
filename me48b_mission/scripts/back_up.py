@@ -19,8 +19,11 @@ def _cells(grid, resolution, origin, pose, x_range, y_range):
     return np.where(inside, grid[np.clip(i, 0, grid.shape[0] - 1), np.clip(j, 0, grid.shape[1] - 1)], -1)
 
 
-def stuck(grid, resolution, origin, pose, margin=0.12):
-    """Something is inside or within `margin` of the robot, so that it may not turn any more."""
+def stuck(grid, resolution, origin, pose, margin=0.25):
+    """Something is inside or within `margin` of the robot, so that it can hardly turn any more.
+
+    With 0.12 m the robot stayed 0.12-0.20 m in front of a column without backing up (docs/experiments, D-25).
+    """
     x, y = LENGTH / 2 + margin, WIDTH / 2 + margin
     return bool((_cells(grid, resolution, origin, pose, (-x, x), (-y, y)) >= LETHAL).any())
 

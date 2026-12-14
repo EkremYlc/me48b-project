@@ -23,6 +23,8 @@ free = (0.0, 0.0, 0.0)
 assert not stuck(grid(), R, ORIGIN, free)
 assert room_behind(grid(), R, ORIGIN, free, 0.4)
 assert stuck(grid((0.55, 0.38)), R, ORIGIN, free)               # right at the front left corner
+assert stuck(grid((0.68, 0.0)), R, ORIGIN, free)                # 0.18 m ahead, as in D-25
+assert not stuck(grid((0.85, 0.0)), R, ORIGIN, free)
 assert room_behind(grid((0.55, 0.38)), R, ORIGIN, free, 0.4)
 assert not room_behind(grid((-0.8, 0.0)), R, ORIGIN, free, 0.4)
 assert room_behind(grid((-1.2, 0.0)), R, ORIGIN, free, 0.4)     # far enough
