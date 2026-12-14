@@ -594,3 +594,76 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. `yeni` ile eğim hep 2°'den az.
   4. İki modelde de bulunan kazazede en az 28/30, ortalama hata 0.15 m'den az.
 - **Karar kuralı:** 1 ve 2 tutarsa yeni model takıma önerilir (K-031'den sonraki kayıt); tutmazsa Husky'nin kendi modeli kalır.
+- **Sonuç** (`D-21_yeni_yerlesimler/sonuc.txt`; boş işlemci ortalama %67):
+
+  | Model | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `yeni` | **7/10** | 28/30 | 0.061 / 0.16 m | 0.27 m | 0.08 m | 18.2° (tur 30, yarıda) |
+  | `eski` | **5/10** | 24/30 | 0.091 / 0.28 m | 0.41 m | 0.15 m | 2.6° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `yeni` en az 9/10, `eski` en az 7/10 | **Hayır**, ikisi de altında; `yeni` yine de daha çok tamamladı |
+  | 2 | `yeni` odometri RMS'i en az 7 yerleşimde küçük | 10'da 7: evet |
+  | 3 | `yeni` ile eğim 2°'den az | 9 turda 0°, tur 30'da **hayır** (18.2°) |
+  | 4 | En az 28/30, ortalama hata 0.15 m'den az | `yeni` evet, `eski` **hayır** (24/30, yarıda kalan turlar yüzünden) |
+
+- **Yarıda kalmanın iki ayrı sebebi** (`bos_plan.py`; hepsinde son mesaj "move_base gave up"):
+  1. **Boş plan.** 20 turun 12'sinde ~10 s'lik bloklar; kaya yığınının yanında ya da köşede. 10 s sonra costmap temizlenince çoğu kez
+     geçiyor, `eski` 22 ve 28'de tur bitti. **Sebep kanıtlandı** (yerleşim 24 tekrarı, `yakalama/24/empty_3.npz`, `yakala.py`): navfn'in
+     planı 3201 nokta, yani izin verilen adım sınırı (4 x 800 hücre), hepsi hedefin çevresinde, robota en yakını 8.7 m. `calcPath` hedefin
+     yanında döngüye giriyor; `NavfnROS::getPlanFromPotential` onun başarısızlığına bakmadan yarım yolu veriyor (navfn kaynak kodu,
+     `navfn_ros.cpp`); yerel haritaya giren nokta olmayınca DWA "empty transformed plan" diyor.
+  2. **Uçta sıkışma.** 6 turda (`eski` 23, 24, 29; `yeni` 21, 28, 30) dönüşe başlarken uç duvarın ya da kazazedenin yanında "DWA planner failed to
+     produce path". Robot geri gidemediği için (`min_vel_x: 0`) dar yerden çıkamıyor (tahmin).
+- **Karar kuralına göre** yeni model önerilmez: 1. beklenti tutmadı. Ama başarısızlıkların sebebi model değil; önce ikisi düzeltilip
+  (D-22) sonra tekrar bakılacak. Denemelerde yeni model kullanılmaya devam eder: odometri ve SLAM hatası daha küçük.
+
+## D-22: Başka global planlayıcı ve geri gidebilme
+
+- **Soru:** D-21'deki iki sebep düzeltilince robot turları tamamlıyor mu?
+- **Yöntem:** Yeni tekerlek modeli, D-21'in aynı 10 yerleşimi (21-30), iki ayar (`D-22_planlayici/`): `plan` = navfn yerine
+  `global_planner/GlobalPlanner` (Dijkstra, `use_grid_path`: yol hücreden hücreye, döngüye giren gradyan adımı yok);
+  `geri` = aynısı + `min_vel_x: -0.2`. Karşılaştırma: D-21 `yeni` (7/10). Sıkışma anları `yakala.py` ile kaydedilir.
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. İki ayarda da ~10 s'lik boş plan bloğu hiç olmaz.
+  2. `plan` en az 7/10, `geri` en az 9/10 tamamlar.
+  3. `geri`de "DWA failed" yüzünden yarıda kalan tur en çok 1.
+  4. Kazazede ve hata D-21 `yeni`den kötü olmaz (28/30; 0.06 m).
+- **Sınır:** Bu yerleşimler artık ayar için kullanıldı; seçilen ayar yeni yerleşimlerde doğrulanmalı.
+- **Sonuç** (`D-22_planlayici/sonuc.txt`; boş işlemci ortalama %67, en az %39):
+
+  | Ayar | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | Ortalama süre |
+  |---|---|---|---|---|---|---|
+  | D-21 `yeni` (navfn) | 7/10 | 28/30 | 0.061 / 0.16 m | 0.27 m | 0.08 m | - |
+  | `plan` | **9/10** | 29/30 | 0.062 / 0.20 m | 0.29 m | 0.07 m | 193 s |
+  | `geri` | **7/10** | 24/30 | 0.080 / 0.19 m | 0.72 m | 0.33 m | 238 s |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Boş plan bloğu olmaz | Evet, 20 turda 0 |
+  | 2 | `plan` en az 7/10, `geri` en az 9/10 | `plan` evet, `geri` **hayır** |
+  | 3 | `geri`de yarıda kalan en çok 1 | **Hayır**, 3 tur (23, 29, 30) |
+  | 4 | Kazazede ve hata kötüleşmez | `plan` evet, `geri` **hayır** |
+
+- **Geri gidebilme bırakıldı:** odometri ve SLAM hatasını büyüttü (tur 27'de SLAM 2.5 m kaydı), daha az tur tamamlandı. Sebebi araştırılmadı.
+- **Yeni sorun:** `GlobalPlanner` her turda 65-300 satır "NO PATH!" yazıyor, yol açıkken de; 5 s üst üste olunca kurtarma hareketi başlıyor, robot
+  bekliyor. `plan` 30 "Failed to find a valid plan" ile bitti. **Sebep:** varsayılan ayarda (`old_navfn_behavior: false`) arama,
+  robotun hücresi yerine komşu dört hücreye, robotun hücre içindeki yerine göre farklı başlangıç değerleri yazıyor (`dijkstra.cpp`,
+  `setPreciseStart`); en küçük değer robotun hücresinde değilse yolu geri izleyen kod (`grid_path.cpp`) robotun hücresine hiç uğramadan
+  dönüp duruyor ve sınırı aşınca vazgeçiyor (kaynak: github.com/ros-planning/navigation, `noetic-devel`).
+- **Simülasyonsuz doğrulama** (`D-22_planlayici/yol_yok/`): planlayıcının kendi kaynak dosyaları, kaydedilen 4 haritada, robot hücre içinde 400
+  farklı yerdeyken çalıştırıldı. Varsayılan ayar 155-210 yerde yol bulamadı; `old_navfn_behavior: true` **hiçbirinde** başarısız olmadı.
+  Sınır: kaydedilen anlık konum, planın yapıldığı andaki konumla birebir aynı değil (robot hareket halinde); bu yüzden tek tek anlar değil oran
+  gösterildi.
+
+## D-23: Düzeltilmiş planlayıcı, hiç kullanılmamış 10 yerleşimde
+
+- **Soru:** D-22'nin `plan` ayarı `old_navfn_behavior: true` ile yeni yerleşimlerde de çalışıyor mu?
+- **Yöntem:** D-22 `plan` + bu tek değişiklik, yerleşim 41-50 (hiç kullanılmadı), yeni tekerlek modeli, aynı anda 2
+  (`D-23_planlayici_dogrulama/`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. "NO PATH!" hiç çıkmaz.
+  2. En az 9/10 tur tamamlanır.
+  3. En az 28/30 kazazede, ortalama hata 0.10 m'den az; eğim 2°'den az.
+- **Karar kuralı:** Üçü de tutarsa bu ayar ana `planners.yaml`'a geçer ve keşif denemeleri onunla yapılır.

@@ -1,0 +1,61 @@
+date: 2026-12-14 02:58 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: ec55a85 (yalin/navigation)
+uncommitted changes: 13
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 23
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: none
+== drive, seed 23
+victim 0: x = 11.57, y = 3.38, turned 33 deg
+victim 1: x = 6.95, y = -1.13, turned -142 deg
+victim 2: x = 11.64, y = 9.67, turned 169 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_23/seed_23/victims_truth.csv
+camera: 8.2 Hz (real time), 8.2 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 at (6.93, -1.12, 0.95), horizontal error 0.022 m, height error 0.004 m
+start: victim 2 not found
+3 m: victim 0 not found
+3 m: victim 1 at (6.93, -1.13, 0.95), horizontal error 0.029 m, height error 0.004 m
+3 m: victim 2 not found
+6 m: victim 0 not found
+6 m: victim 1 at (6.91, -1.15, 0.95), horizontal error 0.047 m, height error 0.003 m
+6 m: victim 2 not found
+9 m: victim 0 not found
+9 m: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+9 m: victim 2 not found
+12 m: victim 0 not found
+12 m: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+12 m: victim 2 not found
+15 m: victim 0 at (11.56, 3.32, 0.96), horizontal error 0.055 m, height error 0.010 m
+15 m: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+15 m: victim 2 at (11.52, 9.51, 0.97), horizontal error 0.192 m, height error 0.019 m
+18 m: victim 0 at (11.56, 3.32, 0.96), horizontal error 0.055 m, height error 0.010 m
+18 m: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+18 m: victim 2 at (11.64, 9.53, 0.96), horizontal error 0.138 m, height error 0.014 m
+21 m: victim 0 at (11.56, 3.32, 0.96), horizontal error 0.055 m, height error 0.010 m
+21 m: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+21 m: victim 2 at (11.67, 9.54, 0.96), horizontal error 0.135 m, height error 0.010 m
+move_base: Goal reached.
+end of tour: victim 0 at (11.56, 3.32, 0.96), horizontal error 0.055 m, height error 0.010 m
+end of tour: victim 1 at (6.90, -1.15, 0.95), horizontal error 0.063 m, height error 0.004 m
+end of tour: victim 2 at (11.67, 9.54, 0.96), horizontal error 0.135 m, height error 0.010 m
+move_base: Failed to find a valid control. Even after executing recovery behaviors.
+largest tilt: 0.9 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 172, in tour
+    follow(path[::-1], "back ")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-21_yeni_yerlesimler/eski_23

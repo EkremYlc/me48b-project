@@ -1,0 +1,43 @@
+date: 2026-12-14 04:17 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: 3944f3d (yalin/navigation)
+uncommitted changes: 38
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 29
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: husky_xacro:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-22_planlayici/planners_geri.yaml
+== drive, seed 29
+victim 0: x = 11.59, y = 9.57, turned 142 deg
+victim 1: x = 9.38, y = 2.82, turned 92 deg
+victim 2: x = 2.38, y = -1.11, turned -156 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-22_planlayici/geri_29/seed_29/victims_truth.csv
+camera: 7.8 Hz (real time), 7.8 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (2.42, -1.12, 0.97), horizontal error 0.042 m, height error 0.021 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (2.42, -1.12, 0.97), horizontal error 0.041 m, height error 0.021 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (2.42, -1.12, 0.97), horizontal error 0.041 m, height error 0.021 m
+move_base: Failed to find a valid plan. Even after executing recovery behaviors.
+largest tilt: 0.0 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 168, in tour
+    follow(path, "")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-22_planlayici/geri_29

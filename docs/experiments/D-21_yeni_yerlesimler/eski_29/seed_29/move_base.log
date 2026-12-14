@@ -1,0 +1,664 @@
+[33m[WARN] [1797207694.979837000, 57.215000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207695.583556000, 57.815000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207711.662216000, 73.816000000]: DWA planner failed to produce path.[0m
+[0m[INFO] [1797207659.764202000, 22.171000000]: global_costmap: Using plugin "static"[0m
+[0m[INFO] [1797207659.769932000, 22.177000000]: Requesting the map...[0m
+[0m[INFO] [1797207659.972785000, 22.378000000]: Resizing costmap to 800 X 800 at 0.050000 m/pix[0m
+[0m[INFO] [1797207660.074052000, 22.479000000]: Received a 800 X 800 map at 0.050000 m/pix[0m
+[0m[INFO] [1797207660.074070000, 22.479000000]: Subscribing to updates[0m
+[0m[INFO] [1797207660.076638000, 22.481000000]: global_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797207660.078351000, 22.483000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797207660.085365000, 22.490000000]: global_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797207660.087111000, 22.491000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797207660.093580000, 22.498000000]: global_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797207660.112091000, 22.517000000]: local_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797207660.113251000, 22.518000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797207660.119121000, 22.524000000]: local_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797207660.120240000, 22.525000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797207660.125849000, 22.530000000]: local_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797207660.139364000, 22.543000000]: Created local_planner dwa_local_planner/DWAPlannerROS[0m
+[0m[INFO] [1797207660.140434000, 22.544000000]: Sim period is set to 0.10[0m
+[0m[INFO] [1797207660.341913000, 22.747000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797207660.345389000, 22.750000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797207660.369315000, 22.774000000]: odom received![0m
+[0m[INFO] [1797207681.614362000, 43.915000000]: Got new plan[0m
+[0m[INFO] [1797207682.621036000, 44.915000000]: Got new plan[0m
+[0m[INFO] [1797207683.624887000, 45.915000000]: Got new plan[0m
+[0m[INFO] [1797207684.628858000, 46.914000000]: Got new plan[0m
+[0m[INFO] [1797207685.633993000, 47.914000000]: Got new plan[0m
+[0m[INFO] [1797207686.639335000, 48.914000000]: Got new plan[0m
+[0m[INFO] [1797207687.642629000, 49.914000000]: Got new plan[0m
+[0m[INFO] [1797207688.650197000, 50.915000000]: Got new plan[0m
+[0m[INFO] [1797207689.654685000, 51.914000000]: Got new plan[0m
+[0m[INFO] [1797207690.659212000, 52.914000000]: Got new plan[0m
+[0m[INFO] [1797207691.665062000, 53.915000000]: Got new plan[0m
+[0m[INFO] [1797207692.667957000, 54.914000000]: Got new plan[0m
+[0m[INFO] [1797207693.673027000, 55.914000000]: Got new plan[0m
+[0m[INFO] [1797207694.678978000, 56.915000000]: Got new plan[0m
+[0m[INFO] [1797207695.081419000, 57.315000000]: Got new plan[0m
+[0m[INFO] [1797207695.683274000, 57.915000000]: Got new plan[0m
+[0m[INFO] [1797207696.688317000, 58.915000000]: Got new plan[0m
+[0m[INFO] [1797207697.693285000, 59.915000000]: Got new plan[0m
+[0m[INFO] [1797207698.698649000, 60.914000000]: Got new plan[0m
+[0m[INFO] [1797207699.702997000, 61.914000000]: Got new plan[0m
+[0m[INFO] [1797207700.708341000, 62.914000000]: Got new plan[0m
+[0m[INFO] [1797207701.712300000, 63.914000000]: Got new plan[0m
+[0m[INFO] [1797207702.717341000, 64.914000000]: Got new plan[0m
+[0m[INFO] [1797207703.722717000, 65.914000000]: Got new plan[0m
+[0m[INFO] [1797207704.726989000, 66.915000000]: Got new plan[0m
+[0m[INFO] [1797207705.730971000, 67.914000000]: Got new plan[0m
+[0m[INFO] [1797207706.736824000, 68.915000000]: Got new plan[0m
+[0m[INFO] [1797207707.741608000, 69.915000000]: Got new plan[0m
+[0m[INFO] [1797207708.746090000, 70.914000000]: Got new plan[0m
+[0m[INFO] [1797207709.751458000, 71.914000000]: Got new plan[0m
+[0m[INFO] [1797207710.756625000, 72.914000000]: Got new plan[0m
+[0m[INFO] [1797207711.762184000, 73.915000000]: Got new plan[0m
+[0m[INFO] [1797207712.766747000, 74.914000000]: Got new plan[0m
+[0m[INFO] [1797207713.771023000, 75.914000000]: Got new plan[0m
+[0m[INFO] [1797207714.774489000, 76.91400[33m[WARN] [1797207724.825050000, 86.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207725.930976000, 88.015000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207726.031176000, 88.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207726.131125000, 88.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207726.231834000, 88.315000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.342000000, 90.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.441886000, 90.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.542731000, 90.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.642522000, 90.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.743324000, 90.814000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.844321000, 90.915000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207728.945999000, 91.015000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.045168000, 91.115000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.146231000, 91.215000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.246258000, 91.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.347129000, 91.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.447021000, 91.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.547841000, 91.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.648005000, 91.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.749373000, 91.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.849167000, 91.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207729.950575000, 92.015000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.050686000, 92.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.150531000, 92.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.251619000, 92.315000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.351261000, 92.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.452487000, 92.515000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.553085000, 92.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.653877000, 92.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.753992000, 92.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.854135000, 92.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207730.954547000, 93.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.055014000, 93.115000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.155798000, 93.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.256469000, 93.315000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.357985000, 93.415000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.457050000, 93.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.558117000, 93.615000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.659167000, 93.715000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.759056000, 93.814000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.859242000, 93.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207731.959111000, 94.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.060168000, 94.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.160852000, 94.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.261025000, 94.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.361531000, 94.415000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.461606000, 94.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.563080000, 94.615000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.663205000, 94.714000000]: Received an empty transformed plan.[0m
+0000]: Got new plan[0m
+[0m[INFO] [1797207715.781409000, 77.915000000]: Got new plan[0m
+[0m[INFO] [1797207716.784686000, 78.914000000]: Got new plan[0m
+[0m[INFO] [1797207717.789975000, 79.914000000]: Got new plan[0m
+[0m[INFO] [1797207718.795180000, 80.914000000]: Got new plan[0m
+[0m[INFO] [1797207719.800385000, 81.915000000]: Got new plan[0m
+[0m[INFO] [1797207720.806455000, 82.915000000]: Got new plan[0m
+[0m[INFO] [1797207721.811872000, 83.915000000]: Got new plan[0m
+[0m[INFO] [1797207722.815309000, 84.915000000]: Got new plan[0m
+[0m[INFO] [1797207723.820553000, 85.915000000]: Got new plan[0m
+[0m[INFO] [1797207724.824992000, 86.914000000]: Got new plan[0m
+[0m[INFO] [1797207724.925280000, 87.014000000]: Got new plan[0m
+[0m[INFO] [1797207725.930916000, 88.015000000]: Got new plan[0m
+[0m[INFO] [1797207726.031127000, 88.114000000]: Got new plan[0m
+[0m[INFO] [1797207726.131066000, 88.214000000]: Got new plan[0m
+[0m[INFO] [1797207726.231783000, 88.315000000]: Got new plan[0m
+[0m[INFO] [1797207726.332160000, 88.415000000]: Got new plan[0m
+[0m[INFO] [1797207727.337321000, 89.415000000]: Got new plan[0m
+[0m[INFO] [1797207728.341949000, 90.414000000]: Got new plan[0m
+[0m[INFO] [1797207728.441838000, 90.514000000]: Got new plan[0m
+[0m[INFO] [1797207728.542684000, 90.614000000]: Got new plan[0m
+[0m[INFO] [1797207728.642474000, 90.714000000]: Got new plan[0m
+[0m[INFO] [1797207728.743262000, 90.814000000]: Got new plan[0m
+[0m[INFO] [1797207728.844272000, 90.915000000]: Got new plan[0m
+[0m[INFO] [1797207728.945927000, 91.015000000]: Got new plan[0m
+[0m[INFO] [1797207729.045080000, 91.115000000]: Got new plan[0m
+[0m[INFO] [1797207729.146183000, 91.215000000]: Got new plan[0m
+[0m[INFO] [1797207729.246211000, 91.314000000]: Got new plan[0m
+[0m[INFO] [1797207729.347081000, 91.414000000]: Got new plan[0m
+[0m[INFO] [1797207729.446972000, 91.514000000]: Got new plan[0m
+[0m[INFO] [1797207729.547783000, 91.614000000]: Got new plan[0m
+[0m[INFO] [1797207729.647940000, 91.714000000]: Got new plan[0m
+[0m[INFO] [1797207729.749310000, 91.815000000]: Got new plan[0m
+[0m[INFO] [1797207729.849120000, 91.914000000]: Got new plan[0m
+[0m[INFO] [1797207729.950510000, 92.015000000]: Got new plan[0m
+[0m[INFO] [1797207730.050641000, 92.114000000]: Got new plan[0m
+[0m[INFO] [1797207730.150475000, 92.214000000]: Got new plan[0m
+[0m[INFO] [1797207730.251572000, 92.315000000]: Got new plan[0m
+[0m[INFO] [1797207730.351215000, 92.414000000]: Got new plan[0m
+[0m[INFO] [1797207730.452423000, 92.515000000]: Got new plan[0m
+[0m[INFO] [1797207730.553034000, 92.614000000]: Got new plan[0m
+[0m[INFO] [1797207730.653831000, 92.714000000]: Got new plan[0m
+[0m[INFO] [1797207730.753945000, 92.815000000]: Got new plan[0m
+[0m[INFO] [1797207730.854059000, 92.914000000]: Got new plan[0m
+[0m[INFO] [1797207730.954485000, 93.014000000]: Got new plan[0m
+[0m[INFO] [1797207731.054964000, 93.115000000]: Got new plan[0m
+[0m[INFO] [1797207731.155747000, 93.214000000]: Got new plan[0m
+[0m[INFO] [1797207731.256418000, 93.315000000]: Got new plan[0m
+[0m[INFO] [1797207731.357930000, 93.415000000]: Got new plan[0m
+[0m[INFO] [1797207731.457006000, 93.514000000]: Got new plan[0m
+[0m[INFO] [1797207731.558055000, 93.615000000]: Got new plan[0m
+[0m[INFO] [1797207731.659120000, 93.715000000]: Got new plan[0m
+[0m[INFO] [1797207731.759010000, 93.814000000]: Got new plan[0m
+[0m[INFO] [1797207731.859183000, 93.914000000]: Got new plan[0m
+[0m[INFO] [1797207731.959065000, 94.014000000]: Got new plan[0m
+[0m[INFO] [1797207732.060118000, 94.114000000]: Got new plan[0m
+[0m[INFO] [1797207732.160803000, 94.214000000]: Got new plan[0m
+[0m[INFO] [1797207732.260965000, 94.314000000]: Got new plan[0m
+[0m[INFO] [1797207732.361469000, 94.415000000]: Got new plan[0m
+[0m[INFO] [1797207732.461561000, 94.514000000]: Got new plan[0m
+[0m[INFO] [1797207732.563026000, 94.615000000]: Got new plan[0m
+[0m[INFO] [1797207732.663158000, 94.714000000]: Got new plan[0m
+[0m[INFO] [1797207732.763937000, 94.814000000[33m[WARN] [1797207732.764031000, 94.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.864126000, 94.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207732.963904000, 95.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.064894000, 95.115000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.165638000, 95.215000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.265426000, 95.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.365904000, 95.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.467182000, 95.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.568986000, 95.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.669063000, 95.715000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.769154000, 95.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.868141000, 95.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207733.970285000, 96.015000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.070038000, 96.115000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.169712000, 96.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.270694000, 96.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.371386000, 96.415000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.471274000, 96.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.572416000, 96.615000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.672148000, 96.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.774089000, 96.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.874142000, 96.915000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207734.974320000, 97.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.074416000, 97.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.174477000, 97.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.276436000, 97.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.376792000, 97.415000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.476172000, 97.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.577235000, 97.615000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.678104000, 97.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.780046000, 97.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.879004000, 97.915000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207735.979267000, 98.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.080502000, 98.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.180831000, 98.215000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.280854000, 98.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.380963000, 98.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.480996000, 98.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.582274000, 98.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.683406000, 98.715000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.784412000, 98.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.884713000, 98.915000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207736.984263000, 99.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.084776000, 99.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.184905000, 99.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.284623000, 99.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.386813000, 99.414000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.486351000, 99.514000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.586951000, 99.614000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.686608000, 99.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.788585000, 99.815000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.888263000, 99.914000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207737.989037000, 100.014000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.088803000, 100.114000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.190558000, 100.214000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.290486000, 100.314000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.391751000, 100.415000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.492077000, 100.515000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797207738.692621000, 100.714000000]: Received an empty transformed plan.[0m
+[33m[WARN] [1797207738.793477000, 100.814000000]: Rotate recovery behavior started.[0m
+]: Got new plan[0m
+[0m[INFO] [1797207732.864080000, 94.914000000]: Got new plan[0m
+[0m[INFO] [1797207732.963835000, 95.014000000]: Got new plan[0m
+[0m[INFO] [1797207733.064845000, 95.114000000]: Got new plan[0m
+[0m[INFO] [1797207733.165579000, 95.215000000]: Got new plan[0m
+[0m[INFO] [1797207733.265375000, 95.314000000]: Got new plan[0m
+[0m[INFO] [1797207733.365850000, 95.414000000]: Got new plan[0m
+[0m[INFO] [1797207733.467127000, 95.514000000]: Got new plan[0m
+[0m[INFO] [1797207733.568922000, 95.614000000]: Got new plan[0m
+[0m[INFO] [1797207733.669014000, 95.715000000]: Got new plan[0m
+[0m[INFO] [1797207733.769107000, 95.815000000]: Got new plan[0m
+[0m[INFO] [1797207733.868093000, 95.914000000]: Got new plan[0m
+[0m[INFO] [1797207733.970237000, 96.015000000]: Got new plan[0m
+[0m[INFO] [1797207734.069989000, 96.115000000]: Got new plan[0m
+[0m[INFO] [1797207734.169654000, 96.214000000]: Got new plan[0m
+[0m[INFO] [1797207734.270645000, 96.314000000]: Got new plan[0m
+[0m[INFO] [1797207734.371330000, 96.415000000]: Got new plan[0m
+[0m[INFO] [1797207734.471227000, 96.514000000]: Got new plan[0m
+[0m[INFO] [1797207734.572370000, 96.615000000]: Got new plan[0m
+[0m[INFO] [1797207734.672102000, 96.714000000]: Got new plan[0m
+[0m[INFO] [1797207734.774038000, 96.815000000]: Got new plan[0m
+[0m[INFO] [1797207734.874072000, 96.914000000]: Got new plan[0m
+[0m[INFO] [1797207734.974264000, 97.014000000]: Got new plan[0m
+[0m[INFO] [1797207735.074366000, 97.114000000]: Got new plan[0m
+[0m[INFO] [1797207735.174416000, 97.214000000]: Got new plan[0m
+[0m[INFO] [1797207735.276378000, 97.314000000]: Got new plan[0m
+[0m[INFO] [1797207735.376737000, 97.415000000]: Got new plan[0m
+[0m[INFO] [1797207735.476115000, 97.514000000]: Got new plan[0m
+[0m[INFO] [1797207735.577160000, 97.614000000]: Got new plan[0m
+[0m[INFO] [1797207735.678057000, 97.714000000]: Got new plan[0m
+[0m[INFO] [1797207735.779975000, 97.815000000]: Got new plan[0m
+[0m[INFO] [1797207735.878946000, 97.914000000]: Got new plan[0m
+[0m[INFO] [1797207735.979204000, 98.014000000]: Got new plan[0m
+[0m[INFO] [1797207736.080453000, 98.114000000]: Got new plan[0m
+[0m[INFO] [1797207736.180772000, 98.215000000]: Got new plan[0m
+[0m[INFO] [1797207736.280808000, 98.314000000]: Got new plan[0m
+[0m[INFO] [1797207736.380915000, 98.414000000]: Got new plan[0m
+[0m[INFO] [1797207736.480949000, 98.514000000]: Got new plan[0m
+[0m[INFO] [1797207736.582214000, 98.614000000]: Got new plan[0m
+[0m[INFO] [1797207736.683332000, 98.715000000]: Got new plan[0m
+[0m[INFO] [1797207736.784343000, 98.815000000]: Got new plan[0m
+[0m[INFO] [1797207736.884656000, 98.914000000]: Got new plan[0m
+[0m[INFO] [1797207736.984189000, 99.014000000]: Got new plan[0m
+[0m[INFO] [1797207737.084691000, 99.114000000]: Got new plan[0m
+[0m[INFO] [1797207737.184845000, 99.214000000]: Got new plan[0m
+[0m[INFO] [1797207737.284576000, 99.314000000]: Got new plan[0m
+[0m[INFO] [1797207737.386766000, 99.414000000]: Got new plan[0m
+[0m[INFO] [1797207737.486305000, 99.514000000]: Got new plan[0m
+[0m[INFO] [1797207737.586903000, 99.614000000]: Got new plan[0m
+[0m[INFO] [1797207737.686561000, 99.714000000]: Got new plan[0m
+[0m[INFO] [1797207737.788534000, 99.815000000]: Got new plan[0m
+[0m[INFO] [1797207737.888197000, 99.914000000]: Got new plan[0m
+[0m[INFO] [1797207737.988990000, 100.014000000]: Got new plan[0m
+[0m[INFO] [1797207738.088757000, 100.114000000]: Got new plan[0m
+[0m[INFO] [1797207738.190512000, 100.214000000]: Got new plan[0m
+[0m[INFO] [1797207738.290428000, 100.314000000]: Got new plan[0m
+[0m[INFO] [1797207738.391704000, 100.415000000]: Got new plan[0m
+[0m[INFO] [1797207738.692574000, 100.714000000]: Got new plan[0m
+[0m[INFO] [1797207745.475237000, 107.464000000]: Got new plan[0m
+[0m[INFO] [1797207745.574770000, 107.564000000]: Got new plan[0m
+[0m[INFO] [1797207746.581685000, 108.564000000]: Got new plan[0m
+[0m[INFO] [1797207747.585575000, 109.564000000]: Got new plan[0m
+[0m[INFO] [1797207748.590549000, 110.56[33m[WARN] [1797207789.784818000, 151.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207789.886065000, 151.659000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207789.984951000, 151.758000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.085743000, 151.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.186032000, 151.958000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.285828000, 152.057000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.387163000, 152.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.488155000, 152.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.588023000, 152.358000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.688909000, 152.458000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.788558000, 152.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.888811000, 152.657000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207790.989305000, 152.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.090198000, 152.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.189903000, 152.957000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.291190000, 153.057000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.391849000, 153.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.492038000, 153.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.591423000, 153.357000000]: DWA planner failed to produce path.[0m
+4000000]: Got new plan[0m
+[0m[INFO] [1797207749.595709000, 111.564000000]: Got new plan[0m
+[0m[INFO] [1797207750.600371000, 112.564000000]: Got new plan[0m
+[0m[INFO] [1797207751.604450000, 113.564000000]: Got new plan[0m
+[0m[INFO] [1797207752.609094000, 114.564000000]: Got new plan[0m
+[0m[INFO] [1797207753.615179000, 115.564000000]: Got new plan[0m
+[0m[INFO] [1797207754.619701000, 116.565000000]: Got new plan[0m
+[0m[INFO] [1797207755.624213000, 117.564000000]: Got new plan[0m
+[0m[INFO] [1797207756.630165000, 118.565000000]: Got new plan[0m
+[0m[INFO] [1797207757.633939000, 119.564000000]: Got new plan[0m
+[0m[INFO] [1797207758.639362000, 120.564000000]: Got new plan[0m
+[0m[INFO] [1797207759.643979000, 121.565000000]: Got new plan[0m
+[0m[INFO] [1797207760.648413000, 122.564000000]: Got new plan[0m
+[0m[INFO] [1797207761.653122000, 123.564000000]: Got new plan[0m
+[0m[INFO] [1797207762.658619000, 124.564000000]: Got new plan[0m
+[0m[INFO] [1797207763.663543000, 125.565000000]: Got new plan[0m
+[0m[INFO] [1797207764.668398000, 126.564000000]: Got new plan[0m
+[0m[INFO] [1797207765.673861000, 127.565000000]: Got new plan[0m
+[0m[INFO] [1797207766.678111000, 128.564000000]: Got new plan[0m
+[0m[INFO] [1797207767.682559000, 129.564000000]: Got new plan[0m
+[0m[INFO] [1797207768.687259000, 130.564000000]: Got new plan[0m
+[0m[INFO] [1797207769.692966000, 131.564000000]: Got new plan[0m
+[0m[INFO] [1797207770.698632000, 132.564000000]: Got new plan[0m
+[0m[INFO] [1797207771.701651000, 133.564000000]: Got new plan[0m
+[0m[INFO] [1797207772.707587000, 134.564000000]: Got new plan[0m
+[0m[INFO] [1797207773.712147000, 135.564000000]: Got new plan[0m
+[0m[INFO] [1797207774.717376000, 136.564000000]: Got new plan[0m
+[0m[INFO] [1797207775.722079000, 137.564000000]: Got new plan[0m
+[0m[INFO] [1797207776.727631000, 138.564000000]: Got new plan[0m
+[0m[INFO] [1797207777.730257000, 139.564000000]: Got new plan[0m
+[0m[INFO] [1797207778.737692000, 140.565000000]: Got new plan[0m
+[0m[INFO] [1797207779.741042000, 141.564000000]: Got new plan[0m
+[0m[INFO] [1797207780.746618000, 142.564000000]: Got new plan[0m
+[0m[INFO] [1797207781.750683000, 143.564000000]: Got new plan[0m
+[0m[INFO] [1797207782.455796000, 144.265000000]: Goal reached[0m
+[0m[INFO] [1797207782.648622000, 144.457000000]: Got new plan[0m
+[0m[INFO] [1797207783.654244000, 145.457000000]: Got new plan[0m
+[0m[INFO] [1797207784.658633000, 146.457000000]: Got new plan[0m
+[0m[INFO] [1797207785.663340000, 147.457000000]: Got new plan[0m
+[0m[INFO] [1797207786.668819000, 148.457000000]: Got new plan[0m
+[0m[INFO] [1797207787.674318000, 149.458000000]: Got new plan[0m
+[0m[INFO] [1797207788.678171000, 150.457000000]: Got new plan[0m
+[0m[INFO] [1797207789.683174000, 151.457000000]: Got new plan[0m
+[0m[INFO] [1797207789.885726000, 151.658000000]: Got new plan[0m
+[0m[INFO] [1797207789.984619000, 151.757000000]: Got new plan[0m
+[0m[INFO] [1797207790.085402000, 151.857000000]: Got new plan[0m
+[0m[INFO] [1797207790.185674000, 151.957000000]: Got new plan[0m
+[0m[INFO] [1797207790.285490000, 152.057000000]: Got new plan[0m
+[0m[INFO] [1797207790.386816000, 152.158000000]: Got new plan[0m
+[0m[INFO] [1797207790.487786000, 152.258000000]: Got new plan[0m
+[0m[INFO] [1797207790.587689000, 152.357000000]: Got new plan[0m
+[0m[INFO] [1797207790.688572000, 152.458000000]: Got new plan[0m
+[0m[INFO] [1797207790.788217000, 152.557000000]: Got new plan[0m
+[0m[INFO] [1797207790.888477000, 152.657000000]: Got new plan[0m
+[0m[INFO] [1797207790.988972000, 152.757000000]: Got new plan[0m
+[0m[INFO] [1797207791.089869000, 152.858000000]: Got new plan[0m
+[0m[INFO] [1797207791.189567000, 152.957000000]: Got new plan[0m
+[0m[INFO] [1797207791.290857000, 153.057000000]: Got new plan[0m
+[0m[INFO] [1797207791.391518000, 153.158000000]: Got new plan[0m
+[0m[INFO] [1797207791.491704000, 153.257000000]: Got new plan[0m
+[0m[INFO] [1797207791.591090000, 153.357000000]: Got new plan[0m
+[0m[INFO] [1797207791.692299000, 153.457000000]:[33m[WARN] [1797207791.692689000, 153.457000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.793623000, 153.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.893647000, 153.657000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207791.994853000, 153.758000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.094716000, 153.857000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.196242000, 153.958000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.295639000, 154.057000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.396082000, 154.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.496629000, 154.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.597917000, 154.358000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.698003000, 154.458000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.798348000, 154.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.899553000, 154.658000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207792.998185000, 154.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.099782000, 154.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.199567000, 154.958000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.301710000, 155.058000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.401632000, 155.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.501552000, 155.257000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.601780000, 155.358000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.702350000, 155.457000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.803383000, 155.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207793.904114000, 155.658000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.003619000, 155.758000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.104412000, 155.857000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.203732000, 155.957000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.304708000, 156.058000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.405014000, 156.157000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.506139000, 156.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.604536000, 156.357000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.706261000, 156.458000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.807129000, 156.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207794.907052000, 156.657000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.009078000, 156.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.108864000, 156.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.208988000, 156.957000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.311953000, 157.059000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.411384000, 157.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.511928000, 157.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.611625000, 157.357000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.711182000, 157.457000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.813971000, 157.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207795.913749000, 157.658000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.013290000, 157.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.114545000, 157.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.214925000, 157.958000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.315678000, 158.057000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.416657000, 158.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.516715000, 158.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.616121000, 158.357000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.717137000, 158.458000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.818759000, 158.559000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207796.918126000, 158.657000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.017647000, 158.758000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.120023000, 158.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.219561000, 158.958000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.320329000, 159.058000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.421015000, 159.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.520953000, 159.257000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.623420000, 159.359000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.721731000, 159.457000000]: DWA planner failed to produce path.[0m
+ Got new plan[0m
+[0m[INFO] [1797207791.793287000, 153.558000000]: Got new plan[0m
+[0m[INFO] [1797207791.893309000, 153.657000000]: Got new plan[0m
+[0m[INFO] [1797207791.994514000, 153.758000000]: Got new plan[0m
+[0m[INFO] [1797207792.094384000, 153.857000000]: Got new plan[0m
+[0m[INFO] [1797207792.195912000, 153.957000000]: Got new plan[0m
+[0m[INFO] [1797207792.295294000, 154.057000000]: Got new plan[0m
+[0m[INFO] [1797207792.395752000, 154.158000000]: Got new plan[0m
+[0m[INFO] [1797207792.496288000, 154.257000000]: Got new plan[0m
+[0m[INFO] [1797207792.597563000, 154.358000000]: Got new plan[0m
+[0m[INFO] [1797207792.697666000, 154.458000000]: Got new plan[0m
+[0m[INFO] [1797207792.797984000, 154.558000000]: Got new plan[0m
+[0m[INFO] [1797207792.899195000, 154.658000000]: Got new plan[0m
+[0m[INFO] [1797207792.997822000, 154.757000000]: Got new plan[0m
+[0m[INFO] [1797207793.099406000, 154.857000000]: Got new plan[0m
+[0m[INFO] [1797207793.199216000, 154.958000000]: Got new plan[0m
+[0m[INFO] [1797207793.301346000, 155.058000000]: Got new plan[0m
+[0m[INFO] [1797207793.401251000, 155.157000000]: Got new plan[0m
+[0m[INFO] [1797207793.501185000, 155.257000000]: Got new plan[0m
+[0m[INFO] [1797207793.601414000, 155.357000000]: Got new plan[0m
+[0m[INFO] [1797207793.701989000, 155.457000000]: Got new plan[0m
+[0m[INFO] [1797207793.803014000, 155.557000000]: Got new plan[0m
+[0m[INFO] [1797207793.903754000, 155.658000000]: Got new plan[0m
+[0m[INFO] [1797207794.003253000, 155.757000000]: Got new plan[0m
+[0m[INFO] [1797207794.104044000, 155.857000000]: Got new plan[0m
+[0m[INFO] [1797207794.203366000, 155.957000000]: Got new plan[0m
+[0m[INFO] [1797207794.304346000, 156.058000000]: Got new plan[0m
+[0m[INFO] [1797207794.404648000, 156.157000000]: Got new plan[0m
+[0m[INFO] [1797207794.505657000, 156.257000000]: Got new plan[0m
+[0m[INFO] [1797207794.604174000, 156.357000000]: Got new plan[0m
+[0m[INFO] [1797207794.705886000, 156.457000000]: Got new plan[0m
+[0m[INFO] [1797207794.806769000, 156.558000000]: Got new plan[0m
+[0m[INFO] [1797207794.906690000, 156.657000000]: Got new plan[0m
+[0m[INFO] [1797207795.008720000, 156.757000000]: Got new plan[0m
+[0m[INFO] [1797207795.108483000, 156.857000000]: Got new plan[0m
+[0m[INFO] [1797207795.208624000, 156.957000000]: Got new plan[0m
+[0m[INFO] [1797207795.311551000, 157.058000000]: Got new plan[0m
+[0m[INFO] [1797207795.411015000, 157.158000000]: Got new plan[0m
+[0m[INFO] [1797207795.511547000, 157.258000000]: Got new plan[0m
+[0m[INFO] [1797207795.611258000, 157.357000000]: Got new plan[0m
+[0m[INFO] [1797207795.710817000, 157.457000000]: Got new plan[0m
+[0m[INFO] [1797207795.813610000, 157.558000000]: Got new plan[0m
+[0m[INFO] [1797207795.913386000, 157.657000000]: Got new plan[0m
+[0m[INFO] [1797207796.012934000, 157.757000000]: Got new plan[0m
+[0m[INFO] [1797207796.114159000, 157.857000000]: Got new plan[0m
+[0m[INFO] [1797207796.214563000, 157.957000000]: Got new plan[0m
+[0m[INFO] [1797207796.315312000, 158.057000000]: Got new plan[0m
+[0m[INFO] [1797207796.416278000, 158.157000000]: Got new plan[0m
+[0m[INFO] [1797207796.516344000, 158.257000000]: Got new plan[0m
+[0m[INFO] [1797207796.615770000, 158.357000000]: Got new plan[0m
+[0m[INFO] [1797207796.716745000, 158.457000000]: Got new plan[0m
+[0m[INFO] [1797207796.818335000, 158.558000000]: Got new plan[0m
+[0m[INFO] [1797207796.917774000, 158.657000000]: Got new plan[0m
+[0m[INFO] [1797207797.017264000, 158.757000000]: Got new plan[0m
+[0m[INFO] [1797207797.119658000, 158.857000000]: Got new plan[0m
+[0m[INFO] [1797207797.219194000, 158.957000000]: Got new plan[0m
+[0m[INFO] [1797207797.319929000, 159.057000000]: Got new plan[0m
+[0m[INFO] [1797207797.420661000, 159.158000000]: Got new plan[0m
+[0m[INFO] [1797207797.520585000, 159.257000000]: Got new plan[0m
+[0m[INFO] [1797207797.623046000, 159.358000000]: Got new plan[0m
+[0m[INFO] [1797207797.721372000, 159.457000000]: Got new plan[0m
+[0m[INFO] [1797207797.822689000, 159.557000000]: Got new [33m[WARN] [1797207797.823082000, 159.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207797.923429000, 159.657000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.023739000, 159.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.125268000, 159.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.224597000, 159.957000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.325540000, 160.058000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.425804000, 160.158000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.527587000, 160.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.627471000, 160.357000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.728671000, 160.458000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.828303000, 160.558000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207798.929866000, 160.658000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.029588000, 160.757000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.129219000, 160.857000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.229226000, 160.957000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.330342000, 161.058000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.430339000, 161.157000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.531302000, 161.258000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.631030000, 161.357000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.732641000, 161.457000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.831330000, 161.557000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207799.932133000, 161.657000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797207800.135359000, 161.858000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207800.234289000, 161.957000000]: Rotate recovery behavior started.[0m
+[31m[ERROR] [1797207800.234349000, 161.957000000]: Rotate recovery can't rotate in place because there is a potential collision. Cost: -1.00[0m
+[33m[WARN] [1797207800.434862000, 162.157000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207800.536119000, 162.257000000]: Clearing both costmaps outside a square (1.84m) large centered on the robot.[0m
+[33m[WARN] [1797207800.737013000, 162.457000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797207800.837397000, 162.557000000]: Rotate recovery behavior started.[0m
+[31m[ERROR] [1797207800.837456000, 162.557000000]: Rotate recovery can't rotate in place because there is a potential collision. Cost: -1.00[0m
+[33m[WARN] [1797207801.038632000, 162.757000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797207801.138554000, 162.857000000]: Aborting because a valid control could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797207803.803934000, 165.509000000]: Costmap2DROS transform timeout. Current time: 165.5090, global_pose stamp: 164.8420, tolerance: 0.5000[0m
+plan[0m
+[0m[INFO] [1797207797.923067000, 159.657000000]: Got new plan[0m
+[0m[INFO] [1797207798.023296000, 159.757000000]: Got new plan[0m
+[0m[INFO] [1797207798.124901000, 159.858000000]: Got new plan[0m
+[0m[INFO] [1797207798.224237000, 159.957000000]: Got new plan[0m
+[0m[INFO] [1797207798.325151000, 160.057000000]: Got new plan[0m
+[0m[INFO] [1797207798.425426000, 160.157000000]: Got new plan[0m
+[0m[INFO] [1797207798.527228000, 160.258000000]: Got new plan[0m
+[0m[INFO] [1797207798.627101000, 160.357000000]: Got new plan[0m
+[0m[INFO] [1797207798.728250000, 160.457000000]: Got new plan[0m
+[0m[INFO] [1797207798.827930000, 160.557000000]: Got new plan[0m
+[0m[INFO] [1797207798.929493000, 160.658000000]: Got new plan[0m
+[0m[INFO] [1797207799.029197000, 160.757000000]: Got new plan[0m
+[0m[INFO] [1797207799.128863000, 160.857000000]: Got new plan[0m
+[0m[INFO] [1797207799.228869000, 160.957000000]: Got new plan[0m
+[0m[INFO] [1797207799.329984000, 161.057000000]: Got new plan[0m
+[0m[INFO] [1797207799.429975000, 161.157000000]: Got new plan[0m
+[0m[INFO] [1797207799.530943000, 161.258000000]: Got new plan[0m
+[0m[INFO] [1797207799.630661000, 161.357000000]: Got new plan[0m
+[0m[INFO] [1797207799.732271000, 161.457000000]: Got new plan[0m
+[0m[INFO] [1797207799.830948000, 161.557000000]: Got new plan[0m
+[0m[INFO] [1797207800.134988000, 161.858000000]: Got new plan[0m
+[0m[INFO] [1797207800.434483000, 162.157000000]: Got new plan[0m
+[0m[INFO] [1797207800.736642000, 162.457000000]: Got new plan[0m
+[0m[INFO] [1797207801.038268000, 162.757000000]: Got new plan[0m
+... logging to /Users/yalinb/.ros/log/2cc689e4-f754-11f1-8b72-0e4ac04ca94f/roslaunch-Yaln-MBP.home-38160.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/move_base.launch
+[1mstarted roslaunch server http://127.0.0.1:54691/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /move_base/DWAPlannerROS/acc_lim_theta: 3.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 2.5
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.6
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.3
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.1
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.02
+ * /move_base/DWAPlannerROS/sim_time: 2.0
+ * /move_base/DWAPlannerROS/vth_samples: 20
+ * /move_base/DWAPlannerROS/vx_samples: 6
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.25
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 3.14
+ * /move_base/NavfnROS/allow_unknown: True
+ * /move_base/NavfnROS/default_tolerance: 0.3
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/controller_frequency: 10.0
+ * /move_base/controller_patience: 10.0
+ * /move_base/global_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/global_costmap/footprint_padding: 0.05
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/global_costmap/inflation/inflation_radius: 1.0
+ * /move_base/global_costmap/low_obstacles/low_laser/clearing: True
+ * /move_base/global_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/global_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/global_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/global_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/global_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/global_costmap/low_obstacles/low_laser/topic: /front/scan_low
+ * /move_base/global_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/global_costmap/obstacles/laser/clearing: True
+ * /move_base/global_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/global_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/global_costmap/obstacles/laser/marking: True
+ * /move_base/global_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/global_costmap/obstacles/observation_sources: laser
+ * /move_base/global_costmap/plugins: [{'name': 'static...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /map
+ * /move_base/global_costmap/static/subscribe_to_updates: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.5
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/local_costmap/footprint_padding: 0.05
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 6.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/local_costmap/inflation/inflation_radius: 1.0
+ * /move_base/local_costmap/low_obstacles/low_laser/clearing: True
+ * /move_base/local_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/local_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/local_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/local_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/local_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/local_costmap/low_obstacles/low_laser/topic: /front/scan_low
+ * /move_base/local_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/local_costmap/obstacles/laser/clearing: True
+ * /move_base/local_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/local_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/local_costmap/obstacles/laser/marking: True
+ * /move_base/local_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/local_costmap/obstacles/observation_sources: laser
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 2.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/transform_tolerance: 0.5
+ * /move_base/local_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/width: 6.0
+ * /move_base/oscillation_distance: 0.3
+ * /move_base/oscillation_timeout: 20.0
+ * /move_base/planner_frequency: 1.0
+ * /move_base/planner_patience: 5.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    move_base (move_base/move_base)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11734[0m
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/move_base.launch http://127.0.0.1:11734
+[1mprocess[move_base-1]: started with pid [38180][0m
+[move_base-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
