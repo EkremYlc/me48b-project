@@ -30,6 +30,7 @@ SPACING = 0.4           # m between the places that are compared
 LAMBDA = 0.15           # 1/m; 5 m further away must show twice as much; tahmin
 UNKNOWN_DEPTH = 1.5     # m of unknown floor that counts as new; tahmin
 MIN_AREA = 0.7          # m2; less new area than this is not worth a trip; tahmin
+AREA_PER_METER = 0.1     # m2 more for every meter of the way there: without it the robot drove 20 m for 0.8 m2 (D-32); tahmin
 KEEP = 0.35             # the goal stays as long as it still shows this part of the area it was chosen for; tahmin
 
 
@@ -83,7 +84,7 @@ class ViewPlanner:
         self.seen, self.cells, self.origin = None, None, None
         self.visited, self.failed = [], []      # (x, y, yaw) and (x, y)
         self.low = np.zeros((0, 2))             # obstacles that are not in the map, e.g. legs (x, y)
-        self.goal, self.goal_area = None, 0.0
+        self.goal, self.goal_area, self.goal_way = None, 0.0, 0.0
         angles = np.arange(RAYS) * 2 * math.pi / RAYS
         self.steps = np.arange(1, int(VIEW_RANGE / CELL) + 1)
         self.dy, self.dx = np.outer(np.sin(angles), self.steps), np.outer(np.cos(angles), self.steps)
@@ -180,12 +181,13 @@ class ViewPlanner:
             same = (np.hypot(x - a, y - b) < SPACING)[:, None] & \
                    (np.abs((yaws - c + math.pi) % (2 * math.pi) - math.pi) < math.radians(25))[None, :]
             areas[same] = 0.0
-        areas[areas < MIN_AREA] = 0.0
+        areas[areas < (MIN_AREA + AREA_PER_METER * way[rows, columns])[:, None]] = 0.0
         score = areas * np.exp(-LAMBDA * way[rows, columns])[:, None]
         i, j = np.unravel_index(np.argmax(score), score.shape)
         if score[i, j] <= 0:
             return None
         self.goal, self.goal_area = (float(x[i]), float(y[i]), float(yaws[j])), float(areas[i, j])
+        self.goal_way = float(way[rows[i], columns[i]])
         return self.goal
 
     def still_good(self):

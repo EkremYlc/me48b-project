@@ -1,0 +1,75 @@
+[1mstarted roslaunch server http://127.0.0.1:53448/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11714[0m
+[INFO] [1797258056.624885, 34.765000]: exploring (start)
+[INFO] [1797258056.627687, 34.768000]: mission state: EXPLORE
+[INFO] [1797258057.140236, 35.281000]: goal (3.2, 0.1, 180 deg), 7.9 m2 of new floor
+[INFO] [1797258073.221694, 51.284000]: goal (3.2, 0.5, 200 deg), 5.8 m2 of new floor
+[INFO] [1797258082.769206, 60.786000]: goal (6.1, 0.1, 0 deg), 7.0 m2 of new floor
+[INFO] [1797258092.817080, 70.787000]: goal (6.5, 0.5, 345 deg), 9.1 m2 of new floor
+[INFO] [1797258104.370185, 82.285000]: goal (8.1, 0.5, 5 deg), 6.1 m2 of new floor
+[INFO] [1797258109.896783, 87.786000]: goal (10.1, 0.1, 90 deg), 5.5 m2 of new floor
+[INFO] [1797258120.953043, 98.790000]: goal (10.9, 1.7, 100 deg), 6.8 m2 of new floor
+[INFO] [1797258127.986140, 105.792000]: goal (10.9, 4.9, 80 deg), 6.5 m2 of new floor
+[INFO] [1797258141.550625, 119.292000]: goal (10.9, 6.9, 105 deg), 7.4 m2 of new floor
+[INFO] [1797258152.600620, 130.289000]: goal (10.9, 7.2, 100 deg), 3.5 m2 of new floor
+[INFO] [1797258155.617006, 133.290000]: goal (10.9, 8.9, 225 deg), 1.9 m2 of new floor
+[INFO] [1797258171.189277, 148.789000]: goal (10.9, 8.9, 250 deg), 1.1 m2 of new floor
+[INFO] [1797258172.697591, 150.289000]: goal (10.5, 1.2, 210 deg), 1.8 m2 of new floor
+[INFO] [1797258232.484465, 209.791000]: goal (9.7, 0.5, 190 deg), 1.4 m2 of new floor
+[INFO] [1797258238.559961, 215.793000]: goal (9.7, 0.5, 145 deg), 1.3 m2 of new floor
+[INFO] [1797258240.067209, 217.293000]: goal (3.7, -0.3, 170 deg), 1.9 m2 of new floor
+[INFO] [1797258252.137182, 229.290000]: goal (3.7, -0.3, 135 deg), 1.0 m2 of new floor
+[INFO] [1797258257.725566, 234.817000]: goal (11.2, 1.7, 130 deg), 0.7 m2 of new floor
+[INFO] [1797258309.555559, 286.308000]: goal (11.2, 10.9, 150 deg), 1.8 m2 of new floor
+[INFO] [1797258353.528849, 329.311000]: goal (11.2, 10.9, 210 deg), 0.7 m2 of new floor
+[INFO] [1797258354.538769, 330.318000]: nothing left to look at; camera has seen 96 % of the known floor
+[INFO] [1797258354.989175, 330.765000]: going home: nothing left to explore
+[INFO] [1797258355.003260, 330.779000]: mission state: RETURN
+[INFO] [1797258443.410811, 418.765000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/7bffd18a-f7c9-11f1-98c4-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-34298.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:53381/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11714[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11714
+[1mprocess[me48b_mission_manager-1]: started with pid [34315][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

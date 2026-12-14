@@ -9,10 +9,12 @@ import numpy as np
 import rospy
 from visualization_msgs.msg import MarkerArray
 
+import view_planner
 from view_planner import CELL, FREE, ViewPlanner
 
 CAMERA_AHEAD = 0.4      # m, camera in front of base_link (me48b_extras.urdf.xacro)
-GOAL_TIME = 90.0        # s for one goal, then it counts as failed; tahmin
+GOAL_TIME = 60.0        # s for one goal, plus
+TIME_PER_METER = 6.0    # s/m of the way there, then it counts as failed (90 s was too short for 20 m, D-32); tahmin
 RETRIES = 3             # how often places that failed get another chance in a row
 
 
@@ -20,6 +22,7 @@ class OwnExplorer:
     """pose(frame="base_link"): function that returns the (x, y, yaw) of a frame in the map frame, or None."""
 
     def __init__(self, move_base, pose):
+        view_planner.LAMBDA = rospy.get_param("~distance_weight", view_planner.LAMBDA)
         self.planner, self.lock = ViewPlanner(), threading.Lock()
         self.move_base, self.pose = move_base, pose
         self.map, self.people = None, []
@@ -87,7 +90,7 @@ class OwnExplorer:
                 elif state not in (GoalStatus.PENDING, GoalStatus.ACTIVE):
                     rospy.loginfo("not reached: (%.1f, %.1f)", *self.planner.goal[:2])
                     self.planner.gave_up()
-                elif rospy.Time.now().to_sec() - self.sent > GOAL_TIME:
+                elif rospy.Time.now().to_sec() - self.sent > GOAL_TIME + TIME_PER_METER * self.planner.goal_way:
                     rospy.loginfo("too slow: (%.1f, %.1f)", *self.planner.goal[:2])
                     self.planner.gave_up()
                 elif self.planner.still_good():

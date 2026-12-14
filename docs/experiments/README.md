@@ -882,8 +882,58 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (5) Kimseye dokunulmaz.
 - **Karar kuralı:** 1 ve 5 tutar, `kendi` iki dünyada toplamda `hazir`dan daha çok kazazede bulursa K-032 "Geçerli" olur, varsayılan `kendi` kalır.
 
+- **Sonuç** (boş işlemci ortalama %65, en az %38; kamera payı iki program için de `kamera_payi.py` ile, gerçek yoldan hesaplandı):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Yol | Kameranın gördüğü zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|---|
+  | `hazir` | 8/8 | 23/24 | 0.066 / 0.14 m | 194 s | 38 m | %71-94 | 0 | 0 |
+  | `kendi` | 8/8 | 24/24 | 0.070 / 0.20 m | 331 s | 65 m | %95-98 | **1** | 2 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | İkisi de 8/8 eve döner | Evet |
+  | 2 | `kendi` en az 22/24, `hazir` en fazla 18/24 | `kendi` evet; `hazir` **hayır**, 23/24: beklediğimizden çok daha iyi |
+  | 3 | `kendi`de kamera en az %90; `hazir`da bir turda %80'in altı | Evet (78: %71) |
+  | 4 | `kendi` ortalama 400 s'nin altında | Evet |
+  | 5 | Kimseye dokunulmaz | **Hayır:** `kendi` 76, eve dönüşte, 15.7° eğim |
+
+- **Dokunma:** Keşif bitmişti, robot eve dönüyordu; (9.2, -0.6)'da 35° dönüp bacağın üstünden geçti. O anda yerel haritada engel
+  robotun gövdesine ~10 cm uzakta görünüyordu; bacağın son 10-20 cm'sinin haritaya girmemesi bilinen, çözülmemiş sorun. Keşif programının seçtiği bir hedef değil, ama program robotu daha uzun dolaştırdığı için kişilerin
+  yanından daha sık geçiriyor.
+- **Neden yavaş:** Keşfin sonunda kalan ufak parçalar (0.7-0.9 m2) için tünelin öbür ucuna gidiyor; 90 s sınırı 20 m'ye yetmediği için yarıda
+  vazgeçip yenisini seçiyor. 76'da bu yüzden yol 95 m oldu.
+
 ## D-33: Aynı karşılaştırma, sahte mağara
 
 - **Yöntem:** Yerleşim 14-17 (hiç kullanılmadı), 8 tur, ayarlar D-32 ile aynı.
 - **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 4/4 eve döner. (2) `kendi` en az 11/12 kazazede, `hazir` 10-12/12 (mağarada zaten iyiydi).
   (3) `kendi`de kamera her turda zeminin en az %90'ını görür. (4) `kendi` 900 s sınırına takılmaz. (5) Kimseye dokunulmaz.
+- **Sonuç** (boş işlemci ortalama %62, en az %29):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Yol | Kameranın gördüğü zemin | Kişiye dokunma |
+  |---|---|---|---|---|---|---|---|
+  | `hazir` | 4/4 | 12/12 | 0.107 / 0.26 m | 420 s | 102 m | %92-97 | 0 |
+  | `kendi` | 4/4 | 12/12 | 0.085 / 0.19 m | 741 s | 155 m | %98-99 | 0 |
+
+  Beklentilerin 1, 2, 3 ve 5'i tuttu. 4 de tuttu, ama kıl payı: 14 ve 16'da keşif 762 ve 750 s sürdü (sınır 900 s), tur 940 ve 927 s.
+- **D-32 ve D-33 birlikte:** `kendi` 36/36, `hazir` 35/36 kazazede. Bir kişilik fark, kendi programımızın daha iyi bulduğunu göstermeye yetmez; ama
+  süresi yaklaşık 1.7 kat. Karar kuralının dokunma şartı tutmadı: **K-032 "Önerildi" kalıyor.**
+
+## D-34: Uzaktaki ufak köşelere geri gitmeyen program; L tünel
+
+- **Değişiklik:** Bir hedef, yolun her metresi için 0.1 m2 daha fazla yeni zemin göstermeli; bir hedefe verilen süre 60 s + 6 s/m. Simülasyonsuz testte
+  (`test_view_planner.py`) mağarada yol 116 m'den 95 m'ye indi, kameranın gördüğü zemin %97'den %96'ya.
+- **Yöntem:** Üç ayar, yerleşim 82-87 (hiç kullanılmadı), 18 tur:
+  - `hazir`: D-32 ile aynı
+  - `kisa`: yukarıdaki değişiklik
+  - `yakin`: `kisa` + yolun ağırlığı iki katı (`distance_weight` 0.3 m^-1): önce yakınını bitirir
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 6/6 eve döner. (2) `kisa` ve `yakin` en az 17/18 kazazede. (3) İkisi de `hazir`ın süresinin en fazla
+  1.4 katı. (4) Kamera her turda en az %90 görür. (5) `yakin` `kisa`dan daha az yol yapar. Kişiye dokunma düzeltilmedi, yine olabilir.
+
+## D-35: Aynı üç ayar, sahte mağara
+
+- **Yöntem:** Yerleşim 18-20 (hiç kullanılmadı), 9 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 3/3 eve döner. (2) `kisa` ve `yakin` en az 8/9 kazazede. (3) İkisi de `hazir`ın süresinin en fazla
+  1.4 katı. (4) Kamera her turda en az %90 görür.
+- **Karar kuralı (D-34 ve D-35 birlikte):** Süresi `hazir`ın 1.4 katını geçmeyen ve en az onun kadar kazazede bulan ayar seçilir; ikisi de uyarsa daha kısa
+  süren. Hiçbiri uymazsa hazır program kullanılır ve K-032 reddedilir. Dokunma ayrı iştir, seçilen programdan bağımsız çözülecek.

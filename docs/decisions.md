@@ -506,6 +506,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   **Bizim farkımız:** A(q) lazerin değil **kameranın** göreceği yeni alandır (60°, 4 m); böylece kameranın bakmadığı yer bitmiş sayılmaz.
 - **Sonuçları:** `mission_manager`'ın eve dönme ve geri çıkma kısmı aynen kalır. Turların uzaması bekleniyor (tahmin). `explore_lite` karşılaştırma
   için `exploration.launch explorer:=explore_lite` ile çalışmaya devam eder. Kendi programımız daha iyi çıkmazsa `explore_lite`'ta kalınır.
+- **İlk karşılaştırma (D-32, D-33; aynı 12 yeni yerleşim):** kendi programımız 36/36, `explore_lite` 35/36 kazazede buldu; kamera zeminin %95-99'unu, `explore_lite`
+  ile %71-97'sini gördü. Ama kendi programımız yaklaşık 1.7 kat uzun sürdü ve bir turda (eve dönüşte) bir kazazedenin bacağına çıkıldı. `explore_lite` bu
+  yerleşimlerde önceki turlardan (%79) çok daha iyiydi: yukarıdaki 1. gerekçe raporda bu sayıyla birlikte verilmeli. Karar D-34 ve D-35'e kaldı.
 
 ## Bekleyen kararlar
 
