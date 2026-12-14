@@ -1,0 +1,212 @@
+"""Where should the robot go next, so that the camera sees as much new floor as possible? (docs/decisions.md K-032)
+
+No ROS in here (test/test_view_planner.py). Method: next-best-view. Of the places the robot can reach, take the one with
+the highest g(q) = A(q) exp(-LAMBDA L(q)), L = length of the way there (Gonzalez-Banos and Latombe, "Navigation Strategies
+for Exploring Indoor Environments", IJRR 21(10-11), 2002, section 4.3, equation 1). There A(q) is the new area the range
+sensor would see; here it is the area the CAMERA would see for the first time, because victims are found with the camera.
+
+Everything is computed on a coarse grid (CELL). Angles in radians, lengths in meters, positions in the map frame.
+"""
+from collections import deque
+import math
+
+import numpy as np
+
+CELL = 0.1              # m
+FREE, WALL, UNKNOWN = 0, 1, 2
+
+CAMERA_FOV = math.radians(60)       # hfov of the camera (me48b_extras.urdf.xacro)
+VIEW_RANGE = 4.5        # m; tags can be read from 5 m (D-04), with some reserve
+# Closer than this a tag is above the picture: its upper edge is 1.05 m above the floor (K-025: box on a 0.8 m crate), the
+# camera 0.58 m, and the picture ends 14.8 deg above the horizon (half of 46.8 deg, tilted down by 0.15 rad).
+VIEW_NEAR = 1.8
+RAYS = 72               # rays around a place, 5 degrees apart
+
+DRIVE_CLEARANCE = 0.45  # m from the middle of the robot to a wall while driving (half width 0.33 m); tahmin
+TURN_CLEARANCE = 0.70   # m at a viewpoint: the robot turns there (half diagonal with padding 0.67 m)
+ROOMY_CLEARANCE = 0.95  # m, preferred: move_base stops up to 0.25 m beside the goal and then refuses to turn (D-32, trials)
+PERSON_CLEARANCE = 1.3  # m from the box of a found victim to a viewpoint: the legs reach 0.82 m (victim_placement.py)
+SPACING = 0.4           # m between the places that are compared
+LAMBDA = 0.15           # 1/m; 5 m further away must show twice as much; tahmin
+UNKNOWN_DEPTH = 1.5     # m of unknown floor that counts as new; tahmin
+MIN_AREA = 0.7          # m2; less new area than this is not worth a trip; tahmin
+KEEP = 0.35             # the goal stays as long as it still shows this part of the area it was chosen for; tahmin
+
+
+def shrink(grid, resolution):
+    """Occupancy grid (0..100, -1 unknown) to the coarse grid: a wall wins over unknown, unknown over free."""
+    k = int(round(CELL / resolution))
+    h, w = grid.shape[0] // k * k, grid.shape[1] // k * k
+    blocks = grid[:h, :w].reshape(h // k, k, w // k, k)
+    out = np.full((h // k, w // k), FREE, np.uint8)
+    out[(blocks < 0).sum(axis=(1, 3)) * 2 > k * k] = UNKNOWN        # mostly unknown
+    out[(blocks > 50).any(axis=(1, 3))] = WALL
+    return out
+
+
+def near(mask, radius):
+    """Cells up to `radius` from a marked cell."""
+    k, out, (h, w) = int(round(radius / CELL)), mask.copy(), mask.shape
+    for dy in range(-k, k + 1):
+        for dx in range(-k, k + 1):
+            if 0 < dx * dx + dy * dy <= k * k:
+                out[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] |= \
+                    mask[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)]
+    return out
+
+
+def distances(passable, start):
+    """Length of the shortest way from `start` (row, column) to every cell, inf where there is none (breadth first)."""
+    out = np.full(passable.shape, np.inf)
+    h, w = passable.shape
+    if not passable[start]:
+        ys, xs = np.nonzero(passable)
+        if not len(ys):
+            return out
+        i = np.argmin((ys - start[0]) ** 2 + (xs - start[1]) ** 2)
+        if math.hypot(ys[i] - start[0], xs[i] - start[1]) * CELL > 1.0:
+            return out
+        start = int(ys[i]), int(xs[i])
+    out[start] = 0.0
+    queue = deque([start])
+    while queue:
+        y, x = queue.popleft()
+        for b, a in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= b < h and 0 <= a < w and passable[b, a] and out[b, a] == np.inf:
+                out[b, a] = out[y, x] + CELL
+                queue.append((b, a))
+    return out * 0.85       # steps along the grid are longer than the real way (between 1 and 1.41 times)
+
+
+class ViewPlanner:
+    def __init__(self):
+        self.seen, self.cells, self.origin = None, None, None
+        self.visited, self.failed = [], []      # (x, y, yaw) and (x, y)
+        self.low = np.zeros((0, 2))             # obstacles that are not in the map, e.g. legs (x, y)
+        self.goal, self.goal_area = None, 0.0
+        angles = np.arange(RAYS) * 2 * math.pi / RAYS
+        self.steps = np.arange(1, int(VIEW_RANGE / CELL) + 1)
+        self.dy, self.dx = np.outer(np.sin(angles), self.steps), np.outer(np.cos(angles), self.steps)
+        self.in_picture = self.steps * CELL >= VIEW_NEAR
+        self.cell_area = self.steps * CELL * CELL * 2 * math.pi / RAYS      # floor that one step of one ray stands for
+
+    def set_map(self, grid, resolution, origin):
+        """A new map from SLAM. What the camera has seen is kept, also when the map has grown."""
+        cells = shrink(np.asarray(grid), resolution)
+        seen = np.zeros(cells.shape, bool)
+        if self.seen is not None:
+            oy, ox = (int(round((self.origin[k] - origin[k]) / CELL)) for k in (1, 0))
+            ys, xs = np.nonzero(self.seen)
+            ys, xs = ys + oy, xs + ox
+            ok = (ys >= 0) & (xs >= 0) & (ys < seen.shape[0]) & (xs < seen.shape[1])
+            seen[ys[ok], xs[ok]] = True
+        self.cells, self.seen, self.origin = cells, seen, origin
+
+    def set_low(self, points, window):
+        """Obstacles in the robot's local costmap, (n, 2); they replace the old ones in its window (x0, y0, x1, y1)."""
+        x, y = self.low.T
+        inside = (x > window[0]) & (x < window[2]) & (y > window[1]) & (y < window[3])
+        self.low = np.vstack([self.low[~inside], points])
+
+    def index(self, x, y):
+        return int((y - self.origin[1]) / CELL), int((x - self.origin[0]) / CELL)
+
+    def position(self, row, column):
+        return self.origin[0] + (column + 0.5) * CELL, self.origin[1] + (row + 0.5) * CELL
+
+    def rays(self, rows, columns):
+        """Cells on the rays from each place and whether they are visible: (places, rays, steps)."""
+        y = np.clip(np.rint(np.asarray(rows)[:, None, None] + self.dy).astype(int), 0, self.cells.shape[0] - 1)
+        x = np.clip(np.rint(np.asarray(columns)[:, None, None] + self.dx).astype(int), 0, self.cells.shape[1] - 1)
+        visible = np.logical_and.accumulate(self.cells[y, x] != WALL, axis=2)
+        return y, x, visible
+
+    def look(self, pose):
+        """The camera is at `pose` (x, y, yaw) now: marks the floor it sees."""
+        if self.cells is None:
+            return
+        y, x, visible = self.rays(*[[v] for v in self.index(pose[0], pose[1])])
+        turn = (np.arange(RAYS) * 2 * math.pi / RAYS - pose[2] + math.pi) % (2 * math.pi) - math.pi
+        visible = visible & (np.abs(turn) <= CAMERA_FOV / 2 - math.radians(2))[None, :, None]
+        visible &= self.in_picture
+        visible &= self.cells[y, x] == FREE     # unknown floor counts only once it is known
+        self.seen[y[visible], x[visible]] = True
+
+    def areas(self, rows, columns):
+        """New area (m2) the camera would see from each place, per viewing direction: (places, rays)."""
+        y, x, visible = self.rays(rows, columns)
+        new = visible & self.in_picture & ~self.seen[y, x]
+        # unknown floor: only the first UNKNOWN_DEPTH of it, nobody knows what is behind
+        new &= np.cumsum((self.cells[y, x] == UNKNOWN) & visible, axis=2) <= int(UNKNOWN_DEPTH / CELL)
+        per_ray = (new * self.cell_area).sum(axis=2)
+        half = int(round(CAMERA_FOV / 2 / (2 * math.pi / RAYS)))
+        return sum(np.roll(per_ray, k, axis=1) for k in range(-half, half + 1))
+
+    def area(self, goal):
+        row, column = self.index(goal[0], goal[1])
+        return float(self.areas([row], [column])[0, int(round(goal[2] / (2 * math.pi / RAYS))) % RAYS])
+
+    def next_goal(self, pose, people=()):
+        """The best place (x, y, yaw) to look from, or None if nothing is worth a trip. people: boxes found so far (x, y)."""
+        wall = self.cells == WALL
+        free = self.cells == FREE
+        way = distances(free & ~near(wall, DRIVE_CLEARANCE), self.index(pose[0], pose[1]))
+        # Obstacles outside the map only matter for turning: if they closed the way as well, a leg could end the exploration.
+        for x, y in self.low:
+            row, column = self.index(x, y)
+            if 0 <= row < wall.shape[0] and 0 <= column < wall.shape[1]:
+                wall[row, column] = True
+        for clearance in (ROOMY_CLEARANCE, TURN_CLEARANCE):     # tight places only when nothing else is left
+            goal = self.best(np.isfinite(way) & ~near(wall, clearance), way, people)
+            if goal:
+                return goal
+        return None
+
+    def best(self, roomy, way, people):
+        step = int(round(SPACING / CELL))
+        raster = np.zeros_like(roomy)
+        raster[::step, ::step] = True
+        rows, columns = np.nonzero(roomy & raster)
+        x, y = self.position(rows, columns)
+        ok = np.ones(len(rows), bool)
+        for a, b, limit in [(p[0], p[1], PERSON_CLEARANCE) for p in people] + [(p[0], p[1], 0.7) for p in self.failed]:
+            ok &= np.hypot(x - a, y - b) > limit
+        rows, columns, x, y = rows[ok], columns[ok], x[ok], y[ok]
+        if not len(rows):
+            return None
+        areas = self.areas(rows, columns)
+        yaws = np.arange(RAYS) * 2 * math.pi / RAYS
+        for a, b, c in self.visited:        # looked from here already: whatever is left can not be seen from here
+            same = (np.hypot(x - a, y - b) < SPACING)[:, None] & \
+                   (np.abs((yaws - c + math.pi) % (2 * math.pi) - math.pi) < math.radians(25))[None, :]
+            areas[same] = 0.0
+        areas[areas < MIN_AREA] = 0.0
+        score = areas * np.exp(-LAMBDA * way[rows, columns])[:, None]
+        i, j = np.unravel_index(np.argmax(score), score.shape)
+        if score[i, j] <= 0:
+            return None
+        self.goal, self.goal_area = (float(x[i]), float(y[i]), float(yaws[j])), float(areas[i, j])
+        return self.goal
+
+    def still_good(self):
+        """Is the goal still worth it, or has the camera seen most of it on the way, or is there no room to turn after all?"""
+        if self.goal is None or (np.hypot(*(self.low - self.goal[:2]).T) < TURN_CLEARANCE).any():
+            return False
+        return self.area(self.goal) >= max(MIN_AREA / 2, KEEP * self.goal_area)
+
+    def arrived(self):
+        self.visited.append(self.goal)
+        self.goal = None
+
+    def gave_up(self):
+        """move_base did not get there: skip the neighbourhood until forget_failures()."""
+        self.failed.append(self.goal[:2])
+        self.goal = None
+
+    def forget_failures(self):
+        had, self.failed = bool(self.failed), []
+        return had
+
+    def seen_part(self):
+        free = self.cells == FREE
+        return float((self.seen & free).sum()) / max(1, free.sum())

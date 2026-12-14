@@ -865,3 +865,25 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
   Beklentilerin dördü de tuttu.
 - **D-30 ve D-31 birlikte:** 24 turun 24'ü eve döndü, kimseye dokunulmadı, 2 turda 5 cm'den çok yaklaşıldı (önceki 66 turda 11). Fark küçük sayılarla, kesin değil.
+
+## D-32: Kendi keşif programımız (K-032) ve hazır `explore_lite` yan yana; L tünel
+
+- **Ön denemeler** (yerleşim 61, `D-32_kendi_kesif/deneme` ve `deneme2`; sonuçlara katılmaz, program bunlarla düzeltildi): 2/2 eve döndü, 3/3 ve 3/3
+  kazazede, kamera zeminin %97 ve %96'sını gördü, 244 ve 359 s. Birkaç hedefe "ulaşılamadı" dendi: robot hedefe varmış ama orada dönmesi reddedilmiş
+  ("Rotation cmd in collision"). Kayıtlara göre (`deneme2/yakalama`, `turn_*.npz`) duvara 0.50-0.66 m kalmış. Hedef duvardan 0.70 m uzakta seçiliyordu,
+  ama `move_base` 0.25 m önce "vardım" diyebiliyor; dönerken gereken yer 0.67 m. Düzeltme: önce 0.95 m boşluklu yerler, dar yerler en son; yerel haritadaki
+  engeller de (ör. alçak lazerin gördüğü bacak) hesaba katılıyor.
+- **Yöntem:** İki ayar, yerleşim 74-81 (hiç kullanılmadı, ikisi de aynı yerlerde), 16 tur. Kazazedeye daha az yaklaşmak için ikisinde de alçak lazer
+  yerel haritadan engel silmiyor.
+  - `hazir`: `explore_lite`, D-30'daki en iyi hali (robotun sığmadığı yerler kapalı)
+  - `kendi`: `view_planner.py` + `own_explorer.py`; robot hedefte bakılacak yöne döner (`yaw_goal_tolerance` 0.3)
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 8/8 eve döner. (2) `kendi` en az 22/24 kazazede bulur, `hazir` en fazla 18/24. (3) `kendi`de
+  kamera her turda zeminin en az %90'ını görür; `hazir`da en az bir turda %80'in altında kalır. (4) `kendi` daha uzun sürer, ama ortalama 400 s'nin altında.
+  (5) Kimseye dokunulmaz.
+- **Karar kuralı:** 1 ve 5 tutar, `kendi` iki dünyada toplamda `hazir`dan daha çok kazazede bulursa K-032 "Geçerli" olur, varsayılan `kendi` kalır.
+
+## D-33: Aynı karşılaştırma, sahte mağara
+
+- **Yöntem:** Yerleşim 14-17 (hiç kullanılmadı), 8 tur, ayarlar D-32 ile aynı.
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 4/4 eve döner. (2) `kendi` en az 11/12 kazazede, `hazir` 10-12/12 (mağarada zaten iyiydi).
+  (3) `kendi`de kamera her turda zeminin en az %90'ını görür. (4) `kendi` 900 s sınırına takılmaz. (5) Kimseye dokunulmaz.

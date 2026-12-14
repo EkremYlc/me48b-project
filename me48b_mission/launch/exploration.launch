@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  The robot explores on its own and comes back to the start (mission_manager + explore_lite).
+  The robot explores on its own and comes back to the start (mission_manager).
   Start it after sim.launch, slam.launch and move_base.launch; it starts driving at once.
 
     roslaunch me48b_mission exploration.launch
@@ -9,11 +9,14 @@
 <launch>
   <arg name="time_limit" default="600"/>    <!-- s; then the robot turns back -->
 
+  <!-- own: our explorer (K-032); explore_lite: the ready-made package, for comparison. The next three only matter for that. -->
+  <arg name="explorer" default="own"/>
   <arg name="min_frontier_size" default="0.75"/>   <!-- m; borders shorter than this are left alone -->
   <arg name="back_up" default="true"/>      <!-- back up when stuck (mission_manager) -->
 
   <arg name="radius" default="0.4"/>        <!-- m; half the width of the robot (0.33 m) and a little more; tahmin -->
 
+  <group if="$(eval explorer == 'explore_lite')">
   <!-- The map for explore_lite, without the places where the robot does not fit. -->
   <node pkg="me48b_mission" type="explore_map" name="me48b_explore_map" output="screen">
     <param name="radius" value="$(arg radius)"/>
@@ -34,8 +37,10 @@
     transform_tolerance: 0.5    # theirs: 0.3; like move_base
     min_frontier_size: $(arg min_frontier_size)
   </rosparam>
+  </group>
 
   <node pkg="me48b_mission" type="mission_manager" name="me48b_mission_manager" output="screen">
+    <param name="explorer" value="$(arg explorer)"/>
     <param name="time_limit" value="$(arg time_limit)"/>
     <param name="back_up" value="$(arg back_up)"/>
   </node>

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Runs the mission: explore with explore_lite, start it once more when it finds nothing left, then drive home.
+"""Runs the mission: explore, then drive home.
 
-Starts and stops explore_lite itself, because that package has no switch: after "Exploration stopped" it never goes on,
+~explorer own (default): our own explorer, own_explorer.py (docs/decisions.md K-032). ~explorer explore_lite: the ready-made
+package, kept for comparison; it is started once more when it finds nothing left. It is started and stopped here, because that package has no switch: after "Exploration stopped" it never goes on,
 and while it runs it would send its own goals against ours. Publishes the state on /mission_state (std_msgs/String).
 When the robot stands too close to something to turn (move_base may not drive backwards), it first backs up a little, only
 if the local costmap shows free floor behind it (back_up.py; docs/experiments, D-24). It does so as soon as move_base finds no
@@ -24,7 +25,8 @@ from std_srvs.srv import Empty
 import tf2_ros
 
 from back_up import room_behind, stuck
-from mission_states import DONE, FAILED, Mission
+from mission_states import DONE, EXPLORE, FAILED, Mission
+from own_explorer import OwnExplorer
 
 EXPLORER = "me48b_explore"
 BACK_UP, BACK_UP_SPEED = 0.4, 0.15      # m, m/s; tahmin
@@ -34,7 +36,8 @@ MOST_IN_A_MINUTE = 4                    # then move_base gives up by itself, so 
 
 class Manager:
     def __init__(self):
-        self.mission = Mission(rospy.get_param("~time_limit", 600.0), rospy.get_param("~checks", 1))
+        explore_lite = rospy.get_param("~explorer", "own") == "explore_lite"
+        self.mission = Mission(rospy.get_param("~time_limit", 600.0), rospy.get_param("~checks", 1 if explore_lite else 0))
         self.launcher = roslaunch.scriptapi.ROSLaunch()
         self.launcher.start()
         self.explorer, self.nothing_left = None, False
@@ -50,6 +53,15 @@ class Manager:
         self.tf = tf2_ros.Buffer()
         tf2_ros.TransformListener(self.tf)
         self.home = self.tf.lookup_transform("map", "base_link", rospy.Time(0), rospy.Duration(30)).transform.translation
+        self.own = None if explore_lite else OwnExplorer(self.move_base, self.pose)
+
+    def pose(self, frame="base_link"):
+        """(x, y, yaw) of the robot (or another frame) in the map frame, or None."""
+        try:
+            t = self.tf.lookup_transform("map", frame, rospy.Time(0)).transform
+        except tf2_ros.TransformException:
+            return None
+        return t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
 
     def on_log(self, msg):
         if msg.name == "/" + EXPLORER and "Exploration stopped" in msg.msg:
@@ -99,10 +111,14 @@ class Manager:
         self.stop_exploring()
         self.free_itself()
         self.nothing_left = False
+        if self.own:
+            return
         # its parameters are under /me48b_explore (exploration.launch)
         self.explorer = self.launcher.launch(roslaunch.core.Node("explore_lite", "explore", name=EXPLORER))
 
     def stop_exploring(self):
+        if self.own:
+            self.move_base.cancel_all_goals()
         if self.explorer:
             self.explorer.stop()
             self.explorer = None
@@ -131,7 +147,8 @@ class Manager:
         if state in (GoalStatus.PENDING, GoalStatus.ACTIVE):
             return None
         self.going_home = False
-        return state == GoalStatus.SUCCEEDED
+        pose = self.pose()      # close enough also counts when the last turn did not work out
+        return state == GoalStatus.SUCCEEDED or bool(pose) and math.hypot(pose[0] - self.home.x, pose[1] - self.home.y) < 0.4
 
     def run(self):
         rate, last = rospy.Rate(2), None
@@ -150,6 +167,8 @@ class Manager:
             if last in (DONE, FAILED):
                 rospy.spin()
             self.watch_out()
+            if self.own and last == EXPLORE:
+                self.nothing_left = self.own.tick()
             rate.sleep()
 
 

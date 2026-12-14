@@ -201,6 +201,14 @@ class DriveTest:
                     total += 1
                     seen += 0 <= i < info.height and 0 <= j < info.width and cells[i, j] >= 0
         print("known part of the tunnel floor: {:.0f} %".format(100.0 * seen / total), flush=True)
+        try:        # only our own explorer publishes it
+            m = rospy.wait_for_message("/camera_seen", OccupancyGrid, 2)
+            cells = np.array(m.data, np.int8)
+            np.savez_compressed(os.path.join(self.out, "seen.npz"), cells=cells.reshape(m.info.height, m.info.width),
+                                resolution=m.info.resolution, origin=(m.info.origin.position.x, m.info.origin.position.y))
+            print("camera has seen: {:.0f} %".format(100.0 * (cells == 0).sum() / max(1, (cells >= 0).sum())), flush=True)
+        except rospy.ROSException:
+            pass
         self.save()
         if problem:
             raise RuntimeError(problem)
@@ -315,7 +323,7 @@ class DriveTest:
         self.rates()
         self.report("start")
         if style == "explore":
-            return self.follow_mission(900)
+            return self.follow_mission(1400)
         if tour:
             return self.tour(back, style)
         self.drive(0.5, 0, 3)
