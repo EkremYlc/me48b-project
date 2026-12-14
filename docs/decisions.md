@@ -86,6 +86,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-033 | Final dünyası: LTU mağara modelinden bir parça + göçükler (`mine_dark.world`) | 2026-12-14 | Kabul edildi |
 | K-034 | Düzeltilmiş Husky tekerlek modeli (`me48b_husky.urdf.xacro`, çarpan 1.2) | 2026-12-14 | Kabul edildi |
 | K-035 | Final dünyasında rampa yok (2D LiDAR rampayı duvar görüyor) | 2026-12-14 | Kabul edildi |
+| K-038 | Claude'un bulut oturumu için servis hesabı ve IAP ile SSH | 2026-12-14 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -552,6 +553,29 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   3-6 m kaydı (D-40).
 - **Seçenekler:** (1) 3D LiDAR ve 3D haritalama: doğru çözüm, ama bir haftaya sığmaz; (2) eğikken lazeri yok saymak: küçük tümseklere yarayabilir (D-42),
   rampanın karşıdan duvar görünmesini çözmez; (3) rampasız dünya (seçilen). Raporda sınır olarak yazılacak.
+### K-038: Claude'un bulut oturumu için servis hesabı ve IAP ile SSH
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Yusuf, laptopu kapalıyken telefondan Claude'un bulut oturumuyla çalışmak istiyor: makineyi açıp kapatmak,
+  SSH ile bağlanıp simülasyon başlatmak. Bulut oturumunun kapsayıcısı geçici olduğu için `gcloud auth login` her seferinde
+  kaybolur; Yusuf'un kendi bilgisayarını (Remote Control) bağlamak istenmedi.
+- **Seçenekler:**
+  1. Her oturumda `gcloud auth login`: tarayıcıdaki kodun sohbete yapıştırılması gerekir, kapsayıcı sıfırlanınca gider.
+  2. Yusuf'un bilgisayarını Remote Control ile bağlamak: laptop açık olmalı; istenmedi.
+  3. Ayrı, yetkisi kısıtlı bir servis hesabı; anahtarı Claude ortamının ayarlarında (`GCP_SA_KEY_B64`, base64) saklanır.
+- **Karar:** 3. Hesap `claude-agent@me48b-project.iam.gserviceaccount.com`. Roller: `compute.instanceAdmin.v1` (makineyi
+  açma/kapatma, SSH anahtarı ekleme), `iap.tunnelResourceAccessor` (IAP tüneli), `iam.serviceAccountUser`. Faturalama ve
+  IAM yetkisi yok. Makineye `gcloud compute ssh yusuf@me48b-sim --tunnel-through-iap` ile bağlanılır.
+- **Numara:** İlk yazıldığında K-034'tü; `yalin/exploration` dalında K-030–K-037 kullanıldığı için K-038 yapıldı.
+- **Yapılanlar (2026-12-14):** Hesap oluşturuldu (Yusuf). `allow-iap-ssh` güvenlik duvarı kuralı: yalnız Google IAP aralığı
+  35.235.240.0/20'den tcp:22. Makinede `enable-oslogin=FALSE` (SSH anahtarları metadata'dan; `docs/vm.md`'deki
+  `gcloud compute ssh <isim>@me48b-sim` yöntemi). Roller Editor yetkisiyle verilemedi; proje sahibi Yalın verdi.
+- **Doğrulama (2026-12-14):** Claude'un bulut oturumundan servis hesabıyla makine listelendi, IAP üzerinden `yusuf` olarak
+  bağlanıp `kim-var` çalıştırıldı (SSH anahtarı proje metadata'sına 1 günlük süreyle eklendi: `--ssh-key-expire-after=1d`).
+  Roller IAM'den okunamadı (Cloud Resource Manager API kapalı); yetkiler işlevsel olarak doğrulandı. Bulut ortamında iki
+  not: ortam `CLOUDSDK_AUTH_ACCESS_TOKEN` yer tutucusu koyuyor, gcloud komutları `env -u CLOUDSDK_AUTH_ACCESS_TOKEN` ile
+  çalıştırılmalı; `gcloud compute ssh` için `openssh-client` kurulmalı.
+- **Sonuçları:** Claude da CLAUDE.md'deki kredi kurallarına uyar: durdurmadan önce `kim-var`, makineyi büyütmez. Hesap
+  artık gerekmezse silinir (`gcloud iam service-accounts delete ...`) ve anahtar ortam ayarlarından kaldırılır.
 
 ## Bekleyen kararlar
 
