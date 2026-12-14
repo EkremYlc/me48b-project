@@ -937,3 +937,10 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   1.4 katı. (4) Kamera her turda en az %90 görür.
 - **Karar kuralı (D-34 ve D-35 birlikte):** Süresi `hazir`ın 1.4 katını geçmeyen ve en az onun kadar kazazede bulan ayar seçilir; ikisi de uyarsa daha kısa
   süren. Hiçbiri uymazsa hazır program kullanılır ve K-032 reddedilir. Dokunma ayrı iştir, seçilen programdan bağımsız çözülecek.
+
+## D-36: Aynı üç ayar ortak sanal makinede; L tünel
+
+- **Soru:** Keşif şimdiye kadar sadece Mac'te çalıştı. `me48b-sim`de (4 çekirdek) de aynı sonucu veriyor mu?
+- **Yöntem:** D-34'ün üç ayarı, yerleşim 88-91 (hiç kullanılmadı), 12 tur; kamera yavaşlamasın diye birer birer (K-023). Sürücü: `sirayla.sh`.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 4/4 eve döner. (2) Her ayar en az 11/12 kazazede. (3) Süre sıralaması Mac'teki gibi: `hazir` en hızlı.
+  (4) Simülasyon hızı (RTF) ortalama en az 0.8 (D-13'te keşif ve `move_base` olmadan 0.87). Dokunma yine olabilir.
