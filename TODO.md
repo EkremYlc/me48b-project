@@ -21,8 +21,9 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): açılıyor mu, Husky sığıyor mu, akıcı mı? Maden elendi (engebeli zemin, 2D LiDAR yeri duvar görüyor); mağaranın girişi denendi, RTF ölçümü ve derin bölgeler kaldı (sonuçlar `docs/plan.md` bölüm 6) | Kayra |
-| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` iki adayı da indiriyor (sürüm sabit, bütünlük kontrolü var); dünya seçilince sadeleştirilecek | Kayra |
+| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): maden elendi (engebeli zemin, 2D LiDAR yeri duvar görüyor); mağaranın girişi denendi, RTF ölçümü ve derin bölgeler kaldı (sonuçlar `docs/plan.md` bölüm 6) | Yalın (Kayra'dan devralındı) |
+| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` iki adayı da indiriyor (sürüm sabit, bütünlük kontrolü var); dünya seçilince sadeleştirilecek | Yalın (Kayra'dan devralındı) |
+| 🔄 | Eğimli zemin: robot ve 2D LiDAR kaç dereceye kadar çalışıyor? Tümsekli tünelde 5°, 10°, 15° denenecek (D-40) | Yalın |
 | ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Kayra |
 | 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: `place_victims` oturan insan, sandık ve kutuyu yerleştiriyor; maden dünyası için alan dosyası eksik (dünya seçilince) | Yalın |
 
