@@ -12,6 +12,10 @@
   <arg name="planners" default="$(find me48b_navigation)/config/move_base/planners.yaml"/>
   <arg name="turn_filter" default="true"/>    <!-- slower while turning: less sliding, better map (D-15) -->
 
+  <!-- Tested in docs/experiments, D-30: keeps the feet of people in the map and stays further away from everything. -->
+  <arg name="low_clearing" default="true"/>   <!-- false: the low laser only adds obstacles, it never takes one away -->
+  <arg name="padding" default="0.05"/>        <!-- m around the robot, local costmap only -->
+
   <node pkg="move_base" type="move_base" name="move_base" output="screen">
     <remap from="cmd_vel" to="/cmd_vel_nav" if="$(arg turn_filter)"/>
     <remap from="odom" to="/odometry/filtered"/>
@@ -20,6 +24,8 @@
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="local_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_global.yaml" ns="global_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_local.yaml" ns="local_costmap"/>
+    <param name="local_costmap/low_obstacles/low_laser/clearing" value="$(arg low_clearing)"/>
+    <param name="local_costmap/footprint_padding" value="$(arg padding)"/>
   </node>
 
   <node pkg="me48b_navigation" type="turn_filter" name="me48b_turn_filter" output="screen" if="$(arg turn_filter)">

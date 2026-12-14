@@ -1,0 +1,2 @@
+harita | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2 | planners:=REPO/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml | back_up:=true
+guvenli | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2 | planners:=REPO/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false padding:=0.12 | back_up:=true

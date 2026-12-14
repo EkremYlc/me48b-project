@@ -792,8 +792,45 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) 12 turun en az 11'i eve döner. (2) Zeminin %80'inden azını gören tur kalmaz. (3) 57-62'de en az
   16/18 kazazede (D-26: 14), 63-68'de en az 15/18. (4) Eğim 2°'den az.
 
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %65, en az %42): eve dönen **12/12**, kazazede 29/36, hata 0.083 / 0.26 m, süre 193 s, zemin %90, en çok eğim 11.5°.
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | En az 11/12 eve döner | Evet |
+  | 2 | Zeminin %80'inden azını gören tur yok | **Hayır:** 61 ve 65 (%60) |
+  | 3 | 57-62'de en az 16/18, 63-68'de en az 15/18 | 14/18 **hayır**, 15/18 evet |
+  | 4 | Eğim 2°'den az | **Hayır:** 66'da 11.5° |
+
+- **Erken dönüş sürüyor:** robot geri çıkınca yine kaya ile duvar arasındaki dar yeri hedef alıyor. Kayıtlı haritalarda denendi: duvar ve engeller
+  0.4 m büyütülünce bu hedefler kayboluyor, açık ikinci kol (3.0 m yerine 2.3 m uzunlukta) kalıyor.
+- **Bulunamayan 7 kazazedenin** 4'ü bu iki turda; 3'ü ikinci kolun sol duvarında, robot 1.2-1.5 m yanından geçti ama kamera o yöne bakmadı.
+- **Ayağa basma** (`cizim/ayak_ve_isaretler.png`; siyah: robot, kırmızı nokta: alçak lazer, pembe: haritadaki engel, yeşil/mavi: kişinin
+  gerçek bacakları): iki olayda da ayak robotun ön köşesinde, lazerin görüş sınırında (±86°), ve ayağın son 10-20 cm'si haritada işaretli değil.
+  Ayak en uzağa tam lazer yüksekliğinde uzanıyor (0.15-0.25 m), yani lazerin altında kalmıyor. İşaretin neden eksik olduğu kanıtlanmadı
+  (tahmin: yanından geçen ışınlar siliyor).
+- **Yeni ölçü** (`docs/experiments/kisi_mesafe.py`): gövde ile gerçek bacaklar arasındaki en küçük mesafe. D-23 ve D-25...D-29'un 66 turunun **11'inde
+  5 cm'den az**; eğim bunların çoğunu göstermiyor.
+
 ## D-29: Aynı ayar, sahte mağara
 
 - **Yöntem:** `erken`, yerleşim 5-10 (hiç kullanılmadı), 6 tur.
 - **Beklenti (2026-12-14, deneyden önce):** (1) En az 5/6 eve döner. (2) En az 15/18 kazazede. (3) Zeminin en az %90'ı. (4) Eğim 2°'den az.
 - **Karar kuralı (D-28 ve D-29):** 1 ve 2 ikisinde de tutarsa bu ayar ana ayar olarak önerilir.
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %61, en az %41): eve dönen **6/6**, kazazede 15/18, hata 0.079 / 0.22 m, süre 459 s, zemin %98, en çok eğim
+  14.7° (yerleşim 6, ayağa basma). Beklentiler: 1, 2, 3 evet, 4 **hayır**.
+- **Karar kuralı:** D-28'de 2. beklenti tutmadı, ayar henüz önerilmiyor.
+
+## D-30: Robotun sığmadığı yerler kapalı, kişilere daha uzak; L tünel
+
+- **Yöntem:** İki ayar, yerleşim 61, 65, 66 (D-28'de sorunlu) ve 69-73 (hiç kullanılmadı), 16 tur:
+  - `harita`: D-28 `erken` + `explore_lite` artık `/map` yerine `/explore_map` kullanıyor: engeller 0.4 m büyütülmüş (`explore_map`)
+  - `guvenli`: `harita` + alçak lazer engel siler değil, sadece ekler; yerel haritada robotun çevresindeki pay 0.05 yerine 0.12 m
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 8/8 eve döner. (2) Zeminin %80'inden azını gören tur yok. (3) `guvenli`de kişiye 5 cm'den
+  çok yaklaşan tur 0, `harita`da en az 1. (4) Her ayar en az 20/24 kazazede. (5) `guvenli` daha çok sıkışır, biraz daha uzun sürer.
+- **Karar kuralı:** 1 ve 2 tutan ayarlardan kişiye daha az yaklaşan seçilir.
+
+## D-31: Aynı iki ayar, sahte mağara
+
+- **Yöntem:** Yerleşim 6 (D-29'da ayağa basılan) ve 11-13 (hiç kullanılmadı), 8 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Her ayar 4/4 eve döner. (2) Dar geçit (2.2 m) büyütülmüş haritada da açık kalır, zeminin en az %90'ı.
+  (3) `guvenli`de kişiye 5 cm'den çok yaklaşan tur 0. (4) Her ayar en az 10/12 kazazede.

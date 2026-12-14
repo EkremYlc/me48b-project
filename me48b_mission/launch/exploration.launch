@@ -12,12 +12,19 @@
   <arg name="min_frontier_size" default="0.75"/>   <!-- m; borders shorter than this are left alone -->
   <arg name="back_up" default="true"/>      <!-- back up when stuck (mission_manager) -->
 
+  <arg name="radius" default="0.4"/>        <!-- m; half the width of the robot (0.33 m) and a little more; tahmin -->
+
+  <!-- The map for explore_lite, without the places where the robot does not fit. -->
+  <node pkg="me48b_mission" type="explore_map" name="me48b_explore_map" output="screen">
+    <param name="radius" value="$(arg radius)"/>
+  </node>
+
   <!-- explore_lite. Values of its own explore.launch (github.com/hrnr/m-explore, noetic-devel). It goes to the border
        between free and unknown cells (frontier; Yamauchi 1997, doi.org/10.1109/CIRA.1997.613851). -->
   <rosparam ns="me48b_explore" subst_value="true">
     robot_base_frame: base_link
-    costmap_topic: map
-    costmap_updates_topic: map_updates
+    costmap_topic: explore_map
+    costmap_updates_topic: explore_map_updates
     visualize: true
     planner_frequency: 0.33
     progress_timeout: 30.0      # s without progress, then this place goes on the list of places to skip
