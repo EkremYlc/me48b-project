@@ -997,6 +997,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (`move_base.launch leg_margin:=0.15`). Duvarlar aynı kalır, tünel daralmaz.
 - **Yöntem:** `hazirpay` ve `kisapay` (D-34 `hazir` ve `kisa` + pay + iki düzeltme), yerleşim 76, 81, 86, 87 (kendi programımızın bacağa 5 cm'den çok
   yaklaştığı ya da sıkıştığı yerler) ve 92, 93 (yeni); 12 tur, birer birer. Karşılaştırma önceki turlarla yapılır (çoğu Mac'te), ayrı kontrol turu yok.
+- **Yanlış başlangıç:** İlk deneme 20:20'de başladı, `hazirpay` 76'dan sonra durduruldu, sonucu kullanılmıyor: Husky'nin `front_laser`'ı baş aşağı takılı
+  (TF: 180° roll; Kayra da fark etmişti), program sağla solu karıştırıyordu. Düzeltildi, teste eklendi, deney baştan başladı.
 - **Beklenti (2026-12-14, deneyden önce):** (1) 12/12 eve döner. (2) Dokunma 0, 5 cm'den çok yaklaşma 0. (3) En yakın mesafenin ortancası `kisapay`da en
   az 0.20 m (D-34 `kisa`: 0.15). (4) Robot hiçbir turda 60 s'den uzun yerinde kalmaz. (5) En az 33/36 kazazede.
 

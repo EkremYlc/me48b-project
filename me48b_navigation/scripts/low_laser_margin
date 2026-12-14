@@ -28,7 +28,10 @@ class Node:
     def pose(self, frame):      # the lasers are fixed to the robot: look it up once
         if frame not in self.poses:
             t = self.tf.lookup_transform("base_link", frame, rospy.Time(0)).transform
-            self.poses[frame] = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+            q = t.rotation       # yaw = where the x axis points; upside down (-1) = the z axis points down
+            self.poses[frame] = (t.translation.x, t.translation.y,
+                                 math.atan2(2 * (q.x * q.y + q.w * q.z), 1 - 2 * (q.y ** 2 + q.z ** 2)),
+                                 1 if 1 - 2 * (q.x ** 2 + q.y ** 2) > 0 else -1)
         return self.poses[frame]
 
     def on_low(self, msg):
@@ -42,7 +45,7 @@ class Node:
                 ranges = np.array(msg.ranges)
                 angles = msg.angle_min + np.arange(len(ranges)) * msg.angle_increment
                 ok = np.isfinite(ranges) & (ranges < msg.range_max)
-                r, a = np.where(ok, ranges, 0.0), angles + low_pose[2]
+                r, a = np.where(ok, ranges, 0.0), low_pose[3] * angles + low_pose[2]
                 points = np.column_stack([low_pose[0] + r * np.cos(a), low_pose[1] + r * np.sin(a)])
                 which = ok & low_only(points, main.ranges, main.angle_min, main.angle_increment, main_pose)
                 msg.ranges = grow(ranges, angles, which, self.margin).tolist()

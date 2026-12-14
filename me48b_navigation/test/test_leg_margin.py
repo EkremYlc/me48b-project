@@ -12,7 +12,12 @@ angles = np.linspace(-1.5, 1.5, 181)
 # the main LiDAR (1 degree apart, at the origin) sees a wall 3 m away all around
 main = np.full(271, 3.0)
 points = np.array([[1.0, 0.0], [2.95, 0.0], [0.0, 1.0], [-1.0, 0.0]])       # leg, wall, leg at the side, behind it
-assert low_only(points, main, np.radians(-135), np.radians(1), (0, 0, 0)).tolist() == [True, False, True, False]
+assert low_only(points, main, np.radians(-135), np.radians(1), (0, 0, 0, 1)).tolist() == [True, False, True, False]
+# a wall 1 m away on the left only (angles > 0), then the same readings from a LiDAR that is mounted upside down
+main = np.where(np.radians(np.arange(-135, 136)) > 0, 1.0, 3.0)
+points = np.array([[0.0, 1.0], [0.0, -1.0]])        # left, right
+assert low_only(points, main, np.radians(-135), np.radians(1), (0, 0, 0, 1)).tolist() == [False, True]
+assert low_only(points, main, np.radians(-135), np.radians(1), (0, 0, 0, -1)).tolist() == [True, False]
 
 ranges = np.full(181, np.inf)
 ranges[90] = 1.0        # straight ahead
