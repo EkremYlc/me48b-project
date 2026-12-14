@@ -1085,3 +1085,16 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) En büyük eğim 3-8°. (2) `hazirduz` 3/3 eve döner, en az 12/15 kazazede. (3) `hazir`da yerde sahte engeller
   olur; en az bir turda robot takılır ya da keşif erken biter. (4) `hazirduz`un SLAM hatası `hazir`dan küçük. (5) 0.17 m'deki lazer için risk:
   `hazirduz`da tümseğin üstünde 1-2 s kör gitmek bacağa dokunmaya yol açabilir.
+
+## D-43: Tam görev, tek komut
+
+- **Yöntem:** `roslaunch me48b_mission mission.launch seed:=5` (kendi keşif programımız, maden, 5 kazazede), Mac. Başka hiçbir komut verilmedi.
+  İlk deneme olduğu için önceden yazılmış bir beklenti yok.
+- **Sonuç:** Girişe döndü, **5/5 kazazede**, ortalama hata 0.10 m (en büyük 0.23), 1315 s, 294 m, kamera zeminin %96'sını gördü. Harita ve rapor:
+  `D-43_tam_gorev/`. Aynı yere tekrar tekrar gitmesi yüzünden yol uzun.
+
+## D-44: Gerçekçi lazer gürültüsü (12 mm, K-036) ve görevin gerçek robot modeli
+
+- **Yöntem:** `hazir` ve `kisa`, D-41 gibi, ama lazer gürültüsü 12 mm ve görevdeki `me48b_husky` modeli. Yerleşim 11, 12; 4 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) 4/4 eve döner. (2) Kazazede sayısı D-41'deki kadar (tur başına en az 4). (3) Ortalama konum hatası D-41'den en çok
+  0.05 m fazla. (4) SLAM hatası en çok 0.5 m. (5) Costmap'lerde yeni sahte engel yok; 60 s'den uzun duran yok.

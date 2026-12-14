@@ -34,7 +34,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
 | ✅ | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu belirgin yavaşlatmıyor (D-08) | Yalın |
-| ⬜ | Sensör gürültüsü ayarları (Çar 16) | Yalın (Yusuf'tan devralındı) |
+| 🔄 | Sensör gürültüsü: ana lazer veri sayfasındaki 12 mm (K-036), diğerlerinde vardı; etkisi deneniyor (D-44) | Yalın (Yusuf'tan devralındı) |
 
 ## 4. Lokalizasyon ve haritalama
 
@@ -64,14 +64,14 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Durum makinesi: keşif, girişe dönüş, sonunda rapor (harita + konumlar) çalışıyor; `roslaunch me48b_mission mission.launch` her şeyi başlatır. İnceleme (yaklaşıp bakma) isteğe bağlı | Yalın |
+| 🔄 | Durum makinesi: keşif, girişe dönüş, sonunda rapor (harita + konumlar) çalışıyor; `roslaunch me48b_mission mission.launch` her şeyi başlatır. İlk tam görevde 5/5 kazazede ve dönüş (D-43). İnceleme (yaklaşıp bakma) isteğe bağlı | Yalın |
 | 🔄 | Süre sınırı ve keşif bitti kararı (`mission_manager` içinde çalışıyor) | Yalın |
 
 ## 8. Değerlendirme
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Ölçütler: keşfedilen alan, bulunan kazazede, konum hatası, görev süresi, çarpışma (Çar 16) | Yalın |
+| ✅ | Ölçütler: alan, kazazede, konum hatası, süre, yol, takılma, dokunma: `rosrun me48b_mission evaluate_runs KLASÖR --world mine` | Yalın |
 | 🔄 | Farklı kazazede yerleşimleriyle tekrarlı deneyler: test tünelinde 10 yerleşim, 30/30 bulundu, ortalama hata 0.09 m (D-16); navigasyon ve maden dünyası gelince tekrarlanacak | Yalın |
 
 ## 9. Uzantılar (zaman kalırsa)
@@ -88,5 +88,5 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
 | ⬜ | Video demo | 20 Aralık | Yalın |
-| ⬜ | IEEE formatında rapor | 19 Aralık | Yalın |
+| 🔄 | IEEE formatında rapor (`report/main.tex`, taslak; final sonuçları ve sonuç bölümü bekliyor) | 19 Aralık | Yalın |
 | ⬜ | Final sunumu ve canlı demo (hazırlık 20 Aralık'ta biter; son teslim 21 Aralık) | 21 Aralık | Takım |

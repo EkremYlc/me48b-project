@@ -28,6 +28,7 @@
 
   <arg name="laser" default="true"/>
   <arg name="low_laser" default="false"/>   <!-- small laser on the bumper that sees legs on the floor (K-031) -->
+  <arg name="laser_noise" default="0.012"/>   <!-- m, standard deviation; only me48b_husky.urdf.xacro uses it (K-036) -->
   <arg name="wheel_multiplier" default="1.875"/>   <!-- value of husky_control; tested in experiment D-20 -->
   <arg name="camera" default="true"/>
   <arg name="headlight" default="true"/>    <!-- the robot's own light; off only to compare -->
@@ -68,7 +69,7 @@
   <param name="robot_description"
          command="$(find xacro)/xacro '$(arg husky_xacro)' laser_enabled:=$(arg laser)
                   urdf_extras:=$(find me48b_bringup)/urdf/me48b_extras.urdf.xacro camera_enabled:=$(arg camera) headlight:=$(arg headlight)
-                  low_laser:=$(arg low_laser)"/>
+                  low_laser:=$(arg low_laser) laser_noise:=$(arg laser_noise)"/>
 
   <!-- Start pose, for the ground truth logger (me48b_navigation): the robot's estimates start at (0, 0, 0) here,
        so the true pose is shifted by this to be comparable. -->

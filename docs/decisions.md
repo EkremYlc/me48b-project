@@ -553,6 +553,26 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Seçenekler:** (1) 3D LiDAR ve 3D haritalama: doğru çözüm, ama bir haftaya sığmaz; (2) eğikken lazeri yok saymak: küçük tümseklere yarayabilir (D-42),
   rampanın karşıdan duvar görünmesini çözmez; (3) rampasız dünya (seçilen). Raporda sınır olarak yazılacak.
 
+### K-036: Ana lazerin gürültüsü veri sayfasındaki gibi 12 mm
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın (Yusuf'tan devralındı)
+- **Karar:** SICK LMS111'in gürültüsü 1 mm yerine 12 mm standart sapma (`sim.launch laser_noise`, `me48b_sick_lms1xx.urdf.xacro`). Diğer sensörler olduğu
+  gibi: kamera 0.007, alçak lazer 5 mm, IMU Husky modelindeki değerler (hepsinde gürültü zaten vardı).
+- **Neden:** Üreticinin veri sayfası istatistiksel hatayı 12 mm, sistematik hatayı ±30 mm veriyor
+  (https://www.sick.com/media/pdf/2/42/842/dataSheet_LMS111-10100_1041114_tr.pdf); `lms1xx` paketindeki 1 mm fazla iyimser.
+- **Seçenekler:** (1) 1 mm kalsın; (2) 12 mm (seçilen); (3) sistematik hatayı da eklemek: her cihazda sabit bir kayma olduğu için simülasyonda tek değer
+  seçmek keyfi olurdu, eklenmedi ve raporda söylenir.
+- **Sonuçları:** D-44'e kadarki deneyler 1 mm ile yapıldı. Final değerlendirmesi 12 mm ile.
+
+### K-037: Final sınavının geçme şartları
+
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (Yalın'a soruldu) · **Kim:** Yalın
+- **Karar:** Kod donduktan sonra madende, hiç kullanılmamış 20 yerleşimde 20 tur (100 kazazede), müdahale yok. Başlayan her tur sayılır. Geçme şartları:
+  en az 19 tur girişte biter; en az 90 kazazede bulunur; ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
+  rapor yazılır. Ölçen program: `evaluate_runs`.
+- **Neden:** Şart deneyden önce yazılmazsa sonuca göre şart seçilebilir. Sayılar bizim seçimimiz, dersin şartı değil.
+- **Sonuçları:** Geçemezsek sebep düzeltilir ve yeni yerleşimlerle tekrarlanır; ilk sonuç da raporda yazılır.
+
 ## Bekleyen kararlar
 
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya

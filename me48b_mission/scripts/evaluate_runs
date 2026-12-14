@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Measures of finished runs of run_victim_experiment:
+
+    rosrun me48b_mission evaluate_runs docs/experiments/D-41_maden --world mine
+
+One line per run and one per variant, and FOLDER/olcumler.csv with everything. All positions are the true ones from Gazebo;
+the robot itself never uses them. Every started run counts, also one that broke off. What the columns mean:
+    home       the robot ended the mission at the entrance by itself
+    found      victims reported within 1 m of the true place, and reported ones that are wrong
+    error      horizontal distance between the reported and the true place of those (m)
+    floor      part of the floor that is on the final map (%) and the same in m2 (worlds with a floor picture)
+    time, way  from the first to the last moment of the mission (s of simulation time), and meters driven
+    still      longest time without moving 10 cm or turning 10 degrees (s)
+    slam, odom largest distance between the estimated and the true position (m)
+    person     smallest distance between the body of the robot and a person (m); 0 = touched
+"""
+import argparse
+import csv
+import glob
+import math
+import os
+import re
+
+import numpy as np
+
+CONFIG = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "config")
+BODY = 0.5, 0.335       # m, half length and half width of the Husky
+FOUND = 1.0             # m, a victim reported farther away than this counts as wrong
+
+
+def rows(path):
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def legs():
+    """Points of the person model the body of the robot (lower than 0.35 m) could touch, in the frame of the model."""
+    mesh = os.path.join(CONFIG, "../../me48b_worlds/models/victim_person/meshes/rescue_randy.dae")
+    with open(mesh) as f:
+        numbers = re.search(r"<float_array[^>]*POSITION[^>]*>([^<]*)", f.read())[1].split()
+    points = np.array(numbers, float).reshape(-1, 3) * 1e-4 + (-.65, -.1, -.618)     # pose in model.sdf
+    return points[points[:, 2] < .35][::3, :2]
+
+
+def longest_rest(track, move=0.10, turn=10.0):
+    """Seconds until the robot has left a circle of `move` m or turned by `turn` degrees, the longest one."""
+    best, at = 0.0, track[0]
+    for t in track:
+        if math.hypot(t[1] - at[1], t[2] - at[2]) > move or abs((t[3] - at[3] + 180) % 360 - 180) > turn:
+            at = t
+        best = max(best, t[0] - at[0])
+    return best
+
+
+def closest_person(track, people, points):
+    best = float("inf")
+    world = []
+    for x, y, yaw in people:
+        c, s = math.cos(yaw), math.sin(yaw)
+        world.append(np.c_[x + c * points[:, 0] - s * points[:, 1], y + s * points[:, 0] + c * points[:, 1]])
+    if not world:
+        return best
+    world = np.vstack(world)
+    for t in track[::2]:
+        p = world - (t[1], t[2])
+        c, s = math.cos(math.radians(t[3])), math.sin(math.radians(t[3]))
+        dx = np.abs(p[:, 0] * c + p[:, 1] * s) - BODY[0]
+        dy = np.abs(-p[:, 0] * s + p[:, 1] * c) - BODY[1]
+        best = min(best, np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)).min())
+    return best
+
+
+def floor_points(config):
+    f = config["floor"]
+    i, j = np.nonzero(~np.isnan(f["heights"]))
+    return np.c_[f["origin"][0] + (j + .5) * f["resolution"], f["origin"][1] + (i + .5) * f["resolution"]], f["resolution"] ** 2
+
+
+def match(found, truth):
+    """Errors of the victims that are right, and how many reports are wrong. Both {number: (x, y)}."""
+    errors = {n: math.hypot(p[0] - truth[n][0], p[1] - truth[n][1]) for n, p in found.items() if n in truth}
+    good = {n: e for n, e in errors.items() if e <= FOUND}
+    return good, len(found) - len(good)
+
+
+def run(folder, points, config):
+    seed = glob.glob(folder + "/seed_*/")
+    log = folder + ".log"
+    text = open(log, errors="replace").read() if os.path.exists(log) else ""
+    r = dict(run=os.path.basename(folder), home=re.findall(r"mission at (\d+) s: (\w+)", text)[-1:] != [] and
+             re.findall(r"mission at (\d+) s: (\w+)", text)[-1][1] == "DONE")
+    d = seed[0] if seed else folder + "/"
+    truth = {int(q["victim"]): (float(q["x"]), float(q["y"])) for q in rows(d + "victims_truth.csv")}
+    people = [(float(q["x"]), float(q["y"]), float(q["person_yaw"])) for q in rows(d + "victims_truth.csv")]
+    good, wrong = match({int(q["victim"]): (float(q["x"]), float(q["y"])) for q in rows(d + "victims_found.csv")}, truth)
+    r.update(found=len(good), victims=len(truth), wrong=wrong, errors=sorted(good.values()),
+             error=np.mean(list(good.values())) if good else float("nan"), worst=max(good.values()) if good else float("nan"))
+    keys = "time", "robot_x", "robot_y", "robot_yaw", "odom_x", "odom_y", "map_x", "map_y", "tilt"
+    track = [[float(q[k]) for k in keys] for q in rows(d + "track.csv")]
+    if track:
+        a = np.array(track)
+        r.update(time=a[-1, 0] - a[0, 0], way=float(np.hypot(np.diff(a[:, 1]), np.diff(a[:, 2])).sum()), still=longest_rest(track),
+                 odom=float(np.nanmax(np.hypot(a[:, 4] - a[:, 1], a[:, 5] - a[:, 2]))),
+                 slam=float(np.nanmax(np.hypot(a[:, 6] - a[:, 1], a[:, 7] - a[:, 2]))), tilt=a[:, 8].max(),
+                 person=closest_person(track, people, points))
+    known = re.search(r"tunnel floor: (\d+)", text)
+    r["floor"] = float(known[1]) if known else float("nan")
+    if config and "floor" in config and os.path.exists(d + "map.npz"):
+        p, area = floor_points(config)
+        m = np.load(d + "map.npz")
+        ij = ((p - m["origin"][:2]) / float(m["resolution"])).astype(int)
+        inside = (ij >= 0).all(1) & (ij[:, 1] < m["cells"].shape[0]) & (ij[:, 0] < m["cells"].shape[1])
+        n = int((m["cells"][ij[inside, 1], ij[inside, 0]] >= 0).sum())
+        r["floor"], r["area"] = 100.0 * n / len(p), n * area
+    return r
+
+
+COLUMNS = ("run", "home", "found", "victims", "wrong", "error", "worst", "floor", "area", "time", "way", "still", "slam", "odom", "person", "tilt")
+
+
+def line(r):
+    g = {k: r.get(k, float("nan")) for k in COLUMNS}
+    return ("{run:14s} home {home!s:5} found {found}/{victims} wrong {wrong}  error {error:.2f} worst {worst:.2f} m  floor {floor:.0f} %  "
+            "{time:.0f} s {way:.0f} m  still {still:.0f} s  slam {slam:.2f} odom {odom:.2f} m  person {person:.2f} m").format(**g)
+
+
+def summary(name, q):
+    errors = [e for r in q for e in r["errors"]]
+    ran = [r for r in q if "time" in r]
+    mean = lambda k: np.nanmean([r.get(k, float("nan")) for r in ran]) if ran else float("nan")
+    most = lambda k: max([r.get(k, float("nan")) for r in ran] or [float("nan")])
+    return ("{}: {} runs, home {}, victims {}/{}, wrong {}, error mean {:.3f} worst {:.2f} m, floor {:.0f} %, time {:.0f} s, way {:.0f} m, "
+            "longest still {:.0f} s, slam worst {:.2f} m, odom worst {:.2f} m, touched a person in {} runs").format(
+                name, len(q), sum(r["home"] for r in q), sum(r["found"] for r in q), sum(r["victims"] for r in q), sum(r["wrong"] for r in q),
+                np.mean(errors) if errors else float("nan"), max(errors or [float("nan")]), mean("floor"), mean("time"), mean("way"),
+                most("still"), most("slam"), most("odom"), sum(r.get("person", 9) == 0 for r in q))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("folder")
+    parser.add_argument("--world", help="mine, mine_uneven: also measures the floor in m2")
+    args = parser.parse_args()
+    config = None
+    if args.world:
+        from victim_placement import load_config
+        config = load_config(os.path.join(CONFIG, "victim_areas_{}.yaml".format(args.world)))
+    points, variants = legs(), {}
+    runs = [p[:-4] for p in sorted(glob.glob(args.folder.rstrip("/") + "/*_*.log"))]
+    for folder in runs:
+        r = run(folder, points, config)
+        variants.setdefault(r["run"].rsplit("_", 1)[0], []).append(r)
+        print(line(r))
+    for name, q in variants.items():
+        print(summary(name, q))
+    with open(os.path.join(args.folder, "olcumler.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(COLUMNS)
+        for r in (r for q in variants.values() for r in q):
+            w.writerow(["{:.3f}".format(r[k]) if isinstance(r.get(k), float) else r.get(k, "") for k in COLUMNS])
+
+
+if __name__ == "__main__":
+    main()

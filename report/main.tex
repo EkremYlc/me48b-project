@@ -5,7 +5,7 @@
 \graphicspath{{figures/}}
 \begin{document}
 \title{An Autonomous Search Robot for Underground Mines after Accidents}
-\author{\IEEEauthorblockN{Yal{\i}n \"Ozsoy, \todo{Yusuf: full name}, \todo{Kayra: full name}}
+\author{\IEEEauthorblockN{Yal{\i}n \"Ozsoy, Yusuf Ekrem Yolcu, H\"useyin Kayra Timzan}
 \IEEEauthorblockA{Department of Mechanical Engineering, Bo\u{g}azi\c{c}i University, Istanbul, Turkey\\ME48B Term Project, 2026}}
 \maketitle
 
@@ -33,7 +33,7 @@ Our main observations are:
 \item Choosing goals by what the LiDAR has mapped misses victims, because the LiDAR maps a wall from far away while the camera can only
 read a marker within \SI{5}{m}. Planning for the camera raises the share of floor the camera sees and the victims found, at the price of a
 longer mission.
-\item Most failed missions did not come from the planner but from small geometric details: legs below the LiDAR plane, obstacle traces
+\item Many failures during development came not from the planner but from small geometric details: legs below the LiDAR plane, obstacle traces
 smeared by odometry drift, and a robot that may not turn where it stopped. Simple recovery behaviors removed most of them.
 \item A 2D LiDAR takes ramps for walls. The robot can climb \SI{15}{\degree}, but its map breaks at \SI{5}{\degree}.
 \end{itemize}
@@ -101,8 +101,8 @@ We developed the system in two worlds of our own (an L-shaped tunnel and a cave 
 \SI{524}{m^2} piece of the subterranean world of Koval et al.\ \cite{koval2020}, about $39\times\SI{35}{m}$, with one loop, four junctions and
 dead ends. We closed the cut tunnels with rock falls and added rock piles. The world is dark.
 
-\begin{figure}[t]\centering\fbox{\parbox[c][4cm][c]{.9\linewidth}{\centering\todo{Map of the mine with the path and the victims}}}
-\caption{\todo{One mission in the mine.}}\label{fig:mine}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/mission_map}
+\caption{Map written by the robot after one mission in the mine (\SI{1315}{s}, \SI{294}{m}). Blue: path, S: entrance, squares: the five victims. Gray floor was mapped but not seen by the camera.}\label{fig:mine}\end{figure}
 
 \subsection{Procedure and Metrics}
 For every run, the victims are placed at random along the walls (five in the mine, three in the other worlds). A placement is decided by a seed; seeds used for

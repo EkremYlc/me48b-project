@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
-<!-- ME48B: husky_description's husky.urdf.xacro (noetic-devel) with one change: it includes me48b_husky_wheel.urdf.xacro.
-     Why: with the original, turns on the spot were 0.89 +- 0.38 of what was asked after driving; with this and wheel_multiplier 1.2 they are 1.00 to 1.08; docs/experiments D-18, docs/decisions.md K-034. -->
+<!-- ME48B: husky_description's husky.urdf.xacro (noetic-devel) with two changes: it includes me48b_husky_wheel.urdf.xacro
+     and me48b_sick_lms1xx.urdf.xacro (laser noise of the data sheet, K-036).
+     Why the wheels: with the original, turns on the spot were 0.89 +- 0.38 of what was asked after driving; with this and wheel_multiplier 1.2 they are 1.00 to 1.08; docs/experiments D-18, docs/decisions.md K-034. -->
 <!--
 Software License Agreement (BSD)
 
@@ -142,6 +143,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSI
   <xacro:include filename="$(find husky_description)/urdf/accessories/flir_blackfly_mount.urdf.xacro"/>
   <xacro:include filename="$(find husky_description)/urdf/accessories/sensor_arch.urdf.xacro"/>
   <xacro:include filename="$(find husky_description)/urdf/accessories/sick_lms1xx_mount.urdf.xacro"/>
+  <xacro:include filename="$(find me48b_bringup)/urdf/me48b_sick_lms1xx.urdf.xacro"/>
   <xacro:include filename="$(find husky_description)/urdf/accessories/vlp16_mount.urdf.xacro"/>
   <xacro:include filename="$(find husky_description)/urdf/decorations.urdf.xacro" />
   <xacro:include filename="$(find me48b_bringup)/urdf/me48b_husky_wheel.urdf.xacro" />
