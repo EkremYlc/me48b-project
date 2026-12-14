@@ -1,0 +1,148 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,booktabs,siunitx,xcolor,cite,url}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\graphicspath{{figures/}}
+\begin{document}
+\title{An Autonomous Search Robot for Underground Mines after Accidents}
+\author{\IEEEauthorblockN{Yal{\i}n \"Ozsoy, \todo{Yusuf: full name}, \todo{Kayra: full name}}
+\IEEEauthorblockA{Department of Mechanical Engineering, Bo\u{g}azi\c{c}i University, Istanbul, Turkey\\ME48B Term Project, 2026}}
+\maketitle
+
+\begin{abstract}
+After a mine accident, rescue teams have to enter tunnels without knowing their state or where the trapped miners are. We present a
+simulated ground robot that enters a dark, GPS-denied mine without a prior map, explores it, maps it, finds the victims, and drives back to
+the entrance with a map and a list of victim positions. The system runs on ROS Noetic and Gazebo with a Clearpath Husky that carries two 2D
+LiDARs, a camera with a light, an IMU and wheel encoders. Existing packages provide SLAM, path planning and marker detection; we add a
+mission manager with recovery behaviors, a victim localizer, and an exploration planner that chooses the next viewpoint by how much unseen
+floor the \emph{camera}, rather than the LiDAR, will see. \todo{Result of the final evaluation: victims found, position error, area, time.}
+\end{abstract}
+
+\section{Introduction}
+Mine accidents such as Soma (2014) and Amasra (2022) forced rescue teams into damaged tunnels whose state was unknown. Robots have been
+used in mine rescue for this reason \cite{murphy2009}, and the DARPA Subterranean Challenge showed teams of walking and flying robots that
+explore underground networks on their own \cite{tranzatto2022}. Our goal is smaller: one wheeled robot that goes in first and brings back
+what a rescue team needs, a map with the victims on it.
+
+The robot starts at the entrance with no map. It has to (i) know where it is without GPS, (ii) decide where to go, (iii) avoid debris and the
+people it is looking for, (iv) find the victims in the dark, and (v) come back. We evaluate it by explored area, victims found,
+position error of the victims, mission time, and contacts.
+
+Our main observations are:
+\begin{itemize}
+\item Choosing goals by what the LiDAR has mapped misses victims, because the LiDAR maps a wall from far away while the camera can only
+read a marker within \SI{5}{m}. Planning for the camera raises the share of floor the camera sees and the victims found, at the price of a
+longer mission.
+\item Most failed missions did not come from the planner but from small geometric details: legs below the LiDAR plane, obstacle traces
+smeared by odometry drift, and a robot that may not turn where it stopped. Simple recovery behaviors removed most of them.
+\item A 2D LiDAR takes ramps for walls. The robot can climb \SI{15}{\degree}, but its map breaks at \SI{5}{\degree}.
+\end{itemize}
+
+\section{Related Work}
+Frontier-based exploration \cite{yamauchi1997} drives to the border between free and unknown cells; \texttt{explore\_lite}
+\cite{mexplore} is a widely used ROS implementation and our baseline. Next-best-view planners score candidate poses by the new area a sensor
+would see from there against the cost of getting there \cite{gonzalez2002}. We use this idea with the field of view of the camera. For
+mapping we use a Rao-Blackwellized particle filter \cite{grisetti2007}, and for local planning the dynamic window approach \cite{fox1997}.
+Victims carry AprilTags \cite{olson2011,wang2016}, which replaces person detection by a problem with known geometry.
+
+\section{System}
+\subsection{Robot and Simulation}
+We use the Clearpath Husky in Gazebo~11 \cite{koenig2004}. Its sensors are a 2D LiDAR \SI{0.44}{m} above the floor (\SI{270}{\degree}), a
+second short-range 2D laser on the bumper at \SI{0.17}{m}, a $640\times480$ pixel camera with a \SI{60}{\degree} horizontal field of view and a
+spot light above it, an IMU, and wheel encoders. The low laser feeds only the costmaps: the legs of a sitting person are below the plane of
+the main LiDAR, and in early runs the robot drove onto them.
+
+With the original wheel model the robot turned unpredictably: after driving, the ratio of actual to commanded turning rate was
+$0.89\pm0.38$ in 54 turns. The friction direction in the model rotates with the wheel. Fixing it to the axle and lowering the lateral friction
+to $0.3$ gave ratios between 1.00 and 1.08. This is a correction of the simulation, not a claim about the real robot.
+
+\subsection{Localization and Mapping}
+An extended Kalman filter \cite{moore2015} fuses wheel odometry and IMU. This matters for a skid-steer robot, whose wheels must
+slip in every turn \cite{siegwart2011}. \texttt{gmapping} \cite{grisetti2007} builds an occupancy grid with \SI{5}{cm} cells and 30 particles and
+corrects the odometry drift.
+
+\subsection{Navigation}
+\texttt{move\_base} plans with Dijkstra's algorithm on the global costmap and follows the path with the dynamic window approach
+\cite{fox1997} at up to \SI{0.4}{m/s} and \SI{0.6}{rad/s}. The robot does not drive backwards on its own, because nothing looks behind it.
+
+\subsection{Victim Detection}
+Each victim is a sitting person next to a box whose four sides carry \SI{20}{cm} tags of the family \texttt{tag36h11}. The four tags form a bundle, so
+every detection gives the center of the box. The position is transformed to the map frame at the time of the image and averaged with weights
+$1/\sigma^2$, where $\sigma$ grows with distance, so that close views dominate \cite{siegwart2011}. The tag number identifies the victim and prevents
+counting a person twice.
+
+\section{Exploration for the Camera}
+\subsection{Choosing the Next Viewpoint}
+From the map we keep a coarse grid of \SI{10}{cm} cells and mark the floor that the camera has already seen, i.e.\ cells within its field of
+view, not hidden by a wall, between \SI{1.8}{m} and \SI{4.5}{m} away. Nearer tags leave the image at the top, farther ones are unreadable. Every
+\SI{0.4}{m} in the reachable free space, the planner evaluates viewing directions and picks the pose $q$ with the highest
+\begin{equation}
+g(q) = A(q)\,e^{-\lambda L(q)},
+\label{eq:g}
+\end{equation}
+where $L(q)$ is the length of the path and $A(q)$ the area seen for the first time. Equation~\eqref{eq:g} is the criterion of
+Gonz\'alez-Ba\~nos and Latombe \cite{gonzalez2002}; the difference is that $A$ refers to the camera. We use $\lambda=\SI{0.15}{m^{-1}}$. Goals with
+less than \SI{0.7}{m^2} of new floor, plus \SI{0.1}{m^2} per meter of path, are ignored. Goals with \SI{0.95}{m} of clearance are preferred so
+that the robot can turn there. When no goal is left, the mission is over.
+
+\subsection{Mission Manager}
+A small state machine runs the mission: \textsc{explore}, \textsc{return}, then \textsc{done} or \textsc{failed}. The robot returns when nothing is left to see or
+when the time limit is reached. At the end it writes a map with the victims and a text report.
+
+\subsection{Recovery}
+The manager watches for a blocked local planner. It first backs up by up to \SI{0.4}{m}, only over floor that the costmap shows as free. If this
+does not help twice within a minute, it clears the costmaps. The reason is a side effect of the low laser: legs must stay in the costmap after
+they leave the laser's view, so cells are never erased; with odometry drift, copies of old legs slowly surround the robot. In two
+test runs the robot stood still for more than eight minutes because of this.
+
+\section{Experimental Setup}
+\subsection{Environments}
+We developed the system in two worlds of our own (an L-shaped tunnel and a cave with junctions). The evaluation uses a third world: a
+\SI{524}{m^2} piece of the subterranean world of Koval et al.\ \cite{koval2020}, about $39\times\SI{35}{m}$, with one loop, four junctions and
+dead ends. We closed the cut tunnels with rock falls and added rock piles. The world is dark.
+
+\begin{figure}[t]\centering\fbox{\parbox[c][4cm][c]{.9\linewidth}{\centering\todo{Map of the mine with the path and the victims}}}
+\caption{\todo{One mission in the mine.}}\label{fig:mine}\end{figure}
+
+\subsection{Procedure and Metrics}
+For every run, the victims are placed at random along the walls (five in the mine, three in the other worlds). A placement is decided by a seed; seeds used for
+tuning are not used for evaluation. Expected results were written down before each experiment. True positions come from Gazebo and are not
+available to the robot. We report victims found, horizontal position error, known floor area, floor seen by the camera, time in simulation, and contacts with a person.
+
+\section{Results}
+\subsection{Exploration Strategies}
+Table~\ref{tab:explore} compares our planner with \texttt{explore\_lite} on ten placements that neither had been tuned on. Both used the same
+recovery behaviors. Our planner found more victims but needed 1.47 times as long in total. \todo{Update with the mine, D-41. State that our own
+rule, at most 1.4 times the time, was not met.}
+
+\begin{table}[t]\caption{Exploration strategies (new placements)}\label{tab:explore}\centering
+\begin{tabular}{llcccc}\toprule
+World & Planner & Runs & Victims & Error [m] & Time [s]\\\midrule
+Tunnel & explore\_lite & 6 & 16/18 & 0.065 & 244\\
+Tunnel & ours & 6 & 18/18 & 0.085 & 269\\
+Cave & explore\_lite & 4 & 10/12 & 0.094 & 373\\
+Cave & ours & 4 & 11/12 & 0.092 & 686\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Sloped Floor}
+We drove over a \SI{0.6}{m} high hump with slopes of 5, 10 and \SI{15}{\degree}. With a scripted path the robot crossed it in all six runs. Before the hump the SLAM error was
+at most \SI{0.13}{m}; on it, the LiDAR pointed at the floor, the floor was mapped as a wall, and the error grew to 2.8--\SI{6.1}{m}, while the filtered
+odometry stayed within \SI{0.5}{m}. With autonomous exploration the robot never crossed the hump, because the ramp looks like a wall from the front. We
+therefore restrict the final world to floors without ramps.
+
+\subsection{Final Evaluation}
+\todo{At least 20 new placements in the mine: table with victims, error, area, time, contacts; figure of one mission.}
+
+\section{Discussion and Limitations}
+All results are from simulation. Tags make the detection easier than finding a real person. The 2D map excludes ramps and steps; a 3D LiDAR would be the
+natural next step. \todo{Failure cases of the final evaluation.}
+
+\section{Conclusion}
+\todo{After the final evaluation.}
+
+\section*{Contributions}
+\todo{Who did what. Also state the use of AI tools, as the course requires.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
