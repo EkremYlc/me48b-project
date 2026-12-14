@@ -15,6 +15,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | 🔄 | Uzak masaüstü (XFCE + Chrome Remote Desktop): Yusuf ve Kayra'da çalışıyor; Yalın `docs/vm.md` adımlarını yapacak | Yusuf |
 | ✅ | GitHub deposu ve iskelet | Yusuf |
 | ✅ | Uzak masaüstünde ekran koruyucuyu kapatma: herkes için animasyon kapalı (2026-12-13, K-028); açık oturumlar bir sonraki uzak masaüstü oturumunda alır | Yusuf |
+| 🔄 | Claude'un bulut oturumu için servis hesabı (`claude-agent`, K-034): hesap, güvenlik duvarı ve OS Login ayarı tamam (Yusuf); üç IAM rolünü proje sahibi verecek (Yalın); anahtar ortam ayarına eklenecek (Yusuf) | Yusuf, Yalın |
 | ✅ | GitHub collaborator davetleri: Kayra ve Yalın kabul etti | Yusuf |
 
 ## 2. Ortam (maden dünyası)

@@ -80,6 +80,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 | K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
+| K-034 | Claude'un bulut oturumu için servis hesabı ve IAP ile SSH | 2026-12-14 | Önerildi |
 
 ## Kayıtlar
 
@@ -452,6 +453,24 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Gerekçe (ölçüm, 2026-12-13):** Gidiş-dönüş turlarında 9/9 bulundu (D-10, D-11, D-12). Hesapta 180 kazazedenin sadece
   giderken 48-49'u, gidiş-dönüşte rotaya göre 0-3'ü görünmüyor.
 - **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
+
+### K-034: Claude'un bulut oturumu için servis hesabı ve IAP ile SSH
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (rolleri Yalın verecek) · **Kim:** Yusuf
+- **Bağlam:** Yusuf, laptopu kapalıyken telefondan Claude'un bulut oturumuyla çalışmak istiyor: makineyi açıp kapatmak,
+  SSH ile bağlanıp simülasyon başlatmak. Bulut oturumunun kapsayıcısı geçici olduğu için `gcloud auth login` her seferinde
+  kaybolur; Yusuf'un kendi bilgisayarını (Remote Control) bağlamak istenmedi.
+- **Seçenekler:**
+  1. Her oturumda `gcloud auth login`: tarayıcıdaki kodun sohbete yapıştırılması gerekir, kapsayıcı sıfırlanınca gider.
+  2. Yusuf'un bilgisayarını Remote Control ile bağlamak: laptop açık olmalı; istenmedi.
+  3. Ayrı, yetkisi kısıtlı bir servis hesabı; anahtarı Claude ortamının ayarlarında (`GCP_SA_KEY`) saklanır.
+- **Karar:** 3. Hesap `claude-agent@me48b-project.iam.gserviceaccount.com`. Roller: `compute.instanceAdmin.v1` (makineyi
+  açma/kapatma, SSH anahtarı ekleme), `iap.tunnelResourceAccessor` (IAP tüneli), `iam.serviceAccountUser`. Faturalama ve
+  IAM yetkisi yok. Makineye `gcloud compute ssh yusuf@me48b-sim --tunnel-through-iap` ile bağlanılır.
+- **Yapılanlar (2026-12-14):** Hesap oluşturuldu (Yusuf). `allow-iap-ssh` güvenlik duvarı kuralı: yalnız Google IAP aralığı
+  35.235.240.0/20'den tcp:22. Makinede `enable-oslogin=FALSE` (SSH anahtarları metadata'dan; `docs/vm.md`'deki
+  `gcloud compute ssh <isim>@me48b-sim` yöntemi). Roller Editor yetkisiyle verilemedi; proje sahibi Yalın verecek.
+- **Sonuçları:** Claude da CLAUDE.md'deki kredi kurallarına uyar: durdurmadan önce `kim-var`, makineyi büyütmez. Hesap
+  artık gerekmezse silinir (`gcloud iam service-accounts delete ...`) ve anahtar ortam ayarlarından kaldırılır.
 
 ## Bekleyen kararlar
 
