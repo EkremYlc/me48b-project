@@ -1076,6 +1076,18 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   0.30 m (daha uzun yol, halka). (4) Süre `hazir` ~600 s, `kisa` ~1000 s. (5) Kimse 60 s'den uzun yerinde kalmaz. (6) Zemin inişli çıkışlı
   olduğu için alçak lazer yer yer zemini engel sanabilir; en çok buradan sorun bekliyorum. (7) RTF en az 0.7.
 
+- **Sonuç (ilk turlar; `olcumler.csv`, `evaluate_runs`):**
+
+  | Ayar | Yerleşim | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | En uzun durma | Dokunma |
+  |---|---|---|---|---|---|---|---|
+  | `hazir` | 1, 3, 6 | 3/3 | 15/15 | 0.07 / 0.28 m | 760 s | 7 s | 0 |
+  | `kisa` | 1, 3 | 2/2 | 10/10 | 0.11 / 0.22 m | 1277 s | 3 s | 0 |
+
+  Kalan turlar bitince tablo tamamlanır. 6 ve 7 Mac'te; 7'de yalnız `hazir` var. 22:49-22:51 arasında yanlarında ağır bir hesap çalıştı (işlemci boşu
+  %19'a indi), hız ölçüleri o turlarda kullanılmaz.
+- **Sonuç beklenenden iyi ama yanıltıcı olabilir:** beş kişi az. `gorulen_yer.py`, robotun gerçek yolunda etiketin görünemeyeceği yerleri 600 rastgele
+  oturma yeriyle sayar: `hazir` %22-24, `kisa` %1.2-1.5 (4.5 m'ye kadar okunur sayılırsa). Karar: K-032.
+
 ## D-42: Madenin zemini yer yer bozuk; robot eğikken lazeri yok saymak işe yarıyor mu?
 
 - **Neden:** Proje önerimizde zemin "çoğunlukla düz, yer yer bozuk". `mine_dark` zemini ölçülünce düz çıktı (524 m²'nin %0.3'ü 5 cm'den yüksek).
@@ -1093,8 +1105,10 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Sonuç:** Girişe döndü, **5/5 kazazede**, ortalama hata 0.10 m (en büyük 0.23), 1315 s, 294 m, kamera zeminin %96'sını gördü. Harita ve rapor:
   `D-43_tam_gorev/`. Aynı yere tekrar tekrar gitmesi yüzünden yol uzun.
 
-## D-44: Gerçekçi lazer gürültüsü (12 mm, K-036) ve görevin gerçek robot modeli
+## D-44: Son kod: lazer gürültüsü 12 mm, görevin robot modeli, duvar kontrolü
 
-- **Yöntem:** `hazir` ve `kisa`, D-41 gibi, ama lazer gürültüsü 12 mm ve görevdeki `me48b_husky` modeli. Yerleşim 11, 12; 4 tur.
-- **Beklenti (2026-12-14, deneyden önce):** (1) 4/4 eve döner. (2) Kazazede sayısı D-41'deki kadar (tur başına en az 4). (3) Ortalama konum hatası D-41'den en çok
-  0.05 m fazla. (4) SLAM hatası en çok 0.5 m. (5) Costmap'lerde yeni sahte engel yok; 60 s'den uzun duran yok.
+- **Yöntem:** Görevin ayarları (`me48b_husky`, 12 mm, `planners.yaml`, kendi keşif programımız) + duvar kontrolü (K-032), keşif süresi en çok 2400 s
+  (1500'dü; `kisa` keşfi zaten ~1250 s sürüyor). Yerleşim 11-18 (kullanılmadı),
+  8 tur, 40 kazazede; Mac ve ortak makine yarı yarıya. (İlk planda `hazir` de vardı; K-032 kararından sonra, hiç tur atılmadan çıkarıldı.)
+- **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) 40/40 kazazede. (3) Ortalama konum hatası en çok 0.16 m (D-41'de 0.11). (4) SLAM hatası en
+  çok 0.5 m. (5) 60 s'den uzun duran yok. (6) Duvar kontrolü turu en çok 300 s uzatır. (7) `gorulen_yer.py`de kaçan yer %1'in altında.

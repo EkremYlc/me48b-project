@@ -487,7 +487,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Temas azaldı ama bitmedi: lazer ±86° gördüğü için ön köşeler kör nokta (D-28'deki çizim, D-30).
 
 ### K-032: Keşifte hazır `explore_lite` yerine kendi programımız
-- **Tarih:** 2026-12-14 · **Durum:** Önerildi (kendi programımızın sonucunu bekliyor, D-32; K-003'ün keşif kısmını değiştirir) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (2026-12-14, D-41'den sonra; K-003'ün keşif kısmını değiştirir) · **Kim:** Yalın
 - **Bağlam:** K-003'te keşif için hazır paket `explore_lite` seçilmişti: bilinen boş alanla bilinmeyenin sınırına (frontier) gider (Yamauchi 1997,
   doi.org/10.1109/CIRA.1997.613851; [wiki.ros.org/explore_lite](http://wiki.ros.org/explore_lite)). Önce onu denedik ve 82 tur boyunca
   etrafını düzelttik (D-24...D-31, 2026-12-14).
@@ -517,6 +517,15 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Son karşılaştırma (D-38, D-39; 10 yeni yerleşim, düzeltilmiş programlar):** kendi programımız 29/30 kazazede, hazır program 26/30; süre 1.47 kat. Deneyden
   önce yazdığımız kural süreyi 1.4 ile sınırlıyordu: **kendi programımız kuralı geçmedi.** Aradaki fark bir turdaki takılma hatasından geliyor (hata
   sonra düzeltildi). D-37'de ise hazır program 18/18, bizimki 16/18 (aynı hata). Maden dünyasındaki D-41 iki programı bir kez daha yan yana ölçüyor.
+- **Son karar (D-41'den sonra): kendi programımız.** Önceden yazdığımız kural (süre en çok 1.4 kat) hazır programı seçiyordu; bu sonuç değişmedi ve raporda
+  öyle yazılır. Değişen, hedef: Yalın final şartını "100 kazazedenin 100'ü" yaptı (K-037), süre şart değil. Madende iki program da turlardaki herkesi
+  buldu, ama 5 kişi az: robotun gerçek yolundan 600 rastgele oturma yeri için hesaplayınca (`gorulen_yer.py`) etiketi hiç göremeyeceği yerler
+  `explore_lite` yolunda %22-24, bizimkinde %1.2-1.5 (etiket 4.5 m'ye kadar okunuyor sayılırsa; 10 m sayılırsa, birer turda, %7.0 ve %0).
+  Bedeli: yaklaşık 1.7 kat süre (tur başına ~1280 s'ye karşı ~760 s).
+- **Duvar kontrolü (2026-12-14):** D-36'nın 91. yerleşiminde zeminin %96'sı görülmüş, bir kişi kalan köşede kaçmıştı. Artık zemin bitince kameranın hiç
+  görmediği duvar parçalarına da bakılır (`view_planner.py next_wall_goal`; kendi eklememiz, kaynağı yok).
+  Gazebo'suz benzetimde (`duvar_benzetim.py`, maden, 9 yerleşim, 45 kazazede) kameranın önüne hiç gelmeyen kişi 4'ten 0'a indi; yol 289 m'den 441 m'ye çıktı.
+  Gazebo'daki denemesi D-44.
 
 ### K-033: Final deneylerinin dünyası: gerçek maden biçimli tünelin bir parçası
 
@@ -566,9 +575,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-037: Final sınavının geçme şartları
 
-- **Tarih:** 2026-12-14 · **Durum:** Önerildi (Yalın'a soruldu) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Karar:** Kod donduktan sonra madende, hiç kullanılmamış 20 yerleşimde 20 tur (100 kazazede), müdahale yok. Başlayan her tur sayılır. Geçme şartları:
-  en az 19 tur girişte biter; en az 90 kazazede bulunur; ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
+  en az 19 tur girişte biter; **100 kazazedenin 100'ü bulunur** (öneri 90'dı, Yalın 100 istedi); ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
   rapor yazılır. Ölçen program: `evaluate_runs`.
 - **Neden:** Şart deneyden önce yazılmazsa sonuca göre şart seçilebilir. Sayılar bizim seçimimiz, dersin şartı değil.
 - **Sonuçları:** Geçemezsek sebep düzeltilir ve yeni yerleşimlerle tekrarlanır; ilk sonuç da raporda yazılır.

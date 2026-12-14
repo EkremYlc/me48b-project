@@ -36,8 +36,8 @@ def scan(true, known, pose):
     """What the LiDAR sees from here goes into the known map."""
     for a in np.radians(np.arange(-135, 135, 0.375)) + pose[2]:
         s = np.arange(0, 15, R / 2)
-        i = ((pose[1] + s * math.sin(a) - ORIGIN[1]) / R).astype(int).clip(0, 799)
-        j = ((pose[0] + s * math.cos(a) - ORIGIN[0]) / R).astype(int).clip(0, 799)
+        i = ((pose[1] + s * math.sin(a) - ORIGIN[1]) / R).astype(int).clip(0, true.shape[0] - 1)
+        j = ((pose[0] + s * math.cos(a) - ORIGIN[0]) / R).astype(int).clip(0, true.shape[1] - 1)
         hit = np.argmax(true[i, j] > 50) if (true[i, j] > 50).any() else len(s) - 1
         known[i[:hit], j[:hit]] = 0
         if true[i[hit], j[hit]] > 50:
@@ -55,8 +55,9 @@ def way_to(planner, pose, goal):
     return path
 
 
-def explore(name, blocked=None):
-    true, known, planner = world(name), np.full((800, 800), -1), vp.ViewPlanner()
+def explore(name, blocked=None, true=None):
+    true = world(name) if true is None else true
+    known, planner = np.full(true.shape, -1), vp.ViewPlanner()
     pose, driven, goals, track, slowest = (0.0, 0.0, 0.0), 0.0, 0, [(0.0, 0.0)], 0.0
     scan(true, known, pose)
     planner.set_map(known, R, ORIGIN)

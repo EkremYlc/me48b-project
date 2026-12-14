@@ -5,6 +5,10 @@ the highest g(q) = A(q) exp(-LAMBDA L(q)), L = length of the way there (Gonzalez
 for Exploring Indoor Environments", IJRR 21(10-11), 2002, section 4.3, equation 1). There A(q) is the new area the range
 sensor would see; here it is the area the CAMERA would see for the first time, because victims are found with the camera.
 
+When no place shows enough new floor any more, the walls are checked: people sit against a wall, and the few square meters
+of floor that are left over can hide one (D-36, placement 91: 96 % of the floor seen, one person missed). Then the same rule
+runs once more with the length of wall the camera has never seen in place of the floor (next_wall_goal; our own addition).
+
 Everything is computed on a coarse grid (CELL). Angles in radians, lengths in meters, positions in the map frame.
 """
 from collections import deque
@@ -31,6 +35,10 @@ LAMBDA = 0.15           # 1/m; 5 m further away must show twice as much; tahmin
 UNKNOWN_DEPTH = 1.5     # m of unknown floor that counts as new; tahmin
 MIN_AREA = 0.7          # m2; less new area than this is not worth a trip; tahmin
 AREA_PER_METER = 0.1     # m2 more for every meter of the way there: without it the robot drove 20 m for 0.8 m2 (D-32); tahmin
+WALL_RANGE = 5.0        # m; tags were read from here at every angle (D-04)
+WALL_FOV = math.radians(52)         # a tag must be completely in the picture
+WALL_TOLERANCE = 0.2    # m; the walls of the map move a little while SLAM works, and rays miss cells
+MIN_WALL = 0.3          # m of unseen wall worth a trip; the crate with the tags is 0.36 m wide
 KEEP = 0.35             # the goal stays as long as it still shows this part of the area it was chosen for; tahmin
 
 
@@ -81,7 +89,8 @@ def distances(passable, start):
 
 class ViewPlanner:
     def __init__(self):
-        self.seen, self.cells, self.origin = None, None, None
+        self.seen, self.cells, self.origin, self.wall_seen = None, None, None, None
+        self.targets = None                     # wall cells (n, 2) a wall goal is for; None: the goal is for the floor
         self.visited, self.failed = [], []      # (x, y, yaw) and (x, y)
         self.low = np.zeros((0, 2))             # obstacles that are not in the map, e.g. legs (x, y)
         self.goal, self.goal_area, self.goal_way = None, 0.0, 0.0
@@ -89,19 +98,27 @@ class ViewPlanner:
         self.steps = np.arange(1, int(VIEW_RANGE / CELL) + 1)
         self.dy, self.dx = np.outer(np.sin(angles), self.steps), np.outer(np.cos(angles), self.steps)
         self.in_picture = self.steps * CELL >= VIEW_NEAR
+        fine = np.radians(np.arange(-math.degrees(WALL_FOV) / 2, math.degrees(WALL_FOV) / 2 + 1))
+        self.fine, self.wall_steps = fine, np.arange(1, int(WALL_RANGE / (CELL / 2)) + 1) * CELL / 2
         self.cell_area = self.steps * CELL * CELL * 2 * math.pi / RAYS      # floor that one step of one ray stands for
 
     def set_map(self, grid, resolution, origin):
         """A new map from SLAM. What the camera has seen is kept, also when the map has grown."""
         cells = shrink(np.asarray(grid), resolution)
-        seen = np.zeros(cells.shape, bool)
-        if self.seen is not None:
-            oy, ox = (int(round((self.origin[k] - origin[k]) / CELL)) for k in (1, 0))
-            ys, xs = np.nonzero(self.seen)
-            ys, xs = ys + oy, xs + ox
-            ok = (ys >= 0) & (xs >= 0) & (ys < seen.shape[0]) & (xs < seen.shape[1])
-            seen[ys[ok], xs[ok]] = True
-        self.cells, self.seen, self.origin = cells, seen, origin
+        kept = []
+        for old in (self.seen, self.wall_seen):
+            new = np.zeros(cells.shape, bool)
+            if old is not None:
+                oy, ox = (int(round((self.origin[k] - origin[k]) / CELL)) for k in (1, 0))
+                ys, xs = np.nonzero(old)
+                ys, xs = ys + oy, xs + ox
+                ok = (ys >= 0) & (xs >= 0) & (ys < new.shape[0]) & (xs < new.shape[1])
+                new[ys[ok], xs[ok]] = True
+            kept.append(new)
+        if self.targets is not None and self.origin is not None:
+            self.targets = self.targets + [int(round((self.origin[k] - origin[k]) / CELL)) for k in (1, 0)]
+        self.cells, self.origin = cells, origin
+        self.seen, self.wall_seen = kept
 
     def set_low(self, points, window):
         """Obstacles in the robot's local costmap, (n, 2); they replace the old ones in its window (x0, y0, x1, y1)."""
@@ -132,6 +149,41 @@ class ViewPlanner:
         visible &= self.in_picture
         visible &= self.cells[y, x] == FREE     # unknown floor counts only once it is known
         self.seen[y[visible], x[visible]] = True
+        self.look_at_walls(pose)
+
+    def look_at_walls(self, pose):
+        """Marks the first wall cell on each ray of the picture."""
+        x = (pose[0] + np.outer(np.cos(self.fine + pose[2]), self.wall_steps) - self.origin[0]) / CELL
+        y = (pose[1] + np.outer(np.sin(self.fine + pose[2]), self.wall_steps) - self.origin[1]) / CELL
+        x, y = np.clip(x.astype(int), 0, self.cells.shape[1] - 1), np.clip(y.astype(int), 0, self.cells.shape[0] - 1)
+        wall = self.cells[y, x] == WALL
+        ray = np.nonzero(wall.any(axis=1))[0]
+        step = wall[ray].argmax(axis=1)
+        ok = self.wall_steps[step] >= VIEW_NEAR
+        self.wall_seen[y[ray[ok], step[ok]], x[ray[ok], step[ok]]] = True
+
+    def unseen_walls(self, people=()):
+        """Wall cells next to known floor that the camera has not seen, (n, 2) rows and columns; not those of people found already."""
+        edge = (self.cells == WALL) & near(self.cells == FREE, 1.5 * CELL) & ~near(self.wall_seen, WALL_TOLERANCE)
+        rows, columns = np.nonzero(edge)
+        x, y = self.position(rows, columns)
+        ok = np.ones(len(rows), bool)
+        for p in people:
+            ok &= np.hypot(x - p[0], y - p[1]) > 1.0
+        return np.column_stack([rows[ok], columns[ok]])
+
+    def shows(self, rows, columns, targets):
+        """Which wall cells could be in a picture taken at each place: (places, targets), and their directions."""
+        dy, dx = targets[:, 0] - rows[:, None], targets[:, 1] - columns[:, None]
+        far = np.hypot(dy, dx)
+        ok = (far * CELL >= VIEW_NEAR) & (far * CELL <= WALL_RANGE)
+        i, j = np.nonzero(ok)
+        part = np.linspace(0, 1, int(WALL_RANGE / CELL) + 1)
+        y = np.rint(rows[i, None] + dy[i, j, None] * part).astype(int)
+        x = np.rint(columns[i, None] + dx[i, j, None] * part).astype(int)
+        before = part * far[i, j, None] < far[i, j, None] - 2.5      # the cells right before it are the same wall
+        ok[i, j] = ~((self.cells[y, x] == WALL) & before).any(axis=1)
+        return ok, np.arctan2(dy, dx)
 
     def areas(self, rows, columns):
         """New area (m2) the camera would see from each place, per viewing direction: (places, rays)."""
@@ -161,9 +213,43 @@ class ViewPlanner:
             goal = self.best(np.isfinite(way) & ~near(wall, clearance), way, people)
             if goal:
                 return goal
+        for clearance in (ROOMY_CLEARANCE, TURN_CLEARANCE):
+            goal = self.next_wall_goal(np.isfinite(way) & ~near(wall, clearance), way, people)
+            if goal:
+                return goal
         return None
 
-    def best(self, roomy, way, people):
+    def next_wall_goal(self, roomy, way, people):
+        """The best place to look at walls the camera has not seen; same rule as for the floor, with meters of wall."""
+        targets = self.unseen_walls(people)
+        rows, columns, x, y = self.candidates(roomy, people)
+        if not len(rows) or not len(targets):
+            return None
+        ok, direction = self.shows(rows, columns, targets)
+        yaws = np.arange(RAYS) * 2 * math.pi / RAYS
+        turn = np.abs((direction[:, :, None] - yaws + math.pi) % (2 * math.pi) - math.pi) <= WALL_FOV / 2 - math.radians(3)
+        meters = (ok[:, :, None] & turn).sum(axis=1) * CELL
+        score = np.where(meters >= MIN_WALL - 1e-6, meters, 0) * np.exp(-LAMBDA * way[rows, columns])[:, None]
+        i, j = np.unravel_index(np.argmax(score), score.shape)
+        if score[i, j] <= 0:
+            return None
+        good = np.nonzero(score[i] > score[i, j] - 1e-9)[0]         # look at the middle of them, not at the edge of the picture
+        middle = np.angle(np.exp(1j * yaws[good]).sum()) % (2 * math.pi)
+        j = good[np.argmin(np.abs((yaws[good] - middle + math.pi) % (2 * math.pi) - math.pi))]
+        self.targets = targets[ok[i] & turn[i, :, j]]
+        self.goal, self.goal_area = (float(x[i]), float(y[i]), float(yaws[j])), float(meters[i, j])
+        self.goal_way = float(way[rows[i], columns[i]])
+        return self.goal
+
+    def targets_left(self):
+        """Meters of the wall this goal is for that the camera has still not seen."""
+        seen = near(self.wall_seen, WALL_TOLERANCE)
+        y, x = self.targets.T
+        ok = (y >= 0) & (x >= 0) & (y < seen.shape[0]) & (x < seen.shape[1])
+        return float((~seen[y[ok], x[ok]]).sum()) * CELL
+
+    def candidates(self, roomy, people):
+        """Places to compare: rows, columns, x, y."""
         step = int(round(SPACING / CELL))
         raster = np.zeros_like(roomy)
         raster[::step, ::step] = True
@@ -172,7 +258,10 @@ class ViewPlanner:
         ok = np.ones(len(rows), bool)
         for a, b, limit in [(p[0], p[1], PERSON_CLEARANCE) for p in people] + [(p[0], p[1], 0.7) for p in self.failed]:
             ok &= np.hypot(x - a, y - b) > limit
-        rows, columns, x, y = rows[ok], columns[ok], x[ok], y[ok]
+        return rows[ok], columns[ok], x[ok], y[ok]
+
+    def best(self, roomy, way, people):
+        rows, columns, x, y = self.candidates(roomy, people)
         if not len(rows):
             return None
         areas = self.areas(rows, columns)
@@ -186,7 +275,7 @@ class ViewPlanner:
         i, j = np.unravel_index(np.argmax(score), score.shape)
         if score[i, j] <= 0:
             return None
-        self.goal, self.goal_area = (float(x[i]), float(y[i]), float(yaws[j])), float(areas[i, j])
+        self.goal, self.goal_area, self.targets = (float(x[i]), float(y[i]), float(yaws[j])), float(areas[i, j]), None
         self.goal_way = float(way[rows[i], columns[i]])
         return self.goal
 
@@ -195,10 +284,16 @@ class ViewPlanner:
         # two cells less than in next_goal(), which counts in whole cells: else the same goal is dropped and chosen for ever (D-34)
         if self.goal is None or (np.hypot(*(self.low - self.goal[:2]).T) < TURN_CLEARANCE - 2 * CELL).any():
             return False
+        if self.targets is not None:
+            return self.targets_left() >= MIN_WALL / 2
         return self.area(self.goal) >= max(MIN_AREA / 2, KEEP * self.goal_area)
 
     def arrived(self):
-        self.visited.append(self.goal)
+        if self.targets is None:
+            self.visited.append(self.goal)
+        else:       # looked at it as well as possible: never again, so that the check always ends
+            ok = (self.targets >= 0).all(axis=1) & (self.targets < self.cells.shape).all(axis=1)
+            self.wall_seen[tuple(self.targets[ok].T)] = True
         self.goal = None
 
     def gave_up(self):

@@ -1,2 +1,0 @@
-hazir | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 laser_noise:=0.012 | planners:=REPO/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false | explorer:=explore_lite back_up:=true time_limit:=1500
-kisa | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 laser_noise:=0.012 | low_clearing:=false | explorer:=own back_up:=true time_limit:=1500

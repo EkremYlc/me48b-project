@@ -113,7 +113,8 @@ class OwnExplorer:
             if goal is None:
                 rospy.loginfo("nothing left to look at; camera has seen %.0f %% of the known floor", 100 * self.planner.seen_part())
                 return True
-            rospy.loginfo("goal (%.1f, %.1f, %.0f deg), %.1f m2 of new floor", goal[0], goal[1], math.degrees(goal[2]), self.planner.goal_area)
+            rospy.loginfo("goal (%.1f, %.1f, %.0f deg), %.1f %s", goal[0], goal[1], math.degrees(goal[2]), self.planner.goal_area,
+                          "m2 of new floor" if self.planner.targets is None else "m of wall")
         self.send(goal)
         return False
 

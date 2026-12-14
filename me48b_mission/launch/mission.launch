@@ -12,7 +12,7 @@
 <launch>
   <arg name="world" default="mine"/>            <!-- mine, test_tunnel or test_cave (the dark version is used) -->
   <arg name="seed" default="1"/>                <!-- decides where the victims are; 0 = no victims -->
-  <arg name="time_limit" default="1500"/>       <!-- s of simulation time; then the robot turns back -->
+  <arg name="time_limit" default="2400"/>       <!-- s of simulation time; then the robot turns back -->
   <arg name="explorer" default="own"/>          <!-- own or explore_lite (K-032) -->
   <arg name="results" default="~/me48b_results/mission"/>
   <arg name="level_only" default="false"/>      <!-- ignore the lasers while the robot leans (D-42) -->
