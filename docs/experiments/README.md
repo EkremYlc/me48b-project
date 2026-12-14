@@ -1076,24 +1076,33 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   0.30 m (daha uzun yol, halka). (4) Süre `hazir` ~600 s, `kisa` ~1000 s. (5) Kimse 60 s'den uzun yerinde kalmaz. (6) Zemin inişli çıkışlı
   olduğu için alçak lazer yer yer zemini engel sanabilir; en çok buradan sorun bekliyorum. (7) RTF en az 0.7.
 
-- **Sonuç (ilk turlar; `olcumler.csv`, `evaluate_runs`):**
+- **Sonuç (`olcumler.csv`, `evaluate_runs`); 11 tur:**
 
-  | Ayar | Yerleşim | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | En uzun durma | Dokunma |
-  |---|---|---|---|---|---|---|---|
-  | `hazir` | 1, 3, 6 | 3/3 | 15/15 | 0.07 / 0.28 m | 760 s | 7 s | 0 |
-  | `kisa` | 1, 3 | 2/2 | 10/10 | 0.11 / 0.22 m | 1277 s | 3 s | 0 |
+  | Ayar | Yerleşim | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Yol | En uzun durma | Dokunma |
+  |---|---|---|---|---|---|---|---|---|
+  | `hazir` | 1-4, 6, 7 | 6/6 | **30/30** | 0.11 / 0.60 m | 748 s | 205 m | 20 s | 0 |
+  | `kisa` | 1-4, 6 | 5/5 | **25/25** | 0.12 / 0.23 m | 1298 s | 292 m | 7 s | 0 |
 
-  Kalan turlar bitince tablo tamamlanır. 6 ve 7 Mac'te; 7'de yalnız `hazir` var. 22:49-22:51 arasında yanlarında ağır bir hesap çalıştı (işlemci boşu
-  %19'a indi), hız ölçüleri o turlarda kullanılmaz.
-- **Sonuç beklenenden iyi ama yanıltıcı olabilir:** beş kişi az. `gorulen_yer.py`, robotun gerçek yolunda etiketin görünemeyeceği yerleri 600 rastgele
-  oturma yeriyle sayar: `hazir` %22-24, `kisa` %1.2-1.5 (4.5 m'ye kadar okunur sayılırsa). Karar: K-032.
+  Beklenti 1, 2, 3, 5 tuttu; 6'daki sahte engel sorunu çıkmadı (zemin düz). 4'te ikisi de biraz uzun (600 ve 1000 s bekliyordum). `kisa` 7 atılmadı (koruma
+  durdurdu). 22:49-22:51 arasında Mac'te yanlarında ağır bir hesap çalıştı; 6 ve 7'nin hız ölçüleri kullanılmaz.
+- **İki program da herkesi buldu; fark robotun geçtiği yolda.** Aynı turların gerçek yolundan, 300 rastgele oturma yerinin kaçında etiketin kameraya hiç
+  girmeyeceği (`gorulen_yer_mesafeler.py`):
+
+  | Etiket kaç metreden okunur sayılıyor? | `hazir` | `kisa` |
+  |---|---|---|
+  | 7 m (D-04'te her açıda okundu) | %10.6 (tur tur %8-15) | %0.2 |
+  | 10 m (en uzak okuma) | %6.1 (%5-8) | %0.0 |
+
+  Yani `hazir` ile 100 kazazedede yaklaşık 6-11 kişi kaçar; 30/30 görme ihtimali zaten yaklaşık %4-15'ti. Bu bir hesap, ölçüm değil: kazazedelerin yolu
+  değiştirmesini ve etiketin kısmen kapanmasını saymaz.
 
 ## D-42: Madenin zemini yer yer bozuk; robot eğikken lazeri yok saymak işe yarıyor mu?
 
 - **Neden:** Proje önerimizde zemin "çoğunlukla düz, yer yer bozuk". `mine_dark` zemini ölçülünce düz çıktı (524 m²'nin %0.3'ü 5 cm'den yüksek).
   `mine_uneven_dark.world`: aynı maden, dört geçitte 4.8 m çaplı, en çok 5 cm yüksek tümsekler (robot bir kolun dördünden de geçmek zorunda kalabilir).
 - **Değişiklik:** `level_scans`: IMU'ya göre robot 1.5°'den çok eğikken iki lazerin ölçümü de SLAM'e ve costmap'lere verilmez (D-40'ta haritayı bozan buydu).
-- **Yöntem:** `hazir` (D-41'deki gibi) ve `hazirduz` (+ `level_only`), yerleşim 8, 9, 10; 6 tur, ortak sanal makine, ikisi yan yana.
+- **Yöntem:** `son` (D-44'ün ayarları) ve `sonduz` (+ `level_only`), yerleşim 8, 9; 4 tur, ortak sanal makine, ikisi yan yana. (İlk planda keşfi hazır
+  program yapacaktı; K-032 kararından sonra, hiç tur atılmadan değişti. Aşağıdaki `hazir` = `son`, `hazirduz` = `sonduz` diye okunur, 10 kazazede.)
 - **Beklenti (2026-12-14, deneyden önce):** (1) En büyük eğim 3-8°. (2) `hazirduz` 3/3 eve döner, en az 12/15 kazazede. (3) `hazir`da yerde sahte engeller
   olur; en az bir turda robot takılır ya da keşif erken biter. (4) `hazirduz`un SLAM hatası `hazir`dan küçük. (5) 0.17 m'deki lazer için risk:
   `hazirduz`da tümseğin üstünde 1-2 s kör gitmek bacağa dokunmaya yol açabilir.
@@ -1112,3 +1121,11 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   8 tur, 40 kazazede; Mac ve ortak makine yarı yarıya. (İlk planda `hazir` de vardı; K-032 kararından sonra, hiç tur atılmadan çıkarıldı.)
 - **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) 40/40 kazazede. (3) Ortalama konum hatası en çok 0.16 m (D-41'de 0.11). (4) SLAM hatası en
   çok 0.5 m. (5) 60 s'den uzun duran yok. (6) Duvar kontrolü turu en çok 300 s uzatır. (7) `gorulen_yer.py`de kaçan yer %1'in altında.
+
+## D-45: Final sınavı (K-037)
+
+- **Yöntem:** D-44'ün ayarları, kod dondurulmuş, yerleşim 101-120 (hiç kullanılmadı), 20 tur, 100 kazazede, müdahale yok. 101-114 ortak makinede
+  (ikişer ikişer), 115-120 Mac'te tek tek. Başlayan her tur sayılır. D-44'ün bulut turlarının hepsi temizse (eve dönüş, 5/5) kendiliğinden başlar.
+- **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
+  harita ve rapor.
+- **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.

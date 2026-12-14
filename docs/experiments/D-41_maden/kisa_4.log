@@ -1,0 +1,301 @@
+date: 2026-12-14 23:10 +0300
+machine: me48b-sim, Linux x86_64
+commit: d3c6d4c (yalin/exploration)
+uncommitted changes: 41
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 4
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: mine
+exploration arguments: explorer:=own back_up:=true time_limit:=1500
+sim arguments: husky_xacro:=/home/yalin/catkin_ws/src/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/home/yalin/catkin_ws/src/docs/experiments/D-32_kendi_kesif/planners_bakis.yaml low_clearing:=false
+== drive, seed 4
+victim 0: x = 35.03, y = 0.72, turned 95 deg
+victim 1: x = 7.86, y = -22.17, turned -142 deg
+victim 2: x = 28.08, y = -21.82, turned -68 deg
+victim 3: x = 21.59, y = -2.65, turned 128 deg
+victim 4: x = 9.19, y = -8.58, turned -10 deg
+true positions: /home/yalin/catkin_ws/src/docs/experiments/D-41_maden/kisa_4/seed_4/victims_truth.csv
+camera: 5.6 Hz (real time), 7.4 Hz (simulation time); real time factor: 0.76
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 not found
+start: victim 3 not found
+start: victim 4 at (8.94, -8.40, 0.95), horizontal error 0.301 m, height error 0.004 m
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 not found
+30 s: victim 2 not found
+30 s: victim 3 not found
+30 s: victim 4 at (9.04, -8.43, 0.95), horizontal error 0.204 m, height error 0.004 m
+60 s: victim 0 not found
+60 s: victim 1 not found
+60 s: victim 2 not found
+60 s: victim 3 not found
+60 s: victim 4 at (9.17, -8.53, 0.95), horizontal error 0.044 m, height error 0.004 m
+90 s: victim 0 not found
+90 s: victim 1 not found
+90 s: victim 2 not found
+90 s: victim 3 not found
+90 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+120 s: victim 0 not found
+120 s: victim 1 not found
+120 s: victim 2 not found
+120 s: victim 3 not found
+120 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+150 s: victim 0 not found
+150 s: victim 1 at (7.72, -21.98, 0.96), horizontal error 0.246 m, height error 0.011 m
+150 s: victim 2 not found
+150 s: victim 3 not found
+150 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+180 s: victim 0 not found
+180 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.006 m, height error 0.005 m
+180 s: victim 2 not found
+180 s: victim 3 not found
+180 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+210 s: victim 0 not found
+210 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+210 s: victim 2 not found
+210 s: victim 3 not found
+210 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+240 s: victim 0 not found
+240 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+240 s: victim 2 not found
+240 s: victim 3 not found
+240 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+270 s: victim 0 not found
+270 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+270 s: victim 2 not found
+270 s: victim 3 not found
+270 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+300 s: victim 0 not found
+300 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+300 s: victim 2 not found
+300 s: victim 3 not found
+300 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+330 s: victim 0 not found
+330 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+330 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+330 s: victim 3 not found
+330 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+360 s: victim 0 not found
+360 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+360 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+360 s: victim 3 not found
+360 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+390 s: victim 0 not found
+390 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+390 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+390 s: victim 3 not found
+390 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+420 s: victim 0 not found
+420 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+420 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+420 s: victim 3 not found
+420 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+450 s: victim 0 not found
+450 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+450 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+450 s: victim 3 at (21.43, -2.75, 0.96), horizontal error 0.190 m, height error 0.006 m
+450 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+480 s: victim 0 at (34.83, 0.86, 0.96), horizontal error 0.244 m, height error 0.010 m
+480 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+480 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+480 s: victim 3 at (21.48, -2.80, 0.95), horizontal error 0.184 m, height error 0.004 m
+480 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+510 s: victim 0 at (34.89, 0.81, 0.96), horizontal error 0.162 m, height error 0.012 m
+510 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+510 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+510 s: victim 3 at (21.48, -2.80, 0.95), horizontal error 0.184 m, height error 0.004 m
+510 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+540 s: victim 0 at (34.90, 0.81, 0.96), horizontal error 0.159 m, height error 0.011 m
+540 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+540 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+540 s: victim 3 at (21.48, -2.80, 0.95), horizontal error 0.184 m, height error 0.004 m
+540 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+570 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+570 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+570 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+570 s: victim 3 at (21.49, -2.79, 0.95), horizontal error 0.171 m, height error 0.004 m
+570 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+600 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+600 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+600 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+600 s: victim 3 at (21.50, -2.74, 0.96), horizontal error 0.129 m, height error 0.006 m
+600 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+630 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+630 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+630 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+630 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+630 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+660 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+660 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+660 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+660 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+660 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+690 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+690 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+690 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+690 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+690 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+720 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+720 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+720 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+720 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+720 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+750 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+750 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+750 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+750 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+750 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+780 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+780 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+780 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+780 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+780 s: victim 4 at (9.17, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+810 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+810 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+810 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+810 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+810 s: victim 4 at (9.18, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+840 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+840 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+840 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+840 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+840 s: victim 4 at (9.18, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+870 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+870 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+870 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+870 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+870 s: victim 4 at (9.18, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+900 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+900 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+900 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+900 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+900 s: victim 4 at (9.18, -8.54, 0.95), horizontal error 0.039 m, height error 0.004 m
+930 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+930 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+930 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+930 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+930 s: victim 4 at (9.18, -8.53, 0.95), horizontal error 0.044 m, height error 0.004 m
+960 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+960 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+960 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+960 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+960 s: victim 4 at (9.19, -8.54, 0.95), horizontal error 0.033 m, height error 0.004 m
+990 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+990 s: victim 1 at (7.90, -22.14, 0.95), horizontal error 0.054 m, height error 0.005 m
+990 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+990 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+990 s: victim 4 at (9.15, -8.52, 0.95), horizontal error 0.065 m, height error 0.004 m
+1020 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1020 s: victim 1 at (7.90, -22.14, 0.96), horizontal error 0.054 m, height error 0.005 m
+1020 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1020 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1020 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1050 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1050 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1050 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1050 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1050 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1080 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1080 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1080 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1080 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1080 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1110 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1110 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1110 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1110 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1110 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1140 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1140 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1140 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1140 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1140 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1170 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1170 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1170 s: victim 2 at (28.06, -21.77, 0.95), horizontal error 0.055 m, height error 0.005 m
+1170 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1170 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1200 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1200 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1200 s: victim 2 at (28.06, -21.77, 0.96), horizontal error 0.055 m, height error 0.005 m
+1200 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1200 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1230 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1230 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1230 s: victim 2 at (28.07, -21.77, 0.96), horizontal error 0.048 m, height error 0.005 m
+1230 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1230 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1260 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1260 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1260 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1260 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1260 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1290 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1290 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1290 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1290 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.057 m, height error 0.006 m
+1290 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1320 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1320 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1320 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1320 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.053 m, height error 0.006 m
+1320 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1350 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1350 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1350 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1350 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.053 m, height error 0.006 m
+1350 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1380 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1380 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1380 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1380 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.053 m, height error 0.006 m
+1380 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+mission at 1388 s: RETURN
+1410 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1410 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1410 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1410 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.053 m, height error 0.006 m
+1410 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1440 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1440 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1440 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1440 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.053 m, height error 0.006 m
+1440 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1470 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1470 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1470 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1470 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.055 m, height error 0.005 m
+1470 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1500 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1500 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1500 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1500 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.055 m, height error 0.005 m
+1500 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1530 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1530 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1530 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1530 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.054 m, height error 0.005 m
+1530 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+1560 s: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+1560 s: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+1560 s: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+1560 s: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.054 m, height error 0.005 m
+1560 s: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+mission at 1567 s: DONE
+end: victim 0 at (34.91, 0.81, 0.96), horizontal error 0.153 m, height error 0.010 m
+end: victim 1 at (7.87, -22.17, 0.95), horizontal error 0.015 m, height error 0.004 m
+end: victim 2 at (28.08, -21.78, 0.96), horizontal error 0.041 m, height error 0.006 m
+end: victim 3 at (21.54, -2.67, 0.96), horizontal error 0.054 m, height error 0.005 m
+end: victim 4 at (9.16, -8.53, 0.95), horizontal error 0.057 m, height error 0.004 m
+known part of the tunnel floor: 100 %
+camera has seen: 98 %
+largest tilt: 0.0 degrees
+== done: /home/yalin/catkin_ws/src/docs/experiments/D-41_maden/kisa_4

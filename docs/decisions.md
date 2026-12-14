@@ -519,9 +519,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   sonra düzeltildi). D-37'de ise hazır program 18/18, bizimki 16/18 (aynı hata). Maden dünyasındaki D-41 iki programı bir kez daha yan yana ölçüyor.
 - **Son karar (D-41'den sonra): kendi programımız.** Önceden yazdığımız kural (süre en çok 1.4 kat) hazır programı seçiyordu; bu sonuç değişmedi ve raporda
   öyle yazılır. Değişen, hedef: Yalın final şartını "100 kazazedenin 100'ü" yaptı (K-037), süre şart değil. Madende iki program da turlardaki herkesi
-  buldu, ama 5 kişi az: robotun gerçek yolundan 600 rastgele oturma yeri için hesaplayınca (`gorulen_yer.py`) etiketi hiç göremeyeceği yerler
-  `explore_lite` yolunda %22-24, bizimkinde %1.2-1.5 (etiket 4.5 m'ye kadar okunuyor sayılırsa; 10 m sayılırsa, birer turda, %7.0 ve %0).
-  Bedeli: yaklaşık 1.7 kat süre (tur başına ~1280 s'ye karşı ~760 s).
+  buldu (30/30 ve 25/25). Ama robotun gerçek yolundan 300 rastgele oturma yeri için hesaplayınca etiketin kameraya hiç girmeyeceği yerler `explore_lite`
+  yolunda %6-11, bizimkinde %0.0-0.2 (`gorulen_yer_mesafeler.py`, D-41): 100 kişide 6-11 kayba karşı 0-1. Bedeli: 1.7 kat süre (1298'e karşı 748 s).
+  Süre önemliyse (ör. canlı demo) `mission.launch explorer:=explore_lite` kullanılabilir.
 - **Duvar kontrolü (2026-12-14):** D-36'nın 91. yerleşiminde zeminin %96'sı görülmüş, bir kişi kalan köşede kaçmıştı. Artık zemin bitince kameranın hiç
   görmediği duvar parçalarına da bakılır (`view_planner.py next_wall_goal`; kendi eklememiz, kaynağı yok).
   Gazebo'suz benzetimde (`duvar_benzetim.py`, maden, 9 yerleşim, 45 kazazede) kameranın önüne hiç gelmeyen kişi 4'ten 0'a indi; yol 289 m'den 441 m'ye çıktı.

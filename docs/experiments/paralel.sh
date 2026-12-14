@@ -28,5 +28,5 @@ export -f one mine
     if [ $low -ge 3 ]; then touch "$F/durdu"; echo "STOPPED: idle cpu $c%, free memory $f%"; pkill -INT -f "run_victim_experiment.*$F"; break; fi
   done ) & WATCH=$!
 p=11700; for s in $SEEDS; do while IFS='|' read -r name _; do [ -n "$name" ] && echo "$name $s $p"; p=$((p+2)); done < "$F/ayarlar.txt"; done |
-  xargs -P 2 -L 1 bash -c 'one "$@"' _
+  xargs -P ${AYNI_ANDA:-2} -L 1 bash -c 'one "$@"' _
 kill $WATCH 2>/dev/null; echo "== done"
