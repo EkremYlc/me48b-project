@@ -1,0 +1,10 @@
+# Where place_victims may put victims in test_ramp15_dark.world. Made by me48b_worlds/scripts/make_test_ramp.py.
+areas:
+  - {x: [-2, 5.00], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
+  - {x: [11.98, 20.98], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
+passages:
+  - {x: [5.00, 11.98], y: [-1.5, 1.5]}
+obstacles: []
+start: {x: 0.0, y: 0.0}
+tour_goal: {x: 19.28, y: 0.0}
+navigation_goal: {x: 19.28, y: 0.0}

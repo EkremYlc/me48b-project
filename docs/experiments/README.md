@@ -1009,3 +1009,19 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   geçmez (D-34 + D-35'te bozuk tur dışında 1.4'e çok yakındı, tutmayabilir). (4) Kimse 60 s'den uzun yerinde kalmaz.
 - **Karar kuralı (D-34 ile aynı, bu deney son):** `kisa` iki dünyada toplam en az `hazir` kadar kazazede bulur **ve** toplam süresi 1.4 katı geçmezse K-032
   "Geçerli" olur. Yoksa hazır program kullanılır, K-032 reddedilir.
+
+## D-40: Eğimli zemin; düz tünelde tümsek, 5°, 10°, 15°
+
+- **Soru:** Robot ne kadar eğime çıkabiliyor, ve 2D LiDAR eğimi hangi açıdan sonra duvar sanıyor? (`docs/plan.md` bölüm 5; Kayra'nın maden dünyası
+  denemesinde eğik ölçümlerin 2/3'ünde yer duvar görünmüştü.)
+- **Hesap:** LiDAR yerden 0.44 m'de, yatay bakıyor. α açılı rampa, başladığı yerden 0.44 / tan α sonra ışının yüksekliğine ulaşır: 5°'de 5.0 m,
+  10°'de 2.5 m, 15°'de 1.6 m. Tümsek 0.60 m yüksek olduğu için düz zeminden bakınca her üç açıda da rampa ışını keser. Alçak lazer (0.17 m) için
+  1.9 / 1.0 / 0.6 m. (Düzlem geometrisi; LiDAR'ın tek düzlemde ölçtüğü: Siegwart §4.1.6, s. 108.)
+- **Yöntem:** `make_test_ramp.py` dünyaları: 5 m düz, rampa, 2.5 m tepe, rampa, 9 m düz; genişlik 3 m. Açı başına 3 ayar x yerleşim 1, 2; 18 tur, Mac:
+  - `elle`: gerçek konumla sürülür (navigasyon yok): robot çıkabiliyor mu, harita nasıl oluyor?
+  - `ust`: hazır keşif programı, yalnız ana LiDAR
+  - `alcak`: aynısı + alçak lazer (yerel haritadan engel silmiyor)
+- **Beklenti (2026-12-14, deneyden önce):** (1) `elle` üç açıda da tümseği aşar ve döner. (2) Üç açıda da haritada tümsekte yanlış duvar olur. (3) `ust` 5°'yi
+  aşar (yaklaştıkça yanlış duvar geri çekilir ve silinir), 15°'yi aşamaz; 10° belirsiz. (4) `alcak` üç açıda da aşamaz, çünkü rampayı engel sayıp
+  silmiyor. (5) `elle`de SLAM konum hatası en fazla 0.5 m.
+- **Özet script'i:** `rampa_ozet.py`.
