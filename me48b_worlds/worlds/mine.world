@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+  Candidate world 1: large abandoned mine (docs/plan.md, section 6).
+  The mine is a 3D scan of a real mine in Virginia City, edited by engcang (github.com/engcang/gazebo_maps,
+  large_mine_abandoned, BSD-3-Clause). The model is too big for git: fetch it first with
+      bash scripts/download_worlds.sh mine
+  Then: roslaunch me48b_bringup sim.launch world:=$(rospack find me48b_worlds)/worlds/mine.world z:=-0.6
+
+  Changes from the original lcmine.world: the RotorS (drone) plugin, sun_2 and grass_plane are removed (we do not
+  have them), physics uses the same 1 ms step as test_tunnel.world, and shadows are off. With shadows off the sun
+  lights the inside of the mine too, so the camera sees something until the robot gets its own light.
+  The entrance is at the origin: the wall w1 closes the mine behind the start, the tunnel goes along +x.
+  The floor at the start is at about z = -0.75 m, so spawn the robot with z:=-0.6.
+-->
+<sdf version="1.6">
+  <world name="mine">
+    <include><uri>model://sun</uri></include>
+
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.5 0.5 0.5 1</ambient>
+    </scene>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <include>
+      <static>true</static>
+      <pose>-2 0 -1 0 0 0</pose>
+      <uri>model://lc_mine</uri>
+    </include>
+
+    <!-- Walls from the original world that close the open ends of the scan -->
+    <include><static>true</static><name>w1</name><pose>-1.1 0.18 -1 0 0 -1.586</pose><uri>model://smaze_wall</uri></include>
+    <include><static>true</static><name>w2</name><pose>-31.463 -41.132 8.711 0 -0.3784 -1.586</pose><uri>model://smaze_wall</uri></include>
+    <include><static>true</static><name>w3</name><pose>74.0 -40.724 5.897 0 -0.3784 -1.586</pose><uri>model://smaze_wall</uri></include>
+    <include><static>true</static><name>w4</name><pose>64.79 -69.038 1.147 0 0.2157 -1.586</pose><uri>model://smaze_wall</uri></include>
+    <include><static>true</static><name>w5</name><pose>108.515 -69.67 -0.8383 0 0.2157 -1.586</pose><uri>model://smaze_wall</uri></include>
+    <include><static>true</static><name>w6</name><pose>86.213 -52.06 1.763 0 0.0 -1.1254</pose><uri>model://smaze_wall</uri></include>
+  </world>
+</sdf>
