@@ -686,3 +686,17 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Karar kuralına göre** ayar henüz ana `planners.yaml`'a geçmiyor: eğim beklentisi tutmadı. Eğilme navfn ile de vardı (D-21, 18.2°), yani
   büyük ihtimalle planlayıcıdan değil (kanıtlanmadı). Keşif denemeleri bu ayarı argüman olarak kullanır; ana ayar, kişiye basma sorunu
   çözülünce değişir.
+
+## D-24: İlk keşif, L tünel
+
+- **Soru:** Robot hedef verilmeden tüneli kendisi keşfedip girişe dönebiliyor mu (`explore_lite` + `mission_manager`)? Kazazedeleri buluyor mu?
+- **Yöntem:** `run_victim_experiment --explore --low-laser --slam --round-trip`, D-23'ün ayarları (yeni tekerlek modeli, düzeltilmiş planlayıcı),
+  yerleşim 51-56 (hiç kullanılmadı), aynı anda 2. Önce 51-52 (program hatalarını görmek için), sonra kalanlar.
+- **Yöntemin kaynağı:** bilinen boş alanla bilinmeyen arasındaki sınıra gitmek (frontier), Yamauchi 1997, doi.org/10.1109/CIRA.1997.613851;
+  paket: wiki.ros.org/explore_lite. İki ders kitabında bulunamadı.
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. Robot her turda kendisi başlar, keşfi bitirir ve girişe (0.5 m içinde) döner: en az 5/6.
+  2. Tünel zemininin en az %90'ı haritada olur.
+  3. **Kazazedeler D-23'ten az bulunur** (18'in en çok 13'ü): SLAM 15 m uzağı haritalıyor, etiket ~5 m'den okunuyor; robot ikinci kolun ucuna
+     gitmeden "keşif bitti" diyebilir.
+- **Karar kuralı:** 3 tutarsa sonraki deney "kameranın gördüğü yer" haritasıyla keşif olur.
