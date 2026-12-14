@@ -137,6 +137,26 @@ Dünya dosyaları `me48b_worlds/worlds/` altında, modeller `scripts/download_wo
 - SubT mağara dünyası: [arXiv 2004.08452](https://arxiv.org/pdf/2004.08452)
 - Husky ve Jackal Noetic simülasyon belgeleri: <https://www.clearpathrobotics.com/assets/guides/noetic/>
 
+## 9. Son hafta planı (teslim: 21 Aralık 2026)
+
+Yazıldı: 2026-12-14. İşlerin hepsini Yalın yürütüyor; Yusuf ve Kayra istedikleri işi `TODO.md`'de adlarını yazarak alabilir.
+Teslim edilecekler (ders programı ME48B01, "Term Project"): ROS/Gazebo kodu, video demo, IEEE formatında rapor; 14. haftada sunum,
+canlı simülasyon ve kod incelemesi.
+
+| Gün | Kod ve deney | Rapor, video, sunum | Gün sonunda elde ne olmalı? |
+|---|---|---|---|
+| 14 Pzt | Keşif programı seçimi, bacaklardan uzak durma, eğim deneyi, mağara dünyasının hızı | | Hangi keşif programı, kaç derece eğim: belli |
+| 15 Sal | Son dünya: kavşaklı, çıkmaz kollu maden; kaya yığını, kapalı geçit, hafif eğim. Görev akışına inceleme ve raporlama | Rapor iskeleti, kaynak listesi | Robot yeni dünyada bir kez baştan sona görev yapar |
+| 16 Çar | Yeni dünyada çok tur; çıkan hataların düzeltilmesi; sensör gürültüsü | Rapor: giriş, yöntem | Ölçütleri hesaplayan tek script |
+| 17 Per | Düzeltmeler; **akşam kod dondurulur** | Rapor: deney düzeni, şekiller | `main`'de çalışan son sürüm |
+| 18 Cum | Son değerlendirme: son dünyada en az 20 yeni yerleşim, iki makinede | Video için görüntü kaydı | Raporun sonuç tablosu |
+| 19 Cmt | Yalnız hata düzeltme | Rapor biter; video kurgusu | Okunmaya hazır rapor |
+| 20 Paz | Temiz bir makinede baştan kurulum denemesi | Sunum, canlı demo provası, kod anlatımı | Her şey teslime hazır |
+| 21 Pzt | Yedek gün | Teslim | |
+
+**Zaman yetmezse sırayla bırakılacaklar:** röle / iletişim kısıtı, kazazedeye yaklaşıp konumu iyileştirme, büyük eğimler, mağara dünyası (kendi
+madenimiz yeterli). **Bırakılmayacaklar:** keşif, harita, kazazede bulma, eve dönüş, sonuç tablosu, rapor, video.
+
 ## Ek: Moodle'a gönderilen proje tanımı
 
 **1. Project Title:** Autonomous Search Robot for Underground Mines after Accidents

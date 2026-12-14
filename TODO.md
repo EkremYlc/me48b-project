@@ -21,10 +21,10 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Aday dünyaları deneme (engcang maden modeli, LTU mağara dünyası): maden elendi (engebeli zemin, 2D LiDAR yeri duvar görüyor); mağaranın girişi denendi, RTF ölçümü ve derin bölgeler kaldı (sonuçlar `docs/plan.md` bölüm 6) | Yalın (Kayra'dan devralındı) |
-| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` iki adayı da indiriyor (sürüm sabit, bütünlük kontrolü var); dünya seçilince sadeleştirilecek | Yalın (Kayra'dan devralındı) |
+| 🔄 | Dünyayı seçme ve hazırlama: engcang madeni elendi (engebeli, 2D LiDAR yeri duvar görüyor); LTU mağarasının hızı ölçülecek; olmazsa kendi madenimiz (Sal 15) | Yalın (Kayra'dan devralındı) |
+| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` hazır (`kayra/mine-world`), dünya seçilince sadeleşecek | Yalın (Kayra'dan devralındı) |
 | 🔄 | Eğimli zemin: robot ve 2D LiDAR kaç dereceye kadar çalışıyor? Tümsekli tünelde 5°, 10°, 15° denenecek (D-40) | Yalın |
-| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler | Yalın (Kayra'dan devralındı) |
+| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler, hafif eğim (Sal 15) | Yalın (Kayra'dan devralındı) |
 | 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: `place_victims` oturan insan, sandık ve kutuyu yerleştiriyor; maden dünyası için alan dosyası eksik (dünya seçilince) | Yalın |
 
 ## 3. Robot ve sensörler
@@ -34,7 +34,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Husky'yi dünyada başlatan launch dosyası (`me48b_bringup`: sim, view, teleop; test tüneli) | Yusuf |
 | ✅ | Sensörler: 2D LiDAR, kamera, IMU hazır (ışık ayrı satırda, Yalın) | Yusuf |
 | ✅ | Robot ışığı: karanlıkta 5 m'deki AprilTag her açıda okunuyor (D-07); simülasyonu belirgin yavaşlatmıyor (D-08) | Yalın |
-| ⬜ | Sensör gürültüsü ayarları | Yusuf |
+| ⬜ | Sensör gürültüsü ayarları (Çar 16) | Yalın (Yusuf'tan devralındı) |
 
 ## 4. Lokalizasyon ve haritalama
 
@@ -65,13 +65,13 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | 🔄 | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş (keşif ve dönüş `mission_manager` içinde çalışıyor; inceleme ve raporlama yok) | Yalın |
-| ⬜ | Süre sınırı ve keşif bitti kararı | |
+| 🔄 | Süre sınırı ve keşif bitti kararı (`mission_manager` içinde çalışıyor) | Yalın |
 
 ## 8. Değerlendirme
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Ölçütler: keşfedilen alan, bulunan kazazede, konum hatası, görev süresi, çarpışma | |
+| ⬜ | Ölçütler: keşfedilen alan, bulunan kazazede, konum hatası, görev süresi, çarpışma (Çar 16) | Yalın |
 | 🔄 | Farklı kazazede yerleşimleriyle tekrarlı deneyler: test tünelinde 10 yerleşim, 30/30 bulundu, ortalama hata 0.09 m (D-16); navigasyon ve maden dünyası gelince tekrarlanacak | Yalın |
 
 ## 9. Uzantılar (zaman kalırsa)
@@ -87,6 +87,6 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|---|
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
-| ⬜ | Video demo | ? | |
-| ⬜ | IEEE formatında rapor | ? | |
-| ⬜ | Final sunumu ve canlı demo | ? | |
+| ⬜ | Video demo | 20 Aralık | Yalın |
+| ⬜ | IEEE formatında rapor | 19 Aralık | Yalın |
+| ⬜ | Final sunumu ve canlı demo (hazırlık 20 Aralık'ta biter; son teslim 21 Aralık) | 21 Aralık | Takım |
