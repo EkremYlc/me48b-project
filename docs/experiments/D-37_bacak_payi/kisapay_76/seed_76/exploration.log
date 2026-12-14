@@ -1,0 +1,78 @@
+[ERROR] [1797269853.851637, 58.378000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797269986.813979, 155.443000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797269988.638609, 156.652000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:36049/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797269830.513585, 40.810000]: exploring (start)
+[INFO] [1797269830.523220, 40.814000]: mission state: EXPLORE
+[INFO] [1797269831.318599, 41.435000]: goal (3.2, 0.1, 180 deg), 7.9 m2 of new floor
+[INFO] [1797269853.841434, 58.363000]: goal (3.2, 0.5, 195 deg), 6.1 m2 of new floor
+[INFO] [1797269873.434411, 73.383000]: goal (6.5, 0.5, 350 deg), 9.4 m2 of new floor
+[INFO] [1797269903.677845, 95.523000]: goal (8.9, -0.3, 50 deg), 6.4 m2 of new floor
+[INFO] [1797269916.543579, 104.479000]: goal (10.9, 0.5, 105 deg), 8.8 m2 of new floor
+[INFO] [1797269930.364877, 114.427000]: goal (10.9, 2.1, 105 deg), 7.3 m2 of new floor
+[INFO] [1797269938.909016, 120.495000]: goal (10.9, 4.9, 90 deg), 7.1 m2 of new floor
+[INFO] [1797269952.279272, 130.003000]: goal (10.9, 7.2, 105 deg), 8.3 m2 of new floor
+[INFO] [1797269963.804363, 138.474000]: goal (10.1, 8.1, 75 deg), 2.3 m2 of new floor
+[INFO] [1797269966.507424, 140.456000]: goal (10.9, 9.2, 230 deg), 1.5 m2 of new floor
+[INFO] [1797269986.808562, 155.442000]: goal (10.9, 9.2, 255 deg), 1.1 m2 of new floor
+[INFO] [1797269988.454006, 156.638000]: goal (10.9, 4.5, 230 deg), 1.4 m2 of new floor
+[INFO] [1797270103.982542, 242.812000]: too slow: (10.9, 4.5)
+[INFO] [1797270104.342139, 243.085000]: goal (10.5, 1.2, 210 deg), 1.9 m2 of new floor
+[INFO] [1797270145.536351, 274.105000]: goal (10.1, 1.2, 160 deg), 1.6 m2 of new floor
+[INFO] [1797270147.356328, 275.496000]: goal (10.5, 0.5, 150 deg), 1.4 m2 of new floor
+[INFO] [1797270150.143995, 277.532000]: goal (3.7, -0.3, 170 deg), 2.3 m2 of new floor
+[INFO] [1797270191.100317, 308.614000]: goal (3.7, -0.3, 130 deg), 1.1 m2 of new floor
+[INFO] [1797270197.453768, 313.242000]: nothing left to look at; camera has seen 96 % of the known floor
+[INFO] [1797270197.535905, 313.310000]: going home: nothing left to explore
+[INFO] [1797270197.631939, 313.375000]: mission state: RETURN
+[INFO] [1797270264.425625, 364.310000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 182, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 175, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/dedc4142-f7e4-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-132093.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:36619/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [132173][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

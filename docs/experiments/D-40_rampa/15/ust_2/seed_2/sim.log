@@ -1,0 +1,11 @@
+/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_bringup/scripts/virtual_display: line 18: exec: Xvfb: not found
+[31m[me48b_virtual_display-2] process has died [pid 30127, exit code 127, cmd /private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_bringup/scripts/virtual_display :99 __name:=me48b_virtual_display __log:=/Users/yalinb/.ros/log/6e64c210-f7f1-11f1-9ae2-0e4ac04ca94f/me48b_virtual_display-2.log].
+log file: /Users/yalinb/.ros/log/6e64c210-f7f1-11f1-9ae2-0e4ac04ca94f/me48b_virtual_display-2*.log[0m
+[33m[WARN] [1797275177.369952000, 0.181000000]: Failed to meet update rate! Took 0.18100000000000002198[0m
+[33m[WARN] [1797275177.370660000, 0.182000000]: Failed to meet update rate! Took 0.16200000000000000511[0m
+[31m[ERROR] [1797275179.358860000, 0.357000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_left_wheel[0m
+[31m[ERROR] [1797275179.359366000, 0.357000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_right_wheel[0m
+[31m[ERROR] [1797275179.359707000, 0.357000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_left_wheel[0m
+[31m[ERROR] [1797275179.359998000, 0.357000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_right_wheel[0m
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 15.517000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp

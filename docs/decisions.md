@@ -80,9 +80,11 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 | K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
-| K-030 | move_base ayarları; dönerken yavaşlatan `me48b_turn_filter` | 2026-12-14 | Önerildi |
-| K-031 | Yerden 0.17 m'de ikinci, alçak lazer (yatan bacaklar için) | 2026-12-14 | Önerildi |
+| K-030 | move_base ayarları (dönüş filtresi görevde kapalı) | 2026-12-14 | Kabul edildi |
+| K-031 | Yerden 0.17 m'de ikinci, alçak lazer (yatan bacaklar için) | 2026-12-14 | Kabul edildi |
 | K-032 | Keşif: hazır `explore_lite` yerine kendi keşif programımız | 2026-12-14 | Önerildi |
+| K-033 | Final dünyası: LTU mağara modelinden bir parça + göçükler (`mine_dark.world`) | 2026-12-14 | Kabul edildi |
+| K-034 | Düzeltilmiş Husky tekerlek modeli (`me48b_husky.urdf.xacro`, çarpan 1.2) | 2026-12-14 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -457,7 +459,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
 
 ### K-030: move_base ayarları ve dönüş filtresi
-- **Tarih:** 2026-12-14 · **Durum:** Önerildi (D-17 sonucunu bekliyor) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi, filtre hariç (D-17 ve D-20: filtresiz) · **Kim:** Yalın
 - **Bağlam:** K-003'te `move_base` + DWA seçilmişti, ayarlar yoktu. D-13 ve D-15'e göre ilerlerken dönmek SLAM hatasını artırıyor.
   DWA hızı (v, ω) çiftlerinden seçer ve hızlı ilerlemeyi ödüllendirir (Siegwart, 1. baskı, §6.2.2.5, s. 282-284); ikisinin
   birlikte büyük olmasını sınırlayan bir ayarı yok (kurulu `dwa_local_planner` parametre listesi).
@@ -471,14 +473,16 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   (`husky_navigation`, `noetic-devel`); tahmin olanlar "tahmin" diye işaretli.
 - **Sonuçları:** Hedef göndermek için: `sim.launch`, `slam.launch`, `move_base.launch`. 2D LiDAR yerden 0.44 m'yi görür; yatan
   bacak gibi alçak şeyleri görmez, yani haritada da costmap'te de yoklar.
+- **Deneylerden sonra değişenler (`planners.yaml`):** yol bulucu `navfn` yerine `global_planner` (`navfn` bazen boş yol veriyordu, D-21, D-22);
+  ulaşılamayan hedeften çabuk vazgeçme ve kurtarma dönüşünün kaldırılması (D-24, D-25); dönüş filtresi görevde kapalı.
 
 ### K-031: Alçak lazer
-- **Tarih:** 2026-12-14 · **Durum:** Önerildi (robot modelini etkiliyor; Yusuf'a sorulacak) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (robot modelini etkiliyor; teslim tarihi yüzünden Yusuf beklenmedi) · **Kim:** Yalın
 - **Bağlam:** Ana LiDAR yerden 0.44 m'yi görüyor; oturan kişinin bacakları (en çok 0.15-0.25 m yükseklikte) haritada yok, robot üstlerine
   çıkıyordu (D-17).
 - **Seçenekler:** (1) ön tampona, 0.17 m'ye küçük bir 2D lazer; (2) kişilerden uzak durmak için sadece payı büyütmek; (3) kazazedenin bilinen
   konumunun çevresini kapatmak: sadece etiket okunduktan sonra işe yarar.
-- **Öneri:** 1. Sadece costmap'lere girer, SLAM'e girmez. `sim.launch low_laser:=true` ile açılır, varsayılan kapalı.
+- **Öneri:** 1. Sadece costmap'lere girer, SLAM'e girmez. `sim.launch low_laser:=true` ile açılır; `mission.launch` açar.
 - **Sonuçları:** Temas azaldı ama bitmedi: lazer ±86° gördüğü için ön köşeler kör nokta (D-28'deki çizim, D-30).
 
 ### K-032: Keşifte hazır `explore_lite` yerine kendi programımız
@@ -509,10 +513,13 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **İlk karşılaştırma (D-32, D-33; aynı 12 yeni yerleşim):** kendi programımız 36/36, `explore_lite` 35/36 kazazede buldu; kamera zeminin %95-99'unu, `explore_lite`
   ile %71-97'sini gördü. Ama kendi programımız yaklaşık 1.7 kat uzun sürdü ve bir turda (eve dönüşte) bir kazazedenin bacağına çıkıldı. `explore_lite` bu
   yerleşimlerde önceki turlardan (%79) çok daha iyiydi: yukarıdaki 1. gerekçe raporda bu sayıyla birlikte verilmeli. Karar D-34 ve D-35'e kaldı.
+- **Son karşılaştırma (D-38, D-39; 10 yeni yerleşim, düzeltilmiş programlar):** kendi programımız 29/30 kazazede, hazır program 26/30; süre 1.47 kat. Deneyden
+  önce yazdığımız kural süreyi 1.4 ile sınırlıyordu: **kendi programımız kuralı geçmedi.** Aradaki fark bir turdaki takılma hatasından geliyor (hata
+  sonra düzeltildi). D-37'de ise hazır program 18/18, bizimki 16/18 (aynı hata). Maden dünyasındaki D-41 iki programı bir kez daha yan yana ölçüyor.
 
 ### K-033: Final deneylerinin dünyası: gerçek maden biçimli tünelin bir parçası
 
-- **Tarih:** 2026-12-14 · **Durum:** Geçerli · **Kim:** Yalın (Kayra'nın satırını devraldı)
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın (Kayra'nın satırını devraldı)
 - **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
   github.com/LTU-RAI/gazebo_cave_world, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
   eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
@@ -524,6 +531,16 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   3. LTU modelinden bir parça (seçilen).
 - **Neden 3:** Gerçekçi biçim, tur başına makul süre. Eski dünyalar geliştirme ve ayar için kalır; bu dünyada hiçbir ayar yapılmamıştı, yani sonuç dürüst
   bir sınavdır. Bu dünyada ayar değiştirirsek final değerlendirmesi yine hiç kullanılmamış yerleşimlerde yapılır.
+
+### K-034: Düzeltilmiş Husky tekerlek modeli
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (Yusuf'un satırını etkiliyor; teslim tarihi 21 Aralık olduğu için beklenmedi) · **Kim:** Yalın
+- **Karar:** Görevde `me48b_bringup/urdf/me48b_husky.urdf.xacro` kullanılır: Husky'nin kendi modeli, tek farkla: tekerleğin sürtünme yönü dingile
+  bağlı ve yana sürtünme 0.3. Buna uygun `wheel_multiplier` 1.2.
+- **Neden:** Asıl modelde robot sürdükten sonra yerinde dönüş komutunun ortalama 0.89'unu, 0.38 standart sapmayla yapıyordu; düzeltilmişte 54 ölçümün
+  hepsi 1.00-1.08 (D-18). Asıl sebep simülasyondaki sürtünme ayarı; gerçek Husky'yi temsil ettiği iddia edilmez.
+- **Seçenekler:** (1) asıl model ve yavaş dönüş; (2) temas sertliğini değiştirmek (daha kötü çıktı, D-18); (3) sürtünme yönü + yana sürtünme (seçilen).
+- **Sonuçları:** D-20'den beri bütün keşif deneyleri bu modelle yapıldı. Model dosyası Clearpath'ten (BSD) kopyadır, lisans metni içindedir.
 
 ## Bekleyen kararlar
 

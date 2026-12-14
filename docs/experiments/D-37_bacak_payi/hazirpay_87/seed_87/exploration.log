@@ -1,0 +1,80 @@
+[1mstarted roslaunch server http://me48b-sim:43009/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797271707.174031, 37.854000]: exploring (start)
+[1mprocess[me48b_explore-1]: started with pid [173281][0m
+[INFO] [1797271707.662082, 38.258000]: mission state: EXPLORE
+[INFO] [1797271865.868639, 157.354000]: exploring (checking once more)
+[1m[me48b_explore-1] process has died without exit code [pid 173281, cmd /opt/ros/noetic/lib/explore_lite/explore __name:=me48b_explore __log:=/home/yalin/.ros/log/3f8f6754-f7e9-11f1-9d83-579f2562ec5b/me48b_explore-1.log].
+log file: /home/yalin/.ros/log/3f8f6754-f7e9-11f1-9d83-579f2562ec5b/me48b_explore-1*.log[0m
+[INFO] [1797271867.310033, 158.501000]: stuck: backing up
+[1mprocess[me48b_explore-2]: started with pid [176944][0m
+[INFO] [1797271877.022600, 165.734000]: going home: nothing left to explore
+[1m[me48b_explore-2] process has died without exit code [pid 176944, cmd /opt/ros/noetic/lib/explore_lite/explore __name:=me48b_explore __log:=/home/yalin/.ros/log/3f8f6754-f7e9-11f1-9d83-579f2562ec5b/me48b_explore-2.log].
+log file: /home/yalin/.ros/log/3f8f6754-f7e9-11f1-9d83-579f2562ec5b/me48b_explore-2*.log[0m
+[INFO] [1797271878.760455, 166.895000]: stuck: backing up
+[INFO] [1797271881.354014, 168.882000]: mission state: RETURN
+[INFO] [1797271972.518673, 232.885000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 182, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 175, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/3f8f6754-f7e9-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-173032.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:40039/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_explore/costmap_topic: explore_map
+ * /me48b_explore/costmap_updates_topic: explore_map_updates
+ * /me48b_explore/gain_scale: 1.0
+ * /me48b_explore/min_frontier_size: 0.75
+ * /me48b_explore/orientation_scale: 0.0
+ * /me48b_explore/planner_frequency: 0.33
+ * /me48b_explore/potential_scale: 3.0
+ * /me48b_explore/progress_timeout: 30.0
+ * /me48b_explore/robot_base_frame: base_link
+ * /me48b_explore/transform_tolerance: 0.5
+ * /me48b_explore/visualize: True
+ * /me48b_explore_map/radius: 0.4
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: explore_lite
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_explore_map (me48b_mission/explore_map)
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_explore_map-1]: started with pid [173110][0m
+[1mprocess[me48b_mission_manager-2]: started with pid [173111][0m
+[me48b_mission_manager-2] killing on exit
+[me48b_explore_map-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

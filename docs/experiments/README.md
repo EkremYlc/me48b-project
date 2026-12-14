@@ -1002,6 +1002,18 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) 12/12 eve döner. (2) Dokunma 0, 5 cm'den çok yaklaşma 0. (3) En yakın mesafenin ortancası `kisapay`da en
   az 0.20 m (D-34 `kisa`: 0.15). (4) Robot hiçbir turda 60 s'den uzun yerinde kalmaz. (5) En az 33/36 kazazede.
 
+- **Sonuç** (12 tur; son 4'ü 8 çekirdekli makinede iki tur yan yana):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma | En yakın mesafe (ortanca) |
+  |---|---|---|---|---|---|---|---|
+  | `hazirpay` | 6/6 | 18/18 | 0.089 / 0.22 m | 167 s | %69-91 | 0 | 0.21 m |
+  | `kisapay` | 6/6 | 16/18 | 0.068 / 0.13 m | 369 s | %51-99 | 1 (92) | 0.15 m |
+
+  Yalnız beklenti 1 ve 5 tuttu (34/36). `kisapay` 92'de bacağa dokundu: pay tek başına yetmiyor. `kisapay` 87 toplam 587 s yerinde durdu: alçak lazer
+  haritadan hiç silmediği ve odometri kaydığı için robotun çevresinde eski bacakların kopyaları kaldı. Çözüm: bir dakikada iki geri çıkma
+  yetmezse haritalar temizlenir (bu deneyden sonra yazıldı, D-41'de ilk kez deneniyor).
+- `hazirpay` bugüne kadarki en iyi `hazir` sonucu, ama yerleşimlerin dördünü önceki zor turlardan seçtik ve yalnız 6 tur: payın etkisi diye okunamaz.
+
 ## D-38: Son karşılaştırma, düzeltilmiş program ve hazır program; tünel (D-39: mağara)
 
 - **Yöntem:** `hazir` ve `kisa`, iki düzeltmeyle (pay yok). Yerleşim 94-99 tünel (12 tur), 21-24 mağara (8 tur); hiçbiri kullanılmadı. Mac.
@@ -1009,6 +1021,20 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   geçmez (D-34 + D-35'te bozuk tur dışında 1.4'e çok yakındı, tutmayabilir). (4) Kimse 60 s'den uzun yerinde kalmaz.
 - **Karar kuralı (D-34 ile aynı, bu deney son):** `kisa` iki dünyada toplam en az `hazir` kadar kazazede bulur **ve** toplam süresi 1.4 katı geçmezse K-032
   "Geçerli" olur. Yoksa hazır program kullanılır, K-032 reddedilir.
+
+- **Sonuç D-38 (tünel) ve D-39 (mağara):**
+
+  | Ayar | Dünya | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | tünel | 6/6 | 16/18 | 0.065 / 0.19 m | 244 s | 0 |
+  | `kisa` | tünel | 6/6 | 18/18 | 0.085 / 0.16 m | 269 s | 0 |
+  | `hazir` | mağara | 4/4 | 10/12 | 0.094 / 0.18 m | 373 s | 1 (22) |
+  | `kisa` | mağara | 4/4 | 11/12 | 0.092 / 0.19 m | 686 s | 0 |
+
+  Beklenti 1 ve 2 tuttu. 3 ve 4 tutmadı: `kisa` 24, D-37'deki hatayla 509 s yerinde durdu (haritalar eve dönerken temizlenince hemen yürüdü). `hazir` 99 ve
+  24'te zeminin %65 ve %74'ünü görüp "bitti" dedi ve her birinde kazazede eksik kaldı.
+- **Kuralın sonucu:** kazazede 29/30'a karşı 26/30 (geçti), toplam süre 4358 s'ye karşı 2956 s, **1.47 kat: sınır 1.4, geçmedi.** Takılan tur atılsaydı
+  geçerdi, ama kural tur atmaya izin vermiyor. Kurala göre hazır program kullanılır. Son karar K-032'de.
 
 ## D-40: Eğimli zemin; düz tünelde tümsek, 5°, 10°, 15°
 

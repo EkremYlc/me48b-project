@@ -1,0 +1,26 @@
+date: 2026-12-14 22:08 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: d3c6d4c (yalin/exploration)
+uncommitted changes: 76
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 2
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_ramp15
+exploration arguments: explorer:=explore_lite back_up:=true time_limit:=600
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false
+== drive, seed 2
+victim 0: x = 15.56, y = -1.23, turned -119 deg
+victim 1: x = 19.01, y = 1.17, turned -121 deg
+victim 2: x = 2.30, y = 1.05, turned -115 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-40_rampa/15/alcak_2/seed_2/victims_truth.csv
+camera: 7.8 Hz (real time), 7.8 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.031 m, height error 0.009 m
+mission at 0 s: EXPLORE

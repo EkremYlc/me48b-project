@@ -1,0 +1,49 @@
+date: 2026-12-14 21:35 +0300
+machine: me48b-sim, Linux x86_64
+commit: 578c91f (yalin/exploration)
+uncommitted changes: 21
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 93
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=explore_lite back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/home/yalin/catkin_ws/src/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/home/yalin/catkin_ws/src/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false leg_margin:=0.15
+== drive, seed 93
+victim 0: x = 11.57, y = 8.56, turned 138 deg
+victim 1: x = 6.94, y = -1.13, turned 64 deg
+victim 2: x = 11.65, y = 2.86, turned 67 deg
+true positions: /home/yalin/catkin_ws/src/docs/experiments/D-37_bacak_payi/hazirpay_93/seed_93/victims_truth.csv
+camera: 5.7 Hz (real time), 7.3 Hz (simulation time); real time factor: 0.78
+start: victim 0 not found
+start: victim 1 at (6.96, -1.04, 0.97), horizontal error 0.085 m, height error 0.018 m
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 at (6.94, -1.13, 0.96), horizontal error 0.004 m, height error 0.008 m
+30 s: victim 2 not found
+60 s: victim 0 not found
+60 s: victim 1 at (6.94, -1.13, 0.96), horizontal error 0.001 m, height error 0.008 m
+60 s: victim 2 not found
+90 s: victim 0 at (11.53, 8.48, 0.96), horizontal error 0.079 m, height error 0.005 m
+90 s: victim 1 at (6.94, -1.13, 0.96), horizontal error 0.009 m, height error 0.006 m
+90 s: victim 2 at (11.64, 2.82, 0.95), horizontal error 0.044 m, height error 0.004 m
+mission at 111 s: RETURN
+120 s: victim 0 at (11.57, 8.52, 0.95), horizontal error 0.038 m, height error 0.003 m
+120 s: victim 1 at (6.94, -1.13, 0.96), horizontal error 0.009 m, height error 0.006 m
+120 s: victim 2 at (11.65, 2.82, 0.95), horizontal error 0.044 m, height error 0.004 m
+150 s: victim 0 at (11.57, 8.52, 0.95), horizontal error 0.038 m, height error 0.003 m
+150 s: victim 1 at (6.92, -1.13, 0.96), horizontal error 0.024 m, height error 0.005 m
+150 s: victim 2 at (11.66, 2.81, 0.95), horizontal error 0.047 m, height error 0.004 m
+mission at 170 s: DONE
+end: victim 0 at (11.57, 8.52, 0.95), horizontal error 0.038 m, height error 0.003 m
+end: victim 1 at (6.92, -1.13, 0.96), horizontal error 0.024 m, height error 0.005 m
+end: victim 2 at (11.66, 2.81, 0.95), horizontal error 0.047 m, height error 0.004 m
+known part of the tunnel floor: 97 %
+largest tilt: 0.0 degrees
+== done: /home/yalin/catkin_ws/src/docs/experiments/D-37_bacak_payi/hazirpay_93

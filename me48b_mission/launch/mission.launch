@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  The whole mission with one command: mine, robot, SLAM, navigation, victim detection, exploration and the way back.
+
+    roslaunch me48b_mission mission.launch                              # mine, 5 victims, headless
+    roslaunch me48b_mission mission.launch rviz:=true                   # and watch it (remote desktop)
+    roslaunch me48b_mission mission.launch world:=test_tunnel seed:=7   # the L-shaped tunnel, other places
+
+  At the end the map with the victims and a short text are in ~/me48b_results/mission.
+  These are the settings of our final experiments. Where each value comes from: docs/decisions.md K-030 to K-034.
+-->
+<launch>
+  <arg name="world" default="mine"/>            <!-- mine, test_tunnel or test_cave (the dark version is used) -->
+  <arg name="seed" default="1"/>                <!-- decides where the victims are; 0 = no victims -->
+  <arg name="time_limit" default="1500"/>       <!-- s of simulation time; then the robot turns back -->
+  <arg name="explorer" default="own"/>          <!-- own or explore_lite (K-032) -->
+  <arg name="results" default="~/me48b_results/mission"/>
+  <arg name="rviz" default="false"/>
+  <arg name="gui" default="false"/>             <!-- Gazebo window; slow without a GPU -->
+
+  <include file="$(find me48b_bringup)/launch/sim.launch">
+    <arg name="world" value="$(find me48b_worlds)/worlds/$(arg world)_dark.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="low_laser" value="true"/>                                                        <!-- K-031 -->
+    <arg name="husky_xacro" value="$(find me48b_bringup)/urdf/me48b_husky.urdf.xacro"/>         <!-- K-034 -->
+    <arg name="wheel_multiplier" value="1.2"/>                                                  <!-- K-034 -->
+  </include>
+
+  <node pkg="me48b_mission" type="place_victims" name="me48b_place_victims" output="screen" unless="$(eval seed == 0)"
+        args="--seed $(arg seed) --areas $(find me48b_mission)/config/victim_areas_$(arg world).yaml"/>
+
+  <include file="$(find me48b_navigation)/launch/slam.launch"/>
+  <include file="$(find me48b_navigation)/launch/move_base.launch">
+    <arg name="turn_filter" value="false"/>
+    <arg name="low_clearing" value="false"/>
+  </include>
+
+  <include file="$(find me48b_mission)/launch/victim_detection.launch">
+    <arg name="target_frame" value="map"/>
+  </include>
+  <include file="$(find me48b_mission)/launch/exploration.launch">
+    <arg name="explorer" value="$(arg explorer)"/>
+    <arg name="time_limit" value="$(arg time_limit)"/>
+    <arg name="report_folder" value="$(arg results)"/>
+  </include>
+
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find me48b_mission)/rviz/mission.rviz" if="$(arg rviz)"/>
+</launch>
