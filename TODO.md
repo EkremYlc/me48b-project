@@ -48,7 +48,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | Yalın |
-| ⬜ | Frontier keşfi (explore_lite; sahte mağarada yol ayrımlarıyla denenecek) | Yalın |
+| 🔄 | Frontier keşfi (`yalin/exploration`): son 24 turun 24'ünde keşfedip girişe döndü (D-30, D-31). Kalan: bazen ikinci kolu gezmeden dönüyor, kameranın bakmadığı yerde kazazede kalıyor | Yalın |
 
 ## 6. Kazazede tespiti
 
@@ -63,7 +63,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| ⬜ | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş | |
+| 🔄 | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş (keşif ve dönüş `mission_manager` içinde çalışıyor; inceleme ve raporlama yok) | Yalın |
 | ⬜ | Süre sınırı ve keşif bitti kararı | |
 
 ## 8. Değerlendirme

@@ -829,8 +829,39 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   çok yaklaşan tur 0, `harita`da en az 1. (4) Her ayar en az 20/24 kazazede. (5) `guvenli` daha çok sıkışır, biraz daha uzun sürer.
 - **Karar kuralı:** 1 ve 2 tutan ayarlardan kişiye daha az yaklaşan seçilir.
 
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %61, en az %33):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `harita` | 8/8 | 16/24 | 0.050 / 0.14 m | 156 s | %90 | 0 | 1 |
+  | `guvenli` | 8/8 | 17/24 | 0.059 / 0.17 m | 200 s | %89 | 0 | 1 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 8/8 eve döner | Evet |
+  | 2 | Zeminin %80'inden azını gören tur yok | **Hayır:** `harita` 61 (%61), `guvenli` 69 ve 72 (%67) |
+  | 3 | `guvenli`de 5 cm'den çok yaklaşan 0, `harita`da en az 1 | `guvenli` **hayır** (69: 0.05 m'nin hemen altı), `harita` evet |
+  | 4 | Her ayar en az 20/24 kazazede | **Hayır** (16 ve 17) |
+  | 5 | `guvenli` daha çok sıkışır, daha uzun sürer | Evet (12'ye karşı 8 geri çıkma, 200'e karşı 156 s) |
+
+- **Karar kuralına göre hiçbir ayar seçilmedi:** 2. beklenti ikisinde de tutmadı.
+- **Erken dönüşün kalan sebebi:** `guvenli` 69 ve 72'de robot köşede (8.2, 0.7), hedefe yol bulunamıyor ("Failed to get a plan"), `explore_lite` ikinci
+  kolu listeden siliyor. Hedef, sınırın ağırlık merkezi; merkez duvara ya da kişiye yakın düşebiliyor (bu iki turda hedefin tam yeri kaydedilmedi, tahmin).
+  `harita` 61'de robot kaya yığınının yanında (4.1, 0.8) sıkıştı.
+- **Bulunamayan kazazedeler** (D-30 ve D-31'de 17): 8'i hiç kamera görüşüne girmedi, 5'i 2-4 s, 4'ü 5-14 s girdi (5 m ve ±27° içinde; duvarın arkasında
+  kalma hesaba katılmadı). Robot haritaya bakıp "burası bitti" diyor, kamera oraya bakmamış oluyor.
+
 ## D-31: Aynı iki ayar, sahte mağara
 
 - **Yöntem:** Yerleşim 6 (D-29'da ayağa basılan) ve 11-13 (hiç kullanılmadı), 8 tur.
 - **Beklenti (2026-12-14, deneyden önce):** (1) Her ayar 4/4 eve döner. (2) Dar geçit (2.2 m) büyütülmüş haritada da açık kalır, zeminin en az %90'ı.
   (3) `guvenli`de kişiye 5 cm'den çok yaklaşan tur 0. (4) Her ayar en az 10/12 kazazede.
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %63, bir kez %12'ye indi: Mac o sırada kullanılıyordu):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `harita` | 4/4 | 11/12 | 0.086 / 0.17 m | 429 s | %98 | 0 | 0 |
+  | `guvenli` | 4/4 | 11/12 | 0.087 / 0.18 m | 487 s | %98 | 0 | 0 |
+
+  Beklentilerin dördü de tuttu.
+- **D-30 ve D-31 birlikte:** 24 turun 24'ü eve döndü, kimseye dokunulmadı, 2 turda 5 cm'den çok yaklaşıldı (önceki 66 turda 11). Fark küçük sayılarla, kesin değil.

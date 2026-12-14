@@ -1,0 +1,88 @@
+[WARN] [1797248875.285029, 106.970000]: stuck, and no room behind
+[WARN] [1797248876.791086, 108.469000]: stuck, and no room behind
+[WARN] [1797248878.801709, 110.469000]: stuck, and no room behind
+[WARN] [1797248880.366913, 111.969000]: stuck, and no room behind
+[WARN] [1797248882.050231, 113.470000]: stuck, and no room behind
+[WARN] [1797248884.771075, 116.166000]: stuck, and no room behind
+[WARN] [1797248890.319004, 121.686000]: stuck, and no room behind
+[WARN] [1797248891.826095, 123.186000]: stuck, and no room behind
+[WARN] [1797248893.333163, 124.686000]: stuck, and no room behind
+[WARN] [1797248896.059123, 127.396000]: stuck, and no room behind
+[1mstarted roslaunch server http://127.0.0.1:64680/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797248802.659739, 35.562000]: exploring (start)
+[1mprocess[me48b_explore-1]: started with pid [93658][0m
+[INFO] [1797248802.894213, 35.793000]: mission state: EXPLORE
+[INFO] [1797248853.118567, 85.565000]: stuck: backing up
+[INFO] [1797248859.853432, 92.268000]: stuck: backing up
+[INFO] [1797248883.561549, 114.969000]: exploring (checking once more)
+[1m[me48b_explore-1] process has finished cleanly
+log file: /Users/yalinb/.ros/log/ef68336c-f7b3-11f1-a6d4-0e4ac04ca94f/me48b_explore-1*.log[0m
+[1mprocess[me48b_explore-2]: started with pid [94127][0m
+[INFO] [1797248894.840944, 126.186000]: going home: nothing left to explore
+[1m[me48b_explore-2] process has finished cleanly
+log file: /Users/yalinb/.ros/log/ef68336c-f7b3-11f1-a6d4-0e4ac04ca94f/me48b_explore-2*.log[0m
+[INFO] [1797248896.570994, 127.908000]: mission state: RETURN
+[INFO] [1797248897.578770, 128.910000]: stuck: backing up
+[INFO] [1797248917.935286, 149.111000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 160, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 153, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/ef68336c-f7b3-11f1-a6d4-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-93605.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:64628/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_explore/costmap_topic: explore_map
+ * /me48b_explore/costmap_updates_topic: explore_map_updates
+ * /me48b_explore/gain_scale: 1.0
+ * /me48b_explore/min_frontier_size: 0.75
+ * /me48b_explore/orientation_scale: 0.0
+ * /me48b_explore/planner_frequency: 0.33
+ * /me48b_explore/potential_scale: 3.0
+ * /me48b_explore/progress_timeout: 30.0
+ * /me48b_explore/robot_base_frame: base_link
+ * /me48b_explore/transform_tolerance: 0.5
+ * /me48b_explore/visualize: True
+ * /me48b_explore_map/radius: 0.4
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/time_limit: 600
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_explore_map (me48b_mission/explore_map)
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_explore_map-1]: started with pid [93643][0m
+[1mprocess[me48b_mission_manager-2]: started with pid [93645][0m
+[me48b_mission_manager-2] killing on exit
+[me48b_explore_map-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
