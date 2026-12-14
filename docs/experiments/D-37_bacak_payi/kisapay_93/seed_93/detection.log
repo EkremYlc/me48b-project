@@ -1,0 +1,67 @@
+[0m[INFO] [1797273645.936596956]: Initializing nodelet with 8 worker threads.[0m
+[0m[INFO] [1797273646.092561697]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797273646.093078027]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093153167]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797273646.093239997]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093288527]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797273646.093336137]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797273646.093384987]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093446397]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797273646.093481717]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093516807]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797273646.093545947]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797273646.093580147]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093639967]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797273646.093676587]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797273646.093899797]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[WARN] [1797273647.036318, 26.012000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.287000000s into the past.  Requested time 25.393000000 but the earliest data is at time 25.680000000, when looking up transform from frame [camera_optical] to frame [map]
+[WARN] [1797273908.142964, 235.451000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.009000000s into the future.  Requested time 235.165000000 but the latest data is at time 235.156000000, when looking up transform from frame [camera_optical] to frame [map]
+[INFO] [1797273647.501363, 26.437000]: victim 1 found at x = 6.96, y = -1.04 in map
+[INFO] [1797273717.080718, 80.778000]: victim 2 found at x = 11.71, y = 2.91 in map
+[INFO] [1797273749.274709, 106.632000]: victim 0 found at x = 11.51, y = 8.41 in map
+... logging to /home/yalin/.ros/log/cd56a256-f7ed-11f1-becc-e17a5aad8690/roslaunch-me48b-sim-19005.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://me48b-sim:35869/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /home/yalin/catki...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://localhost:12020[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch http://localhost:12020
+[1mprocess[me48b_victim_detection-1]: started with pid [19119][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [19122][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

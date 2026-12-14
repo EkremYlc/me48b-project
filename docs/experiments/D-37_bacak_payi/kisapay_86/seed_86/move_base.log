@@ -1,0 +1,501 @@
+[33m[WARN] [1797271327.844883492, 23.864000000]: Timed out waiting for transform from base_link to map to become available before running costmap, tf error: canTransform: target_frame map does not exist. canTransform: source_frame base_link does not exist.. canTransform returned after 23.864 timeout was 0.1.[0m
+[31m[ERROR] [1797271366.912826948, 53.762000000]: Extrapolation Error: Lookup would require extrapolation 0.009000000s into the future.  Requested time 53.762000000 but the latest data is at time 53.753000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271366.912916175, 53.762000000]: Global Frame: odom Plan Frame size 36: map
+[0m
+[33m[WARN] [1797271366.912956567, 53.762000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271366.912987081, 53.762000000]: Could not get local plan[0m
+[31m[ERROR] [1797271378.347415029, 61.863000000]: Extrapolation Error: Lookup would require extrapolation 0.009000000s into the future.  Requested time 61.863000000 but the latest data is at time 61.854000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271378.347470737, 61.863000000]: Global Frame: odom Plan Frame size 7: map
+[0m
+[33m[WARN] [1797271378.347499205, 61.863000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271378.347523671, 61.863000000]: Could not get local plan[0m
+[33m[WARN] [1797271391.241285984, 70.361000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797271391.657585047, 70.664000000]: DWA planner failed to produce path.[0m
+[0m[INFO] [1797271327.972197903, 23.968000000]: global_costmap: Using plugin "static"[0m
+[0m[INFO] [1797271327.993156886, 23.988000000]: Requesting the map...[0m
+[0m[INFO] [1797271328.233144535, 24.197000000]: Resizing costmap to 800 X 800 at 0.050000 m/pix[0m
+[0m[INFO] [1797271328.358011226, 24.297000000]: Received a 800 X 800 map at 0.050000 m/pix[0m
+[0m[INFO] [1797271328.358061256, 24.297000000]: Subscribing to updates[0m
+[0m[INFO] [1797271328.367737070, 24.306000000]: global_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797271328.382055745, 24.318000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797271328.434829327, 24.363000000]: global_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797271328.450685029, 24.375000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797271328.505288228, 24.421000000]: global_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797271328.706931896, 24.571000000]: local_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797271328.713733954, 24.577000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797271328.751441893, 24.608000000]: local_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797271328.760736003, 24.614000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797271328.808633417, 24.651000000]: local_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797271328.904798771, 24.730000000]: Created local_planner dwa_local_planner/DWAPlannerROS[0m
+[0m[INFO] [1797271328.914757487, 24.737000000]: Sim period is set to 0.10[0m
+[0m[INFO] [1797271329.132450394, 24.919000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797271329.135252001, 24.922000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797271329.206626455, 24.983000000]: odom received![0m
+[0m[INFO] [1797271350.828808930, 41.961000000]: Got new plan[0m
+[0m[INFO] [1797271352.085415172, 42.961000000]: Got new plan[0m
+[0m[INFO] [1797271352.225738637, 43.063000000]: Got new plan[0m
+[0m[INFO] [1797271353.492790463, 44.062000000]: Got new plan[0m
+[0m[INFO] [1797271354.905384762, 45.061000000]: Got new plan[0m
+[0m[INFO] [1797271356.235042593, 46.062000000]: Got new plan[0m
+[0m[INFO] [1797271357.559313730, 47.061000000]: Got new plan[0m
+[0m[INFO] [1797271358.958456823, 48.061000000]: Got new plan[0m
+[0m[INFO] [1797271360.275964597, 49.061000000]: Got new plan[0m
+[0m[INFO] [1797271361.577530462, 50.061000000]: Got new plan[0m
+[0m[INFO] [1797271362.891718023, 51.061000000]: Got new plan[0m
+[0m[INFO] [1797271364.302595873, 52.063000000]: Got new plan[0m
+[0m[INFO] [1797271365.856521994, 53.061000000]: Got new plan[0m
+[0m[INFO] [1797271367.065183620, 53.862000000]: Got new plan[0m
+[0m[INFO] [1797271368.504871951, 54.861000000]: Got new plan[0m
+[0m[INFO] [1797271369.882010662, 55.861000000]: Got new plan[0m
+[0m[INFO] [1797271371.462949090, 56.867000000]: Got new plan[0m
+[0m[INFO] [1797271372.827202497, 57.861000000]: Got new plan[0m
+[0m[INFO] [1797271374.117150300, 58.861000000]: Got new plan[0m
+[0m[INFO] [1797271375.577088664, 59.862000000]: Got new plan[0m
+[0m[INFO] [1797271376.980913434, 60.866000000]: Got new plan[0m
+[0m[INFO] [1797271378.347271602, 61.863000000]: Got new plan[0m
+[0m[INFO] [1797271378.495832303, 61.964000000]: Got new plan[0m
+[0m[INFO] [1797271379.891083433, 62.962000000]: Got new plan[0m
+[0m[INFO] [1797271381.857135142, 63.962000000]: Got new plan[0m
+[0m[INFO] [1797271383.419780919, 64.961000000]: Got new plan[0m
+[0m[INFO] [1797271384.218921106, 65.561000000]: Got new plan[0m
+[0m[INFO] [1797271385.702132557, 66.562000000]: Got new plan[0m
+[0m[INFO] [1797271387.104739360, 67.567000000]: Got new plan[0m
+[0m[INFO] [1797271388.436468001, 68.562000000]: Got new plan[0m
+[0m[INFO] [1797271390.081562383, 69.564000000]: Got new plan[0m
+[0m[INFO] [1797271391.395389706, 70.461000000]: Got new plan[0m
+[0m[INFO] [1797271391.789857483, 70.761000000]: Got new plan[0m
+[0m[INFO] [1797271393.185876054, 71.763000000]: Got new plan[0m
+[0m[INFO] [1797271394.515629954, 72.76100[31m[ERROR] [1797271395.970017424, 73.865000000]: Extrapolation Error: Lookup would require extrapolation 0.012000000s into the future.  Requested time 73.865000000 but the latest data is at time 73.853000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271395.970118373, 73.865000000]: Global Frame: odom Plan Frame size 39: map
+[0m
+[33m[WARN] [1797271395.970156585, 73.865000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271395.970190840, 73.865000000]: Could not get local plan[0m
+[31m[ERROR] [1797271451.071356035, 114.471000000]: Extrapolation Error: Lookup would require extrapolation 0.016000000s into the future.  Requested time 114.470000000 but the latest data is at time 114.454000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271451.071461639, 114.471000000]: Global Frame: odom Plan Frame size 54: map
+[0m
+[33m[WARN] [1797271451.071525969, 114.471000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271451.071559088, 114.471000000]: Could not get local plan[0m
+[31m[ERROR] [1797271461.160099997, 121.858000000]: Extrapolation Error: Lookup would require extrapolation 0.004000000s into the future.  Requested time 121.858000000 but the latest data is at time 121.854000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271461.161710301, 121.858000000]: Global Frame: odom Plan Frame size 18: map
+[0m
+[33m[WARN] [1797271461.161764429, 121.858000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271461.161794405, 121.858000000]: Could not get local plan[0m
+0000]: Got new plan[0m
+[0m[INFO] [1797271395.825812552, 73.762000000]: Got new plan[0m
+[0m[INFO] [1797271396.107413790, 73.961000000]: Got new plan[0m
+[0m[INFO] [1797271397.458659716, 74.961000000]: Got new plan[0m
+[0m[INFO] [1797271398.710271837, 75.961000000]: Got new plan[0m
+[0m[INFO] [1797271400.137358800, 76.963000000]: Got new plan[0m
+[0m[INFO] [1797271401.467458943, 77.961000000]: Got new plan[0m
+[0m[INFO] [1797271402.793289923, 78.962000000]: Got new plan[0m
+[0m[INFO] [1797271404.160219734, 79.963000000]: Got new plan[0m
+[0m[INFO] [1797271405.032362414, 80.661000000]: Got new plan[0m
+[0m[INFO] [1797271406.470602017, 81.661000000]: Got new plan[0m
+[0m[INFO] [1797271407.878840895, 82.663000000]: Got new plan[0m
+[0m[INFO] [1797271409.193523310, 83.661000000]: Got new plan[0m
+[0m[INFO] [1797271410.516275123, 84.668000000]: Got new plan[0m
+[0m[INFO] [1797271411.954794688, 85.661000000]: Got new plan[0m
+[0m[INFO] [1797271412.557763669, 86.062000000]: Got new plan[0m
+[0m[INFO] [1797271413.837613854, 87.061000000]: Got new plan[0m
+[0m[INFO] [1797271415.244720976, 88.061000000]: Got new plan[0m
+[0m[INFO] [1797271416.573408980, 89.063000000]: Got new plan[0m
+[0m[INFO] [1797271417.791092418, 90.063000000]: Got new plan[0m
+[0m[INFO] [1797271419.103799461, 91.062000000]: Got new plan[0m
+[0m[INFO] [1797271420.578940621, 92.062000000]: Got new plan[0m
+[0m[INFO] [1797271421.916924859, 93.064000000]: Got new plan[0m
+[0m[INFO] [1797271423.145666730, 94.061000000]: Got new plan[0m
+[0m[INFO] [1797271424.475614484, 95.061000000]: Got new plan[0m
+[0m[INFO] [1797271425.764641188, 96.062000000]: Got new plan[0m
+[0m[INFO] [1797271426.991773329, 97.063000000]: Got new plan[0m
+[0m[INFO] [1797271428.402282973, 98.062000000]: Got new plan[0m
+[0m[INFO] [1797271429.640178390, 98.961000000]: Goal reached[0m
+[0m[INFO] [1797271430.531027840, 99.655000000]: Got new plan[0m
+[0m[INFO] [1797271431.722698769, 100.556000000]: Got new plan[0m
+[0m[INFO] [1797271433.022028550, 101.555000000]: Got new plan[0m
+[0m[INFO] [1797271434.376673017, 102.556000000]: Got new plan[0m
+[0m[INFO] [1797271435.737372516, 103.655000000]: Got new plan[0m
+[0m[INFO] [1797271437.121803453, 104.656000000]: Got new plan[0m
+[0m[INFO] [1797271438.632467629, 105.656000000]: Got new plan[0m
+[0m[INFO] [1797271440.047354584, 106.655000000]: Got new plan[0m
+[0m[INFO] [1797271441.404907162, 107.657000000]: Got new plan[0m
+[0m[INFO] [1797271442.076285663, 108.057000000]: Got new plan[0m
+[0m[INFO] [1797271443.466675158, 109.056000000]: Got new plan[0m
+[0m[INFO] [1797271444.880233958, 110.055000000]: Got new plan[0m
+[0m[INFO] [1797271446.475206317, 111.055000000]: Got new plan[0m
+[0m[INFO] [1797271447.904235473, 112.056000000]: Got new plan[0m
+[0m[INFO] [1797271449.259201870, 113.057000000]: Got new plan[0m
+[0m[INFO] [1797271450.523183952, 114.060000000]: Got new plan[0m
+[0m[INFO] [1797271451.194282707, 114.555000000]: Got new plan[0m
+[0m[INFO] [1797271452.567034613, 115.555000000]: Got new plan[0m
+[0m[INFO] [1797271453.965885066, 116.555000000]: Got new plan[0m
+[0m[INFO] [1797271455.373501614, 117.558000000]: Got new plan[0m
+[0m[INFO] [1797271456.683218928, 118.556000000]: Got new plan[0m
+[0m[INFO] [1797271458.039333209, 119.557000000]: Got new plan[0m
+[0m[INFO] [1797271459.359664622, 120.555000000]: Got new plan[0m
+[0m[INFO] [1797271460.705284561, 121.556000000]: Got new plan[0m
+[0m[INFO] [1797271461.335781345, 121.956000000]: Got new plan[0m
+[0m[INFO] [1797271461.645683909, 122.158000000]: Got new plan[0m
+[0m[INFO] [1797271462.966040600, 123.155000000]: Got new plan[0m
+[0m[INFO] [1797271464.295107602, 124.155000000]: Got new plan[0m
+[0m[INFO] [1797271465.649244508, 125.156000000]: Got new plan[0m
+[0m[INFO] [1797271466.997188851, 126.155000000]: Got new plan[0m
+[0m[INFO] [1797271468.466349529, 127.160000000]: Got new plan[0m
+[0m[INFO] [1797271470.042525012, 128.157000000]: Got new plan[0m
+[0m[INFO] [1797271471.355250756, 129.155000000]: Got new plan[0m
+[0m[INFO] [17[31m[ERROR] [1797271476.149107397, 132.863000000]: Extrapolation Error: Lookup would require extrapolation 0.010000000s into the future.  Requested time 132.863000000 but the latest data is at time 132.853000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271476.149199826, 132.863000000]: Global Frame: odom Plan Frame size 34: map
+[0m
+[33m[WARN] [1797271476.149236483, 132.863000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271476.149271727, 132.863000000]: Could not get local plan[0m
+[31m[ERROR] [1797271485.866053107, 140.067000000]: Extrapolation Error: Lookup would require extrapolation 0.009000000s into the future.  Requested time 140.067000000 but the latest data is at time 140.058000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271485.866128239, 140.067000000]: Global Frame: odom Plan Frame size 20: map
+[0m
+[33m[WARN] [1797271485.866159672, 140.067000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271485.866186392, 140.067000000]: Could not get local plan[0m
+[31m[ERROR] [1797271493.030125967, 145.661000000]: Extrapolation Error: Lookup would require extrapolation 0.007000000s into the future.  Requested time 145.661000000 but the latest data is at time 145.654000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271493.030202185, 145.661000000]: Global Frame: odom Plan Frame size 48: map
+[0m
+[33m[WARN] [1797271493.030231709, 145.661000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271493.030258100, 145.661000000]: Could not get local plan[0m
+[33m[WARN] [1797271501.905655775, 152.756000000]: Invalid Trajectory 0.000000, 0.000000, 0.600000, cost: -6.000000[0m
+[33m[WARN] [1797271501.905701575, 152.756000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271502.039307067, 152.856000000]: Invalid Trajectory 0.000000, 0.000000, 0.600000, cost: -6.000000[0m
+[33m[WARN] [1797271502.040518385, 152.856000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271502.270756279, 153.056000000]: Invalid Trajectory 0.000000, 0.000000, 0.600000, cost: -6.000000[0m
+[33m[WARN] [1797271502.270837092, 153.056000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271502.522125004, 153.256000000]: Invalid Trajectory 0.000000, 0.000000, 0.600000, cost: -6.000000[0m
+[33m[WARN] [1797271502.522200076, 153.256000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271502.753229479, 153.456000000]: Invalid Trajectory 0.000000, 0.000000, 0.600000, cost: -6.000000[0m
+[33m[WARN] [1797271502.753535863, 153.456000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271503.028250617, 153.666000000]: Invalid Trajectory 0.000000, 0.000000, 0.579856, cost: -6.000000[0m
+[33m[WARN] [1797271503.028317296, 153.666000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271503.289211599, 153.856000000]: Invalid Trajectory 0.000000, 0.000000, 0.590579, cost: -6.000000[0m
+[33m[WARN] [1797271503.289350947, 153.856000000]: Rotation cmd in collision[0m
+[33m[WARN] [1797271511.641557680, 160.161000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797271511.762475368, 160.255000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797271522.042968629, 167.859000000]: Extrapolation Error: Lookup would require extrapolation 0.006000000s into the future.  Requested time 167.859000000 but the latest data is at time 167.853000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271522.043057524, 167.859000000]: Global Frame: odom Plan Frame size 23: map
+[0m
+[33m[WARN] [1797271522.043316096, 167.859000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271522.043351784, 167.859000000]: Could not get local plan[0m
+97271472.648244536, 130.155000000]: Got new plan[0m
+[0m[INFO] [1797271473.957893145, 131.155000000]: Got new plan[0m
+[0m[INFO] [1797271475.247996408, 132.155000000]: Got new plan[0m
+[0m[INFO] [1797271476.287142330, 132.956000000]: Got new plan[0m
+[0m[INFO] [1797271477.640839905, 133.955000000]: Got new plan[0m
+[0m[INFO] [1797271478.040475038, 134.256000000]: Got new plan[0m
+[0m[INFO] [1797271479.327070508, 135.255000000]: Got new plan[0m
+[0m[INFO] [1797271480.640361910, 136.255000000]: Got new plan[0m
+[0m[INFO] [1797271481.953276578, 137.255000000]: Got new plan[0m
+[0m[INFO] [1797271483.055785686, 138.055000000]: Got new plan[0m
+[0m[INFO] [1797271484.423964187, 139.056000000]: Got new plan[0m
+[0m[INFO] [1797271485.865869953, 140.067000000]: Got new plan[0m
+[0m[INFO] [1797271485.980323476, 140.156000000]: Got new plan[0m
+[0m[INFO] [1797271487.074103657, 140.955000000]: Got new plan[0m
+[0m[INFO] [1797271488.330328352, 141.955000000]: Got new plan[0m
+[0m[INFO] [1797271489.542660789, 142.955000000]: Got new plan[0m
+[0m[INFO] [1797271490.798798919, 143.956000000]: Got new plan[0m
+[0m[INFO] [1797271492.066308023, 144.956000000]: Got new plan[0m
+[0m[INFO] [1797271493.146692079, 145.755000000]: Got new plan[0m
+[0m[INFO] [1797271494.484431789, 146.755000000]: Got new plan[0m
+[0m[INFO] [1797271495.749739892, 147.756000000]: Got new plan[0m
+[0m[INFO] [1797271496.926461114, 148.755000000]: Got new plan[0m
+[0m[INFO] [1797271498.165457531, 149.762000000]: Got new plan[0m
+[0m[INFO] [1797271499.357685739, 150.755000000]: Got new plan[0m
+[0m[INFO] [1797271500.626940563, 151.755000000]: Got new plan[0m
+[0m[INFO] [1797271501.905474832, 152.756000000]: Got new plan[0m
+[0m[INFO] [1797271501.905720380, 152.756000000]: Error when rotating.[0m
+[0m[INFO] [1797271502.038778964, 152.856000000]: Got new plan[0m
+[0m[INFO] [1797271502.040562742, 152.856000000]: Error when rotating.[0m
+[0m[INFO] [1797271502.165178385, 152.955000000]: Got new plan[0m
+[0m[INFO] [1797271502.270865100, 153.056000000]: Error when rotating.[0m
+[0m[INFO] [1797271502.409773755, 153.155000000]: Got new plan[0m
+[0m[INFO] [1797271502.522225518, 153.256000000]: Error when rotating.[0m
+[0m[INFO] [1797271502.644779969, 153.356000000]: Got new plan[0m
+[0m[INFO] [1797271502.753596276, 153.456000000]: Error when rotating.[0m
+[0m[INFO] [1797271502.876872503, 153.555000000]: Got new plan[0m
+[0m[INFO] [1797271503.028342130, 153.666000000]: Error when rotating.[0m
+[0m[INFO] [1797271503.143267288, 153.755000000]: Got new plan[0m
+[0m[INFO] [1797271503.289397660, 153.856000000]: Error when rotating.[0m
+[0m[INFO] [1797271503.439708795, 153.960000000]: Got new plan[0m
+[0m[INFO] [1797271503.559515309, 154.055000000]: Got new plan[0m
+[0m[INFO] [1797271504.863832466, 155.055000000]: Got new plan[0m
+[0m[INFO] [1797271506.093174921, 156.056000000]: Got new plan[0m
+[0m[INFO] [1797271507.435689372, 157.057000000]: Got new plan[0m
+[0m[INFO] [1797271508.762442805, 158.057000000]: Got new plan[0m
+[0m[INFO] [1797271510.037552077, 159.055000000]: Got new plan[0m
+[0m[INFO] [1797271511.521613416, 160.055000000]: Got new plan[0m
+[0m[INFO] [1797271511.761413906, 160.255000000]: Got new plan[0m
+[0m[INFO] [1797271511.878905765, 160.355000000]: Got new plan[0m
+[0m[INFO] [1797271513.181223999, 161.356000000]: Got new plan[0m
+[0m[INFO] [1797271514.534205373, 162.355000000]: Got new plan[0m
+[0m[INFO] [1797271515.825281365, 163.355000000]: Got new plan[0m
+[0m[INFO] [1797271517.237630157, 164.355000000]: Got new plan[0m
+[0m[INFO] [1797271518.613058380, 165.355000000]: Got new plan[0m
+[0m[INFO] [1797271520.009134484, 166.356000000]: Got new plan[0m
+[0m[INFO] [1797271521.374442335, 167.357000000]: Got new plan[0m
+[0m[INFO] [1797271522.172331431, 167.968000000]: Got new plan[0m
+[0m[INFO] [1797271522.408023865, 168.156000000]: Got new plan[0m
+[0m[INFO] [1797271523.779900065, 169.155000000]: Got new plan[0m
+[0m[INFO] [1797271525.094988988, 170.156000000]: Got new plan[0m
+[0m[INFO] [1797271526.545765894, [31m[ERROR] [1797271535.632959056, 177.869000000]: Extrapolation Error: Lookup would require extrapolation 0.016000000s into the future.  Requested time 177.869000000 but the latest data is at time 177.853000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271535.633061116, 177.869000000]: Global Frame: odom Plan Frame size 141: map
+[0m
+[33m[WARN] [1797271535.633095985, 177.869000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271535.633124492, 177.869000000]: Could not get local plan[0m
+[31m[ERROR] [1797271542.300827128, 182.959000000]: Extrapolation Error: Lookup would require extrapolation 0.006000000s into the future.  Requested time 182.959000000 but the latest data is at time 182.953000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271542.300890191, 182.959000000]: Global Frame: odom Plan Frame size 101: map
+[0m
+[33m[WARN] [1797271542.300941060, 182.959000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271542.301003807, 182.959000000]: Could not get local plan[0m
+[31m[ERROR] [1797271545.402540836, 185.062000000]: Extrapolation Error: Lookup would require extrapolation 0.008000000s into the future.  Requested time 185.062000000 but the latest data is at time 185.054000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271545.402593689, 185.062000000]: Global Frame: odom Plan Frame size 87: map
+[0m
+[33m[WARN] [1797271545.402624660, 185.062000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271545.402651965, 185.062000000]: Could not get local plan[0m
+[31m[ERROR] [1797271558.358996439, 194.955000000]: Extrapolation Error: Lookup would require extrapolation 0.001000000s into the future.  Requested time 194.955000000 but the latest data is at time 194.954000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271558.359114253, 194.955000000]: Global Frame: odom Plan Frame size 36: map
+[0m
+[33m[WARN] [1797271558.359149094, 194.955000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271558.359176974, 194.955000000]: Could not get local plan[0m
+[31m[ERROR] [1797271575.719127998, 207.460000000]: Extrapolation Error: Lookup would require extrapolation 0.006000000s into the future.  Requested time 207.460000000 but the latest data is at time 207.454000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271575.719223531, 207.460000000]: Global Frame: odom Plan Frame size 145: map
+[0m
+[33m[WARN] [1797271575.719272823, 207.460000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271575.719307842, 207.460000000]: Could not get local plan[0m
+[31m[ERROR] [1797271576.457359905, 207.982000000]: Extrapolation Error: Lookup would require extrapolation 0.029000000s into the future.  Requested time 207.982000000 but the latest data is at time 207.953000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271576.457453671, 207.982000000]: Global Frame: odom Plan Frame size 142: map
+[0m
+[33m[WARN] [1797271576.457498327, 207.982000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271576.457530646, 207.982000000]: Could not get local plan[0m
+[33m[WARN] [1797271591.460717697, 219.355000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797271597.728274008, 223.857000000]: Extrapolation Error: Lookup would require extrapolation 0.004000000s into the future.  Requested time 223.857000000 but the latest data is at time 223.853000000, when looking up transform from frame [odom] to frame [map]
+[0m
+[31m[ERROR] [1797271597.729870362, 223.860000000]: Global Frame: odom Plan Frame size 74: map
+[0m
+[33m[WARN] [1797271597.729924784, 223.860000000]: Could not transform the global plan to the frame of the controller[0m
+[31m[ERROR] [1797271597.729955628, 223.860000000]: Could not get local plan[0m
+171.163000000]: Got new plan[0m
+[0m[INFO] [1797271527.985404148, 172.159000000]: Got new plan[0m
+[0m[INFO] [1797271529.376500586, 173.156000000]: Got new plan[0m
+[0m[INFO] [1797271530.755793076, 174.158000000]: Got new plan[0m
+[0m[INFO] [1797271532.092884492, 175.155000000]: Got new plan[0m
+[0m[INFO] [1797271533.393071152, 176.155000000]: Got new plan[0m
+[0m[INFO] [1797271534.724845972, 177.156000000]: Got new plan[0m
+[0m[INFO] [1797271535.767858238, 177.955000000]: Got new plan[0m
+[0m[INFO] [1797271537.142382531, 178.958000000]: Got new plan[0m
+[0m[INFO] [1797271538.459678376, 179.955000000]: Got new plan[0m
+[0m[INFO] [1797271539.622283083, 180.956000000]: Got new plan[0m
+[0m[INFO] [1797271540.889162951, 181.955000000]: Got new plan[0m
+[0m[INFO] [1797271542.300667632, 182.959000000]: Got new plan[0m
+[0m[INFO] [1797271542.409441916, 183.055000000]: Got new plan[0m
+[0m[INFO] [1797271543.869844546, 184.056000000]: Got new plan[0m
+[0m[INFO] [1797271545.402395446, 185.062000000]: Got new plan[0m
+[0m[INFO] [1797271545.498903467, 185.155000000]: Got new plan[0m
+[0m[INFO] [1797271546.845665701, 186.156000000]: Got new plan[0m
+[0m[INFO] [1797271548.063391355, 187.155000000]: Got new plan[0m
+[0m[INFO] [1797271549.399461184, 188.163000000]: Got new plan[0m
+[0m[INFO] [1797271550.734709206, 189.155000000]: Got new plan[0m
+[0m[INFO] [1797271552.094473349, 190.155000000]: Got new plan[0m
+[0m[INFO] [1797271553.385195488, 191.155000000]: Got new plan[0m
+[0m[INFO] [1797271554.661462885, 192.155000000]: Got new plan[0m
+[0m[INFO] [1797271555.983951142, 193.155000000]: Got new plan[0m
+[0m[INFO] [1797271557.277580204, 194.155000000]: Got new plan[0m
+[0m[INFO] [1797271558.477437126, 195.060000000]: Got new plan[0m
+[0m[INFO] [1797271559.858772081, 196.055000000]: Got new plan[0m
+[0m[INFO] [1797271561.193218767, 197.055000000]: Got new plan[0m
+[0m[INFO] [1797271562.823755595, 198.055000000]: Got new plan[0m
+[0m[INFO] [1797271564.095046425, 199.056000000]: Got new plan[0m
+[0m[INFO] [1797271565.467886007, 200.055000000]: Got new plan[0m
+[0m[INFO] [1797271566.957883409, 201.055000000]: Got new plan[0m
+[0m[INFO] [1797271568.463363941, 202.055000000]: Got new plan[0m
+[0m[INFO] [1797271569.750142268, 203.058000000]: Got new plan[0m
+[0m[INFO] [1797271571.273936958, 204.055000000]: Got new plan[0m
+[0m[INFO] [1797271572.571752548, 205.055000000]: Got new plan[0m
+[0m[INFO] [1797271573.895811827, 206.055000000]: Got new plan[0m
+[0m[INFO] [1797271575.180525740, 207.056000000]: Got new plan[0m
+[0m[INFO] [1797271575.814044216, 207.561000000]: Got new plan[0m
+[0m[INFO] [1797271576.536833807, 208.055000000]: Got new plan[0m
+[0m[INFO] [1797271577.918342296, 209.055000000]: Got new plan[0m
+[0m[INFO] [1797271579.262308050, 210.059000000]: Got new plan[0m
+[0m[INFO] [1797271580.620344199, 211.055000000]: Got new plan[0m
+[0m[INFO] [1797271581.848961553, 212.056000000]: Got new plan[0m
+[0m[INFO] [1797271583.083974939, 213.057000000]: Got new plan[0m
+[0m[INFO] [1797271584.295001625, 214.055000000]: Got new plan[0m
+[0m[INFO] [1797271585.729352066, 215.055000000]: Got new plan[0m
+[0m[INFO] [1797271587.054750281, 216.055000000]: Got new plan[0m
+[0m[INFO] [1797271588.391753169, 217.055000000]: Got new plan[0m
+[0m[INFO] [1797271589.686456521, 218.057000000]: Got new plan[0m
+[0m[INFO] [1797271591.050447822, 219.057000000]: Got new plan[0m
+[0m[INFO] [1797271591.586390003, 219.457000000]: Got new plan[0m
+[0m[INFO] [1797271593.057014028, 220.456000000]: Got new plan[0m
+[0m[INFO] [1797271594.551587985, 221.456000000]: Got new plan[0m
+[0m[INFO] [1797271595.856435061, 222.458000000]: Got new plan[0m
+[0m[INFO] [1797271597.193509008, 223.456000000]: Got new plan[0m
+[0m[INFO] [1797271597.830252866, 223.958000000]: Got new plan[0m
+[0m[INFO] [1797271599.201816753, 224.959000000]: Got new plan[0m
+[0m[INFO] [1797271600.390357203, 225.957000000]: Got new plan[0m
+[0m[INFO] [1797271601.701281903, 226.958000000]: Got new plan[0m
+[0m[INFO] [1797271603.074980632, 227.95500[33m[WARN] [1797271635.643621781, 252.908000000]: Costmap2DROS transform timeout. Current time: 252.9070, global_pose stamp: 252.4030, tolerance: 0.5000[0m
+0000]: Got new plan[0m
+[0m[INFO] [1797271604.403078324, 228.956000000]: Got new plan[0m
+[0m[INFO] [1797271605.760984811, 229.955000000]: Got new plan[0m
+[0m[INFO] [1797271607.024754091, 230.955000000]: Got new plan[0m
+[0m[INFO] [1797271608.254976638, 231.955000000]: Got new plan[0m
+[0m[INFO] [1797271609.036691628, 232.556000000]: Got new plan[0m
+[0m[INFO] [1797271610.356358624, 233.555000000]: Got new plan[0m
+[0m[INFO] [1797271611.217536442, 234.155000000]: Got new plan[0m
+[0m[INFO] [1797271612.327988980, 234.956000000]: Goal reached[0m
+[0m[INFO] [1797271613.307028982, 235.700000000]: Got new plan[0m
+[0m[INFO] [1797271613.729402681, 236.000000000]: Goal reached[0m
+[0m[INFO] [1797271614.306955805, 236.475000000]: Got new plan[0m
+[0m[INFO] [1797271615.590290761, 237.475000000]: Got new plan[0m
+[0m[INFO] [1797271616.845448932, 238.476000000]: Got new plan[0m
+[0m[INFO] [1797271618.073841157, 239.475000000]: Got new plan[0m
+[0m[INFO] [1797271619.383855137, 240.475000000]: Got new plan[0m
+[0m[INFO] [1797271620.799977725, 241.477000000]: Got new plan[0m
+[0m[INFO] [1797271622.108233856, 242.477000000]: Got new plan[0m
+[0m[INFO] [1797271623.357846066, 243.477000000]: Got new plan[0m
+[0m[INFO] [1797271624.634285680, 244.475000000]: Got new plan[0m
+[0m[INFO] [1797271625.898660925, 245.475000000]: Got new plan[0m
+[0m[INFO] [1797271627.185212942, 246.482000000]: Got new plan[0m
+[0m[INFO] [1797271628.718621984, 247.475000000]: Got new plan[0m
+[0m[INFO] [1797271628.947672502, 247.675000000]: Goal reached[0m
+... logging to /home/yalin/.ros/log/67acb81e-f7e8-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-164917.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_navigation/launch/move_base.launch
+[1mstarted roslaunch server http://me48b-sim:33697/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_low_laser_margin/margin: 0.15
+ * /move_base/DWAPlannerROS/acc_lim_theta: 3.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 2.5
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.6
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.3
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.1
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.02
+ * /move_base/DWAPlannerROS/sim_time: 2.0
+ * /move_base/DWAPlannerROS/vth_samples: 20
+ * /move_base/DWAPlannerROS/vx_samples: 6
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.25
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.3
+ * /move_base/GlobalPlanner/allow_unknown: True
+ * /move_base/GlobalPlanner/old_navfn_behavior: True
+ * /move_base/GlobalPlanner/use_dijkstra: True
+ * /move_base/GlobalPlanner/use_grid_path: True
+ * /move_base/base_global_planner: global_planner/Gl...
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/controller_frequency: 10.0
+ * /move_base/controller_patience: 5.0
+ * /move_base/global_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/global_costmap/footprint_padding: 0.05
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/global_costmap/inflation/inflation_radius: 1.0
+ * /move_base/global_costmap/low_obstacles/low_laser/clearing: True
+ * /move_base/global_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/global_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/global_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/global_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/global_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/global_costmap/low_obstacles/low_laser/topic: /front/scan_low_wide
+ * /move_base/global_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/global_costmap/obstacles/laser/clearing: True
+ * /move_base/global_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/global_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/global_costmap/obstacles/laser/marking: True
+ * /move_base/global_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/global_costmap/obstacles/observation_sources: laser
+ * /move_base/global_costmap/plugins: [{'name': 'static...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /map
+ * /move_base/global_costmap/static/subscribe_to_updates: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.5
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/local_costmap/footprint_padding: 0.05
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 6.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/local_costmap/inflation/inflation_radius: 1.0
+ * /move_base/local_costmap/low_obstacles/low_laser/clearing: False
+ * /move_base/local_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/local_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/local_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/local_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/local_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/local_costmap/low_obstacles/low_laser/topic: /front/scan_low_wide
+ * /move_base/local_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/local_costmap/obstacles/laser/clearing: True
+ * /move_base/local_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/local_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/local_costmap/obstacles/laser/marking: True
+ * /move_base/local_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/local_costmap/obstacles/observation_sources: laser
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 2.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/transform_tolerance: 0.5
+ * /move_base/local_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/width: 6.0
+ * /move_base/oscillation_distance: 0.3
+ * /move_base/oscillation_timeout: 20.0
+ * /move_base/planner_frequency: 1.0
+ * /move_base/planner_patience: 2.0
+ * /move_base/recovery_behaviors: [{'name': 'conser...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_low_laser_margin (me48b_navigation/low_laser_margin)
+    move_base (move_base/move_base)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_navigation/launch/move_base.launch http://localhost:11314
+[1mprocess[me48b_low_laser_margin-1]: started with pid [164995][0m
+[1mprocess[move_base-2]: started with pid [164996][0m
+[me48b_low_laser_margin-1] killing on exit
+[move_base-2] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -13,6 +13,10 @@
   just above the camera and covers its whole field of view (60 deg). It is attached to base_link and not to a link
   of its own, because Gazebo merges fixed links into base_link. Pose: from base_link; the camera is at (0.40, 0, 0.45).
 
+  Low laser (low_laser, off by default; docs/decisions.md K-031): the main LiDAR looks 0.44 m above the floor and does
+  not see the legs of a sitting person (they reach 0.37 m further into the tunnel, highest at 0.15-0.20 m). This small
+  one sits on the front bumper, 0.17 m above the floor. Topic: /front/scan_low. Only for the costmaps, not for SLAM.
+
   Ground truth: Gazebo's P3D plugin publishes the robot's true pose in the Gazebo world on /ground_truth/odom
   (nav_msgs/Odometry, frame "world", 50 Hz). FOR EVALUATION ONLY: no node of the robot may subscribe to it
   (docs/plan.md section 3, docs/decisions.md K-018). Note: its twist is in the world frame, not the robot frame.
@@ -21,6 +25,7 @@
 
   <xacro:arg name="camera_enabled" default="true"/>
   <xacro:arg name="headlight" default="true"/>
+  <xacro:arg name="low_laser" default="false"/>
 
   <xacro:if value="$(arg camera_enabled)">
     <xacro:flir_blackflys frame="camera" name="camera" fps="10" width="640" height="480" near="0.05" far="30"/>
@@ -30,6 +35,47 @@
       <child link="camera"/>
       <origin xyz="0.25 0 0.20" rpy="0 0.15 0"/>
     </joint>
+  </xacro:if>
+
+  <xacro:if value="$(arg low_laser)">
+    <link name="low_laser"/>
+    <joint name="low_laser_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="low_laser"/>
+      <origin xyz="0.50 0 0.038" rpy="0 0 0"/>    <!-- base_link is 0.132 m above the floor -->
+    </joint>
+    <gazebo reference="base_link">
+      <sensor type="ray" name="low_laser">
+        <pose>0.50 0 0.038 0 0 0</pose>
+        <visualize>false</visualize>
+        <update_rate>10</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>181</samples>
+              <resolution>1</resolution>
+              <min_angle>-1.5</min_angle>
+              <max_angle>1.5</max_angle>    <!-- wider rays hit the robot itself -->
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>5.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.005</stddev>
+          </noise>
+        </ray>
+        <plugin name="me48b_low_laser" filename="libgazebo_ros_laser.so">
+          <topicName>front/scan_low</topicName>
+          <frameName>low_laser</frameName>
+          <robotNamespace>/</robotNamespace>
+        </plugin>
+      </sensor>
+    </gazebo>
   </xacro:if>
 
   <gazebo>

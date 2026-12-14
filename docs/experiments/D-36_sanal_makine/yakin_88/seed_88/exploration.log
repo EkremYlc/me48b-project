@@ -1,0 +1,77 @@
+[ERROR] [1797264247.939103, 123.239000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797264335.391635, 190.710000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797264347.989944, 200.702000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:32909/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797264134.961968, 37.551000]: exploring (start)
+[INFO] [1797264134.979487, 37.559000]: mission state: EXPLORE
+[INFO] [1797264135.854044, 38.136000]: goal (0.1, 0.5, 350 deg), 5.3 m2 of new floor
+[INFO] [1797264189.639247, 78.694000]: goal (-0.8, 0.1, 0 deg), 3.6 m2 of new floor
+[INFO] [1797264247.931372, 123.232000]: goal (-0.8, 0.5, 350 deg), 2.1 m2 of new floor
+[INFO] [1797264276.894402, 146.211000]: goal (-0.8, 0.5, 325 deg), 1.7 m2 of new floor
+[INFO] [1797264288.510269, 155.334000]: goal (6.5, -0.3, 20 deg), 9.1 m2 of new floor
+[INFO] [1797264322.935025, 181.215000]: goal (7.2, 0.5, 355 deg), 6.8 m2 of new floor
+[INFO] [1797264335.384475, 190.708000]: goal (9.7, 0.1, 80 deg), 4.7 m2 of new floor
+[INFO] [1797264347.972692, 200.693000]: goal (10.9, 1.7, 105 deg), 6.2 m2 of new floor
+[INFO] [1797264363.997210, 213.243000]: goal (10.9, 4.9, 80 deg), 6.5 m2 of new floor
+[INFO] [1797264394.264115, 235.753000]: goal (10.9, 6.9, 105 deg), 7.5 m2 of new floor
+[INFO] [1797264403.826634, 243.199000]: goal (10.9, 7.2, 100 deg), 4.0 m2 of new floor
+[INFO] [1797264405.814080, 244.729000]: goal (10.9, 7.7, 85 deg), 2.8 m2 of new floor
+[INFO] [1797264409.315695, 247.194000]: goal (10.9, 8.9, 100 deg), 1.7 m2 of new floor
+[INFO] [1797264414.507973, 251.158000]: goal (10.9, 9.2, 225 deg), 1.4 m2 of new floor
+[INFO] [1797264425.648022, 259.688000]: goal (10.9, 8.9, 250 deg), 0.9 m2 of new floor
+[INFO] [1797264428.490033, 261.843000]: goal (3.7, -0.3, 170 deg), 2.7 m2 of new floor
+[INFO] [1797264526.049003, 335.289000]: goal (3.2, -0.3, 150 deg), 0.9 m2 of new floor
+[INFO] [1797264528.715445, 337.384000]: nothing left to look at; camera has seen 97 % of the known floor
+[INFO] [1797264528.954940, 337.552000]: going home: nothing left to explore
+[INFO] [1797264529.038061, 337.592000]: mission state: RETURN
+[INFO] [1797264621.366373, 409.053000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/9e3716b0-f7d7-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-18149.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:46803/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.3
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [18226][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

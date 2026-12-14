@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Runs the mission: explore, then drive home.
+
+~explorer own (default): our own explorer, own_explorer.py (docs/decisions.md K-032). ~explorer explore_lite: the ready-made
+package, kept for comparison; it is started once more when it finds nothing left. It is started and stopped here, because that package has no switch: after "Exploration stopped" it never goes on,
+and while it runs it would send its own goals against ours. Publishes the state on /mission_state (std_msgs/String).
+When the robot stands too close to something to turn (move_base may not drive backwards), it first backs up a little, only
+if the local costmap shows free floor behind it (back_up.py; docs/experiments, D-24). It does so as soon as move_base finds no
+way to drive, before move_base gives up: a goal that fails while the robot is stuck would be skipped for good (D-26).
+When the mission ends it writes the map with the victims and a short text to ~report_folder (mission_report.py).
+The start is where the robot is in the map frame when the mission begins. The decisions are in mission_states.py.
+"""
+import math
+
+import actionlib
+from actionlib_msgs.msg import GoalStatus
+from geometry_msgs.msg import Twist
+from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
+from nav_msgs.msg import OccupancyGrid
+import numpy as np
+from rosgraph_msgs.msg import Log
+import roslaunch
+import rospy
+from std_msgs.msg import String
+from std_srvs.srv import Empty
+import tf2_ros
+from visualization_msgs.msg import MarkerArray
+
+from back_up import room_behind, stuck
+from mission_report import save as save_report
+from mission_states import DONE, EXPLORE, FAILED, Mission
+from own_explorer import OwnExplorer
+
+EXPLORER = "me48b_explore"
+BACK_UP, BACK_UP_SPEED = 0.4, 0.15      # m, m/s; tahmin
+BACK_UP_LESS = BACK_UP, 0.3, 0.2, 0.1    # m, when there is not enough room behind
+BLOCKED = 1.5                           # s without a way to drive before backing up (controller_patience is 5 s); tahmin
+FORGET_AFTER = 2                        # tries to back up in a minute; then the costmaps are cleared (docs/experiments, D-37)
+MOST_IN_A_MINUTE = 4                    # then move_base gives up by itself, so that it can not go on for ever
+
+
+class Manager:
+    def __init__(self):
+        explore_lite = rospy.get_param("~explorer", "own") == "explore_lite"
+        self.mission = Mission(rospy.get_param("~time_limit", 600.0), rospy.get_param("~checks", 1 if explore_lite else 0))
+        self.launcher = roslaunch.scriptapi.ROSLaunch()
+        self.launcher.start()
+        self.explorer, self.nothing_left = None, False
+        self.back_up_allowed = rospy.get_param("~back_up", True)
+        self.costmap, self.failures, self.backed_up, self.tries = None, [], [], []
+        self.cmd = rospy.Publisher("/back_up/cmd_vel", Twist, queue_size=1)
+        # full map every time: always_send_full_costmap in costmap_local.yaml
+        rospy.Subscriber("/move_base/local_costmap/costmap", OccupancyGrid, self.on_costmap, queue_size=1)
+        self.map, self.victims, self.path, self.began = None, {}, [], None
+        rospy.Subscriber("/map", OccupancyGrid, lambda m: setattr(self, "map", m), queue_size=1)
+        rospy.Subscriber("/victims", MarkerArray, self.on_victims, queue_size=1)
+        self.state = rospy.Publisher("/mission_state", String, queue_size=5, latch=True)
+        rospy.Subscriber("/rosout", Log, self.on_log, queue_size=100)
+        self.move_base = actionlib.SimpleActionClient("move_base", MoveBaseAction)
+        self.move_base.wait_for_server()
+        self.tf = tf2_ros.Buffer()
+        tf2_ros.TransformListener(self.tf)
+        self.home = self.tf.lookup_transform("map", "base_link", rospy.Time(0), rospy.Duration(30)).transform.translation
+        self.own = None if explore_lite else OwnExplorer(self.move_base, self.pose)
+
+    def pose(self, frame="base_link"):
+        """(x, y, yaw) of the robot (or another frame) in the map frame, or None."""
+        try:
+            t = self.tf.lookup_transform("map", frame, rospy.Time(0)).transform
+        except tf2_ros.TransformException:
+            return None
+        return t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+
+    def on_victims(self, msg):
+        self.victims = {m.id: (m.pose.position.x, m.pose.position.y) for m in msg.markers if m.ns == "victims"}
+
+    def remember_path(self):
+        pose = self.pose()
+        if pose and (not self.path or math.hypot(pose[0] - self.path[-1][0], pose[1] - self.path[-1][1]) > 0.1):
+            self.path.append(pose[:2])
+
+    def report(self):
+        folder = rospy.get_param("~report_folder", "~/me48b_results/mission")
+        if not folder or self.map is None:
+            return
+        info = self.map.info
+        grid = np.array(self.map.data, np.int8).reshape(info.height, info.width)
+        origin = info.origin.position.x, info.origin.position.y
+        seen = self.own.seen_like(grid.shape, info.resolution, origin) if self.own else None
+        try:
+            save_report(folder, self.mission.state, self.mission.reason, rospy.Time.now().to_sec() - self.began, grid,
+                        info.resolution, origin, self.victims, self.path, seen)
+            rospy.loginfo("report with %d victims written to %s", len(self.victims), folder)
+        except Exception as e:      # the mission itself is over and must not fail because of a full disk or a missing font
+            rospy.logerr("could not write the report: %s", e)
+
+    def on_log(self, msg):
+        if msg.name == "/" + EXPLORER and "Exploration stopped" in msg.msg:
+            self.nothing_left = True
+        elif msg.name == "/move_base" and "failed to produce path" in msg.msg:
+            self.failures.append(msg.header.stamp.to_sec())     # about 10 per second while it is blocked
+
+    def watch_out(self):
+        now = rospy.Time.now().to_sec()
+        self.failures = [t for t in self.failures if t > now - BLOCKED]
+        self.backed_up = [t for t in self.backed_up if t > now - 60]
+        if len(self.failures) > 6 * BLOCKED and len(self.backed_up) < MOST_IN_A_MINUTE:
+            tries = self.tries = [t for t in self.tries if t > now - 60] + [now]
+            if len(tries) > FORGET_AFTER:
+                # Legs seen by the low laser are never erased, and odometry drifts: after a while copies of them stand all
+                # around the robot. What is really there comes back with the next scan.
+                rospy.loginfo("still stuck: clearing the costmaps")
+                self.clear_costmaps()
+                self.tries = []
+                rospy.sleep(1.0)
+            self.free_itself()
+            self.failures = []
+
+    def on_costmap(self, msg):
+        self.costmap = msg
+
+    def free_itself(self):
+        """Backs up if the robot is too close to something to turn."""
+        if not self.back_up_allowed or self.costmap is None:
+            return
+        driven, goal = 0.0, None
+        while driven < (goal or BACK_UP) and not rospy.is_shutdown():
+            info = self.costmap.info
+            grid = np.array(self.costmap.data, np.int16).reshape(info.height, info.width)
+            t = self.tf.lookup_transform(self.costmap.header.frame_id, "base_link", rospy.Time(0)).transform
+            pose = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+            where = grid, info.resolution, (info.origin.position.x, info.origin.position.y), pose
+            if driven == 0.0 and not stuck(*where):
+                return
+            if goal is None:        # as far as there is room: waiting for the full way kept it stuck for 15 minutes (D-34)
+                goal = next((d for d in BACK_UP_LESS if room_behind(*where, distance=d)), BACK_UP)
+            if not room_behind(*where, distance=goal - driven):
+                rospy.logwarn("stuck, and no room behind" if driven == 0.0 else "stopped backing up: no room behind")
+                break
+            if driven == 0.0:
+                rospy.loginfo("stuck: backing up")
+                self.backed_up.append(rospy.Time.now().to_sec())
+            msg = Twist()
+            msg.linear.x = -BACK_UP_SPEED
+            self.cmd.publish(msg)
+            rospy.sleep(0.1)
+            driven += 0.1 * BACK_UP_SPEED
+        self.cmd.publish(Twist())
+        rospy.sleep(0.5)
+
+    def explore(self):
+        self.stop_exploring()
+        self.free_itself()
+        self.nothing_left = False
+        if self.own:
+            return
+        # its parameters are under /me48b_explore (exploration.launch)
+        self.explorer = self.launcher.launch(roslaunch.core.Node("explore_lite", "explore", name=EXPLORER))
+
+    def stop_exploring(self):
+        if self.own:
+            self.move_base.cancel_all_goals()
+        if self.explorer:
+            self.explorer.stop()
+            self.explorer = None
+            self.move_base.cancel_all_goals()
+            rospy.sleep(1.0)
+
+    def clear_costmaps(self):
+        try:
+            rospy.ServiceProxy("/move_base/clear_costmaps", Empty)()
+        except rospy.ServiceException as e:
+            rospy.logwarn("clear_costmaps: %s", e)
+
+    def go_home(self):
+        self.stop_exploring()
+        self.free_itself()
+        self.clear_costmaps()
+        goal = MoveBaseGoal()
+        goal.target_pose.header.frame_id = "map"
+        goal.target_pose.header.stamp = rospy.Time.now()
+        goal.target_pose.pose.position = self.home
+        goal.target_pose.pose.orientation.w = 1.0
+        self.going_home = True
+        self.move_base.send_goal(goal)
+
+    def home_result(self):
+        if not getattr(self, "going_home", False):
+            return None
+        state = self.move_base.get_state()
+        if state in (GoalStatus.PENDING, GoalStatus.ACTIVE):
+            return None
+        self.going_home = False
+        pose = self.pose()      # close enough also counts when the last turn did not work out
+        return state == GoalStatus.SUCCEEDED or bool(pose) and math.hypot(pose[0] - self.home.x, pose[1] - self.home.y) < 0.4
+
+    def run(self):
+        rate, last = rospy.Rate(2), None
+        self.began = rospy.Time.now().to_sec()
+        while not rospy.is_shutdown():
+            order = self.mission.step(rospy.Time.now().to_sec(), self.nothing_left, self.home_result())
+            if order == "explore":
+                rospy.loginfo("exploring (%s)", "start" if last is None else "checking once more")
+                self.explore()
+            elif order == "home":
+                rospy.loginfo("going home: %s", self.mission.reason)
+                self.go_home()
+            if self.mission.state != last:
+                last = self.mission.state
+                self.state.publish(last)
+                rospy.loginfo("mission state: %s", last)
+            if last in (DONE, FAILED):
+                self.report()
+                rospy.spin()
+            self.remember_path()
+            self.watch_out()
+            if self.own and last == EXPLORE:
+                self.nothing_left = self.own.tick()
+            rate.sleep()
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_mission_manager")
+    manager = Manager()
+    rospy.on_shutdown(lambda: manager.explorer and manager.explorer.stop())
+    manager.run()

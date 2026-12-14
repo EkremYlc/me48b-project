@@ -1,0 +1,3 @@
+temel | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2 | planners:=REPO/docs/experiments/D-23_planlayici_dogrulama/planners.yaml | back_up:=false
+hizli | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2 | planners:=REPO/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml | back_up:=true
+buyuk | --explore --low-laser --slam --round-trip | husky_xacro:=REPO/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2 | planners:=REPO/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml | back_up:=true min_frontier_size:=1.5

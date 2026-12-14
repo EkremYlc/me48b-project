@@ -15,18 +15,23 @@ import math
 import os
 import time
 
+import actionlib
 import numpy as np
 import rospy
 import tf2_ros
+from actionlib_msgs.msg import GoalStatus
 from gazebo_msgs.srv import GetModelState
 from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
+from move_base_msgs.msg import MoveBaseAction, MoveBaseGoal
+from nav_msgs.msg import OccupancyGrid, Odometry
 from PIL import Image as PilImage
 from sensor_msgs.msg import Image
+from std_msgs.msg import String
 from visualization_msgs.msg import MarkerArray
 import yaml
 
 from tour_route import corners, plan
+from victim_placement import load_config
 
 AREAS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "config", "victim_areas_test_tunnel.yaml")
 BASE_HEIGHT = 0.132     # m, base_link above the floor (URDF); z = 0 of the odom frame is at this height
@@ -37,12 +42,12 @@ def yaw(q):
 
 
 class DriveTest:
-    def __init__(self, truth, out):
+    def __init__(self, truth, out, areas):
         with open(os.path.expanduser(truth)) as f:
             rows = list(csv.DictReader(f))
         self.truth = {int(r["victim"]): [float(r[k]) for k in "xyz"] for r in rows}
         self.people = [tuple(float(r[k]) for k in ("x", "y", "person_yaw")) for r in rows]
-        self.out, self.rows, self.track = out, [], []
+        self.areas, self.out, self.rows, self.track = areas, out, [], []
         self.sent = Twist()
         self.markers, self.odom, self.image, self.images = {}, None, None, 0
         self.tf = tf2_ros.Buffer()
@@ -122,12 +127,104 @@ class DriveTest:
         data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
         PilImage.fromarray(data.reshape(m.height, m.width, 3)).save(os.path.join(self.out, "camera.png"))
 
-    def tour(self, back, stop_turn):
+    def follow_navigation(self, path, label):
+        """Only sends the end of the path as a goal in map; move_base finds the way itself."""
+        client = actionlib.SimpleActionClient("move_base", MoveBaseAction)
+        if not client.wait_for_server(rospy.Duration(30)):
+            raise RuntimeError("move_base is not running")
+        rospy.Subscriber("/cmd_vel", Twist, lambda msg: setattr(self, "sent", msg))
+        goal = MoveBaseGoal()
+        goal.target_pose.header.frame_id = "map"
+        goal.target_pose.header.stamp = rospy.Time.now()
+        goal.target_pose.pose.position.x, goal.target_pose.pose.position.y = path[-1]
+        goal.target_pose.pose.orientation.w = 1.0
+        client.send_goal(goal)
+        rate, driven, next_report, last = rospy.Rate(10), 0.0, 3.0, None
+        end = rospy.Time.now() + rospy.Duration(360)
+        while not rospy.is_shutdown() and client.get_state() in (GoalStatus.PENDING, GoalStatus.ACTIVE):
+            if rospy.Time.now() > end:
+                client.cancel_goal()
+                self.save()
+                raise RuntimeError("the robot did not reach the goal in 360 s")
+            pose = self.get_state("husky", "world").pose
+            self.record(pose)
+            x, y = pose.position.x, pose.position.y
+            driven += math.hypot(x - last[0], y - last[1]) if last else 0.0
+            last = x, y
+            if driven >= next_report:
+                self.report("{}{:.0f} m".format(label, next_report))
+                next_report += 3.0
+            rate.sleep()
+        print("move_base: {}".format(client.get_goal_status_text() or client.get_state()), flush=True)
+        if client.get_state() != GoalStatus.SUCCEEDED:
+            self.save()
+            raise RuntimeError("move_base gave up")
+
+    def follow_mission(self, way_home=600):
+        """Only watches: mission_manager explores and comes back. Saves the final map and how much of the tunnel it shows."""
+        rospy.Subscriber("/cmd_vel", Twist, lambda msg: setattr(self, "sent", msg))
+        state = []
+        rospy.Subscriber("/mission_state", String, lambda msg: state.append(msg.data))
+        rate, next_report, start, shown = rospy.Rate(10), 30.0, rospy.Time.now(), 0
+        problem = None
+        while not rospy.is_shutdown():
+            seconds = (rospy.Time.now() - start).to_sec()
+            for s in state[shown:]:
+                print("mission at {:.0f} s: {}".format(seconds, s), flush=True)
+                shown += 1
+            if state and state[-1] in ("DONE", "FAILED"):
+                break
+            limit = rospy.get_param("/me48b_mission_manager/time_limit", 900) + way_home
+            if seconds > limit:
+                problem = "the mission did not end in {:.0f} s".format(limit)
+                break
+            try:
+                self.record(self.get_state("husky", "world").pose)
+            except RuntimeError as e:
+                problem = str(e)
+                break
+            if seconds >= next_report:
+                self.report("{:.0f} s".format(next_report))
+                next_report += 30.0
+            rate.sleep()
+        self.report("end")
+        grid = rospy.wait_for_message("/map", OccupancyGrid, 30)
+        info, cells = grid.info, np.array(grid.data, np.int8).reshape(grid.info.height, grid.info.width)
+        np.savez_compressed(os.path.join(self.out, "map.npz"), cells=cells, resolution=info.resolution,
+                            origin=(info.origin.position.x, info.origin.position.y))
+        config, step, seen, points = load_config(self.areas), 0.1, 0, []
+        if "floor" in config:
+            f = config["floor"]
+            points = [(f["origin"][0] + (j + 0.5) * f["resolution"], f["origin"][1] + (i + 0.5) * f["resolution"])
+                      for i, j in np.argwhere(~np.isnan(f["heights"]))]
+        for a in config.get("areas", []) + config.get("passages", []):
+            points += [(x, y) for x in np.arange(a["x"][0] + step / 2, a["x"][1], step)
+                       for y in np.arange(a["y"][0] + step / 2, a["y"][1], step)]
+        total = len(points)
+        for x, y in points:
+            i = int((y - info.origin.position.y) / info.resolution)
+            j = int((x - info.origin.position.x) / info.resolution)
+            seen += 0 <= i < info.height and 0 <= j < info.width and cells[i, j] >= 0
+        print("known part of the tunnel floor: {:.0f} %".format(100.0 * seen / total), flush=True)
+        try:        # only our own explorer publishes it
+            m = rospy.wait_for_message("/camera_seen", OccupancyGrid, 2)
+            cells = np.array(m.data, np.int8)
+            np.savez_compressed(os.path.join(self.out, "seen.npz"), cells=cells.reshape(m.info.height, m.info.width),
+                                resolution=m.info.resolution, origin=(m.info.origin.position.x, m.info.origin.position.y))
+            print("camera has seen: {:.0f} %".format(100.0 * (cells == 0).sum() / max(1, (cells >= 0).sum())), flush=True)
+        except rospy.ROSException:
+            pass
+        self.save()
+        if problem:
+            raise RuntimeError(problem)
+
+    def tour(self, back, style):
         """To the far end of the tunnel, and with back also the same way home."""
-        with open(AREAS) as f:
+        with open(self.areas) as f:
             config = yaml.safe_load(f)
-        path = plan((0.0, 0.0), (config["tour_goal"]["x"], config["tour_goal"]["y"]), config, self.people, turn=back)
-        follow = self.follow_corners if stop_turn else self.follow
+        goal = config["navigation_goal" if style == "navigate" else "tour_goal"]
+        path = plan((0.0, 0.0), (goal["x"], goal["y"]), config, self.people, turn=back)
+        follow = {"curves": self.follow, "stop-turn": self.follow_corners, "navigate": self.follow_navigation}[style]
         follow(path, "")
         self.report("end of tour")
         self.photo()
@@ -225,13 +322,15 @@ class DriveTest:
             self.cmd.publish(self.sent)
             rospy.sleep(0.5)
 
-    def run(self, tour, back, stop_turn):
+    def run(self, tour, back, style):
         while (self.odom is None or self.image is None) and not rospy.is_shutdown():
             rospy.sleep(0.2)
         self.rates()
         self.report("start")
+        if style == "explore":
+            return self.follow_mission()
         if tour:
-            return self.tour(back, stop_turn)
+            return self.tour(back, style)
         self.drive(0.5, 0, 3)
         self.report("1.5 m")
         self.drive(0.5, -0.1, 1.5)
@@ -248,8 +347,11 @@ if __name__ == "__main__":
     parser.add_argument("--out", required=True, help="existing folder for the results")
     parser.add_argument("--tour", action="store_true", help="drive through the whole test tunnel")
     parser.add_argument("--round-trip", action="store_true", help="like --tour, then back to the start")
-    parser.add_argument("--stop-turn", action="store_true", help="on a tour, turn on the spot and then drive straight")
+    parser.add_argument("--style", choices=("curves", "stop-turn", "navigate", "explore"), default="curves",
+                        help="how to drive a tour: in curves, turn on the spot and then straight, or with move_base; "
+                             "explore: only watch mission_manager")
+    parser.add_argument("--areas", default=AREAS, help="YAML file of the world (see place_victims)")
     parser.add_argument("--truth", default="~/me48b_results/victims_truth.csv")
     args = parser.parse_args(rospy.myargv()[1:])
     rospy.init_node("me48b_victim_drive_test")
-    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.stop_turn)
+    DriveTest(args.truth, args.out, args.areas).run(args.tour or args.round_trip, args.round_trip, args.style)

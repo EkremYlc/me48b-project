@@ -1,0 +1,67 @@
+[0m[INFO] [1797263755.864306855]: Initializing nodelet with 4 worker threads.[0m
+[0m[INFO] [1797263756.180264094, 27.843000000]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797263756.180418592, 27.843000000]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.180708896, 27.843000000]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797263756.181516292, 27.844000000]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.181713169, 27.844000000]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797263756.181916551, 27.844000000]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797263756.182665066, 27.845000000]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.182874549, 27.845000000]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797263756.183576808, 27.846000000]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.183830795, 27.846000000]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797263756.184398682, 27.847000000]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797263756.184648418, 27.847000000]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.184873333, 27.847000000]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797263756.185077987, 27.847000000]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797263756.185269317, 27.847000000]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[WARN] [1797263757.501384, 28.891000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.225000000s into the past.  Requested time 28.399000000 but the earliest data is at time 28.624000000, when looking up transform from frame [camera_optical] to frame [map]
+[WARN] [1797264063.614181, 264.249000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.147000000s into the future.  Requested time 263.899000000 but the latest data is at time 263.752000000, when looking up transform from frame [camera_optical] to frame [map]
+[INFO] [1797263758.139970, 29.417000]: victim 0 found at x = 7.53, y = -0.95 in map
+[INFO] [1797263861.882999, 109.640000]: victim 1 found at x = 9.37, y = 3.42 in map
+[INFO] [1797263897.556439, 136.352000]: victim 2 found at x = 9.35, y = 10.55 in map
+... logging to /home/yalin/.ros/log/c423f4e8-f7d6-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-10175.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://me48b-sim:39465/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /home/yalin/catki...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch http://localhost:11314
+[1mprocess[me48b_victim_detection-1]: started with pid [10316][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [10317][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,74 @@
+[ERROR] [1797267088.759107, 141.935000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797267097.414338, 147.695000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:39343/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797266944.100932, 37.504000]: exploring (start)
+[INFO] [1797266944.113685, 37.512000]: mission state: EXPLORE
+[INFO] [1797266944.928965, 38.102000]: goal (0.1, 0.5, 340 deg), 4.8 m2 of new floor
+[INFO] [1797266958.744191, 48.098000]: goal (2.9, -0.3, 170 deg), 8.0 m2 of new floor
+[INFO] [1797266984.761190, 67.620000]: goal (2.9, -0.3, 200 deg), 4.0 m2 of new floor
+[INFO] [1797266986.742598, 69.098000]: goal (6.1, -0.3, 15 deg), 8.6 m2 of new floor
+[INFO] [1797267062.417473, 124.197000]: goal (7.7, -0.3, 15 deg), 8.1 m2 of new floor
+[INFO] [1797267071.613205, 130.128000]: goal (8.1, -0.3, 25 deg), 4.2 m2 of new floor
+[INFO] [1797267076.672235, 133.604000]: goal (9.7, -0.3, 75 deg), 5.8 m2 of new floor
+[INFO] [1797267088.740548, 141.928000]: goal (10.1, 0.9, 85 deg), 5.3 m2 of new floor
+[INFO] [1797267097.408163, 147.691000]: goal (10.9, 2.1, 100 deg), 5.8 m2 of new floor
+[INFO] [1797267108.181826, 155.665000]: goal (10.9, 2.1, 125 deg), 3.6 m2 of new floor
+[INFO] [1797267110.341198, 157.199000]: goal (10.9, 4.9, 80 deg), 6.5 m2 of new floor
+[INFO] [1797267121.654346, 165.216000]: goal (10.9, 6.9, 105 deg), 6.7 m2 of new floor
+[INFO] [1797267132.351489, 173.166000]: goal (10.9, 7.7, 90 deg), 4.0 m2 of new floor
+[INFO] [1797267135.909171, 175.743000]: goal (10.5, 8.5, 70 deg), 2.8 m2 of new floor
+[INFO] [1797267145.053931, 182.835000]: goal (10.5, 10.9, 235 deg), 1.3 m2 of new floor
+[INFO] [1797267169.364450, 201.379000]: nothing left to look at; camera has seen 92 % of the known floor
+[INFO] [1797267169.529752, 201.504000]: going home: nothing left to explore
+[INFO] [1797267169.672128, 201.611000]: mission state: RETURN
+[INFO] [1797267286.571383, 290.004000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/28c6b208-f7de-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-77985.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:44783/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.3
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [78063][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

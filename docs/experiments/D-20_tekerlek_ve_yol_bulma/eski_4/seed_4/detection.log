@@ -1,0 +1,66 @@
+[WARN] [1797205336.361392, 26.782000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.056000000s into the past.  Requested time 26.505000000 but the earliest data is at time 26.561000000, when looking up transform from frame [camera_optical] to frame [map]
+[33m[WARN] [1797205388.299359000, 78.425000000]: Requested description of standalone tag ID [215], but no description was found...[0m
+[0m[INFO] [1797205335.871348000]: Initializing nodelet with 10 worker threads.[0m
+[0m[INFO] [1797205335.907047000]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797205335.907074000]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907085000]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797205335.907096000]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907102000]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797205335.907106000]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797205335.907112000]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907117000]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797205335.907122000]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907127000]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797205335.907130000]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797205335.907135000]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907140000]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797205335.907146000]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797205335.907155000]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[INFO] [1797205336.713654, 27.131000]: victim 0 found at x = 7.01, y = -1.21 in map
+[INFO] [1797205416.157415, 106.127000]: victim 1 found at x = 9.33, y = 10.15 in map
+[INFO] [1797205464.654673, 154.329000]: victim 2 found at x = 9.47, y = 3.44 in map
+... logging to /Users/yalinb/.ros/log/c10b7552-f74e-11f1-a474-0e4ac04ca94f/roslaunch-Yaln-MBP.home-20740.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://127.0.0.1:57870/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /Users/yalinb/Des...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11614[0m
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/launch/victim_detection.launch http://127.0.0.1:11614
+[1mprocess[me48b_victim_detection-1]: started with pid [20757][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [20758][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

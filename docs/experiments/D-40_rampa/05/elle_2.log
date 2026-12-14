@@ -1,0 +1,87 @@
+date: 2026-12-14 21:48 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: d27ab1f (yalin/exploration)
+uncommitted changes: 18
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 2
+tour: --round-trip
+slam: yes
+driving: curves
+turn filter: no
+low laser: no
+world: test_ramp5
+exploration arguments: none
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: none
+== drive, seed 2
+victim 0: x = 24.80, y = -1.23, turned -119 deg
+victim 1: x = 28.25, y = 1.17, turned -121 deg
+victim 2: x = 2.30, y = 1.05, turned -115 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-40_rampa/05/elle_2/seed_2/victims_truth.csv
+camera: 7.9 Hz (real time), 7.9 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+9 m: victim 0 not found
+9 m: victim 1 not found
+9 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+12 m: victim 0 at (23.28, -1.03, -0.73), horizontal error 1.535 m, height error -1.680 m
+12 m: victim 1 not found
+12 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+15 m: victim 0 at (23.28, -1.01, 0.23), horizontal error 1.542 m, height error -0.718 m
+15 m: victim 1 not found
+15 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+18 m: victim 0 at (23.40, -1.02, 1.04), horizontal error 1.416 m, height error 0.092 m
+18 m: victim 1 at (26.77, 1.42, 1.56), horizontal error 1.508 m, height error 0.608 m
+18 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+21 m: victim 0 at (23.39, -1.16, 1.23), horizontal error 1.417 m, height error 0.279 m
+21 m: victim 1 at (26.77, 1.27, 1.56), horizontal error 1.489 m, height error 0.612 m
+21 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+24 m: victim 0 at (23.29, -1.22, 1.24), horizontal error 1.508 m, height error 0.291 m
+24 m: victim 1 at (27.96, 1.08, 0.98), horizontal error 0.308 m, height error 0.034 m
+24 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+27 m: victim 0 at (23.29, -1.22, 1.24), horizontal error 1.508 m, height error 0.291 m
+27 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+27 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+end of tour: victim 0 at (23.29, -1.22, 1.24), horizontal error 1.508 m, height error 0.291 m
+end of tour: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+end of tour: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 3 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 3 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 3 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 6 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 6 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 6 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 9 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 9 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 9 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 12 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 12 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 12 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 15 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 15 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 15 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 18 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 18 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 18 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+back 21 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 21 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 21 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.010 m
+back 24 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 24 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 24 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.010 m
+back 27 m: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back 27 m: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back 27 m: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.010 m
+back at start: victim 0 at (24.42, -1.34, 0.96), horizontal error 0.401 m, height error 0.014 m
+back at start: victim 1 at (27.89, 1.04, 0.96), horizontal error 0.384 m, height error 0.005 m
+back at start: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.010 m
+largest tilt: 5.0 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-40_rampa/05/elle_2

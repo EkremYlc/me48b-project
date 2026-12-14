@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Made by me48b_worlds/scripts/make_mine.py. walls.stl is a piece of cave_world from github.com/LTU-RAI/gazebo_cave_world,
+     Copyright LTU-RAI, MIT License (LICENSE in this folder). rocks.stl is our own. -->
+<sdf version="1.6">
+  <model name="mine">
+    <static>true</static>
+    <link name="link">
+      <collision name="walls"><geometry><mesh><uri>model://mine/meshes/walls.stl</uri></mesh></geometry></collision>
+      <visual name="walls"><geometry><mesh><uri>model://mine/meshes/walls.stl</uri></mesh></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      <collision name="rocks"><geometry><mesh><uri>model://mine/meshes/rocks.stl</uri></mesh></geometry></collision>
+      <visual name="rocks"><geometry><mesh><uri>model://mine/meshes/rocks.stl</uri></mesh></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material></visual>
+    </link>
+  </model>
+</sdf>

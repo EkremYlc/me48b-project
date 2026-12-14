@@ -1,0 +1,442 @@
+[0m[INFO] [1797205093.664753000, 16.902000000]: Laser is mounted upside down.[0m
+ -maxUrange 15 -maxUrange 30 -sigma     0.05 -kernelSize 1 -lstep 0.05 -lobsGain 3 -astep 0.05
+ -srr 0.1 -srt 0.2 -str 0.1 -stt 0.2
+ -linearUpdate 1 -angularUpdate 0.5 -resampleThreshold 0.5
+ -xmin -20 -xmax 20 -ymin -20 -ymax 20 -delta 0.05 -particles 30
+[0m[INFO] [1797205093.666973000, 16.904000000]: Initialization complete[0m
+update frame 0
+update ld=0 ad=0
+Laser Pose= 0.337008 9.56866e-06 2.8393e-05
+m_count 0
+Registering First Scan
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 16.970000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+update frame 1697
+update ld=1.00158 ad=0.0139597
+Laser Pose= 1.33826 -0.016515 -0.012022
+m_count 1
+Average Scan Matching Score=712.162
+neff= 29.9256
+Registering Scans:Done
+update frame 1861
+update ld=1.00088 ad=0.016063
+Laser Pose= 2.339 -0.0292584 -0.0132541
+m_count 2
+Average Scan Matching Score=712.019
+neff= 29.9156
+Registering Scans:Done
+update frame 2098
+update ld=1.00324 ad=0.0877613
+Laser Pose= 3.33628 -0.0748559 -0.0974677
+m_count 3
+Average Scan Matching Score=706.644
+neff= 29.9156
+Registering Scans:Done
+update frame 2348
+update ld=0.658476 ad=0.500042
+Laser Pose= 3.88296 -0.318609 -0.271355
+m_count 4
+Average Scan Matching Score=673.279
+neff= 29.8081
+Registering Scans:Done
+update frame 2444
+update ld=0.189895 ad=0.504334
+Laser Pose= 3.94313 -0.153722 0.232979
+m_count 5
+Average Scan Matching Score=717.111
+neff= 29.8085
+Registering Scans:Done
+update frame 2557
+update ld=0.17895 ad=0.506268
+Laser Pose= 3.91009 -0.0394457 0.574418
+m_count 6
+Average Scan Matching Score=706.146
+neff= 29.8088
+Registering Scans:Done
+update frame 2663
+update ld=0.170194 ad=0.501753
+Laser Pose= 3.96814 -0.197616 0.0726657
+m_count 7
+Average Scan Matching Score=717.186
+neff= 29.8083
+Registering Scans:Done
+update frame 2784
+update ld=0.20128 ad=0.503069
+Laser Pose= 4.00288 -0.319528 -0.248906
+m_count 8
+Average Scan Matching Score=716.049
+neff= 29.808
+Registering Scans:Done
+update frame 3094
+update ld=0.284015 ad=0.506937
+Laser Pose= 4.178 -0.259208 -0.00167905
+m_count 9
+Average Scan Matching Score=631.546
+neff= 13.9241
+*************RESAMPLE***************
+Deleting Nodes: 1 4 5 7 8 10 11 13 16 18 19 20 23 26 27 28 Done
+Deleting old particles...Done
+Copying Particles and  Registering  scans... Done
+update frame 3222
+update ld=0.302334 ad=0.504241
+Laser Pose= 4.37312 -0.116331 0.279279
+m_count 10
+Average Scan Matching Score=717.248
+neff= 30
+Registering Scans:Done
+update frame 3294
+update ld=0.187227 ad=0.500679
+Laser Pose= 4.42884 -0.289731 -0.221401
+m_count 11
+Average Scan Matching Score=717.138
+neff= 30
+Registering Scans:Done
+update frame 3594
+update ld=1.00473 ad=0.473419
+Laser Pose= 5.34291 -0.331498 -0.0778633
+m_count 12
+Average Scan Matching Score=674.721
+neff= 29.8383
+Registering Scans:Done
+update frame 3711
+update ld=1.00635 ad=0.211487
+Laser Pose= 6.33857 -0.224426 0.133603
+m_count 13
+Average Scan Matching Score=690.729
+neff= 29.639
+Registering Scans:Done
+update frame 3834
+update ld=1.0056 ad=0.246254
+Laser Pose= 7.2797 0.117061 0.379521
+m_count 14
+Average Scan Matching Score=636.739
+neff= 29.3718
+Registering Scans:Done
+update frame 4049
+update ld=1.00206 ad=0.382187
+Laser Pose= 8.12055 0.622271 0.456813
+m_count 15
+Average Scan Matching Score=670.455
+neff= 29.388
+Registering Scans:Done
+update frame 4214
+update ld=1.00115 ad=0.208054
+Laser Pose= 9.0913 0.857298 0.255376
+m_count 16
+Average Scan Matching Score=655.4
+neff= 29.0743
+Registering Scans:Done
+update frame 4336
+update ld=1.00065 ad=0.0724697
+Laser Pose= 10.0629 1.09335 0.223746
+m_count 17
+Average Scan Matching Score=539.772
+neff= 28.6243
+Registering Scans:Done
+update frame 4462
+update ld=1 ad=0.228807
+Laser Pose= 10.9886 1.44972 0.452234
+m_count 18
+Average Scan Matching Score=635.089
+neff= 28.6328
+Registering Scans:Done
+update frame 4595
+update ld=0.656329 ad=0.500309
+Laser Pose= 11.3703 1.94827 0.952543
+m_count 19
+Average Scan Matching Score=680.766
+neff= 28.1573
+Registering Scans:Done
+update frame 4802
+update ld=0.979176 ad=0.500969
+Laser Pose= 11.5515 2.89381 1.45143
+m_count 20
+Average Scan Matching Score=683.595
+neff= 26.8275
+Registering Scans:Done
+update frame 4991
+update ld=1.00346 ad=0.0762969
+Laser Pose= 11.5904 3.89586 1.52609
+m_count 21
+Average Scan Matching Score=690.407
+neff= 26.2363
+Registering Scans:Done
+update frame 5197
+update ld=1.00179 ad=0.176808
+Laser Pose= 11.4897 4.8891 1.7026
+m_count 22
+Average Scan Matching Score=706.984
+neff= 26.4167
+Registering Scans:Done
+update frame 5423
+update ld=1.00624 ad=0.290769
+Laser Pose= 11.4805 5.88517 1.59127
+m_count 23
+Average Scan Matching Score=710.252
+neff= 26.644
+Registering Scans:Done
+update frame 5546
+update ld=1.00797 ad=0.0570842
+Laser Pose= 11.4099 6.89049 1.63255
+m_count 24
+Average Scan Matching Score=696.106
+neff= 27.3067
+Registering Scans:Done
+update frame 5679
+update ld=1.00125 ad=0.0493951
+Laser Pose= 11.371 7.89057 1.60409
+m_count 25
+Average Scan Matching Score=711.823
+neff= 27.1118
+Registering Scans:Done
+update frame 5924
+update ld=1.00258 ad=0.0508514
+Laser Pose= 11.3851 8.89258 1.55351
+m_count 26
+Average Scan Matching Score=697.656
+neff= 27.0888
+Registering Scans:Done
+update frame 6154
+update ld=1.00293 ad=0.254618
+Laser Pose= 11.5915 9.86726 1.40167
+m_count 27
+Average Scan Matching Score=688.533
+neff= 27.3656
+Registering Scans:Done
+update frame 6326
+update ld=0.640326 ad=0.51495
+Laser Pose= 11.5148 10.4446 1.60741
+m_count 28
+Average Scan Matching Score=706.667
+neff= 27.3794
+Registering Scans:Done
+update frame 6359
+update ld=0.170422 ad=0.505916
+Laser Pose= 11.6795 10.4085 1.10149
+m_count 29
+Average Scan Matching Score=717.097
+neff= 27.3833
+Registering Scans:Done
+update frame 6386
+update ld=0.171334 ad=0.508627
+Laser Pose= 11.8065 10.2963 0.592865
+m_count 30
+Average Scan Matching Score=716.902
+neff= 27.3904
+Registering Scans:Done
+update frame 6412
+update ld=0.168624 ad=0.500504
+Laser Pose= 11.8626 10.1391 0.0923609
+m_count 31
+Average Scan Matching Score=713.377
+neff= 27.6708
+Registering Scans:Done
+update frame 6443
+update ld=0.17103 ad=0.504408
+Laser Pose= 11.8434 9.97029 -0.412048
+m_count 32
+Average Scan Matching Score=717.002
+neff= 27.6757
+Registering Scans:Done
+update frame 6476
+update ld=0.236991 ad=0.508688
+Laser Pose= 11.8514 9.73597 -0.920735
+m_count 33
+Average Scan Matching Score=717.084
+neff= 27.677
+Registering Scans:Done
+update frame 6545
+update ld=0.601609 ad=0.50353
+Laser Pose= 11.8952 9.14422 -1.42427
+m_count 34
+Average Scan Matching Score=717.027
+neff= 27.6789
+Registering Scans:Done
+update frame 6711
+update ld=1.00427 ad=0.148407
+Laser Pose= 11.9041 8.14283 -1.54461
+m_count 35
+Average Scan Matching Score=717.136
+neff= 27.6808
+Registering Scans:Done
+update frame 6916
+update ld=1.00408 ad=0.0935489
+Laser Pose= 11.8554 7.1408 -1.6379
+m_count 36
+Average Scan Matching Score=715.12
+neff= 27.5205
+Registering Scans:Done
+update frame 7121
+update ld=1.00587 ad=0.164449
+Laser Pose= 11.808 6.13955 -1.65829
+m_count 37
+Average Scan Matching Score=717.181
+neff= 27.5193
+Registering Scans:Done
+update frame 7239
+update ld=1.00042 ad=0.0474863
+Laser Pose= 11.7412 5.14194 -1.62158
+m_count 38
+Average Scan Matching Score=717.057
+neff= 27.5196
+Registering Scans:Done
+update frame 7395
+update ld=1.0019 ad=0.142354
+Laser Pose= 11.6685 4.1462 -1.68321
+m_count 39
+Average Scan Matching Score=716.953
+neff= 27.5183
+Registering Scans:Done
+update frame 7646
+update ld=1.00066 ad=0.260603
+Laser Pose= 11.5003 3.16872 -1.67592
+m_count 40
+Average Scan Matching Score=710.3
+neff= 26.6425
+Registering Scans:Done
+update frame 7766
+update ld=1.00314 ad=0.0961507
+Laser Pose= 11.3467 2.17901 -1.75972
+m_count 41
+Average Scan Matching Score=715.002
+neff= 26.6697
+Registering Scans:Done
+update frame 7889
+update ld=1.00772 ad=0.291868
+Laser Pose= 10.932 1.26837 -2.05158
+m_count 42
+Average Scan Matching Score=704.814
+neff= 26.686
+Registering Scans:Done
+update frame 8072
+update ld=1.00214 ad=0.398286
+Laser Pose= 10.2038 0.599763 -2.43676
+m_count 43
+Average Scan Matching Score=703.343
+neff= 26.6517
+Registering Scans:Done
+update frame 8238
+update ld=0.295486 ad=0.502544
+Laser Pose= 10.0156 0.655427 -2.92789
+m_count 44
+Average Scan Matching Score=712.327
+neff= 26.7118
+Registering Scans:Done
+update frame 8426
+update ld=0.848396 ad=0.504195
+Laser Pose= 9.22516 0.920181 2.85217
+m_count 45
+Average Scan Matching Score=716.499
+neff= 26.6809
+Registering Scans:Done
+update frame 8570
+update ld=1.00609 ad=0.445613
+Laser Pose= 8.24644 0.895879 -3.03011
+m_count 46
+Average Scan Matching Score=715.686
+neff= 26.6468
+Registering Scans:Done
+update frame 8716
+update ld=1.00139 ad=0.411327
+Laser Pose= 7.36236 0.463331 -2.619
+m_count 47
+Average Scan Matching Score=698.893
+neff= 26.3114
+Registering Scans:Done
+update frame 8944
+update ld=1.00169 ad=0.273251
+Laser Pose= 6.49657 -0.0121657 -2.72994
+m_count 48
+Average Scan Matching Score=716.885
+neff= 26.3147
+Registering Scans:Done
+update frame 9109
+update ld=1.0071 ad=0.466654
+Laser Pose= 5.5126 -0.0725781 3.09394
+m_count 49
+Average Scan Matching Score=716.843
+neff= 26.3143
+Registering Scans:Done
+update frame 9229
+update ld=1.00359 ad=0.145205
+Laser Pose= 4.53016 0.12515 2.96735
+m_count 50
+Average Scan Matching Score=717.023
+neff= 26.3156
+Registering Scans:Done
+update frame 9408
+update ld=1.00138 ad=0.103215
+Laser Pose= 3.54595 0.302197 2.98214
+m_count 51
+Average Scan Matching Score=716.823
+neff= 26.3195
+Registering Scans:Done
+update frame 9548
+update ld=1.00108 ad=0.07065
+Laser Pose= 2.55878 0.462185 2.99875
+m_count 52
+Average Scan Matching Score=716.841
+neff= 26.3205
+Registering Scans:Done
+update frame 9717
+update ld=1.00077 ad=0.124927
+Laser Pose= 1.56063 0.498951 3.11392
+m_count 53
+Average Scan Matching Score=716.933
+neff= 26.3208
+Registering Scans:Done
+~GridSlamProcessor: Start
+~GridSlamProcessor: Deleting tree
+... logging to /Users/yalinb/.ros/log/35967418-f74e-11f1-b9e4-0e4ac04ca94f/roslaunch-Yaln-MBP.home-18101.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/slam.launch
+[1mstarted roslaunch server http://127.0.0.1:59166/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_slam/angularUpdate: 0.5
+ * /me48b_slam/astep: 0.05
+ * /me48b_slam/base_frame: base_link
+ * /me48b_slam/delta: 0.05
+ * /me48b_slam/iterations: 5
+ * /me48b_slam/kernelSize: 1
+ * /me48b_slam/linearUpdate: 1.0
+ * /me48b_slam/lsigma: 0.075
+ * /me48b_slam/lskip: 0
+ * /me48b_slam/lstep: 0.05
+ * /me48b_slam/map_frame: map
+ * /me48b_slam/map_update_interval: 5.0
+ * /me48b_slam/maxRange: 30.0
+ * /me48b_slam/maxUrange: 15.0
+ * /me48b_slam/minimumScore: 0.0
+ * /me48b_slam/odom_frame: odom
+ * /me48b_slam/ogain: 3.0
+ * /me48b_slam/particles: 30
+ * /me48b_slam/resampleThreshold: 0.5
+ * /me48b_slam/sigma: 0.05
+ * /me48b_slam/srr: 0.1
+ * /me48b_slam/srt: 0.2
+ * /me48b_slam/str: 0.1
+ * /me48b_slam/stt: 0.2
+ * /me48b_slam/temporalUpdate: -1.0
+ * /me48b_slam/xmax: 20.0
+ * /me48b_slam/xmin: -20.0
+ * /me48b_slam/ymax: 20.0
+ * /me48b_slam/ymin: -20.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_slam (gmapping/slam_gmapping)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11610[0m
+]2;/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_navigation/launch/slam.launch http://127.0.0.1:11610
+[1mprocess[me48b_slam-1]: started with pid [18194][0m
+[me48b_slam-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

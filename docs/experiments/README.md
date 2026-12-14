@@ -31,6 +31,7 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 | D-14 | D-13'ün sanal makinede tekrarı | Sanal makine | 2026-12-13 | 9/9 bulundu; ortalama hata `map` 0.31 m, `odom` 0.94 m. **Hata Mac'ten gelmiyor**, kıvrılarak sürüşte oluşuyor |
 | D-15 | D-13, kıvrılmadan: önce yerinde dön, sonra düz git | Mac, Gazebo | 2026-12-13 | 9/9 bulundu; ortalama hata `map` **0.40 → 0.08 m**, `odom` 0.95 → 0.44 m |
 | D-16 | 10 yeni yerleşim, D-15 sürüşüyle | Mac, Gazebo | 2026-12-13 | **30/30 bulundu**, ortalama hata `map` 0.09 m, en büyük 0.30 m; bir turda robot dönerken uç duvara değdi |
+| D-17 | Robot yolunu kendisi buluyor (`move_base`), filtreli ve filtresiz | Mac, Gazebo | 2026-12-14 | 6 turun 4'ü tamamlandı. **2. yerleşimde iki halde de kaldı:** birinde LiDAR'ın görmediği bacaklara çıktı. Filtrenin yararı görülmedi |
 
 ## Ortak ayarlar
 
@@ -410,3 +411,677 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Yerleşimler** (`D-16_on_yerlesim/kroki.png`): 12 kazazede birinci, 18'i ikinci kolda. Yerleştirme kuralındaki boşluklar (başlangıç,
   engeller, uçlar) yüzünden hepsi dört dar bölgeye düşüyor: birinci kolda x = 2.3-2.4 ve 6.8-7.5, ikinci kolda y = 2.7-3.5 ve
   9.1-10.7. Yani 30 kazazede 30 farklı durum değil; sonuç bu dört bölge için geçerli.
+
+## D-17: Robot yolunu kendisi buluyor (`move_base`)
+
+- **Soru:** `move_base` robotu haritayı önceden bilmeden tünelin sonuna götürüp geri getiriyor mu? `me48b_turn_filter` (K-030) işe
+  yarıyor mu?
+- **Yöntem:** Mac, karanlık tünel, tohum 1, 2, 3. Robota sadece iki hedef verilir: tünelin sonunda boş bir nokta ve başlangıç. Yolu,
+  çıkardığı haritadan kendisi bulur. Hedef noktanın boş olması gerçek konumlardan seçilir; sürüşte gerçek konum kullanılmaz. Aynı
+  üç yerleşim iki kez: filtreli (`--navigate`) ve filtresiz (`--navigate-unfiltered`).
+- **Önce yapılan deneme** (`ilk_deneme/`, tohum 1, filtreli, ölçüm değil; beklentiler bu görüldükten sonra yazıldı): hedefe gitti ve
+  döndü, 190 s, 3/3 kazazede, hata ortalama 0.09 m, en büyük 0.17 m.
+- **Beklenti (2026-12-14, altı turdan önce):**
+  1. Filtreli üç turda da iki hedefe varır, eğim 5°'den az.
+  2. Filtreli turlarda 9/9 kazazede, `map`'e göre ortalama hata 0.2 m'den az.
+  3. Filtresiz turlarda ortalama hata daha büyük, süre daha kısa.
+  4. Risk: LiDAR kazazedenin bacaklarını görmediği için robot bacakların üstünden geçebilir (bkz. K-030); gövdeye uzaklık ölçülecek.
+- **Sonuç** (`D-17_move_base/`; uzaklıklar `uzaklik.py`, hatalar D-13'teki script ile). Hata `map`'e göre ortalama / en büyük:
+
+  | Tohum | Filtreli | Filtresiz |
+  |---|---|---|
+  | 1 | Tamam, 216 s, 3/3, 0.17 / 0.30 m, eğim 0.7° | Tamam, 219 s, 3/3, 0.25 / 0.65 m, eğim 5.6° |
+  | 2 | **Yarıda kaldı** (ilk hedefe varamadı), 3/3, 0.06 / 0.11 m | **Yarıda kaldı** (yolun başında), 1/3, 3.22 m |
+  | 3 | Tamam, 224 s, 3/3, 0.34 / 0.38 m, eğim 3.8° | Tamam, 173 s, 3/3, 0.05 / 0.07 m, eğim 1.1° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Filtreli üç turda iki hedefe varır, eğim 5°'den az | **Hayır:** 3 turun 2'si (eğim beklentisi tuttu) |
+  | 2 | Filtreli 9/9, ortalama hata 0.2 m'den az | Evet (0.19 m), ama 2. tur yarım |
+  | 3 | Filtresiz daha hatalı, daha hızlı | **Görülmedi:** tamamlanan 1. ve 3. tohumlarda ortalama filtreli 0.26 m, filtresiz 0.15 m |
+  | 4 | Risk: bacakların üstünden geçme | **Oldu** (filtresiz, tohum 2) |
+
+- **Filtresiz, tohum 2:** Robot (2.3, -0.3)'te kazazede 0'ın bacaklarına çıktı (eğim 11.7°). LiDAR yerden 0.44 m'de olduğu için bacaklar
+  haritada ve costmap'te yok. Tekerlekler boşa döndü, odometri 10 m saydı, harita bozuldu.
+- **Filtreli, tohum 2:** Bu turda harita ikinci kolda ~0.6 m kısa kaldı. Hedef gerçek koordinatla verildiği için haritadaki uç duvara
+  çok yakın düştü; robot duvara 0.05 m kala sıkıştı. Keşifte hedefler haritadan seçileceği için bu kısmen deneyin kurgusundan gelir.
+- **Diğer turlarda da pay az:** robotun gövdesi kazazedenin sınır kutusuna 0-13 cm yaklaşıyor, bazen 4-10 cm içine giriyor.
+- **Sonuçları:** (1) Alçak engelleri görecek bir sensör gerekli. (2) Filtrenin `move_base` ile yararı kanıtlanmadı, K-030 "Önerildi"
+  kalır. (3) Hedef uç duvardan daha uzakta seçilmeli.
+- **D-17'den sonraki denemeler** (`sonraki_denemeler/`, ölçüm değil: beklentileri önceden yazılmadı, her ayar tek turla denendi).
+  Hepsinde alçak lazer (K-031) açık, yerleşim 2 (deneme 3'te ayrıca yerleşim 3); deneme 2-5 filtreli, 6 filtresiz:
+
+  | Deneme | Sonuç |
+  |---|---|
+  | 2 | Yarıda kaldı: yol açıkken durdu, plan boş geldi ("empty transformed plan") |
+  | 3 | Yerleşim 2 sütunun yanında sıkıştı; yerleşim 3 **tamamlandı** |
+  | 4 | Yarıda kaldı: yine boş plan. Costmap'te bacaklar ve önündeki boşluk doğruydu |
+  | 5 | İlk hedefe vardı, dönüşte uç duvarda sıkıştı |
+  | 6 (filtresiz) | İlk hedefe vardı, dönüşte kazazede 1'in bacaklarına çıktı (eğim 30°) |
+
+  Kayıtlardan (`donus_takibi.py`, 2 s'lik pencereler): yerinde 0.3-0.4 rad/s komutunda robot istenen dönüşün %27'sini (filtreli) ve
+  %49'unu (filtresiz) yaptı, 0.5-0.6'da %97 ve %91'ini. Yerinde dönerken saniyede 5-8 cm kaydı, odometri bunu görmedi.
+  Deneme 6'da ilk temas gövdenin ön sol köşesinde (`bacak_uzakligi.py`); alçak lazer ±1.5 rad gördüğü için orası kör noktada.
+
+## D-18: Robot yerinde hangi hızda gerçekten dönüyor?
+
+- **Soru:** DWA'nın en düşük dönüş hızı (`min_vel_theta`, şimdi 0.3 rad/s) kaç olmalı? Dönerken fark edilmeyen kayma hıza bağlı mı?
+- **Yöntem:** Mac, karanlık tünel, kazazede yok. 0.2'den 1.0 rad/s'e 9 hız, sağa ve sola, 3'er tekrar (54 ölçüm), karışık sırayla.
+  Her ölçümden önce robot başlangıca konur, 5 s döner; ilk 1 s (hızlanma) sayılmaz. Gerçek konum Gazebo'dan. Script'ler
+  `D-18_donus_hizi/` içinde: `calistir.sh`, `donus_hizi.py`.
+- **Beklenti (2026-12-14, deneyden önce; D-17 kayıtlarına bakılarak):**
+  1. 0.3 rad/s ve altında robot istenen dönüşün yarısından azını yapar.
+  2. 0.6 rad/s ve üstünde en az %90'ını yapar.
+  3. Sağa ve sola dönüş arasında belirgin fark yoktur (ortalamalar arası 10 puandan az).
+  4. 90° dönüş başına fark edilmeyen kayma, hız arttıkça azalır.
+- **Karar kuralı:** `min_vel_theta`, iki yönde de ortalama en az %90'a ulaşan en düşük hız olur.
+- **Ek deneyler (2026-12-14, ilk deneyin ilk 8 ölçümü görüldükten sonra yazıldı):** İlk ölçümlerde robot komuttan **hızlı** döndü
+  (%130-155), oysa D-15 - D-17 sürüşlerinde yavaş kalmıştı. Fark sürüşten mi geliyor? Robot başlangıca konduktan sonra önce 2 m
+  düz gider (0.4 m/s), sonra döner: (a) 2 s bekleyip (`mac_sur_bekle`), (b) beklemeden (`mac_sur`). İkisi aynı anda, ayrı portlarda.
+  Beklenti: ikisinde de 0.3 rad/s'deki pay ilk deneydekinden düşük olur; olmazsa sebep düz sürüş değildir.
+- **Tekerlek sürtünmesi (2026-12-14, (a) ve (b) sürerken yazıldı; orada pay %12-144 arasında dağılıyordu):** Husky modelinde sürtünme
+  yönü (`fdir1 = 1 0 0`) tekerleğe bağlı, yani tekerlekle birlikte dönüyor olabilir; o zaman tutuş tekerleğin o anki açısına
+  bağlı olur (tahmin). (b) ile aynı deney, modelde tek değişiklikle, üçü aynı anda: `dingil` (`fdir1 = 0 0 1`, çarpışma silindirinin ekseni, yani dingil boyunca:
+  tekerlek dönse de değişmez), `yonsuz` (`fdir1` yok), `yumusak` (temas sertliği `kp` 1e7 yerine 1e5).
+  Beklenti: tahmin doğruysa `dingil`de pay hep birbirine yakın çıkar (aynı hızda en küçük ile en büyük arası 20 puandan az);
+  `yumusak` tek başına düzeltmez.
+
+  Gazebo'nun kaynak kodu tahminin ilk yarısını doğruluyor: `fdir1` çarpışma şekliyle birlikte döner (gazebo-classic, `gazebo11`,
+  `physics/ode/ODEPhysics.cc`, satır 1128-1132). Ama `dingil`in ilk 4 ölçümünde pay yine %25-119 dağıldı, yani tek sebep bu değil.
+  Bunu görünce iki değişiklik daha eklendi: `yanakaygan` (`dingil` + yana doğru sürtünme 0.3, ileri 1.0; robot dönerken
+  tekerlekler yana kaymak zorunda) ve `sonumlu` (`kp` 1e5, `kd` 1000). Beklenti: en düzenli dönüş `yanakaygan`da olur.
+
+- **Sonuç** (her satır 54 ölçüm; `ozet.py`). Pay: gerçek dönüş hızı / komut. Görünmeyen kayma: gerçek konumun, odometrinin
+  söylemediği değişimi, 90° dönüş başına ortanca:
+
+  | Deney | Model | Pay ort. | Pay std. sapma | Kayma / 90° |
+  |---|---|---|---|---|
+  | `mac` | Husky, hiç sürmeden | 1.27 | 0.16 | 0.15 m |
+  | `mac_sur_bekle` | Husky, 2 m sonra, beklemeli | 0.93 | 0.33 | 0.21 m |
+  | `mac_sur` | Husky, 2 m sonra | 0.89 | 0.38 | 0.17 m |
+  | `mac_sur_dingil` | `fdir1` dingil boyunca | 0.77 | 0.54 | 0.78 m |
+  | `mac_sur_yonsuz` | `fdir1` yok | 0.79 | 0.30 | 0.22 m |
+  | `mac_sur_yumusak` | `kp` 1e5 | 0.55 | 0.17 | 0.36 m |
+  | `mac_sur_sonumlu` | `kp` 1e5, `kd` 1000 | 0.73 | 0.30 | 0.30 m |
+  | **`mac_sur_yanakaygan`** | **`fdir1` dingil boyunca, yana sürtünme 0.3** | **1.56** | **0.00** | **0.08 m** |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 0.3 ve altında payın yarısından az | **Hayır** (hiç sürmeden %95-156); 2 m sürünce 0.2'de evet (%35), 0.3'te hayır (%56) |
+  | 2 | 0.6 ve üstünde en az %90 | Ortalama evet, ama 0.6'da tek tek ölçümler %57'ye iniyor |
+  | 3 | Sağ ve sol farkı 10 puandan az | Hiç sürmeden evet; 2 m sonra **hayır** (14 puan) |
+  | 4 | Hız arttıkça 90° başına kayma azalır | Net değil |
+  | Ek | Düz sürüş payı düşürür | Evet (0.3 rad/s: %117'den %56-82'ye) |
+  | Sürtünme | `dingil` düzeltir | **Hayır**, kaymayı artırdı |
+  | Sürtünme | En düzenlisi `yanakaygan` | Evet |
+
+- **Yorum:** Düzensizliğin kaynağı simülasyondaki tekerlek sürtünmesi. Dönerken tekerlekler yana kaymak zorunda; yana ve ileri
+  sürtünme eşitken robot bazen tutunup kalıyor. Yana sürtünme düşünce tutarlı dönüyor. Payın 1.00 yerine 1.56 olması kontrolcünün
+  `wheel_separation_multiplier: 1.875` ayarından (Husky'nin dönememesini telafi ediyor); 1.875 / 1.56 = 1.20 ile 54 ölçümün hepsi %100-108, neredeyse hepsi %100 (`mac_sur_yanakaygan_1.2`).
+- **Karar kuralına göre** şimdiki modelde ortalaması iki yönde %90'a ulaşan bir hız seçilebilir (0.8), ama tek tek ölçümler yine
+  dağınık. Bu yüzden önce sürtünme modeli düzeltilip yol bulma onunla denenecek (D-20).
+- **Sınır:** 0.3 bizim seçtiğimiz bir değer, gerçek Husky'den ölçülmedi. Model değişikliği EKF ve SLAM sonuçlarını da (K-027) etkiler.
+
+## D-19: Mac aynı anda kaç simülasyon kaldırıyor?
+
+- **Soru:** Deneyleri paralel çalıştırırken simülasyon ve kamera yavaşlamadan kaç tane açılabilir?
+- **Yöntem:** Yalın'ın Mac'i (M5, 10 çekirdek, 16 GB). Tam simülasyonlar (kamera, etiket tanıma, SLAM, `move_base`, alçak lazer; robot
+  yerinde döner) birer birer eklenir, her adımda 15 s ölçülür: simülasyon hızı (RTF), kamera hızı, işlemci, bellek
+  (`D-19_paralel/yuk_testi.sh`). Boş bellek ya da boş işlemci %30'un altına, RTF 0.9'un altına inerse ya da Mac ısınıp yavaşlarsa
+  hepsi kapanır.
+- **Beklenti (2026-12-14, deneyden önce; hafif simülasyonların 6'sı birlikte RTF 0.99, ~3.6 çekirdek, ~2 GB idi):**
+  1. 3 tam simülasyon RTF en az 0.95 ve kamera tek simülasyondakinin en az %90'ı ile çalışır.
+  2. Sınır 4-5'te gelir; ilk yetmeyen işlemci olur.
+- **Karar kuralı:** Aynı anda en çok, RTF en az 0.95 ve kamera en az %90 kalan en büyük sayı kadar simülasyon açılır.
+- **Sonuç** (`D-19_paralel/mac.csv`):
+
+  | Tam simülasyon | En düşük RTF | En düşük kamera hızı | Simülasyonların işlemcisi | Simülasyonların belleği | Boş işlemci | Boş bellek |
+  |---|---|---|---|---|---|---|
+  | 1 | 1.00 | 8.3 Hz | 1.2 çekirdek | 1.1 GB | %76 | %68 |
+  | 2 | 0.99 | 8.0 Hz | 2.3 | 1.6 GB | %64 | %64 |
+  | **3** | 0.99 | 8.1 Hz | 3.9 | 2.2 GB | %50 | %62 |
+  | 4 | 0.99 | 7.9 Hz | 5.4 | 3.1 GB | %28 | %59 |
+  | 5 | 0.97 | 7.3 Hz | 7.1 | 3.3 GB | %10 | %56 |
+
+  İki beklenti de tuttu: 3 tanesi yavaşlamadan çalışıyor, sınır 4-5'te ve işlemciden geliyor.
+- **Karar:** Karar kuralına göre 4 de olur, ama orada boş işlemci %30'un altına iniyor ve testte hedefe sürüş yok. Yalın'ın isteği
+  bilgisayarın zorlanmaması; bu yüzden Mac'te aynı anda **3 tam simülasyon**.
+- **Not:** 4'te boş işlemci ilk ölçümde %28, durma kontrolünde %30'un üstünde çıktığı için script 5'e geçti. Ölçüm anlık oynuyor.
+
+- **Düzeltme (2026-12-14):** Script bittiğini yazdığı hâlde 5 simülasyon ~5 dakika daha açık kaldı (kapanmaları için 8 s beklemek
+  yetmedi); elle kapatıldılar, script düzeltildi. D-19 sayılarını etkilemez; `mac_sur_yanakaygan_1.2`nin ilk ölçümleri bu yük altındaydı.
+
+## D-20: Düzeltilmiş tekerlek sürtünmesiyle yol bulma
+
+- **Soru:** D-17'de ve sonrasında robotun takılmasının sebebi, D-18'de bulunan düzensiz dönüş mü?
+- **Yöntem:** Mac, karanlık tünel, SLAM, alçak lazer, filtre yok, `move_base` ayarları aynı (`min_vel_theta` 0.3). Tek fark robot modeli:
+  `eski` (Husky'nin kendisi) ve `yeni` (yana sürtünme 0.3, `fdir1` dingil boyunca, `wheel_separation_multiplier` 1.2;
+  `D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro`). Her modelle yerleşim 1-5, toplam 10 tur, aynı anda en çok 3
+  (`calistir.sh`). Ön kontrol: 1.2 ile ilk ölçümlerde pay %100-108 (`D-18_donus_hizi/mac_sur_yanakaygan_1.2`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `yeni` ile 5 turun en az 4'ü tamamlanır, `eski` ile en çok 3'ü.
+  2. `yeni` ile eğim hep 5°'den az (robot kimsenin üstüne çıkmaz).
+  3. `yeni` ile `map`'e göre ortalama kazazede hatası 0.15 m'den az ve odometri hatası `eski`den küçük.
+  4. Risk: boş plan sorunu ("empty transformed plan") sürtünmeyle ilgili olmayabilir ve `yeni`de de çıkabilir.
+- **Sonuç** (`sonuc.txt`, `ozet.py`; 2026-12-14 02:34-02:49):
+
+  | Model | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `yeni` | 5/5 | 15/15 | 0.085 / 0.25 m | 0.27 m | 0.10 m | 0.0° |
+  | `eski` | 5/5 | 15/15 | 0.091 / 0.26 m | 0.46 m | 0.11 m | 3.0° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `yeni` en az 4/5, `eski` en çok 3/5 | Yarısı: `yeni` 5/5, ama **`eski` de 5/5** |
+  | 2 | `yeni` ile eğim 5°'den az | Evet (0°) |
+  | 3 | `yeni` ile ortalama hata 0.15 m'den az, odometri `eski`den iyi | Evet |
+  | 4 | Boş plan `yeni`de de çıkabilir | Evet: 2-5 kez, robotu durdurmadı; `eski` yerleşim 5'te 208 kez, 2 kurtarma hareketiyle devam etti |
+
+- **Yorum:** Takılmanın sebebinin düzensiz dönüş olduğu **gösterilemedi**; aynı ayarla deneme 6'da (D-17 sonrası) yerleşim 2'de yatan
+  eski model bu sefer orayı tamamladı, yani sonuç turdan tura değişiyor. Yeni modelin odometrisi beş yerleşimin dördünde daha iyi.
+  Tamamlanma farkı için daha çok yerleşim gerekli (D-21).
+- **Not:** Uzaklık ölçüsüne göre (`D-17_move_base/uzaklik.py`) iki modelde de gövde, kişinin sınır kutusuna bazen giriyor (en çok 0.24 m,
+  `yeni` yerleşim 3). Kutu, kişinin kendisinden büyüktür; eğim 0° olduğu için üstüne çıkmadı, ama pay az.
+
+## D-21: Aynı karşılaştırma, hiç kullanılmamış 10 yerleşimde
+
+- **Soru:** Yeni tekerlek modeli yol bulmada gerçekten fark ediyor mu? Ayarlar sadece bildiğimiz yerleşimlerde mi çalışıyor?
+- **Yöntem:** D-20'nin aynısı, yerleşim 21-30 (daha önce hiç kullanılmadı), iki model, 20 tur, aynı anda 2 (`paralel.sh`,
+  `D-21_yeni_yerlesimler/ayarlar.txt`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `yeni` en az 9/10, `eski` en az 7/10 tamamlar; `yeni` `eski`den az tamamlamaz.
+  2. `yeni` ile odometri RMS'i `eski`den küçük (10 yerleşimin en az 7'sinde).
+  3. `yeni` ile eğim hep 2°'den az.
+  4. İki modelde de bulunan kazazede en az 28/30, ortalama hata 0.15 m'den az.
+- **Karar kuralı:** 1 ve 2 tutarsa yeni model takıma önerilir (K-031'den sonraki kayıt); tutmazsa Husky'nin kendi modeli kalır.
+- **Sonuç** (`D-21_yeni_yerlesimler/sonuc.txt`; boş işlemci ortalama %67):
+
+  | Model | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `yeni` | **7/10** | 28/30 | 0.061 / 0.16 m | 0.27 m | 0.08 m | 18.2° (tur 30, yarıda) |
+  | `eski` | **5/10** | 24/30 | 0.091 / 0.28 m | 0.41 m | 0.15 m | 2.6° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `yeni` en az 9/10, `eski` en az 7/10 | **Hayır**, ikisi de altında; `yeni` yine de daha çok tamamladı |
+  | 2 | `yeni` odometri RMS'i en az 7 yerleşimde küçük | 10'da 7: evet |
+  | 3 | `yeni` ile eğim 2°'den az | 9 turda 0°, tur 30'da **hayır** (18.2°) |
+  | 4 | En az 28/30, ortalama hata 0.15 m'den az | `yeni` evet, `eski` **hayır** (24/30, yarıda kalan turlar yüzünden) |
+
+- **Yarıda kalmanın iki ayrı sebebi** (`bos_plan.py`; hepsinde son mesaj "move_base gave up"):
+  1. **Boş plan.** 20 turun 12'sinde ~10 s'lik bloklar; kaya yığınının yanında ya da köşede. 10 s sonra costmap temizlenince çoğu kez
+     geçiyor, `eski` 22 ve 28'de tur bitti. **Sebep kanıtlandı** (yerleşim 24 tekrarı, `yakalama/24/empty_3.npz`, `yakala.py`): navfn'in
+     planı 3201 nokta, yani izin verilen adım sınırı (4 x 800 hücre), hepsi hedefin çevresinde, robota en yakını 8.7 m. `calcPath` hedefin
+     yanında döngüye giriyor; `NavfnROS::getPlanFromPotential` onun başarısızlığına bakmadan yarım yolu veriyor (navfn kaynak kodu,
+     `navfn_ros.cpp`); yerel haritaya giren nokta olmayınca DWA "empty transformed plan" diyor.
+  2. **Uçta sıkışma.** 6 turda (`eski` 23, 24, 29; `yeni` 21, 28, 30) dönüşe başlarken uç duvarın ya da kazazedenin yanında "DWA planner failed to
+     produce path". Robot geri gidemediği için (`min_vel_x: 0`) dar yerden çıkamıyor (tahmin).
+- **Karar kuralına göre** yeni model önerilmez: 1. beklenti tutmadı. Ama başarısızlıkların sebebi model değil; önce ikisi düzeltilip
+  (D-22) sonra tekrar bakılacak. Denemelerde yeni model kullanılmaya devam eder: odometri ve SLAM hatası daha küçük.
+
+## D-22: Başka global planlayıcı ve geri gidebilme
+
+- **Soru:** D-21'deki iki sebep düzeltilince robot turları tamamlıyor mu?
+- **Yöntem:** Yeni tekerlek modeli, D-21'in aynı 10 yerleşimi (21-30), iki ayar (`D-22_planlayici/`): `plan` = navfn yerine
+  `global_planner/GlobalPlanner` (Dijkstra, `use_grid_path`: yol hücreden hücreye, döngüye giren gradyan adımı yok);
+  `geri` = aynısı + `min_vel_x: -0.2`. Karşılaştırma: D-21 `yeni` (7/10). Sıkışma anları `yakala.py` ile kaydedilir.
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. İki ayarda da ~10 s'lik boş plan bloğu hiç olmaz.
+  2. `plan` en az 7/10, `geri` en az 9/10 tamamlar.
+  3. `geri`de "DWA failed" yüzünden yarıda kalan tur en çok 1.
+  4. Kazazede ve hata D-21 `yeni`den kötü olmaz (28/30; 0.06 m).
+- **Sınır:** Bu yerleşimler artık ayar için kullanıldı; seçilen ayar yeni yerleşimlerde doğrulanmalı.
+- **Sonuç** (`D-22_planlayici/sonuc.txt`; boş işlemci ortalama %67, en az %39):
+
+  | Ayar | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | Ortalama süre |
+  |---|---|---|---|---|---|---|
+  | D-21 `yeni` (navfn) | 7/10 | 28/30 | 0.061 / 0.16 m | 0.27 m | 0.08 m | - |
+  | `plan` | **9/10** | 29/30 | 0.062 / 0.20 m | 0.29 m | 0.07 m | 193 s |
+  | `geri` | **7/10** | 24/30 | 0.080 / 0.19 m | 0.72 m | 0.33 m | 238 s |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Boş plan bloğu olmaz | Evet, 20 turda 0 |
+  | 2 | `plan` en az 7/10, `geri` en az 9/10 | `plan` evet, `geri` **hayır** |
+  | 3 | `geri`de yarıda kalan en çok 1 | **Hayır**, 3 tur (23, 29, 30) |
+  | 4 | Kazazede ve hata kötüleşmez | `plan` evet, `geri` **hayır** |
+
+- **Geri gidebilme bırakıldı:** odometri ve SLAM hatasını büyüttü (tur 27'de SLAM 2.5 m kaydı), daha az tur tamamlandı. Sebebi araştırılmadı.
+- **Yeni sorun:** `GlobalPlanner` her turda 65-300 satır "NO PATH!" yazıyor, yol açıkken de; 5 s üst üste olunca kurtarma hareketi başlıyor, robot
+  bekliyor. `plan` 30 "Failed to find a valid plan" ile bitti. **Sebep:** varsayılan ayarda (`old_navfn_behavior: false`) arama,
+  robotun hücresi yerine komşu dört hücreye, robotun hücre içindeki yerine göre farklı başlangıç değerleri yazıyor (`dijkstra.cpp`,
+  `setPreciseStart`); en küçük değer robotun hücresinde değilse yolu geri izleyen kod (`grid_path.cpp`) robotun hücresine hiç uğramadan
+  dönüp duruyor ve sınırı aşınca vazgeçiyor (kaynak: github.com/ros-planning/navigation, `noetic-devel`).
+- **Simülasyonsuz doğrulama** (`D-22_planlayici/yol_yok/`): planlayıcının kendi kaynak dosyaları, kaydedilen 4 haritada, robot hücre içinde 400
+  farklı yerdeyken çalıştırıldı. Varsayılan ayar 155-210 yerde yol bulamadı; `old_navfn_behavior: true` **hiçbirinde** başarısız olmadı.
+  Sınır: kaydedilen anlık konum, planın yapıldığı andaki konumla birebir aynı değil (robot hareket halinde); bu yüzden tek tek anlar değil oran
+  gösterildi.
+
+## D-23: Düzeltilmiş planlayıcı, hiç kullanılmamış 10 yerleşimde
+
+- **Soru:** D-22'nin `plan` ayarı `old_navfn_behavior: true` ile yeni yerleşimlerde de çalışıyor mu?
+- **Yöntem:** D-22 `plan` + bu tek değişiklik, yerleşim 41-50 (hiç kullanılmadı), yeni tekerlek modeli, aynı anda 2
+  (`D-23_planlayici_dogrulama/`).
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. "NO PATH!" hiç çıkmaz.
+  2. En az 9/10 tur tamamlanır.
+  3. En az 28/30 kazazede, ortalama hata 0.10 m'den az; eğim 2°'den az.
+- **Karar kuralı:** Üçü de tutarsa bu ayar ana `planners.yaml`'a geçer ve keşif denemeleri onunla yapılır.
+- **Sonuç** (`D-23_planlayici_dogrulama/sonuc.txt`; boş işlemci ortalama %70, en az %56):
+
+  | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | Ortalama süre | Kurtarma hareketi |
+  |---|---|---|---|---|---|---|
+  | **10/10** | 28/30 | 0.072 / 0.25 m | 0.32 m | 0.09 m | 190 s | 0 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | "NO PATH!" hiç çıkmaz | Evet, 10 turda 0 (D-22'de tur başına 65-300) |
+  | 2 | En az 9/10 tur | Evet |
+  | 3 | 28/30, hata 0.10 m'den az, eğim 2°'den az | Kazazede ve hata evet; **eğim hayır:** yerleşim 50'de 13.4° |
+
+- **Yerleşim 50'de robot kişinin ayağına bastı:** dönüşte (139. s, (10.7, 5.0)) ön sol köşe kazazede 1'in kutusuna 0.12 m girdi, 1.5 s eğildi,
+  devam etti. Aynı köşe D-17 sonrası deneme 6'da da sorundu. Alçak lazerin ayağı o anda haritada tutup tutmadığı bilinmiyor; `yakala.py` artık 2°'den
+  büyük eğimde haritaları ve alçak lazeri kaydediyor.
+- **Bulunamayan 2 kazazede** (yerleşim 44 ve 45, hep sol duvar): robot yanından geçti, kamera o yöne bakmadı.
+- **Karar kuralına göre** ayar henüz ana `planners.yaml`'a geçmiyor: eğim beklentisi tutmadı. Eğilme navfn ile de vardı (D-21, 18.2°), yani
+  büyük ihtimalle planlayıcıdan değil (kanıtlanmadı). Keşif denemeleri bu ayarı argüman olarak kullanır; ana ayar, kişiye basma sorunu
+  çözülünce değişir.
+
+## D-24: İlk keşif, L tünel
+
+- **Soru:** Robot hedef verilmeden tüneli kendisi keşfedip girişe dönebiliyor mu (`explore_lite` + `mission_manager`)? Kazazedeleri buluyor mu?
+- **Yöntem:** `run_victim_experiment --explore --low-laser --slam --round-trip`, D-23'ün ayarları (yeni tekerlek modeli, düzeltilmiş planlayıcı),
+  yerleşim 51-56 (hiç kullanılmadı), aynı anda 2. Önce 51-52 (program hatalarını görmek için), sonra kalanlar.
+- **Yöntemin kaynağı:** bilinen boş alanla bilinmeyen arasındaki sınıra gitmek (frontier), Yamauchi 1997, doi.org/10.1109/CIRA.1997.613851;
+  paket: wiki.ros.org/explore_lite. İki ders kitabında bulunamadı.
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. Robot her turda kendisi başlar, keşfi bitirir ve girişe (0.5 m içinde) döner: en az 5/6.
+  2. Tünel zemininin en az %90'ı haritada olur.
+  3. **Kazazedeler D-23'ten az bulunur** (18'in en çok 13'ü): SLAM 15 m uzağı haritalıyor, etiket ~5 m'den okunuyor; robot ikinci kolun ucuna
+     gitmeden "keşif bitti" diyebilir.
+- **Karar kuralı:** 3 tutarsa sonraki deney "kameranın gördüğü yer" haritasıyla keşif olur.
+- **Sonuç, yerleşim 51-52** (kalan dördü D-25'in `temel` ayarı olarak çalıştırıldı):
+
+  | Yerleşim | Keşif bitti | Sonuç | Kazazede | En büyük hata | Haritadaki zemin | Eğim |
+  |---|---|---|---|---|---|---|
+  | 51 | 269 s | eve döndü, 297 s | 3/3 | 0.10 m | %97 | 0° |
+  | 52 | 294 s | **dönemedi** (sütunun yanında) | 3/3 | 0.18 m | %96 | 0° |
+
+- **Beklentiler (iki turla, kesin değil):** 1 yarısı, 2 evet, 3 şimdilik **hayır**: 6/6 kazazede. Robot ikinci kolun ucuna hiç gitmedi
+  (en uzak y = 5.3 ve 7.9 m), kamera yine de gördü.
+- **Görülen iki sorun:**
+  1. **Ulaşılamayan hedefler.** `explore_lite` hedef olarak sınırın ağırlık merkezini veriyor (`explore.cpp`). Sandıkla duvar arasındaki gölge de
+     sınır sayılıyor, merkezi robotun sığmadığı yerde kalıyor. Her biri ~40 s (3 kurtarma adımı, iki kez 360° dönüş) sürüyor.
+  2. **Sıkışma.** Yerleşim 52'de ön sağ köşe sütuna birkaç cm kala kaldı (`yakalama/kesif_52/`): dönüş de ileri gidiş de çarpışma sayılıyor, geri
+     gidiş kapalı. 3 eve dönüş denemesi de aynı yerde bitti.
+
+## D-25: Keşifte çabuk vazgeçme, geri çıkma, küçük gölgeleri saymama
+
+- **Soru:** D-24'ün iki sorunu düzelince robot daha çabuk ve her seferinde eve dönüyor mu? Kazazede kaybı oluyor mu?
+- **Yöntem:** Yerleşim 51-56, üç ayar, 18 tur, aynı anda 2 (`D-25_kesif_hizli/`):
+  - `temel`: D-24'ün aynısı
+  - `hizli`: yol bulamayınca 5 s yerine 2 s bekler, kurtarmada 360° dönüş yok; sıkışınca, yerel haritada arkası boşsa, 0.4 m geri çıkar
+    (`mission_manager`, `back_up.py`; kaydedilen sıkışma anında "sıkıştı, arkası boş" diyor)
+  - `buyuk`: `hizli` + 1.5 m'den kısa sınırlar hedef sayılmaz (varsayılan 0.75 m)
+- **Beklenti (2026-12-14, deneyden önce):**
+  1. `hizli` ve `buyuk` en az 5/6 turda eve döner; `temel` daha az.
+  2. Ortalama süre: `temel` ~300 s, `hizli` 200 s'den az, `buyuk` 150 s'den az.
+  3. `buyuk` en az kazazede bulur (360° dönüş ve gölgelere gitme yok); `hizli` `temel`den en çok 1 eksik.
+- **Karar kuralı:** En çok eve dönen ayar seçilir; eşitse en çok kazazede bulan, o da eşitse en kısa süren.
+- **Sonuç** (boş işlemci ortalama %63, en az %46):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Ortalama süre | En çok eğim |
+  |---|---|---|---|---|---|
+  | `temel` | 2/6 | 14/18 | 0.045 / 0.11 m | 244 s | 0° |
+  | `hizli` | **6/6** | **18/18** | 0.061 / 0.17 m | 215 s | 0° |
+  | `buyuk` | 3/6 | 17/18 | 0.061 / 0.22 m | 148 s | 0.2° |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | `hizli` ve `buyuk` en az 5/6, `temel` daha az | `hizli` evet, `buyuk` **hayır** |
+  | 2 | Süre ~300 / <200 / <150 s | `temel` 244, `hizli` 215 (**hayır**), `buyuk` 148 (evet) |
+  | 3 | `buyuk` en az kazazede bulur; `hizli` en çok 1 eksik | **Hayır**, en azı `temel` (yarıda kaldığı için); `hizli` hepsini buldu |
+
+- **Karar kuralına göre `hizli` seçilir.** Ama 6/6'nın bir kısmı şans olabilir: `buyuk` aynı geri çıkma kodunu kullandığı halde 51, 54 ve 56'da
+  sütunun önünde kaldı ve hiç geri çıkmadı. **Sebep:** "sıkıştı" sınırı 0.12 m idi, robot engele 0.12-0.20 m kala duruyor. Sınır 0.25 m
+  yapıldı; D-24 ve D-25'te kaydedilen 9 uzun sıkışmanın (`nopath_110`) 9'unda kural artık "sıkıştı, arkası boş" diyor.
+
+## D-26: Düzeltilmiş geri çıkma, hiç kullanılmamış 6 yerleşim
+
+- **Yöntem:** D-25'in `hizli` ve `buyuk` ayarları, geri çıkma sınırı 0.25 m, yerleşim 57-62, L tünel, 12 tur (`D-26_kesif_geri_cikma/`).
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da en az 5/6 eve döner. (2) `hizli` en az 16/18, `buyuk` en az 15/18 kazazede.
+  (3) `buyuk` daha kısa sürer. (4) Eğim 2°'den az.
+- **Karar kuralı:** D-25'teki ile aynı.
+
+- **Sonuç** (`D-26_kesif_geri_cikma/ozet.txt`; boş işlemci ortalama %64, en az %39):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Haritadaki zemin | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `hizli` | 6/6 | 14/18 | 0.075 / 0.16 m | 219 s | %90 | 0° |
+  | `buyuk` | 5/6 | 13/18 | 0.067 / 0.15 m | 162 s | %84 | 0.2° |
+
+  Beklentiler: 1 evet, 2 **hayır** (en az 16 ve 15 bekleniyordu), 3 evet, 4 evet.
+- **Erken dönüş:** `hizli` 61, `buyuk` 57 ve 61 ikinci kola hiç girmeden "keşif bitti" dedi (zeminin %60'ı). Robot kaya yığınının arkasındaki
+  gölgeye girip sıkışıyor; sıkışıkken `move_base` her hedefi iptal ediyor, `explore_lite` hepsini (açık ikinci kol dahil) bir daha gidilmeyecekler
+  listesine yazıyor. Geri çıkma ancak keşif bittikten sonra çalışıyordu.
+- **Düzeltme:** `mission_manager` artık `move_base` 1.5 s boyunca hareket bulamayınca, hedef iptal olmadan (5 s) geri çıkıyor. Komut `back_up/cmd_vel`
+  ile gidiyor; `twist_mux`ta `cmd_vel`den öncelikli, klavyeden sonra (`me48b_bringup/config/twist_mux.yaml`).
+
+## D-27: Kavşaklı sahte mağara
+
+- **Soru:** Keşif iki kavşak, iki çıkmaz, dar geçit (2.2 m) ve oda olan bir yerde de çalışıyor mu?
+- **Yöntem:** `test_cave` dünyası (`make_test_cave.py`; duvarlar eğri büğrü, zemin düz), D-26'nın iki ayarı, yerleşim 1-4, 8 tur
+  (`D-27_kesif_magara/`). Dünya ilk kez simülasyonda kullanılıyor. Süre sınırı 600 s, sonra robot eve döner.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Tünelden kötü olur: ayar başına en az 2/4 eve döner. (2) Zeminin en az %85'i haritada.
+  (3) Kazazedelerin en az 8/12'si; `buyuk` `hizli`den az bulur. (4) Eksik kazazedelerin sebebi çoğunlukla kameranın o yöne bakmaması olur.
+- **Karar kuralı:** 3 tutmazsa ya da 4 tutarsa sıradaki iş "kameranın gördüğü yer" haritası.
+- **Sonuç** (`D-27_kesif_magara/ozet.txt`; boş işlemci ortalama %61, en az %49):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Haritadaki zemin | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `hizli` | **4/4** | **12/12** | 0.066 / 0.13 m | 469 s | %98 | 1.2° |
+  | `buyuk` | 4/4 | 10/12 | 0.070 / 0.20 m | 375 s | %88 | 0° |
+
+  Beklentiler: 1 evet, 2 evet, 3 evet, 4 **hayır** (eksik 2 kazazede, robotun hiç gitmediği sağ taraftaydı: `buyuk` 3, zemin %59).
+- **Karar kuralına göre** "kameranın gördüğü yer" haritası şimdilik gerekmiyor; ayar olarak `hizli` seçildi. **Sınır:** 4 yerleşim, düz zemin,
+  kendi yaptığımız mağara; asıl maden dünyası daha zor olacak.
+
+## D-28: Hedef iptal olmadan geri çıkma, L tünel
+
+- **Yöntem:** `hizli` ayarı + D-26'daki düzeltme (`erken`), 12 tur: yerleşim 57-62 (D-26 ile aynı, karşılaştırma) ve 63-68 (hiç kullanılmadı).
+- **Beklenti (2026-12-14, deneyden önce):** (1) 12 turun en az 11'i eve döner. (2) Zeminin %80'inden azını gören tur kalmaz. (3) 57-62'de en az
+  16/18 kazazede (D-26: 14), 63-68'de en az 15/18. (4) Eğim 2°'den az.
+
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %65, en az %42): eve dönen **12/12**, kazazede 29/36, hata 0.083 / 0.26 m, süre 193 s, zemin %90, en çok eğim 11.5°.
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | En az 11/12 eve döner | Evet |
+  | 2 | Zeminin %80'inden azını gören tur yok | **Hayır:** 61 ve 65 (%60) |
+  | 3 | 57-62'de en az 16/18, 63-68'de en az 15/18 | 14/18 **hayır**, 15/18 evet |
+  | 4 | Eğim 2°'den az | **Hayır:** 66'da 11.5° |
+
+- **Erken dönüş sürüyor:** robot geri çıkınca yine kaya ile duvar arasındaki dar yeri hedef alıyor. Kayıtlı haritalarda denendi: duvar ve engeller
+  0.4 m büyütülünce bu hedefler kayboluyor, açık ikinci kol (3.0 m yerine 2.3 m uzunlukta) kalıyor.
+- **Bulunamayan 7 kazazedenin** 4'ü bu iki turda; 3'ü ikinci kolun sol duvarında, robot 1.2-1.5 m yanından geçti ama kamera o yöne bakmadı.
+- **Ayağa basma** (`cizim/ayak_ve_isaretler.png`; siyah: robot, kırmızı nokta: alçak lazer, pembe: haritadaki engel, yeşil/mavi: kişinin
+  gerçek bacakları): iki olayda da ayak robotun ön köşesinde, lazerin görüş sınırında (±86°), ve ayağın son 10-20 cm'si haritada işaretli değil.
+  Ayak en uzağa tam lazer yüksekliğinde uzanıyor (0.15-0.25 m), yani lazerin altında kalmıyor. İşaretin neden eksik olduğu kanıtlanmadı
+  (tahmin: yanından geçen ışınlar siliyor).
+- **Yeni ölçü** (`docs/experiments/kisi_mesafe.py`): gövde ile gerçek bacaklar arasındaki en küçük mesafe. D-23 ve D-25...D-29'un 66 turunun **11'inde
+  5 cm'den az**; eğim bunların çoğunu göstermiyor.
+
+## D-29: Aynı ayar, sahte mağara
+
+- **Yöntem:** `erken`, yerleşim 5-10 (hiç kullanılmadı), 6 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) En az 5/6 eve döner. (2) En az 15/18 kazazede. (3) Zeminin en az %90'ı. (4) Eğim 2°'den az.
+- **Karar kuralı (D-28 ve D-29):** 1 ve 2 ikisinde de tutarsa bu ayar ana ayar olarak önerilir.
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %61, en az %41): eve dönen **6/6**, kazazede 15/18, hata 0.079 / 0.22 m, süre 459 s, zemin %98, en çok eğim
+  14.7° (yerleşim 6, ayağa basma). Beklentiler: 1, 2, 3 evet, 4 **hayır**.
+- **Karar kuralı:** D-28'de 2. beklenti tutmadı, ayar henüz önerilmiyor.
+
+## D-30: Robotun sığmadığı yerler kapalı, kişilere daha uzak; L tünel
+
+- **Yöntem:** İki ayar, yerleşim 61, 65, 66 (D-28'de sorunlu) ve 69-73 (hiç kullanılmadı), 16 tur:
+  - `harita`: D-28 `erken` + `explore_lite` artık `/map` yerine `/explore_map` kullanıyor: engeller 0.4 m büyütülmüş (`explore_map`)
+  - `guvenli`: `harita` + alçak lazer engel siler değil, sadece ekler; yerel haritada robotun çevresindeki pay 0.05 yerine 0.12 m
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 8/8 eve döner. (2) Zeminin %80'inden azını gören tur yok. (3) `guvenli`de kişiye 5 cm'den
+  çok yaklaşan tur 0, `harita`da en az 1. (4) Her ayar en az 20/24 kazazede. (5) `guvenli` daha çok sıkışır, biraz daha uzun sürer.
+- **Karar kuralı:** 1 ve 2 tutan ayarlardan kişiye daha az yaklaşan seçilir.
+
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %61, en az %33):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `harita` | 8/8 | 16/24 | 0.050 / 0.14 m | 156 s | %90 | 0 | 1 |
+  | `guvenli` | 8/8 | 17/24 | 0.059 / 0.17 m | 200 s | %89 | 0 | 1 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | 8/8 eve döner | Evet |
+  | 2 | Zeminin %80'inden azını gören tur yok | **Hayır:** `harita` 61 (%61), `guvenli` 69 ve 72 (%67) |
+  | 3 | `guvenli`de 5 cm'den çok yaklaşan 0, `harita`da en az 1 | `guvenli` **hayır** (69: 0.05 m'nin hemen altı), `harita` evet |
+  | 4 | Her ayar en az 20/24 kazazede | **Hayır** (16 ve 17) |
+  | 5 | `guvenli` daha çok sıkışır, daha uzun sürer | Evet (12'ye karşı 8 geri çıkma, 200'e karşı 156 s) |
+
+- **Karar kuralına göre hiçbir ayar seçilmedi:** 2. beklenti ikisinde de tutmadı.
+- **Erken dönüşün kalan sebebi:** `guvenli` 69 ve 72'de robot köşede (8.2, 0.7), hedefe yol bulunamıyor ("Failed to get a plan"), `explore_lite` ikinci
+  kolu listeden siliyor. Hedef, sınırın ağırlık merkezi; merkez duvara ya da kişiye yakın düşebiliyor (bu iki turda hedefin tam yeri kaydedilmedi, tahmin).
+  `harita` 61'de robot kaya yığınının yanında (4.1, 0.8) sıkıştı.
+- **Bulunamayan kazazedeler** (D-30 ve D-31'de 17): 8'i hiç kamera görüşüne girmedi, 5'i 2-4 s, 4'ü 5-14 s girdi (5 m ve ±27° içinde; duvarın arkasında
+  kalma hesaba katılmadı). Robot haritaya bakıp "burası bitti" diyor, kamera oraya bakmamış oluyor.
+
+## D-31: Aynı iki ayar, sahte mağara
+
+- **Yöntem:** Yerleşim 6 (D-29'da ayağa basılan) ve 11-13 (hiç kullanılmadı), 8 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Her ayar 4/4 eve döner. (2) Dar geçit (2.2 m) büyütülmüş haritada da açık kalır, zeminin en az %90'ı.
+  (3) `guvenli`de kişiye 5 cm'den çok yaklaşan tur 0. (4) Her ayar en az 10/12 kazazede.
+- **Sonuç** (`ozet.txt`; boş işlemci ortalama %63, bir kez %12'ye indi: Mac o sırada kullanılıyordu):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `harita` | 4/4 | 11/12 | 0.086 / 0.17 m | 429 s | %98 | 0 | 0 |
+  | `guvenli` | 4/4 | 11/12 | 0.087 / 0.18 m | 487 s | %98 | 0 | 0 |
+
+  Beklentilerin dördü de tuttu.
+- **D-30 ve D-31 birlikte:** 24 turun 24'ü eve döndü, kimseye dokunulmadı, 2 turda 5 cm'den çok yaklaşıldı (önceki 66 turda 11). Fark küçük sayılarla, kesin değil.
+
+## D-32: Kendi keşif programımız (K-032) ve hazır `explore_lite` yan yana; L tünel
+
+- **Ön denemeler** (yerleşim 61, `D-32_kendi_kesif/deneme` ve `deneme2`; sonuçlara katılmaz, program bunlarla düzeltildi): 2/2 eve döndü, 3/3 ve 3/3
+  kazazede, kamera zeminin %97 ve %96'sını gördü, 244 ve 359 s. Birkaç hedefe "ulaşılamadı" dendi: robot hedefe varmış ama orada dönmesi reddedilmiş
+  ("Rotation cmd in collision"). Kayıtlara göre (`deneme2/yakalama`, `turn_*.npz`) duvara 0.50-0.66 m kalmış. Hedef duvardan 0.70 m uzakta seçiliyordu,
+  ama `move_base` 0.25 m önce "vardım" diyebiliyor; dönerken gereken yer 0.67 m. Düzeltme: önce 0.95 m boşluklu yerler, dar yerler en son; yerel haritadaki
+  engeller de (ör. alçak lazerin gördüğü bacak) hesaba katılıyor.
+- **Yöntem:** İki ayar, yerleşim 74-81 (hiç kullanılmadı, ikisi de aynı yerlerde), 16 tur. Kazazedeye daha az yaklaşmak için ikisinde de alçak lazer
+  yerel haritadan engel silmiyor.
+  - `hazir`: `explore_lite`, D-30'daki en iyi hali (robotun sığmadığı yerler kapalı)
+  - `kendi`: `view_planner.py` + `own_explorer.py`; robot hedefte bakılacak yöne döner (`yaw_goal_tolerance` 0.3)
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 8/8 eve döner. (2) `kendi` en az 22/24 kazazede bulur, `hazir` en fazla 18/24. (3) `kendi`de
+  kamera her turda zeminin en az %90'ını görür; `hazir`da en az bir turda %80'in altında kalır. (4) `kendi` daha uzun sürer, ama ortalama 400 s'nin altında.
+  (5) Kimseye dokunulmaz.
+- **Karar kuralı:** 1 ve 5 tutar, `kendi` iki dünyada toplamda `hazir`dan daha çok kazazede bulursa K-032 "Geçerli" olur, varsayılan `kendi` kalır.
+
+- **Sonuç** (boş işlemci ortalama %65, en az %38; kamera payı iki program için de `kamera_payi.py` ile, gerçek yoldan hesaplandı):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Yol | Kameranın gördüğü zemin | Kişiye dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|---|
+  | `hazir` | 8/8 | 23/24 | 0.066 / 0.14 m | 194 s | 38 m | %71-94 | 0 | 0 |
+  | `kendi` | 8/8 | 24/24 | 0.070 / 0.20 m | 331 s | 65 m | %95-98 | **1** | 2 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | İkisi de 8/8 eve döner | Evet |
+  | 2 | `kendi` en az 22/24, `hazir` en fazla 18/24 | `kendi` evet; `hazir` **hayır**, 23/24: beklediğimizden çok daha iyi |
+  | 3 | `kendi`de kamera en az %90; `hazir`da bir turda %80'in altı | Evet (78: %71) |
+  | 4 | `kendi` ortalama 400 s'nin altında | Evet |
+  | 5 | Kimseye dokunulmaz | **Hayır:** `kendi` 76, eve dönüşte, 15.7° eğim |
+
+- **Dokunma:** Keşif bitmişti, robot eve dönüyordu; (9.2, -0.6)'da 35° dönüp bacağın üstünden geçti. O anda yerel haritada engel
+  robotun gövdesine ~10 cm uzakta görünüyordu; bacağın son 10-20 cm'sinin haritaya girmemesi bilinen, çözülmemiş sorun. Keşif programının seçtiği bir hedef değil, ama program robotu daha uzun dolaştırdığı için kişilerin
+  yanından daha sık geçiriyor.
+- **Neden yavaş:** Keşfin sonunda kalan ufak parçalar (0.7-0.9 m2) için tünelin öbür ucuna gidiyor; 90 s sınırı 20 m'ye yetmediği için yarıda
+  vazgeçip yenisini seçiyor. 76'da bu yüzden yol 95 m oldu.
+
+## D-33: Aynı karşılaştırma, sahte mağara
+
+- **Yöntem:** Yerleşim 14-17 (hiç kullanılmadı), 8 tur, ayarlar D-32 ile aynı.
+- **Beklenti (2026-12-14, deneyden önce):** (1) İki ayar da 4/4 eve döner. (2) `kendi` en az 11/12 kazazede, `hazir` 10-12/12 (mağarada zaten iyiydi).
+  (3) `kendi`de kamera her turda zeminin en az %90'ını görür. (4) `kendi` 900 s sınırına takılmaz. (5) Kimseye dokunulmaz.
+- **Sonuç** (boş işlemci ortalama %62, en az %29):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Yol | Kameranın gördüğü zemin | Kişiye dokunma |
+  |---|---|---|---|---|---|---|---|
+  | `hazir` | 4/4 | 12/12 | 0.107 / 0.26 m | 420 s | 102 m | %92-97 | 0 |
+  | `kendi` | 4/4 | 12/12 | 0.085 / 0.19 m | 741 s | 155 m | %98-99 | 0 |
+
+  Beklentilerin 1, 2, 3 ve 5'i tuttu. 4 de tuttu, ama kıl payı: 14 ve 16'da keşif 762 ve 750 s sürdü (sınır 900 s), tur 940 ve 927 s.
+- **D-32 ve D-33 birlikte:** `kendi` 36/36, `hazir` 35/36 kazazede. Bir kişilik fark, kendi programımızın daha iyi bulduğunu göstermeye yetmez; ama
+  süresi yaklaşık 1.7 kat. Karar kuralının dokunma şartı tutmadı: **K-032 "Önerildi" kalıyor.**
+
+## D-34: Uzaktaki ufak köşelere geri gitmeyen program; L tünel
+
+- **Değişiklik:** Bir hedef, yolun her metresi için 0.1 m2 daha fazla yeni zemin göstermeli; bir hedefe verilen süre 60 s + 6 s/m. Simülasyonsuz testte
+  (`test_view_planner.py`) mağarada yol 116 m'den 95 m'ye indi, kameranın gördüğü zemin %97'den %96'ya.
+- **Yöntem:** Üç ayar, yerleşim 82-87 (hiç kullanılmadı), 18 tur:
+  - `hazir`: D-32 ile aynı
+  - `kisa`: yukarıdaki değişiklik
+  - `yakin`: `kisa` + yolun ağırlığı iki katı (`distance_weight` 0.3 m^-1): önce yakınını bitirir
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 6/6 eve döner. (2) `kisa` ve `yakin` en az 17/18 kazazede. (3) İkisi de `hazir`ın süresinin en fazla
+  1.4 katı. (4) Kamera her turda en az %90 görür. (5) `yakin` `kisa`dan daha az yol yapar. Kişiye dokunma düzeltilmedi, yine olabilir.
+
+- **Sonuç** (boş işlemci ortalama %64, en az %24):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `hazir` | 6/6 | 17/18 | 0.073 / 0.16 m | 174 s | %86-92 | 0 | 0 |
+  | `kisa` | 6/6 | 16/18 | 0.048 / 0.10 m | 369 s | %54-99 | 0 | 1 |
+  | `yakin` | 6/6 | 16/18 | 0.063 / 0.14 m | 281 s | %96-99 | 0 | 1 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Hepsi 6/6 eve döner | Evet (`kisa` 87 süre sınırında döndü) |
+  | 2 | `kisa` ve `yakin` en az 17/18 | **Hayır** (16 ve 16) |
+  | 3 | Süre `hazir`ın en fazla 1.4 katı | **Hayır** (2.1 ve 1.6 kat) |
+  | 4 | Kamera her turda en az %90 | **Hayır:** `kisa` 87 %54 |
+  | 5 | `yakin` `kisa`dan daha az yol yapar | Ayırt edilemedi: 82-86'da ortalama 53'e karşı 49 m, yani **hayır** |
+
+- **`kisa` 87: robot 876 s yerinde kaldı** (7 m yol, 1/3 kazazede). Kaya yığınının yanında yüzü duvara dönük sıkıştı. İki yazılım hatası:
+  1. Geri çıkma ya 0.4 m gidiyor ya hiç gitmiyordu; arkada 0.5 m'ye yakın boşluk vardı ama pay ile birlikte yetmedi. Artık 0.3, 0.2, 0.1 m de deneniyor.
+     Bu kısım iki programda da ortak.
+  2. `kendi` programda hedef seçme ve hedefi bırakma kuralları aynı sınırı farklı yuvarlıyordu: aynı hedef 1603 kez bırakılıp yeniden seçildi. Düzeltildi.
+
+## D-35: Aynı üç ayar, sahte mağara
+
+- **Yöntem:** Yerleşim 18-20 (hiç kullanılmadı), 9 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 3/3 eve döner. (2) `kisa` ve `yakin` en az 8/9 kazazede. (3) İkisi de `hazir`ın süresinin en fazla
+  1.4 katı. (4) Kamera her turda en az %90 görür.
+- **Karar kuralı (D-34 ve D-35 birlikte):** Süresi `hazir`ın 1.4 katını geçmeyen ve en az onun kadar kazazede bulan ayar seçilir; ikisi de uyarsa daha kısa
+  süren. Hiçbiri uymazsa hazır program kullanılır ve K-032 reddedilir. Dokunma ayrı iştir, seçilen programdan bağımsız çözülecek.
+
+- **Sonuç** (boş işlemci ortalama %62, en az %32):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | 3/3 | 8/9 | 0.070 / 0.12 m | 388 s | %91-95 | 0 |
+  | `kisa` | 3/3 | 9/9 | 0.104 / 0.21 m | 494 s | %98 | 0 |
+  | `yakin` | 3/3 | 9/9 | 0.087 / 0.20 m | 642 s | %98 | 0 |
+
+  Beklenti 1, 2 ve 4 tuttu. 3, `kisa`da tuttu (1.27 kat), `yakin`da tutmadı (1.65 kat).
+- **Karar kuralı (D-34 + D-35):** Kazazede üç ayarda da 25/27. Süre `kisa`da 1.67, `yakin`da 1.64 kat: sınır 1.4. **Kurala göre ikisi de geçmedi.** `kisa`nın
+  süresini tek bir tur (87, yazılım hatası) bozdu; o tur olmasa 1.4'ün hemen altında kalırdı. Sonucu bu turu atarak değiştirmiyoruz: hata düzeltilip aynı
+  kuralla, yeni yerleşimlerde bir kez daha denenir (D-38). `yakin` elendi.
+
+## D-36: Aynı üç ayar ortak sanal makinede; L tünel
+
+- **Soru:** Keşif şimdiye kadar sadece Mac'te çalıştı. `me48b-sim`de (4 çekirdek) de aynı sonucu veriyor mu?
+- **Yöntem:** D-34'ün üç ayarı, yerleşim 88-91 (hiç kullanılmadı), 12 tur; kamera yavaşlamasın diye birer birer (K-023). Sürücü: `sirayla.sh`.
+- **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 4/4 eve döner. (2) Her ayar en az 11/12 kazazede. (3) Süre sıralaması Mac'teki gibi: `hazir` en hızlı.
+  (4) Simülasyon hızı (RTF) ortalama en az 0.8 (D-13'te keşif ve `move_base` olmadan 0.87). Dokunma yine olabilir.
+- **Sonuç** (12 tur, RTF 0.75-0.80):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | 4/4 | 9/12 | 0.118 / 0.30 m | 177 s | %86-92 | 0 |
+  | `kisa` | 4/4 | 11/12 | 0.079 / 0.21 m | 277 s | %96-97 | 0 |
+  | `yakin` | 4/4 | 11/12 | 0.076 / 0.15 m | 302 s | %97-98 | 0 |
+
+  Beklenti 1 ve 3 tuttu. 2, `hazir`da tutmadı; 4 tutmadı (RTF 0.78). `hazir` 88 tünelin %65'ini görüp "bitti" dedi ve 2 kazazedeyi buldurmadan döndü:
+  D-30'daki erken dönüş hâlâ oluyor. Süreler simülasyon zamanıdır.
+
+## D-37: Bacaklara haritada 15 cm pay; L tünel, ortak sanal makine
+
+- **Neden:** D-32 `kendi_76`'da bacağın robota bakan gerçek kenarı ile yerel haritadaki engel karşılaştırıldı: haritadaki kenar ~10 cm geride. Robot
+  boş sandığı yerden geçip ayağa çıktı.
+- **Değişiklik:** `me48b_low_laser_margin`: yalnız alçak lazerin gördüğü, ana LiDAR'ın üstünden baktığı şeyler (bacaklar) 0.15 m büyütülür
+  (`move_base.launch leg_margin:=0.15`). Duvarlar aynı kalır, tünel daralmaz.
+- **Yöntem:** `hazirpay` ve `kisapay` (D-34 `hazir` ve `kisa` + pay + iki düzeltme), yerleşim 76, 81, 86, 87 (kendi programımızın bacağa 5 cm'den çok
+  yaklaştığı ya da sıkıştığı yerler) ve 92, 93 (yeni); 12 tur, birer birer. Karşılaştırma önceki turlarla yapılır (çoğu Mac'te), ayrı kontrol turu yok.
+- **Yanlış başlangıç:** İlk deneme 20:20'de başladı, `hazirpay` 76'dan sonra durduruldu, sonucu kullanılmıyor: Husky'nin `front_laser`'ı baş aşağı takılı
+  (TF: 180° roll; Kayra da fark etmişti), program sağla solu karıştırıyordu. Düzeltildi, teste eklendi, deney baştan başladı.
+- **Beklenti (2026-12-14, deneyden önce):** (1) 12/12 eve döner. (2) Dokunma 0, 5 cm'den çok yaklaşma 0. (3) En yakın mesafenin ortancası `kisapay`da en
+  az 0.20 m (D-34 `kisa`: 0.15). (4) Robot hiçbir turda 60 s'den uzun yerinde kalmaz. (5) En az 33/36 kazazede.
+
+- **Sonuç** (12 tur; son 4'ü 8 çekirdekli makinede iki tur yan yana):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma | En yakın mesafe (ortanca) |
+  |---|---|---|---|---|---|---|---|
+  | `hazirpay` | 6/6 | 18/18 | 0.089 / 0.22 m | 167 s | %69-91 | 0 | 0.21 m |
+  | `kisapay` | 6/6 | 16/18 | 0.068 / 0.13 m | 369 s | %51-99 | 1 (92) | 0.15 m |
+
+  Yalnız beklenti 1 ve 5 tuttu (34/36). `kisapay` 92'de bacağa dokundu: pay tek başına yetmiyor. `kisapay` 87 toplam 587 s yerinde durdu: alçak lazer
+  haritadan hiç silmediği ve odometri kaydığı için robotun çevresinde eski bacakların kopyaları kaldı. Çözüm: bir dakikada iki geri çıkma
+  yetmezse haritalar temizlenir (bu deneyden sonra yazıldı, D-41'de ilk kez deneniyor).
+- `hazirpay` bugüne kadarki en iyi `hazir` sonucu, ama yerleşimlerin dördünü önceki zor turlardan seçtik ve yalnız 6 tur: payın etkisi diye okunamaz.
+
+## D-38: Son karşılaştırma, düzeltilmiş program ve hazır program; tünel (D-39: mağara)
+
+- **Yöntem:** `hazir` ve `kisa`, iki düzeltmeyle (pay yok). Yerleşim 94-99 tünel (12 tur), 21-24 mağara (8 tur); hiçbiri kullanılmadı. Mac.
+- **Beklenti (2026-12-14, deneyden önce):** (1) 20/20 eve döner. (2) `kisa` en az 28/30 kazazede, `hazir` 26-29. (3) `kisa`nın süresi `hazir`ın 1.4 katını
+  geçmez (D-34 + D-35'te bozuk tur dışında 1.4'e çok yakındı, tutmayabilir). (4) Kimse 60 s'den uzun yerinde kalmaz.
+- **Karar kuralı (D-34 ile aynı, bu deney son):** `kisa` iki dünyada toplam en az `hazir` kadar kazazede bulur **ve** toplam süresi 1.4 katı geçmezse K-032
+  "Geçerli" olur. Yoksa hazır program kullanılır, K-032 reddedilir.
+
+- **Sonuç D-38 (tünel) ve D-39 (mağara):**
+
+  | Ayar | Dünya | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | tünel | 6/6 | 16/18 | 0.065 / 0.19 m | 244 s | 0 |
+  | `kisa` | tünel | 6/6 | 18/18 | 0.085 / 0.16 m | 269 s | 0 |
+  | `hazir` | mağara | 4/4 | 10/12 | 0.094 / 0.18 m | 373 s | 1 (22) |
+  | `kisa` | mağara | 4/4 | 11/12 | 0.092 / 0.19 m | 686 s | 0 |
+
+  Beklenti 1 ve 2 tuttu. 3 ve 4 tutmadı: `kisa` 24, D-37'deki hatayla 509 s yerinde durdu (haritalar eve dönerken temizlenince hemen yürüdü). `hazir` 99 ve
+  24'te zeminin %65 ve %74'ünü görüp "bitti" dedi ve her birinde kazazede eksik kaldı.
+- **Kuralın sonucu:** kazazede 29/30'a karşı 26/30 (geçti), toplam süre 4358 s'ye karşı 2956 s, **1.47 kat: sınır 1.4, geçmedi.** Takılan tur atılsaydı
+  geçerdi, ama kural tur atmaya izin vermiyor. Kurala göre hazır program kullanılır. Son karar K-032'de.
+
+## D-40: Eğimli zemin; düz tünelde tümsek, 5°, 10°, 15°
+
+- **Soru:** Robot ne kadar eğime çıkabiliyor, ve 2D LiDAR eğimi hangi açıdan sonra duvar sanıyor? (`docs/plan.md` bölüm 5; Kayra'nın maden dünyası
+  denemesinde eğik ölçümlerin 2/3'ünde yer duvar görünmüştü.)
+- **Hesap:** LiDAR yerden 0.44 m'de, yatay bakıyor. α açılı rampa, başladığı yerden 0.44 / tan α sonra ışının yüksekliğine ulaşır: 5°'de 5.0 m,
+  10°'de 2.5 m, 15°'de 1.6 m. Tümsek 0.60 m yüksek olduğu için düz zeminden bakınca her üç açıda da rampa ışını keser. Alçak lazer (0.17 m) için
+  1.9 / 1.0 / 0.6 m. (Düzlem geometrisi; LiDAR'ın tek düzlemde ölçtüğü: Siegwart §4.1.6, s. 108.)
+- **Yöntem:** `make_test_ramp.py` dünyaları: 5 m düz, rampa, 2.5 m tepe, rampa, 9 m düz; genişlik 3 m. Açı başına 3 ayar x yerleşim 1, 2; 18 tur, Mac:
+  - `elle`: gerçek konumla sürülür (navigasyon yok): robot çıkabiliyor mu, harita nasıl oluyor?
+  - `ust`: hazır keşif programı, yalnız ana LiDAR
+  - `alcak`: aynısı + alçak lazer (yerel haritadan engel silmiyor)
+- **Beklenti (2026-12-14, deneyden önce):** (1) `elle` üç açıda da tümseği aşar ve döner. (2) Üç açıda da haritada tümsekte yanlış duvar olur. (3) `ust` 5°'yi
+  aşar (yaklaştıkça yanlış duvar geri çekilir ve silinir), 15°'yi aşamaz; 10° belirsiz. (4) `alcak` üç açıda da aşamaz, çünkü rampayı engel sayıp
+  silmiyor. (5) `elle`de SLAM konum hatası en fazla 0.5 m.
+- **Özet script'i:** `rampa_ozet.py`.
+- **Sonuç** (18 tur; açı başına her ayardan 2 tur):
+
+  | Ayar | Tümseği aşan (5° / 10° / 15°) | En büyük eğim | En büyük SLAM hatası | En büyük odometri hatası |
+  |---|---|---|---|---|
+  | `elle` | 2/2, 2/2, 2/2 | 5.0°, 10.1°, 15.5° | 2.8-6.1 m | 0.28-0.47 m |
+  | `ust` | 0/2, 0/2, 0/2 | 15.2° | 0.07-6.5 m | 0.14-5.7 m |
+  | `alcak` | 0/2, 0/2, 0/2 | 11.8° | 0.09-0.18 m | ölçülmedi |
+
+  - Beklenti 1, 2 ve 4 tuttu. **3 tutmadı:** keşif 5°'yi bile aşamadı; rampa haritada baştan sona duvar, program "keşif bitti" deyip döndü.
+    `ust` 2, 10° ve 15°'de tepeye çıktı ama haritası 5-6.5 m kaydığı için girişe dönemedi, kendini girişte sandı.
+  - **5 hiç tutmadı.** Rampadan önce SLAM hatası en çok 0.13 m. Rampaya çıkınca lazer yere bakıyor, yer duvar sanılıyor ve harita 3-6 m kayıyor. Aynı
+    `elle` turlarında odometri (tekerlek + IMU) 0.5 m içinde kaldı.
+  - `ust` 2, 5°'de 5.7 m odometri hatası: robot bir şeye dayanıp tekerlekleri döndürmüş olabilir (kameradan bakılmadı, tahmin).
+- **Sonuçları:** Robot eğime çıkabiliyor; sınırı 2D haritalama koyuyor. Final dünyasında rampa yok (K-035). Küçük tümsekler için D-42.
+
+## D-41: Maden dünyasında ilk turlar, ortak sanal makine
+
+- **Soru:** Şimdiye kadar kendi yaptığımız düz duvarlı dünyalarda çalışan sistem, gerçek maden biçimli dünyada da (K-033) çalışıyor mu?
+- **Yöntem:** `hazir` ve `kisa` (D-38 ayarları, keşif süresi en çok 1500 s), yerleşim 1-4, 5 kazazede, 8 tur; 8 çekirdekli sanal makinede iki tur yan yana.
+  Bu dünyada daha önce hiç tur atılmadı. Yeni: iki kez geri çıkıp kurtulamazsa haritaları temizleme (D-37 sırasında yazıldı, simülasyonda ilk kez),
+  görev sonunda otomatik rapor (`report/report.md` ve harita).
+- **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) `kisa` en az 18/20, `hazir` en az 15/20 kazazede. (3) Ortalama konum hatası en fazla
+  0.30 m (daha uzun yol, halka). (4) Süre `hazir` ~600 s, `kisa` ~1000 s. (5) Kimse 60 s'den uzun yerinde kalmaz. (6) Zemin inişli çıkışlı
+  olduğu için alçak lazer yer yer zemini engel sanabilir; en çok buradan sorun bekliyorum. (7) RTF en az 0.7.
+
+## D-42: Madenin zemini yer yer bozuk; robot eğikken lazeri yok saymak işe yarıyor mu?
+
+- **Neden:** Proje önerimizde zemin "çoğunlukla düz, yer yer bozuk". `mine_dark` zemini ölçülünce düz çıktı (524 m²'nin %0.3'ü 5 cm'den yüksek).
+  `mine_uneven_dark.world`: aynı maden, dört geçitte 4.8 m çaplı, en çok 5 cm yüksek tümsekler (robot bir kolun dördünden de geçmek zorunda kalabilir).
+- **Değişiklik:** `level_scans`: IMU'ya göre robot 1.5°'den çok eğikken iki lazerin ölçümü de SLAM'e ve costmap'lere verilmez (D-40'ta haritayı bozan buydu).
+- **Yöntem:** `hazir` (D-41'deki gibi) ve `hazirduz` (+ `level_only`), yerleşim 8, 9, 10; 6 tur, ortak sanal makine, ikisi yan yana.
+- **Beklenti (2026-12-14, deneyden önce):** (1) En büyük eğim 3-8°. (2) `hazirduz` 3/3 eve döner, en az 12/15 kazazede. (3) `hazir`da yerde sahte engeller
+  olur; en az bir turda robot takılır ya da keşif erken biter. (4) `hazirduz`un SLAM hatası `hazir`dan küçük. (5) 0.17 m'deki lazer için risk:
+  `hazirduz`da tümseğin üstünde 1-2 s kör gitmek bacağa dokunmaya yol açabilir.

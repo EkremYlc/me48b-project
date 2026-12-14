@@ -1,0 +1,39 @@
+camera: 7.4 Hz (real time), 7.4 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+start: victim 2 not found
+3 m: victim 0 not found
+3 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+3 m: victim 2 not found
+6 m: victim 0 not found
+6 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+6 m: victim 2 not found
+9 m: victim 0 not found
+9 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+9 m: victim 2 not found
+12 m: victim 0 at (11.70, 7.64, 0.95), horizontal error 0.122 m, height error 0.005 m
+12 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+12 m: victim 2 not found
+15 m: victim 0 at (11.73, 7.60, 0.95), horizontal error 0.173 m, height error 0.003 m
+15 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+15 m: victim 2 not found
+18 m: victim 0 at (11.73, 7.61, 0.95), horizontal error 0.164 m, height error 0.003 m
+18 m: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+18 m: victim 2 not found
+move_base: Goal reached.
+end of tour: victim 0 at (11.73, 7.61, 0.95), horizontal error 0.164 m, height error 0.003 m
+end of tour: victim 1 at (2.45, 1.15, 0.97), horizontal error 0.043 m, height error 0.020 m
+end of tour: victim 2 not found
+move_base: Failed to find a valid control. Even after executing recovery behaviors.
+largest tilt: 18.2 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 172, in tour
+    follow(path[::-1], "back ")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up

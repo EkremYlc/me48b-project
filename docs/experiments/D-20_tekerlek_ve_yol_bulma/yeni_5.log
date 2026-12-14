@@ -1,0 +1,68 @@
+date: 2026-12-14 02:42 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: b9bbecd (yalin/navigation)
+uncommitted changes: 25
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 5
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: husky_xacro:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+== drive, seed 5
+victim 0: x = 11.59, y = 10.33, turned 86 deg
+victim 1: x = 7.47, y = -1.19, turned 14 deg
+victim 2: x = 2.31, y = 1.19, turned -120 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-20_tekerlek_ve_yol_bulma/yeni_5/seed_5/victims_truth.csv
+camera: 8.3 Hz (real time), 8.3 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 at (7.45, -1.18, 0.96), horizontal error 0.019 m, height error 0.012 m
+start: victim 2 not found
+3 m: victim 0 not found
+3 m: victim 1 at (7.49, -1.20, 0.96), horizontal error 0.021 m, height error 0.008 m
+3 m: victim 2 not found
+6 m: victim 0 not found
+6 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+6 m: victim 2 not found
+9 m: victim 0 not found
+9 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+9 m: victim 2 not found
+12 m: victim 0 at (11.62, 10.15, 0.96), horizontal error 0.183 m, height error 0.014 m
+12 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+12 m: victim 2 not found
+15 m: victim 0 at (11.63, 10.24, 0.96), horizontal error 0.106 m, height error 0.008 m
+15 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+15 m: victim 2 not found
+18 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+18 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+18 m: victim 2 not found
+move_base: Goal reached.
+end of tour: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+end of tour: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+end of tour: victim 2 not found
+back 3 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 3 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.079 m, height error 0.004 m
+back 3 m: victim 2 not found
+back 6 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 6 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.080 m, height error 0.004 m
+back 6 m: victim 2 not found
+back 9 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 9 m: victim 1 at (7.53, -1.24, 0.95), horizontal error 0.081 m, height error 0.004 m
+back 9 m: victim 2 not found
+back 12 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 12 m: victim 1 at (7.50, -1.23, 0.95), horizontal error 0.050 m, height error 0.003 m
+back 12 m: victim 2 at (2.37, 1.12, 0.96), horizontal error 0.091 m, height error 0.007 m
+back 15 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 15 m: victim 1 at (7.50, -1.23, 0.95), horizontal error 0.050 m, height error 0.003 m
+back 15 m: victim 2 at (2.37, 1.13, 0.96), horizontal error 0.088 m, height error 0.006 m
+back 18 m: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back 18 m: victim 1 at (7.50, -1.23, 0.95), horizontal error 0.050 m, height error 0.003 m
+back 18 m: victim 2 at (2.37, 1.13, 0.96), horizontal error 0.088 m, height error 0.006 m
+move_base: Goal reached.
+back at start: victim 0 at (11.58, 10.29, 0.96), horizontal error 0.043 m, height error 0.007 m
+back at start: victim 1 at (7.50, -1.23, 0.95), horizontal error 0.050 m, height error 0.003 m
+back at start: victim 2 at (2.37, 1.13, 0.96), horizontal error 0.088 m, height error 0.006 m
+largest tilt: 0.0 degrees
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-20_tekerlek_ve_yol_bulma/yeni_5

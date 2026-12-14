@@ -80,6 +80,12 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-027 | gmapping ayarları; uyarlamalı ızgara kullanılmıyor | 2026-12-13 | Kabul edildi |
 | K-028 | Uzak masaüstünde ekran koruyucu animasyonu herkes için kapalı | 2026-12-13 | Kabul edildi |
 | K-029 | Kameranın yanda kaçırdığı kazazedeler: dönüş yolunda da arama, gerekirse durup dönme | 2026-12-13 | Kabul edildi |
+| K-030 | move_base ayarları (dönüş filtresi görevde kapalı) | 2026-12-14 | Kabul edildi |
+| K-031 | Yerden 0.17 m'de ikinci, alçak lazer (yatan bacaklar için) | 2026-12-14 | Kabul edildi |
+| K-032 | Keşif: hazır `explore_lite` yerine kendi keşif programımız | 2026-12-14 | Önerildi |
+| K-033 | Final dünyası: LTU mağara modelinden bir parça + göçükler (`mine_dark.world`) | 2026-12-14 | Kabul edildi |
+| K-034 | Düzeltilmiş Husky tekerlek modeli (`me48b_husky.urdf.xacro`, çarpan 1.2) | 2026-12-14 | Kabul edildi |
+| K-035 | Final dünyasında rampa yok (2D LiDAR rampayı duvar görüyor) | 2026-12-14 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -453,9 +459,102 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   giderken 48-49'u, gidiş-dönüşte rotaya göre 0-3'ü görünmüyor.
 - **Sonuçları:** Görev durum makinesi dönüşte tespiti kapatmamalı. Maden dünyasında yeniden denenecek.
 
+### K-030: move_base ayarları ve dönüş filtresi
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi, filtre hariç (D-17 ve D-20: filtresiz) · **Kim:** Yalın
+- **Bağlam:** K-003'te `move_base` + DWA seçilmişti, ayarlar yoktu. D-13 ve D-15'e göre ilerlerken dönmek SLAM hatasını artırıyor.
+  DWA hızı (v, ω) çiftlerinden seçer ve hızlı ilerlemeyi ödüllendirir (Siegwart, 1. baskı, §6.2.2.5, s. 282-284); ikisinin
+  birlikte büyük olmasını sınırlayan bir ayarı yok (kurulu `dwa_local_planner` parametre listesi).
+- **Seçenekler:**
+  1. Sadece DWA: ek kod yok; ilerlerken döner.
+  2. DWA'nın çıkışına filtre: 0.1 rad/s'e kadar dokunmaz, 0.3 rad/s'den sonra ilerlemeyi durdurur, arada orantılı yavaşlatır.
+     Küçük ve testli; ama DWA'nın hesapladığı yay ile gerçek hareket biraz farklı olur.
+  3. Düşük `max_vel_theta`: yerinde dönüşü de yavaşlatır; 0.3 rad/s altında Husky'nin dönüp dönmediği denenmedi.
+  4. TEB (derste var): daha çok ayar ister; K-003'te DWA seçildi.
+- **Öneri:** 2. Ayarlar `me48b_navigation/config/move_base/` içinde, her değerin kaynağı yanında. Temel, Husky'nin resmi ayarları
+  (`husky_navigation`, `noetic-devel`); tahmin olanlar "tahmin" diye işaretli.
+- **Sonuçları:** Hedef göndermek için: `sim.launch`, `slam.launch`, `move_base.launch`. 2D LiDAR yerden 0.44 m'yi görür; yatan
+  bacak gibi alçak şeyleri görmez, yani haritada da costmap'te de yoklar.
+- **Deneylerden sonra değişenler (`planners.yaml`):** yol bulucu `navfn` yerine `global_planner` (`navfn` bazen boş yol veriyordu, D-21, D-22);
+  ulaşılamayan hedeften çabuk vazgeçme ve kurtarma dönüşünün kaldırılması (D-24, D-25); dönüş filtresi görevde kapalı.
+
+### K-031: Alçak lazer
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (robot modelini etkiliyor; teslim tarihi yüzünden Yusuf beklenmedi) · **Kim:** Yalın
+- **Bağlam:** Ana LiDAR yerden 0.44 m'yi görüyor; oturan kişinin bacakları (en çok 0.15-0.25 m yükseklikte) haritada yok, robot üstlerine
+  çıkıyordu (D-17).
+- **Seçenekler:** (1) ön tampona, 0.17 m'ye küçük bir 2D lazer; (2) kişilerden uzak durmak için sadece payı büyütmek; (3) kazazedenin bilinen
+  konumunun çevresini kapatmak: sadece etiket okunduktan sonra işe yarar.
+- **Öneri:** 1. Sadece costmap'lere girer, SLAM'e girmez. `sim.launch low_laser:=true` ile açılır; `mission.launch` açar.
+- **Sonuçları:** Temas azaldı ama bitmedi: lazer ±86° gördüğü için ön köşeler kör nokta (D-28'deki çizim, D-30).
+
+### K-032: Keşifte hazır `explore_lite` yerine kendi programımız
+- **Tarih:** 2026-12-14 · **Durum:** Önerildi (kendi programımızın sonucunu bekliyor, D-32; K-003'ün keşif kısmını değiştirir) · **Kim:** Yalın
+- **Bağlam:** K-003'te keşif için hazır paket `explore_lite` seçilmişti: bilinen boş alanla bilinmeyenin sınırına (frontier) gider (Yamauchi 1997,
+  doi.org/10.1109/CIRA.1997.613851; [wiki.ros.org/explore_lite](http://wiki.ros.org/explore_lite)). Önce onu denedik ve 82 tur boyunca
+  etrafını düzelttik (D-24...D-31, 2026-12-14).
+- **Neler düzeldi:** yol bulucunun hatası (D-22), ulaşılamayan hedeften çabuk vazgeçme (D-25), sıkışınca geri çıkma (D-26, D-28), robotun
+  sığmadığı yerleri haritada kapatma (D-30). Son 42 turun 42'sinde robot girişe döndü.
+- **Neler düzelmedi** (dışarıdan ayarla düzeltilemiyor, paketin çalışma biçiminden geliyor; kaynak kodu `explore.cpp`, `frontier_search.cpp`,
+  github.com/hrnr/m-explore, `712bdd4`):
+  1. **Kamerayı bilmiyor.** Sadece haritaya bakıyor. Lazer 15 m'yi haritalıyor, etiket 5 m'den okunuyor (D-04): lazerin uzaktan gördüğü yer
+     "bitti" sayılıyor, kamera oraya hiç bakmamış oluyor. Son 42 turda 126 kazazedenin 99'u (%79) bulundu. D-30 ve D-31'de bulunamayan 17
+     kazazedenin 8'i kameranın önüne hiç gelmedi, 5'i sadece 2-4 s geldi.
+  2. **Hedefi sınırın ağırlık merkezi.** Merkez duvarın içine ya da robotun sığmadığı yere düşebiliyor.
+  3. **Gidemediği hedefi kalıcı siliyor** (`frontier_blacklist_`). Robot geçici olarak sıkışınca açık tünel de siliniyor. 82 turun 10'unda
+     robot zeminin %80'inden azını gördü; bunların 9'unda "keşif bitti" deyip girişe döndü, yani görev başarılı görünüyor ama eksik.
+- **Seçenekler:**
+  1. `explore_lite`'ı etrafına ekler yaparak kullanmak: 2 için harita, 3 için yeniden başlatma denendi, yetmedi; 1 için paketin içi değişmeli.
+  2. Paketin kaynak kodunu değiştirmek (BSD lisansı izin veriyor): C++ kodunun bakımı bize kalır, her makinede derlenmesi gerekir.
+  3. Kendi küçük programımız (Python, `me48b_mission`): üç sorunu baştan çözer; yazması, testi ve bakımı bize ait.
+- **Öneri:** 3. Yöntem "sıradaki en iyi bakış noktası" (next-best-view): robotun gidebildiği noktalar arasından g(q) = A(q)·e^(−λL(q)) puanı en
+  yüksek olan seçilir. A(q): o noktadan görülecek yeni alan, L(q): oraya yolun uzunluğu (González-Baños ve Latombe, "Navigation Strategies for
+  Exploring Indoor Environments", IJRR 21(10-11), 2002, bölüm 4.3, denklem 1; ai.stanford.edu/~latombe/cs326/2002/nbv.pdf).
+  **Bizim farkımız:** A(q) lazerin değil **kameranın** göreceği yeni alandır (60°, 4 m); böylece kameranın bakmadığı yer bitmiş sayılmaz.
+- **Sonuçları:** `mission_manager`'ın eve dönme ve geri çıkma kısmı aynen kalır. Turların uzaması bekleniyor (tahmin). `explore_lite` karşılaştırma
+  için `exploration.launch explorer:=explore_lite` ile çalışmaya devam eder. Kendi programımız daha iyi çıkmazsa `explore_lite`'ta kalınır.
+- **İlk karşılaştırma (D-32, D-33; aynı 12 yeni yerleşim):** kendi programımız 36/36, `explore_lite` 35/36 kazazede buldu; kamera zeminin %95-99'unu, `explore_lite`
+  ile %71-97'sini gördü. Ama kendi programımız yaklaşık 1.7 kat uzun sürdü ve bir turda (eve dönüşte) bir kazazedenin bacağına çıkıldı. `explore_lite` bu
+  yerleşimlerde önceki turlardan (%79) çok daha iyiydi: yukarıdaki 1. gerekçe raporda bu sayıyla birlikte verilmeli. Karar D-34 ve D-35'e kaldı.
+- **Son karşılaştırma (D-38, D-39; 10 yeni yerleşim, düzeltilmiş programlar):** kendi programımız 29/30 kazazede, hazır program 26/30; süre 1.47 kat. Deneyden
+  önce yazdığımız kural süreyi 1.4 ile sınırlıyordu: **kendi programımız kuralı geçmedi.** Aradaki fark bir turdaki takılma hatasından geliyor (hata
+  sonra düzeltildi). D-37'de ise hazır program 18/18, bizimki 16/18 (aynı hata). Maden dünyasındaki D-41 iki programı bir kez daha yan yana ölçüyor.
+
+### K-033: Final deneylerinin dünyası: gerçek maden biçimli tünelin bir parçası
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın (Kayra'nın satırını devraldı)
+- **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
+  github.com/LTU-RAI/gazebo_cave_world, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
+  eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
+- **Özellikleri:** 524 m² zemin, yaklaşık 39 x 35 m, 4 kavşak, bir halka, çıkmazlar; zemin düz (ölçüldü: %0.3'ü 5 cm'den yüksek). Moodle'a
+  verdiğimiz öneriye (dar geçit, kavşak, çıkmaz, göçük, karanlık) uyuyor; "yer yer bozuk zemin" için aynı madenin tümsekli sürümü var
+  (`mine_uneven_dark.world`, D-42). 5 kazazede (her turda rastgele).
+- **Seçenekler:**
+  1. Kendi yaptığımız tünel ve mağara: basit, ama duvarları düz; "gerçek maden" demek zor.
+  2. LTU modelinin tamamı: 2150 m²; bir tur saatler sürer, deney tekrarı yapılamaz.
+  3. LTU modelinden bir parça (seçilen).
+- **Neden 3:** Gerçekçi biçim, tur başına makul süre. Eski dünyalar geliştirme ve ayar için kalır; bu dünyada hiçbir ayar yapılmamıştı, yani sonuç dürüst
+  bir sınavdır. Bu dünyada ayar değiştirirsek final değerlendirmesi yine hiç kullanılmamış yerleşimlerde yapılır.
+
+### K-034: Düzeltilmiş Husky tekerlek modeli
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (Yusuf'un satırını etkiliyor; teslim tarihi 21 Aralık olduğu için beklenmedi) · **Kim:** Yalın
+- **Karar:** Görevde `me48b_bringup/urdf/me48b_husky.urdf.xacro` kullanılır: Husky'nin kendi modeli, tek farkla: tekerleğin sürtünme yönü dingile
+  bağlı ve yana sürtünme 0.3. Buna uygun `wheel_multiplier` 1.2.
+- **Neden:** Asıl modelde robot sürdükten sonra yerinde dönüş komutunun ortalama 0.89'unu, 0.38 standart sapmayla yapıyordu; düzeltilmişte 54 ölçümün
+  hepsi 1.00-1.08 (D-18). Asıl sebep simülasyondaki sürtünme ayarı; gerçek Husky'yi temsil ettiği iddia edilmez.
+- **Seçenekler:** (1) asıl model ve yavaş dönüş; (2) temas sertliğini değiştirmek (daha kötü çıktı, D-18); (3) sürtünme yönü + yana sürtünme (seçilen).
+- **Sonuçları:** D-20'den beri bütün keşif deneyleri bu modelle yapıldı. Model dosyası Clearpath'ten (BSD) kopyadır, lisans metni içindedir.
+
+### K-035: Final dünyasında rampa yok
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Karar:** Final dünyası düz zeminli; en çok 5 cm'lik tümsekler eklenebilir (D-42'ye göre). 5° ve üstü rampa kullanılmaz.
+- **Neden:** Robot 15°'ye çıkabiliyor, ama yatay bakan 2D LiDAR rampayı duvar görüyor: keşif 6 turun hiçbirinde tümseği aşamadı, rampaya çıkınca harita
+  3-6 m kaydı (D-40).
+- **Seçenekler:** (1) 3D LiDAR ve 3D haritalama: doğru çözüm, ama bir haftaya sığmaz; (2) eğikken lazeri yok saymak: küçük tümseklere yarayabilir (D-42),
+  rampanın karşıdan duvar görünmesini çözmez; (3) rampasız dünya (seçilen). Raporda sınır olarak yazılacak.
+
 ## Bekleyen kararlar
 
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
   sorulacak.
 - **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).
-- **Maden dünyası** (Kayra'nın denemeleri; `docs/plan.md` bölüm 6).

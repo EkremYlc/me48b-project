@@ -1,0 +1,79 @@
+[1mstarted roslaunch server http://127.0.0.1:57393/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11704[0m
+[INFO] [1797275078.154149, 37.372000]: exploring (start)
+[1mprocess[me48b_explore-1]: started with pid [29373][0m
+[INFO] [1797275078.330704, 37.546000]: mission state: EXPLORE
+[INFO] [1797275119.029009, 77.872000]: exploring (checking once more)
+[1m[me48b_explore-1] process has finished cleanly
+log file: /Users/yalinb/.ros/log/1ac90e72-f7f1-11f1-8f1a-0e4ac04ca94f/me48b_explore-1*.log[0m
+[1mprocess[me48b_explore-2]: started with pid [29740][0m
+[INFO] [1797275136.642692, 95.372000]: going home: nothing left to explore
+[1m[me48b_explore-2] process has died without exit code [pid 29740, cmd /Users/yalinb/ros_noetic/ekler/lib/explore_lite/explore __name:=me48b_explore __log:=/Users/yalinb/.ros/log/1ac90e72-f7f1-11f1-8f1a-0e4ac04ca94f/me48b_explore-2.log].
+log file: /Users/yalinb/.ros/log/1ac90e72-f7f1-11f1-8f1a-0e4ac04ca94f/me48b_explore-2*.log[0m
+[INFO] [1797275137.780126, 96.497000]: mission state: RETURN
+[INFO] [1797275160.282290, 118.872000]: mission state: DONE
+[INFO] [1797275160.333434, 118.922000]: report with 2 victims written to /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-40_rampa/15/alcak_1/seed_1/report
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/1ac90e72-f7f1-11f1-8f1a-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-29333.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:57350/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_explore/costmap_topic: explore_map
+ * /me48b_explore/costmap_updates_topic: explore_map_updates
+ * /me48b_explore/gain_scale: 1.0
+ * /me48b_explore/min_frontier_size: 0.75
+ * /me48b_explore/orientation_scale: 0.0
+ * /me48b_explore/planner_frequency: 0.33
+ * /me48b_explore/potential_scale: 3.0
+ * /me48b_explore/progress_timeout: 30.0
+ * /me48b_explore/robot_base_frame: base_link
+ * /me48b_explore/transform_tolerance: 0.5
+ * /me48b_explore/visualize: True
+ * /me48b_explore_map/radius: 0.4
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: explore_lite
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 600
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_explore_map (me48b_mission/explore_map)
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11704[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11704
+[1mprocess[me48b_explore_map-1]: started with pid [29353][0m
+[1mprocess[me48b_mission_manager-2]: started with pid [29354][0m
+[me48b_mission_manager-2] killing on exit
+[me48b_explore_map-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

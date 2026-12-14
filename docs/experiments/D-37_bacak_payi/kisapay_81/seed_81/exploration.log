@@ -1,0 +1,79 @@
+[ERROR] [1797270645.813382, 39.425000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797270705.202497, 84.814000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797270734.897663, 107.400000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:43389/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797270644.969843, 38.740000]: exploring (start)
+[INFO] [1797270644.984570, 38.747000]: mission state: EXPLORE
+[INFO] [1797270645.796117, 39.416000]: goal (0.1, -0.3, 15 deg), 7.5 m2 of new floor
+[INFO] [1797270651.251009, 43.825000]: goal (3.7, 0.1, 180 deg), 7.9 m2 of new floor
+[INFO] [1797270705.087711, 84.740000]: not reached: (3.7, 0.1)
+[INFO] [1797270705.197345, 84.813000]: goal (6.5, -0.3, 10 deg), 7.6 m2 of new floor
+[INFO] [1797270716.083676, 93.321000]: goal (7.7, -0.3, 15 deg), 6.9 m2 of new floor
+[INFO] [1797270722.277020, 97.874000]: goal (9.7, -0.3, 75 deg), 6.2 m2 of new floor
+[INFO] [1797270734.886911, 107.392000]: goal (10.9, 0.5, 115 deg), 7.8 m2 of new floor
+[INFO] [1797270743.307731, 113.919000]: goal (10.5, 2.5, 90 deg), 6.4 m2 of new floor
+[INFO] [1797270751.431473, 119.994000]: goal (10.9, 4.9, 90 deg), 6.7 m2 of new floor
+[INFO] [1797270758.506291, 125.510000]: goal (10.9, 6.9, 100 deg), 7.5 m2 of new floor
+[INFO] [1797270775.506498, 138.464000]: goal (10.5, 7.2, 100 deg), 4.3 m2 of new floor
+[INFO] [1797270779.294089, 141.422000]: goal (10.5, 8.5, 75 deg), 1.8 m2 of new floor
+[INFO] [1797270786.499195, 146.865000]: goal (10.9, 10.9, 230 deg), 1.9 m2 of new floor
+[INFO] [1797270812.454843, 167.240000]: not reached: (10.9, 10.9)
+[INFO] [1797270812.674019, 167.365000]: goal (10.9, 8.5, 260 deg), 1.2 m2 of new floor
+[INFO] [1797270828.040346, 179.479000]: goal (10.9, 0.5, 145 deg), 2.5 m2 of new floor
+[INFO] [1797270885.325944, 223.459000]: goal (10.1, 0.1, 175 deg), 2.4 m2 of new floor
+[INFO] [1797270888.710491, 225.920000]: goal (1.7, 0.5, 190 deg), 4.5 m2 of new floor
+[INFO] [1797270925.425593, 253.882000]: goal (2.1, 0.5, 230 deg), 1.7 m2 of new floor
+[INFO] [1797270928.690348, 256.343000]: nothing left to look at; camera has seen 96 % of the known floor
+[INFO] [1797270928.694470, 256.345000]: going home: nothing left to explore
+[INFO] [1797270928.806695, 256.426000]: mission state: RETURN
+[INFO] [1797270945.031140, 269.240000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 182, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 175, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/c5c59a12-f7e6-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-149841.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:35475/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [149932][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

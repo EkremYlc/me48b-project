@@ -1,0 +1,65 @@
+date: 2026-12-14 19:25 +0300
+machine: me48b-sim, Linux x86_64
+commit: 70e325c (yalin/exploration)
+uncommitted changes: 13
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 89
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=own back_up:=true time_limit:=900 distance_weight:=0.3
+sim arguments: husky_xacro:=/home/yalin/catkin_ws/src/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/home/yalin/catkin_ws/src/docs/experiments/D-32_kendi_kesif/planners_bakis.yaml low_clearing:=false
+== drive, seed 89
+victim 0: x = 11.73, y = 9.67, turned -12 deg
+victim 1: x = 6.81, y = -1.25, turned -128 deg
+victim 2: x = 11.61, y = 3.08, turned 129 deg
+true positions: /home/yalin/catkin_ws/src/docs/experiments/D-36_sanal_makine/yakin_89/seed_89/victims_truth.csv
+camera: 6.2 Hz (real time), 7.9 Hz (simulation time); real time factor: 0.78
+start: victim 0 not found
+start: victim 1 at (6.81, -1.24, 0.96), horizontal error 0.010 m, height error 0.007 m
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 at (6.81, -1.25, 0.96), horizontal error 0.004 m, height error 0.005 m
+30 s: victim 2 not found
+60 s: victim 0 not found
+60 s: victim 1 at (6.81, -1.29, 0.96), horizontal error 0.041 m, height error 0.005 m
+60 s: victim 2 not found
+90 s: victim 0 not found
+90 s: victim 1 at (6.83, -1.27, 0.95), horizontal error 0.031 m, height error 0.005 m
+90 s: victim 2 at (11.66, 2.97, 0.96), horizontal error 0.118 m, height error 0.010 m
+120 s: victim 0 at (11.74, 9.42, 0.97), horizontal error 0.247 m, height error 0.019 m
+120 s: victim 1 at (6.82, -1.30, 0.96), horizontal error 0.049 m, height error 0.005 m
+120 s: victim 2 at (11.64, 3.01, 0.96), horizontal error 0.076 m, height error 0.006 m
+150 s: victim 0 at (11.75, 9.58, 0.96), horizontal error 0.095 m, height error 0.011 m
+150 s: victim 1 at (6.82, -1.30, 0.96), horizontal error 0.050 m, height error 0.005 m
+150 s: victim 2 at (11.63, 3.03, 0.95), horizontal error 0.053 m, height error 0.004 m
+180 s: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+180 s: victim 1 at (6.82, -1.30, 0.96), horizontal error 0.050 m, height error 0.005 m
+180 s: victim 2 at (11.63, 3.03, 0.95), horizontal error 0.054 m, height error 0.004 m
+210 s: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+210 s: victim 1 at (6.82, -1.30, 0.96), horizontal error 0.050 m, height error 0.005 m
+210 s: victim 2 at (11.64, 3.03, 0.95), horizontal error 0.057 m, height error 0.004 m
+mission at 210 s: RETURN
+240 s: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+240 s: victim 1 at (6.82, -1.30, 0.96), horizontal error 0.050 m, height error 0.005 m
+240 s: victim 2 at (11.64, 3.03, 0.95), horizontal error 0.063 m, height error 0.004 m
+270 s: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+270 s: victim 1 at (6.80, -1.29, 0.95), horizontal error 0.037 m, height error 0.005 m
+270 s: victim 2 at (11.64, 3.03, 0.95), horizontal error 0.063 m, height error 0.004 m
+300 s: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+300 s: victim 1 at (6.80, -1.28, 0.95), horizontal error 0.036 m, height error 0.005 m
+300 s: victim 2 at (11.64, 3.03, 0.95), horizontal error 0.063 m, height error 0.004 m
+mission at 324 s: DONE
+end: victim 0 at (11.75, 9.57, 0.96), horizontal error 0.097 m, height error 0.009 m
+end: victim 1 at (6.80, -1.28, 0.95), horizontal error 0.035 m, height error 0.005 m
+end: victim 2 at (11.64, 3.03, 0.95), horizontal error 0.063 m, height error 0.004 m
+known part of the tunnel floor: 98 %
+camera has seen: 98 %
+largest tilt: 0.0 degrees
+== done: /home/yalin/catkin_ws/src/docs/experiments/D-36_sanal_makine/yakin_89

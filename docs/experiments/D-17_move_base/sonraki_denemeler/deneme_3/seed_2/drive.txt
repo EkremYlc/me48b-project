@@ -1,0 +1,35 @@
+camera: 7.6 Hz (real time), 7.7 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (7.16, -1.19, 0.97), horizontal error 0.037 m, height error 0.024 m
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 at (7.17, -1.15, 0.96), horizontal error 0.015 m, height error 0.013 m
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 at (7.13, -1.12, 0.96), horizontal error 0.034 m, height error 0.009 m
+9 m: victim 0 not found
+9 m: victim 1 not found
+9 m: victim 2 at (7.14, -1.14, 0.96), horizontal error 0.021 m, height error 0.007 m
+12 m: victim 0 not found
+12 m: victim 1 not found
+12 m: victim 2 at (7.14, -1.14, 0.96), horizontal error 0.021 m, height error 0.007 m
+15 m: victim 0 not found
+15 m: victim 1 at (11.69, 8.67, 0.96), horizontal error 0.145 m, height error 0.014 m
+15 m: victim 2 at (7.14, -1.14, 0.96), horizontal error 0.021 m, height error 0.007 m
+18 m: victim 0 not found
+18 m: victim 1 at (11.73, 8.69, 0.96), horizontal error 0.118 m, height error 0.010 m
+18 m: victim 2 at (7.14, -1.14, 0.96), horizontal error 0.021 m, height error 0.007 m
+move_base: Failed to find a valid control. Even after executing recovery behaviors.
+largest tilt: 0.7 degrees
+Traceback (most recent call last):
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 293, in <module>
+    DriveTest(args.truth, args.out).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 271, in run
+    return self.tour(back, style)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 168, in tour
+    follow(path, "")
+  File "/Users/yalinb/Desktop/dersler/me48B/me48b-project/me48b_mission/scripts/victim_drive_test", line 159, in follow_navigation
+    raise RuntimeError("move_base gave up")
+RuntimeError: move_base gave up

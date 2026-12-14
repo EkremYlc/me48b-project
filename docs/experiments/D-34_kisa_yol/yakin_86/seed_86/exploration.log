@@ -1,0 +1,78 @@
+[1mstarted roslaunch server http://127.0.0.1:64149/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11728[0m
+[INFO] [1797264730.600550, 35.078000]: exploring (start)
+[INFO] [1797264730.603280, 35.080000]: mission state: EXPLORE
+[INFO] [1797264731.120924, 35.595000]: goal (0.5, 0.1, 5 deg), 6.6 m2 of new floor
+[INFO] [1797264732.125790, 36.595000]: goal (2.5, 0.5, 190 deg), 7.0 m2 of new floor
+[INFO] [1797264733.131422, 37.595000]: goal (2.1, 0.1, 180 deg), 5.6 m2 of new floor
+[INFO] [1797264766.327939, 70.597000]: goal (5.7, -0.3, 10 deg), 7.3 m2 of new floor
+[INFO] [1797264786.960959, 91.100000]: goal (7.2, -0.3, 15 deg), 7.5 m2 of new floor
+[INFO] [1797264791.986798, 96.099000]: goal (7.7, -0.3, 20 deg), 4.8 m2 of new floor
+[INFO] [1797264795.504754, 99.599000]: goal (9.7, -0.3, 75 deg), 6.4 m2 of new floor
+[INFO] [1797264805.056569, 109.102000]: goal (10.9, 1.2, 100 deg), 6.8 m2 of new floor
+[INFO] [1797264815.630385, 119.604000]: goal (10.9, 3.2, 105 deg), 5.7 m2 of new floor
+[INFO] [1797264822.164098, 126.105000]: goal (10.9, 4.9, 95 deg), 6.0 m2 of new floor
+[INFO] [1797264828.212348, 132.105000]: goal (10.9, 6.9, 105 deg), 7.3 m2 of new floor
+[INFO] [1797264836.255426, 140.106000]: goal (10.9, 8.1, 85 deg), 3.4 m2 of new floor
+[INFO] [1797264839.269946, 143.105000]: goal (10.9, 8.5, 100 deg), 1.7 m2 of new floor
+[INFO] [1797264841.781764, 145.605000]: goal (10.9, 9.2, 225 deg), 1.7 m2 of new floor
+[INFO] [1797264851.841492, 155.603000]: goal (10.9, 9.2, 250 deg), 1.4 m2 of new floor
+[INFO] [1797264853.349075, 157.105000]: goal (10.9, 9.7, 225 deg), 1.0 m2 of new floor
+[INFO] [1797264865.416132, 169.103000]: goal (10.1, 0.9, 155 deg), 2.6 m2 of new floor
+[INFO] [1797264903.617306, 207.105000]: goal (10.1, 0.1, 145 deg), 1.4 m2 of new floor
+[INFO] [1797264904.621939, 208.106000]: goal (10.9, 0.9, 140 deg), 1.1 m2 of new floor
+[INFO] [1797264919.703568, 223.106000]: goal (-0.8, -0.3, 10 deg), 3.9 m2 of new floor
+[INFO] [1797264957.913912, 261.106000]: goal (3.2, 0.5, 195 deg), 1.5 m2 of new floor
+[INFO] [1797264959.943338, 263.124000]: nothing left to look at; camera has seen 97 % of the known floor
+[INFO] [1797264960.398372, 263.578000]: going home: nothing left to explore
+[INFO] [1797264960.400287, 263.579000]: stuck: backing up
+[INFO] [1797264963.629819, 266.792000]: mission state: RETURN
+[INFO] [1797264982.242968, 285.293000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/05cb5740-f7d9-11f1-8505-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-68802.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:64098/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.3
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11728[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11728
+[1mprocess[me48b_mission_manager-1]: started with pid [68820][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

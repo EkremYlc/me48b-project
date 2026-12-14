@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Publishes /explore_map for explore_lite: the SLAM map without the places where the robot does not fit.
+
+On the plain map explore_lite also went for the narrow gaps behind rocks and people, got stuck there and then skipped
+the open tunnel too (docs/experiments, D-28).
+"""
+from nav_msgs.msg import OccupancyGrid
+import numpy as np
+import rospy
+
+from grow_obstacles import grow_obstacles
+
+
+def on_map(msg):
+    grid = np.array(msg.data, np.int8).reshape(msg.info.height, msg.info.width)
+    msg.data = grow_obstacles(grid, int(round(radius / msg.info.resolution))).ravel().tolist()
+    publisher.publish(msg)
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_explore_map")
+    radius = rospy.get_param("~radius", 0.4)
+    publisher = rospy.Publisher("/explore_map", OccupancyGrid, queue_size=1, latch=True)
+    rospy.Subscriber("/map", OccupancyGrid, on_map, queue_size=1)
+    rospy.spin()

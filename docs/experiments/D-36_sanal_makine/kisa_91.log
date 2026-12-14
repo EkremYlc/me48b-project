@@ -1,0 +1,56 @@
+date: 2026-12-14 20:00 +0300
+machine: me48b-sim, Linux x86_64
+commit: 70e325c (yalin/exploration)
+uncommitted changes: 23
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 91
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=own back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/home/yalin/catkin_ws/src/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/home/yalin/catkin_ws/src/docs/experiments/D-32_kendi_kesif/planners_bakis.yaml low_clearing:=false
+== drive, seed 91
+victim 0: x = 11.61, y = 7.91, turned -41 deg
+victim 1: x = 9.33, y = 2.77, turned 154 deg
+victim 2: x = 2.41, y = 1.21, turned -34 deg
+true positions: /home/yalin/catkin_ws/src/docs/experiments/D-36_sanal_makine/kisa_91/seed_91/victims_truth.csv
+camera: 6.6 Hz (real time), 8.4 Hz (simulation time); real time factor: 0.79
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 not found
+30 s: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+60 s: victim 0 at (11.64, 7.85, 0.96), horizontal error 0.068 m, height error 0.008 m
+60 s: victim 1 not found
+60 s: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+90 s: victim 0 at (11.72, 7.88, 0.95), horizontal error 0.116 m, height error 0.003 m
+90 s: victim 1 not found
+90 s: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+120 s: victim 0 at (11.78, 7.84, 0.95), horizontal error 0.186 m, height error 0.004 m
+120 s: victim 1 not found
+120 s: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+150 s: victim 0 at (11.78, 7.84, 0.95), horizontal error 0.189 m, height error 0.004 m
+150 s: victim 1 not found
+150 s: victim 2 at (2.41, 1.21, 0.95), horizontal error 0.001 m, height error 0.003 m
+180 s: victim 0 at (11.78, 7.84, 0.95), horizontal error 0.189 m, height error 0.004 m
+180 s: victim 1 not found
+180 s: victim 2 at (2.42, 1.20, 0.95), horizontal error 0.009 m, height error 0.003 m
+mission at 200 s: RETURN
+210 s: victim 0 at (11.78, 7.84, 0.95), horizontal error 0.189 m, height error 0.004 m
+210 s: victim 1 not found
+210 s: victim 2 at (2.42, 1.20, 0.95), horizontal error 0.009 m, height error 0.003 m
+mission at 214 s: DONE
+end: victim 0 at (11.78, 7.84, 0.95), horizontal error 0.189 m, height error 0.004 m
+end: victim 1 not found
+end: victim 2 at (2.42, 1.22, 0.95), horizontal error 0.015 m, height error 0.003 m
+known part of the tunnel floor: 96 %
+camera has seen: 96 %
+largest tilt: 0.0 degrees
+== done: /home/yalin/catkin_ws/src/docs/experiments/D-36_sanal_makine/kisa_91

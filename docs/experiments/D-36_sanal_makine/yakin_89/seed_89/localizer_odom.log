@@ -1,0 +1,17 @@
+[ERROR] [1797266005.193157, 374.435000]: bad callback: <bound method VictimLocalizer.on_detections of <__main__.VictimLocalizer object at 0x7f0c35bf0d60>>
+Traceback (most recent call last):
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 750, in _invoke_callback
+    cb(msg)
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/victim_localizer", line 59, in on_detections
+    self.publish(found)
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/victim_localizer", line 83, in publish
+    self.markers.publish(msg)
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 882, in publish
+    self.impl.publish(data)
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/topics.py", line 1041, in publish
+    raise ROSException("publish() to a closed topic")
+rospy.exceptions.ROSException: publish() to a closed topic
+
+[INFO] [1797265555.849533, 28.200000]: victim 1 found at x = 6.82, y = -1.24 in odom
+[INFO] [1797265677.299840, 123.565000]: victim 2 found at x = 11.49, y = 3.36 in odom
+[INFO] [1797265698.668300, 140.295000]: victim 0 found at x = 11.51, y = 9.59 in odom

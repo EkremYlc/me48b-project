@@ -1,0 +1,9 @@
+global_frame: odom              # smooth: the map frame jumps when SLAM corrects itself (REP 105)
+rolling_window: true
+width: 6.0
+height: 6.0
+always_send_full_costmap: true  # mission_manager looks into it before it backs up
+plugins:
+  - {name: obstacles, type: "costmap_2d::ObstacleLayer"}
+  - {name: low_obstacles, type: "costmap_2d::ObstacleLayer"}
+  - {name: inflation, type: "costmap_2d::InflationLayer"}

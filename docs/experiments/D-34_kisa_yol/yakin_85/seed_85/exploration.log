@@ -1,0 +1,76 @@
+[1mstarted roslaunch server http://127.0.0.1:58122/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11722[0m
+[INFO] [1797264232.990087, 35.270000]: exploring (start)
+[INFO] [1797264232.992728, 35.272000]: mission state: EXPLORE
+[INFO] [1797264233.509334, 35.787000]: goal (0.1, -0.3, 10 deg), 5.3 m2 of new floor
+[INFO] [1797264239.035880, 41.286000]: goal (2.5, 0.1, 180 deg), 6.9 m2 of new floor
+[INFO] [1797264301.793654, 103.292000]: goal (3.7, -0.3, 180 deg), 4.6 m2 of new floor
+[INFO] [1797264361.615151, 162.793000]: goal (-0.8, -0.3, 5 deg), 1.9 m2 of new floor
+[INFO] [1797264363.124169, 164.293000]: goal (6.9, 0.1, 0 deg), 9.6 m2 of new floor
+[INFO] [1797264390.292104, 191.295000]: goal (7.7, 0.5, 350 deg), 5.6 m2 of new floor
+[INFO] [1797264394.809823, 195.791000]: goal (9.7, 0.1, 80 deg), 4.8 m2 of new floor
+[INFO] [1797264407.395689, 208.311000]: goal (10.1, 1.2, 85 deg), 5.4 m2 of new floor
+[INFO] [1797264412.904390, 213.796000]: goal (10.1, 1.7, 80 deg), 3.7 m2 of new floor
+[INFO] [1797264415.422323, 216.301000]: goal (10.1, 4.1, 90 deg), 4.5 m2 of new floor
+[INFO] [1797264424.976611, 225.796000]: goal (10.9, 4.9, 80 deg), 4.6 m2 of new floor
+[INFO] [1797264439.550911, 240.297000]: goal (10.5, 7.2, 90 deg), 8.0 m2 of new floor
+[INFO] [1797264445.076004, 245.796000]: goal (10.5, 7.7, 75 deg), 3.5 m2 of new floor
+[INFO] [1797264448.597079, 249.300000]: goal (10.5, 7.2, 50 deg), 1.2 m2 of new floor
+[INFO] [1797264450.101803, 250.796000]: goal (10.5, 10.9, 285 deg), 2.1 m2 of new floor
+[INFO] [1797264470.731805, 271.317000]: goal (11.2, 6.5, 255 deg), 1.1 m2 of new floor
+[INFO] [1797264487.822136, 288.298000]: goal (10.9, 4.9, 220 deg), 1.0 m2 of new floor
+[INFO] [1797264490.349995, 290.813000]: goal (10.1, 1.2, 210 deg), 1.2 m2 of new floor
+[INFO] [1797264509.435168, 309.797000]: goal (10.1, 1.2, 155 deg), 0.9 m2 of new floor
+[INFO] [1797264510.470410, 310.828000]: goal (9.7, 0.9, 150 deg), 0.8 m2 of new floor
+[INFO] [1797264525.043464, 325.317000]: nothing left to look at; camera has seen 98 % of the known floor
+[INFO] [1797264525.496886, 325.770000]: going home: nothing left to explore
+[INFO] [1797264525.511935, 325.784000]: mission state: RETURN
+[INFO] [1797264583.810471, 383.770000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/dd19f3d4-f7d7-11f1-8cd8-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-66063.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:58071/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.3
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11722[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11722
+[1mprocess[me48b_mission_manager-1]: started with pid [66091][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

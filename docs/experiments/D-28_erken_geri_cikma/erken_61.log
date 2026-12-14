@@ -1,0 +1,43 @@
+date: 2026-12-14 13:12 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: 983210a (yalin/exploration)
+uncommitted changes: 12
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 61
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: back_up:=true
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml
+== drive, seed 61
+victim 0: x = 2.29, y = -1.15, turned -34 deg
+victim 1: x = 9.42, y = 10.49, turned 169 deg
+victim 2: x = 9.28, y = 3.57, turned -119 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-28_erken_geri_cikma/erken_61/seed_61/victims_truth.csv
+camera: 8.1 Hz (real time), 8.1 Hz (simulation time); real time factor: 0.99
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 at (2.21, -1.12, 0.95), horizontal error 0.089 m, height error 0.002 m
+30 s: victim 1 not found
+30 s: victim 2 not found
+60 s: victim 0 at (2.20, -1.07, 0.96), horizontal error 0.124 m, height error 0.007 m
+60 s: victim 1 not found
+60 s: victim 2 not found
+mission at 83 s: RETURN
+90 s: victim 0 at (2.20, -1.07, 0.96), horizontal error 0.124 m, height error 0.007 m
+90 s: victim 1 not found
+90 s: victim 2 not found
+mission at 92 s: DONE
+end: victim 0 at (2.20, -1.07, 0.96), horizontal error 0.124 m, height error 0.007 m
+end: victim 1 not found
+end: victim 2 not found
+known part of the tunnel floor: 60 %
+largest tilt: 1.7 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-28_erken_geri_cikma/erken_61
