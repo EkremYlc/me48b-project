@@ -1141,3 +1141,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-15, deneyden önce):** (1) 5° ve 10°: 4/4 tur tümseği aşar ve geri döner. (2) 15°: en az 1/2; rampanın başladığı yerde önü kalkarken
   ölçümler üç lazerde aynı anda değişiyor, en çok buradan sorun bekliyorum. (3) SLAM hatası en çok 0.5 m (D-40'ta 6.5 m'ye kadar).
   (4) Bütün kazazedeler bulunur (düz kısımlardalar).
+- **İlk deneme (`deneme1/`, 10°, yerleşim 1):** robot rampaya hiç çıkmadı; haritada 7.4 m'de yine duvar vardı. Kaydedilen 446 ölçümün 32'sinde süzgeç 1-28
+  noktayı kaçırmış: robot yan dönükken görüş sınırında rampanın dar bir şeridi görünüyor, "en az 0.8 m geniş" şartı da onu duvar sayıyor. Oradan hiç ışın
+  geçmediği için haritada tek ölçüm duvar çizmeye yetiyor. Düzeltme: genişlik şartı yalnız engel haritası için (insan bacağı) kaldı, SLAM'e giden
+  ölçümde aranmıyor. Aynı kayıtta yeni kodla kaçak: 0 / 446. Turlar bu kodla baştan başlatıldı.

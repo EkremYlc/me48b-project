@@ -1,0 +1,53 @@
+/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/scripts/virtual_display: line 18: exec: Xvfb: not found
+[31m[me48b_virtual_display-2] process has died [pid 78205, exit code 127, cmd /private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/scripts/virtual_display :99 __name:=me48b_virtual_display __log:=/Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/me48b_virtual_display-2.log].
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/me48b_virtual_display-2*.log[0m
+[31m[ERROR] [1797290465.751805000, 0.166000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_left_wheel[0m
+[31m[ERROR] [1797290465.752173000, 0.166000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/front_right_wheel[0m
+[31m[ERROR] [1797290465.752530000, 0.166000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_left_wheel[0m
+[31m[ERROR] [1797290465.752962000, 0.166000000]: No p gain specified for pid.  Namespace: /gazebo_ros_control/pid_gains/rear_right_wheel[0m
+[33m[WARN] [1797290465.799230000, 0.167000000]: Failed to meet update rate! Took 0.16700000000000000955[0m
+[33m[WARN] [1797290465.799810000, 0.168000000]: Failed to meet update rate! Took 0.14800000000000002043[0m
+[0m[INFO] [1797290463.324696000]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[INFO] [1797290463.325460000]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[INFO] [1797290463.659892000]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[INFO] [1797290463.670120000, 0.009000000]: Physics dynamic reconfigure ready.[0m
+[0m[INFO] [1797290463.920089000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290463.920114000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290463.921328000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290463.923083000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290463.923099000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290463.923657000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290463.937239000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290463.937252000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290463.937816000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290463.952343000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290463.952361000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290463.952975000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290463.967828000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290463.967843000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290463.968416000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290465.616928000, 0.166000000]: Camera Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290465.618824000, 0.166000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290465.619596000, 0.166000000]: Laser Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1797290465.619612000, 0.166000000]: Starting Laser Plugin (ns = /)[0m
+[0m[INFO] [1797290465.620863000, 0.166000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1797290465.636751000, 0.166000000]: Loading gazebo_ros_control plugin[0m
+[0m[INFO] [1797290465.636772000, 0.166000000]: Starting gazebo_ros_control plugin in namespace: /[0m
+[0m[INFO] [1797290465.637246000, 0.166000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [robot_description] on the ROS param server.[0m
+[0m[INFO] [1797290465.755164000, 0.166000000]: Loaded gazebo_ros_control.[0m
+[0m[INFO] [1797290465.762003000, 0.166000000]: imu plugin missing <xyzOffset>, defaults to 0s[0m
+[0m[INFO] [1797290465.762016000, 0.166000000]: imu plugin missing <rpyOffset>, defaults to 0s[0m
+[0m[INFO] [1797290466.059800000, 0.425000000]: Controller state will be published at 50Hz.[0m
+[0m[INFO] [1797290466.060453000, 0.426000000]: Wheel separation will be multiplied by 1.2.[0m
+[0m[INFO] [1797290466.060932000, 0.426000000]: Left wheel radius will be multiplied by 1.[0m
+[0m[INFO] [1797290466.060951000, 0.426000000]: Right wheel radius will be multiplied by 1.[0m
+[0m[INFO] [1797290466.061318000, 0.427000000]: Velocity rolling window size of 2.[0m
+[0m[INFO] [1797290466.061675000, 0.427000000]: Velocity commands will be considered old if they are older than 0.25s.[0m
+[0m[INFO] [1797290466.061844000, 0.427000000]: Allow mutiple cmd_vel publishers is enabled[0m
+[0m[INFO] [1797290466.062204000, 0.428000000]: Base frame_id set to base_link[0m
+[0m[INFO] [1797290466.062363000, 0.428000000]: Odometry frame_id set to odom[0m
+[0m[INFO] [1797290466.062700000, 0.428000000]: Publishing to tf is disabled[0m
+[0m[INFO] [1797290466.068900000, 0.434000000]: left wheel to origin: 0.256,0.2854, 0.03282[0m
+[0m[INFO] [1797290466.068917000, 0.434000000]: right wheel to origin: 0.256,-0.2854, 0.03282[0m
+[0m[IWarning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 15.342000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp

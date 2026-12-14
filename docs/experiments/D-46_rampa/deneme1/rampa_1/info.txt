@@ -1,0 +1,16 @@
+date: 2026-12-15 02:18 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 12688de (yalin/rampa)
+uncommitted changes: 3
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 1
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_ramp10
+exploration arguments: explorer:=own back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 more_lasers:=true
+move_base arguments: low_clearing:=false slopes:=true

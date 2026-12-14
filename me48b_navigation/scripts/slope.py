@@ -13,6 +13,7 @@ LOW, MIDDLE, MAIN = 0.17, 0.30, 0.44    # m above the floor (me48b_extras.urdf.x
 STEEPEST = 20.0     # degrees; the Husky drove up 15 (D-40)
 WIDTH = 0.8         # m that a slope must be wide; sitting people are ~0.5 m
 TOLERANCE = 0.2     # m plus 10 % of the distance between the lowest and the highest hit
+STEP = (MIDDLE - LOW) / math.tan(math.radians(STEEPEST))    # m between the lowest and the middle hit on the steepest slope
 REACH = 9.5         # m; further away the two bumper lasers see nothing, so nothing can be checked
 IGNORED = 1000.0    # range of a hit that is left out: neither an obstacle nor free (gmapping and costmap_2d skip it)
 
@@ -37,7 +38,7 @@ def slope_beams(low, middle, main, angles):
     with np.errstate(invalid="ignore"):
         step = middle - low
         expected = low + step * (MAIN - LOW) / (MIDDLE - LOW)
-        on = (step > (MIDDLE - LOW) / math.tan(math.radians(STEEPEST))) & (np.abs(main - expected) < TOLERANCE + 0.1 * (expected - low))
+        on = (step > STEP) & (np.abs(main - expected) < TOLERANCE + 0.1 * (expected - low))
     on &= np.isfinite(low) & np.isfinite(middle) & np.isfinite(main)
     xy = np.column_stack([np.where(on, low, 0) * np.cos(angles), np.where(on, low, 0) * np.sin(angles)])
     good, group = np.zeros(len(on), bool), []
@@ -74,10 +75,12 @@ def filter_scans(pairs, main_points, side=3.0):
         k = np.clip(np.rint((angle - angles[0]) / (angles[1] - angles[0])).astype(int), 0, len(angles) - 1)
         inside = np.abs(angle) <= angles[-1] + 0.01
         checked[number[inside]] = True
-        # on a slope, or too far away to know. A main hit on a wall in front of the slope's continuation stays.
+        # The map must not get a single false wall, and a few missing beams do it no harm (gmapping, D-46). So here a narrow slope
+        # counts too (robot turned away: only a strip of the ramp is in view), and so does everything too far away to check.
         with np.errstate(invalid="ignore"):
-            ends = low[k] + (middle[k] - low[k]) * (MAIN - LOW) / (MIDDLE - LOW)
-            on = slope[k] & (np.abs(distance - ends) < TOLERANCE + 0.1 * (ends - low[k]))
-        out[number[inside & (on | (distance > REACH))]] = True
+            maybe = middle - low > STEP
+            maybe = maybe | np.roll(maybe, 1) | np.roll(maybe, -1)
+            behind = distance > np.where(np.isfinite(middle), middle, low + STEP)[k] + 0.15
+        out[number[inside & ((maybe[k] & behind) | (distance > REACH))]] = True
     far = np.hypot(*np.where(hit, main_points.T, 0.0)) > side
     return slopes, out | (hit & ~checked & far)     # beside the robot nobody checks: keep only what is near
