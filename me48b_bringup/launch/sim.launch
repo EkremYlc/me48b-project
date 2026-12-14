@@ -89,10 +89,10 @@
     <rosparam command="load" file="$(find husky_control)/config/localization.yaml"/>
   </node>
 
-  <!-- twist_mux picks one velocity command by priority: keyboard (kb_teleop/cmd_vel) > RViz marker > cmd_vel
-       (navigation). -->
+  <!-- twist_mux picks one velocity command by priority: keyboard (kb_teleop/cmd_vel) > RViz marker >
+       back_up/cmd_vel (mission_manager) > cmd_vel (navigation). -->
   <node pkg="twist_mux" type="twist_mux" name="twist_mux">
-    <rosparam command="load" file="$(find husky_control)/config/twist_mux.yaml"/>
+    <rosparam command="load" file="$(find me48b_bringup)/config/twist_mux.yaml"/>
     <remap from="cmd_vel_out" to="husky_velocity_controller/cmd_vel"/>
   </node>
 

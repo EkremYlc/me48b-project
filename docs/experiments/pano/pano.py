@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Live dashboard of an experiment started with paralel.sh, on http://127.0.0.1:8020 (this computer only). Only reads.
 
-    python3 docs/experiments/pano/pano.py FOLDER "SEEDS" "TITLE" [PORT]        (needs a ROS environment)
+    python3 docs/experiments/pano/pano.py FOLDER "SEEDS" "TITLE" [WORLD]       (needs a ROS environment)
 
-FOLDER and SEEDS as given to paralel.sh. The table at the top comes from the sonuc.txt files next to FOLDER.
+FOLDER and SEEDS as given to paralel.sh; WORLD as in ME48B_WORLD (default test_tunnel). The table at the top comes from the sonuc.txt files next to FOLDER.
 """
 import csv
 import glob
@@ -17,6 +17,8 @@ import subprocess
 import sys
 import threading
 import time
+
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -65,12 +67,17 @@ def read(path):
 
 
 class Experiment:
-    def __init__(self, folder, seeds, title):
+    def __init__(self, folder, seeds, title, world):
         self.folder, self.title = os.path.abspath(folder), title
         with open(os.path.join(self.folder, "ayarlar.txt")) as f:
             self.variants = [line.split("|")[0].strip() for line in f if line.strip()]
         self.runs = [(v, s) for s in seeds for v in self.variants]       # same order and ports as paralel.sh
         self.ports = {run: 11700 + 2 * i for i, run in enumerate(self.runs)}
+        with open(os.path.join(HERE, "..", "..", "..", "me48b_mission", "config", "victim_areas_%s.yaml" % world)) as f:
+            c = yaml.safe_load(f)
+        self.floor = [[*a["x"], *a["y"]] for a in c["areas"] + c.get("passages", [])]
+        self.obstacles = [[o["x"], o["y"], o["radius"]] for o in c.get("obstacles", [])]
+        self.finished = {}
         self.trails, self.listeners = {run: [] for run in self.runs}, {}
 
     def path(self, run, name=""):
@@ -112,11 +119,20 @@ class Experiment:
         return {"EXPLORE": "keşfediyor", "RETURN": "dönüyor"}.get(last, "başlıyor" if not mission else last)
 
     def describe(self, run):
+        """A finished run does not change any more: read its files only once."""
+        if run not in self.finished:
+            answer = self.read_run(run)
+            if "== done" not in self.log(run):
+                return answer
+            self.finished[run] = answer
+        return self.finished[run]
+
+    def read_run(self, run):
         text, trail, seconds, tilt = self.log(run), self.trails[run], None, None
         full = rows(self.path(run, "track.csv"))
         if full:
             trail = [[round(float(r["robot_x"]), 2), round(float(r["robot_y"]), 2), math.radians(float(r["robot_yaw"]))]
-                     for r in full[::5] + full[-1:]]
+                     for r in full[::10] + full[-1:]]
             seconds = round(float(full[-1]["time"]) - float(full[0]["time"]))
             tilt = round(max(float(r["tilt"]) for r in full), 1)
         else:
@@ -140,6 +156,7 @@ class Experiment:
 
     def data(self):
         return {"time": time.strftime("%H:%M:%S"), "title": self.title, "variants": self.variants,
+                "floor": self.floor, "obstacles": self.obstacles,
                 "stopped": os.path.exists(os.path.join(self.folder, "durdu")),
                 "runs": [self.describe(r) for r in self.runs], "history": self.history(),
                 "computer": [[r["time"], int(r["idle_cpu"]), int(r["free_memory"])]
@@ -170,8 +187,8 @@ class Page(http.server.BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if sys.argv[1] == "--listen":
         listen(int(sys.argv[2]))
-    Page.experiment = Experiment(sys.argv[1], [int(s) for s in sys.argv[2].split()], sys.argv[3])
+    Page.experiment = Experiment(sys.argv[1], [int(s) for s in sys.argv[2].split()], sys.argv[3],
+                                 sys.argv[4] if len(sys.argv) > 4 else "test_tunnel")
     threading.Thread(target=Page.experiment.watch, daemon=True).start()
-    port = int(sys.argv[4]) if len(sys.argv) > 4 else 8020
-    print("http://127.0.0.1:%d" % port, flush=True)
-    http.server.ThreadingHTTPServer(("127.0.0.1", port), Page).serve_forever()
+    print("http://127.0.0.1:8020", flush=True)
+    http.server.ThreadingHTTPServer(("127.0.0.1", 8020), Page).serve_forever()

@@ -1,0 +1,73 @@
+[WARN] [1797239789.683616, 200.474000]: stuck, and no room behind
+[1mstarted roslaunch server http://127.0.0.1:59291/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11714[0m
+[INFO] [1797239623.677030, 35.338000]: exploring (start)
+[1mprocess[me48b_explore-1]: started with pid [54358][0m
+[INFO] [1797239623.823327, 35.483000]: mission state: EXPLORE
+[INFO] [1797239746.814008, 157.838000]: exploring (checking once more)
+[1m[me48b_explore-1] process has finished cleanly
+log file: /Users/yalinb/.ros/log/90dca86a-f79e-11f1-92f6-0e4ac04ca94f/me48b_explore-1*.log[0m
+[INFO] [1797239748.029839, 159.048000]: stuck: backing up
+[1mprocess[me48b_explore-2]: started with pid [54866][0m
+[INFO] [1797239788.465021, 199.262000]: going home: nothing left to explore
+[1m[me48b_explore-2] process has finished cleanly
+log file: /Users/yalinb/.ros/log/90dca86a-f79e-11f1-92f6-0e4ac04ca94f/me48b_explore-2*.log[0m
+[INFO] [1797239790.194764, 200.984000]: mission state: RETURN
+[INFO] [1797239863.548765, 273.985000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 145, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 138, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/90dca86a-f79e-11f1-92f6-0e4ac04ca94f/roslaunch-Yaln-MBP.home-54331.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:59225/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_explore/costmap_topic: map
+ * /me48b_explore/costmap_updates_topic: map_updates
+ * /me48b_explore/gain_scale: 1.0
+ * /me48b_explore/min_frontier_size: 1.5
+ * /me48b_explore/orientation_scale: 0.0
+ * /me48b_explore/planner_frequency: 0.33
+ * /me48b_explore/potential_scale: 3.0
+ * /me48b_explore/progress_timeout: 30.0
+ * /me48b_explore/robot_base_frame: base_link
+ * /me48b_explore/transform_tolerance: 0.5
+ * /me48b_explore/visualize: True
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/time_limit: 600
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11714[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11714
+[1mprocess[me48b_mission_manager-1]: started with pid [54349][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

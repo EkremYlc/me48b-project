@@ -753,6 +753,20 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (3) `buyuk` daha kısa sürer. (4) Eğim 2°'den az.
 - **Karar kuralı:** D-25'teki ile aynı.
 
+- **Sonuç** (`D-26_kesif_geri_cikma/ozet.txt`; boş işlemci ortalama %64, en az %39):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Haritadaki zemin | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `hizli` | 6/6 | 14/18 | 0.075 / 0.16 m | 219 s | %90 | 0° |
+  | `buyuk` | 5/6 | 13/18 | 0.067 / 0.15 m | 162 s | %84 | 0.2° |
+
+  Beklentiler: 1 evet, 2 **hayır** (en az 16 ve 15 bekleniyordu), 3 evet, 4 evet.
+- **Erken dönüş:** `hizli` 61, `buyuk` 57 ve 61 ikinci kola hiç girmeden "keşif bitti" dedi (zeminin %60'ı). Robot kaya yığınının arkasındaki
+  gölgeye girip sıkışıyor; sıkışıkken `move_base` her hedefi iptal ediyor, `explore_lite` hepsini (açık ikinci kol dahil) bir daha gidilmeyecekler
+  listesine yazıyor. Geri çıkma ancak keşif bittikten sonra çalışıyordu.
+- **Düzeltme:** `mission_manager` artık `move_base` 1.5 s boyunca hareket bulamayınca, hedef iptal olmadan (5 s) geri çıkıyor. Komut `back_up/cmd_vel`
+  ile gidiyor; `twist_mux`ta `cmd_vel`den öncelikli, klavyeden sonra (`me48b_bringup/config/twist_mux.yaml`).
+
 ## D-27: Kavşaklı sahte mağara
 
 - **Soru:** Keşif iki kavşak, iki çıkmaz, dar geçit (2.2 m) ve oda olan bir yerde de çalışıyor mu?
@@ -761,3 +775,25 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) Tünelden kötü olur: ayar başına en az 2/4 eve döner. (2) Zeminin en az %85'i haritada.
   (3) Kazazedelerin en az 8/12'si; `buyuk` `hizli`den az bulur. (4) Eksik kazazedelerin sebebi çoğunlukla kameranın o yöne bakmaması olur.
 - **Karar kuralı:** 3 tutmazsa ya da 4 tutarsa sıradaki iş "kameranın gördüğü yer" haritası.
+- **Sonuç** (`D-27_kesif_magara/ozet.txt`; boş işlemci ortalama %61, en az %49):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Haritadaki zemin | En çok eğim |
+  |---|---|---|---|---|---|---|
+  | `hizli` | **4/4** | **12/12** | 0.066 / 0.13 m | 469 s | %98 | 1.2° |
+  | `buyuk` | 4/4 | 10/12 | 0.070 / 0.20 m | 375 s | %88 | 0° |
+
+  Beklentiler: 1 evet, 2 evet, 3 evet, 4 **hayır** (eksik 2 kazazede, robotun hiç gitmediği sağ taraftaydı: `buyuk` 3, zemin %59).
+- **Karar kuralına göre** "kameranın gördüğü yer" haritası şimdilik gerekmiyor; ayar olarak `hizli` seçildi. **Sınır:** 4 yerleşim, düz zemin,
+  kendi yaptığımız mağara; asıl maden dünyası daha zor olacak.
+
+## D-28: Hedef iptal olmadan geri çıkma, L tünel
+
+- **Yöntem:** `hizli` ayarı + D-26'daki düzeltme (`erken`), 12 tur: yerleşim 57-62 (D-26 ile aynı, karşılaştırma) ve 63-68 (hiç kullanılmadı).
+- **Beklenti (2026-12-14, deneyden önce):** (1) 12 turun en az 11'i eve döner. (2) Zeminin %80'inden azını gören tur kalmaz. (3) 57-62'de en az
+  16/18 kazazede (D-26: 14), 63-68'de en az 15/18. (4) Eğim 2°'den az.
+
+## D-29: Aynı ayar, sahte mağara
+
+- **Yöntem:** `erken`, yerleşim 5-10 (hiç kullanılmadı), 6 tur.
+- **Beklenti (2026-12-14, deneyden önce):** (1) En az 5/6 eve döner. (2) En az 15/18 kazazede. (3) Zeminin en az %90'ı. (4) Eğim 2°'den az.
+- **Karar kuralı (D-28 ve D-29):** 1 ve 2 ikisinde de tutarsa bu ayar ana ayar olarak önerilir.

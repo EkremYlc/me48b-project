@@ -38,11 +38,13 @@ th,td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);white-space:now
 const NAMES={temel:["Temel","ilk keşif ayarı"],hizli:["Hızlı","çabuk vazgeçer, sıkışınca geri çıkar"],buyuk:["Hızlı + küçük boşlukları sayma","1,5 metreden dar boşluklara gitmez"]};
 const WHAT={"D-20 eski":"Eski tekerlek, eski yol bulucu","D-20 yeni":"Yeni tekerlek, eski yol bulucu","D-21 eski":"Eski tekerlek, eski yol bulucu, yeni yerleşimler","D-21 yeni":"Yeni tekerlek, eski yol bulucu, yeni yerleşimler","D-22 plan":"Yeni tekerlek, yeni yol bulucu","D-22 geri":"Yeni tekerlek, yeni yol bulucu, robot geri de gidebilir","D-23 plan":"Yeni yol bulucu, hatası düzeltilmiş, yeni yerleşimler"};
 const ICON={"eve döndü":["✓","--good"],"dönemedi":["✕","--bad"],"yarıda kaldı":["✕","--bad"]},$=id=>document.getElementById(id);
-const X=x=>(x+2.4)*10,Y=y=>(12.4-y)*10;
+let F=[],O=[],X0=0,Y1=0,K=10,VB="";
+function world(d){F=d.floor;O=d.obstacles;const x0=Math.min(...F.map(f=>f[0])),x1=Math.max(...F.map(f=>f[1])),y0=Math.min(...F.map(f=>f[2])),y1=Math.max(...F.map(f=>f[3]));
+  K=140/Math.max(x1-x0,y1-y0);X0=x0-4/K;Y1=y1+4/K;VB=`0 0 ${(x1-x0)*K+8} ${(y1-y0)*K+8}`}
+const X=x=>(x-X0)*K,Y=y=>(Y1-y)*K;
 function map(r,k){
-  const c=`var(--s${k})`,t=r.trail,e=t[t.length-1];
-  let s=`<svg class="map" viewBox="0 0 148 145" role="img" aria-label="Robotun yolu"><path d="M${X(-2)} ${Y(1.5)}H${X(9)}V${Y(12)}H${X(12)}V${Y(-1.5)}H${X(-2)}Z" fill="var(--floor)" stroke="var(--wall)" stroke-width="1.5"/>
-  <rect x="${X(4.6)}" y="${Y(1.1)}" width="8" height="8" fill="var(--wall)"/><circle cx="${X(10)}" cy="${Y(6)}" r="3" fill="var(--wall)"/>`;
+  const c=`var(--s${k})`,t=r.trail,e=t[t.length-1],box=(f,a)=>`<rect x="${X(f[0])}" y="${Y(f[3])}" width="${(f[1]-f[0])*K}" height="${(f[3]-f[2])*K}" ${a}/>`;
+  let s=`<svg class="map" viewBox="${VB}" role="img" aria-label="Robotun yolu">${F.map(f=>box(f,'fill="none" stroke="var(--wall)" stroke-width="3"')).join("")}${F.map(f=>box(f,'fill="var(--floor)"')).join("")}${O.map(o=>`<circle cx="${X(o[0])}" cy="${Y(o[1])}" r="${o[2]*K}" fill="var(--wall)"/>`).join("")}`;
   if(t.length>1)s+=`<polyline points="${t.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`;
   for(const v of r.victims){const f=v.error!=null;s+=`<circle cx="${X(v.x)}" cy="${Y(v.y)}" r="4" fill="${f?"var(--good)":"var(--surface)"}" stroke="${f?"var(--surface)":"var(--ink2)"}" stroke-width="1.3"><title>${f?"Bulundu, hata "+Math.round(v.error*100)+" cm":"Henüz bulunmadı"}</title></circle>`}
   if(e)s+=`<path d="M6 0L-4 4.5L-1.5 0L-4 -4.5Z" transform="translate(${X(e[0])} ${Y(e[1])}) rotate(${-e[2]*180/Math.PI})" fill="var(--ink)" stroke="var(--surface)" stroke-width="1"/>`;
@@ -52,6 +54,7 @@ function card(r,k){
   return `<div class="run ${r.state=="sırada"?"waiting":""}"><div class="top"><span class="dim">Yerleşim ${r.place}</span><span class="state">${i[0]?`<span style="color:var(${i[1]})">${i[0]}</span> `:""}${r.state[0].toLocaleUpperCase("tr")+r.state.slice(1)}</span></div>${map(r,k)}
   <dl><dt>Kazazede</dt><dd>${r.victims.length?err.length+" / "+r.victims.length:"–"}</dd><dt>Ortalama hata</dt><dd>${err.length?Math.round(100*err.reduce((a,b)=>a+b)/err.length)+" cm":"–"}</dd><dt>Haritadaki zemin</dt><dd>${r.known!=null?"%"+r.known:"–"}</dd><dt>En çok eğim</dt><dd>${r.tilt!=null?r.tilt.toLocaleString("tr")+"°":"–"}</dd><dt>Süre</dt><dd>${r.seconds!=null?r.seconds+" sn":"–"}</dd></dl></div>`}
 function show(d){
+  world(d);
   clock.textContent="Son güncelleme "+d.time;$("title").textContent=d.title;warn.hidden=!d.stopped;warn.textContent="Deney durduruldu: bilgisayar zorlandı.";
   d.variants.forEach((v,k)=>{
     let el=$("v_"+v);if(!el){el=document.createElement("section");el.id="v_"+v;$("variants").append(el)}
