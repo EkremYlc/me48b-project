@@ -84,3 +84,5 @@ def save(folder, state, reason, seconds, grid, resolution, origin, victims, path
     draw(grid, resolution, origin, victims, path, seen).save(os.path.join(folder, "map.png"))
     with open(os.path.join(folder, "report.md"), "w") as f:
         f.write(text(state, reason, seconds, grid, resolution, victims, path, seen))
+        if os.path.exists(os.path.join(folder, "victims.jpg")):     # written by victim_photos
+            f.write("\n![photos of the victims](victims.jpg)\n")

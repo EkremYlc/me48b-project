@@ -42,6 +42,9 @@
   <include file="$(find me48b_mission)/launch/victim_detection.launch">
     <arg name="target_frame" value="map"/>
   </include>
+  <node pkg="me48b_mission" type="victim_photos" name="me48b_victim_photos">
+    <param name="folder" value="$(arg results)"/>
+  </node>
   <include file="$(find me48b_mission)/launch/exploration.launch">
     <arg name="explorer" value="$(arg explorer)"/>
     <arg name="time_limit" value="$(arg time_limit)"/>

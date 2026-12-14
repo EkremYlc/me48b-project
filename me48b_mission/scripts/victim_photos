@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Keeps the best photo of every victim, for the rescue team: ~folder/victim_N.jpg, and all of them in victims.jpg.
+
+    rosrun me48b_mission victim_photos _folder:=~/me48b_results/mission
+
+The best photo has the tag box near the middle and about 3 m away, so that the person next to it is in the picture too.
+It is saved as soon as it is taken. Subscribes: /tag_detections, /camera/image_raw.
+"""
+import os
+
+import numpy as np
+from PIL import Image as Picture, ImageDraw
+import rospy
+from apriltag_ros.msg import AprilTagDetectionArray
+from sensor_msgs.msg import Image
+
+from mission_report import _font
+from victim_tracker import victim_number
+
+BEST_DISTANCE = 3.0     # m
+WIDTH = 480             # pixels of one photo in the sheet
+
+
+def badness(x, z):
+    """0 = box in the middle, BEST_DISTANCE away. x, z: position of the box in the camera frame (right, forward)."""
+    return 2.0 * abs(x / z) + abs(z - BEST_DISTANCE) / BEST_DISTANCE
+
+
+def sheet(photos):
+    """All photos in rows of three, with the number of the victim. photos: {number: picture}."""
+    height = int(WIDTH * 0.75)
+    page = Picture.new("RGB", (WIDTH * min(3, len(photos)), height * ((len(photos) + 2) // 3)), (24, 26, 30))
+    for k, (n, photo) in enumerate(sorted(photos.items())):
+        corner = k % 3 * WIDTH, k // 3 * height
+        page.paste(photo.resize((WIDTH, height)), corner)
+        ImageDraw.Draw(page).text((corner[0] + 10, corner[1] + 6), "Victim {}".format(n), fill=(255, 140, 0), font=_font(28))
+    return page
+
+
+class Photos:
+    def __init__(self):
+        self.folder = os.path.expanduser(rospy.get_param("~folder", "~/me48b_results/mission"))
+        self.images, self.best, self.photos = [], {}, {}
+        rospy.Subscriber("/camera/image_raw", Image, self.on_image, queue_size=2, buff_size=2 ** 23)
+        rospy.Subscriber("/tag_detections", AprilTagDetectionArray, self.on_tags, queue_size=5)
+
+    def on_image(self, msg):
+        self.images = (self.images + [msg])[-10:]
+
+    def on_tags(self, msg):
+        for d in msg.detections:
+            n, p = victim_number(d.id), d.pose.pose.pose.position
+            if n is None or p.z <= 0 or badness(p.x, p.z) > self.best.get(n, 2.0) - 0.05:
+                continue
+            m = next((i for i in self.images if i.header.stamp == msg.header.stamp), None)
+            if m is None:
+                continue
+            data = np.frombuffer(m.data, np.uint8).reshape(m.height, m.step)[:, :3 * m.width]
+            self.best[n], self.photos[n] = badness(p.x, p.z), Picture.fromarray(data.reshape(m.height, m.width, 3))
+            try:
+                os.makedirs(self.folder, exist_ok=True)
+                self.photos[n].save(os.path.join(self.folder, "victim_{}.jpg".format(n)), quality=90)
+                sheet(self.photos).save(os.path.join(self.folder, "victims.jpg"), quality=90)
+            except OSError as e:
+                rospy.logwarn_throttle(30, "could not save the photo: %s", e)
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_victim_photos")
+    Photos()
+    rospy.spin()
