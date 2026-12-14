@@ -85,6 +85,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-032 | Keşif: hazır `explore_lite` yerine kendi keşif programımız | 2026-12-14 | Önerildi |
 | K-033 | Final dünyası: LTU mağara modelinden bir parça + göçükler (`mine_dark.world`) | 2026-12-14 | Kabul edildi |
 | K-034 | Düzeltilmiş Husky tekerlek modeli (`me48b_husky.urdf.xacro`, çarpan 1.2) | 2026-12-14 | Kabul edildi |
+| K-035 | Final dünyasında rampa yok (2D LiDAR rampayı duvar görüyor) | 2026-12-14 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -523,8 +524,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
   github.com/LTU-RAI/gazebo_cave_world, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
   eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
-- **Özellikleri:** 524 m² zemin, yaklaşık 39 x 35 m, 4 kavşak, bir halka, çıkmazlar; zemin 0 ile 0.66 m arasında hafif inişli çıkışlı. Moodle'a
-  verdiğimiz öneriyle (dar geçit, kavşak, çıkmaz, göçük, karanlık, çoğu düz ama yer yer bozuk zemin) uyuşuyor. 5 kazazede (her turda rastgele).
+- **Özellikleri:** 524 m² zemin, yaklaşık 39 x 35 m, 4 kavşak, bir halka, çıkmazlar; zemin düz (ölçüldü: %0.3'ü 5 cm'den yüksek). Moodle'a
+  verdiğimiz öneriye (dar geçit, kavşak, çıkmaz, göçük, karanlık) uyuyor; "yer yer bozuk zemin" için aynı madenin tümsekli sürümü var
+  (`mine_uneven_dark.world`, D-42). 5 kazazede (her turda rastgele).
 - **Seçenekler:**
   1. Kendi yaptığımız tünel ve mağara: basit, ama duvarları düz; "gerçek maden" demek zor.
   2. LTU modelinin tamamı: 2150 m²; bir tur saatler sürer, deney tekrarı yapılamaz.
@@ -541,6 +543,15 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   hepsi 1.00-1.08 (D-18). Asıl sebep simülasyondaki sürtünme ayarı; gerçek Husky'yi temsil ettiği iddia edilmez.
 - **Seçenekler:** (1) asıl model ve yavaş dönüş; (2) temas sertliğini değiştirmek (daha kötü çıktı, D-18); (3) sürtünme yönü + yana sürtünme (seçilen).
 - **Sonuçları:** D-20'den beri bütün keşif deneyleri bu modelle yapıldı. Model dosyası Clearpath'ten (BSD) kopyadır, lisans metni içindedir.
+
+### K-035: Final dünyasında rampa yok
+
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Karar:** Final dünyası düz zeminli; en çok 5 cm'lik tümsekler eklenebilir (D-42'ye göre). 5° ve üstü rampa kullanılmaz.
+- **Neden:** Robot 15°'ye çıkabiliyor, ama yatay bakan 2D LiDAR rampayı duvar görüyor: keşif 6 turun hiçbirinde tümseği aşamadı, rampaya çıkınca harita
+  3-6 m kaydı (D-40).
+- **Seçenekler:** (1) 3D LiDAR ve 3D haritalama: doğru çözüm, ama bir haftaya sığmaz; (2) eğikken lazeri yok saymak: küçük tümseklere yarayabilir (D-42),
+  rampanın karşıdan duvar görünmesini çözmez; (3) rampasız dünya (seçilen). Raporda sınır olarak yazılacak.
 
 ## Bekleyen kararlar
 

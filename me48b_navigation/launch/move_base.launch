@@ -22,6 +22,9 @@
     <param name="margin" value="$(arg leg_margin)"/>
   </node>
 
+  <!-- true: use the scans of level_scans, which slam.launch level_only:=true starts (D-42). Not together with leg_margin. -->
+  <arg name="level_only" default="false"/>
+
   <node pkg="move_base" type="move_base" name="move_base" output="screen">
     <remap from="cmd_vel" to="/cmd_vel_nav" if="$(arg turn_filter)"/>
     <remap from="odom" to="/odometry/filtered"/>
@@ -30,6 +33,10 @@
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_common.yaml" ns="local_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_global.yaml" ns="global_costmap"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/move_base/costmap_local.yaml" ns="local_costmap"/>
+    <param name="global_costmap/obstacles/laser/topic" value="/front/scan_level" if="$(arg level_only)"/>
+    <param name="local_costmap/obstacles/laser/topic" value="/front/scan_level" if="$(arg level_only)"/>
+    <param name="global_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_level" if="$(arg level_only)"/>
+    <param name="local_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_level" if="$(arg level_only)"/>
     <param name="global_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_wide" if="$(eval arg('leg_margin') > 0)"/>
     <param name="local_costmap/low_obstacles/low_laser/topic" value="/front/scan_low_wide" if="$(eval arg('leg_margin') > 0)"/>
     <param name="local_costmap/low_obstacles/low_laser/clearing" value="$(arg low_clearing)"/>

@@ -1051,6 +1051,20 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   aşar (yaklaştıkça yanlış duvar geri çekilir ve silinir), 15°'yi aşamaz; 10° belirsiz. (4) `alcak` üç açıda da aşamaz, çünkü rampayı engel sayıp
   silmiyor. (5) `elle`de SLAM konum hatası en fazla 0.5 m.
 - **Özet script'i:** `rampa_ozet.py`.
+- **Sonuç** (18 tur; açı başına her ayardan 2 tur):
+
+  | Ayar | Tümseği aşan (5° / 10° / 15°) | En büyük eğim | En büyük SLAM hatası | En büyük odometri hatası |
+  |---|---|---|---|---|
+  | `elle` | 2/2, 2/2, 2/2 | 5.0°, 10.1°, 15.5° | 2.8-6.1 m | 0.28-0.47 m |
+  | `ust` | 0/2, 0/2, 0/2 | 15.2° | 0.07-6.5 m | 0.14-5.7 m |
+  | `alcak` | 0/2, 0/2, 0/2 | 11.8° | 0.09-0.18 m | ölçülmedi |
+
+  - Beklenti 1, 2 ve 4 tuttu. **3 tutmadı:** keşif 5°'yi bile aşamadı; rampa haritada baştan sona duvar, program "keşif bitti" deyip döndü.
+    `ust` 2, 10° ve 15°'de tepeye çıktı ama haritası 5-6.5 m kaydığı için girişe dönemedi, kendini girişte sandı.
+  - **5 hiç tutmadı.** Rampadan önce SLAM hatası en çok 0.13 m. Rampaya çıkınca lazer yere bakıyor, yer duvar sanılıyor ve harita 3-6 m kayıyor. Aynı
+    `elle` turlarında odometri (tekerlek + IMU) 0.5 m içinde kaldı.
+  - `ust` 2, 5°'de 5.7 m odometri hatası: robot bir şeye dayanıp tekerlekleri döndürmüş olabilir (kameradan bakılmadı, tahmin).
+- **Sonuçları:** Robot eğime çıkabiliyor; sınırı 2D haritalama koyuyor. Final dünyasında rampa yok (K-035). Küçük tümsekler için D-42.
 
 ## D-41: Maden dünyasında ilk turlar, ortak sanal makine
 
@@ -1061,3 +1075,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) `kisa` en az 18/20, `hazir` en az 15/20 kazazede. (3) Ortalama konum hatası en fazla
   0.30 m (daha uzun yol, halka). (4) Süre `hazir` ~600 s, `kisa` ~1000 s. (5) Kimse 60 s'den uzun yerinde kalmaz. (6) Zemin inişli çıkışlı
   olduğu için alçak lazer yer yer zemini engel sanabilir; en çok buradan sorun bekliyorum. (7) RTF en az 0.7.
+
+## D-42: Madenin zemini yer yer bozuk; robot eğikken lazeri yok saymak işe yarıyor mu?
+
+- **Neden:** Proje önerimizde zemin "çoğunlukla düz, yer yer bozuk". `mine_dark` zemini ölçülünce düz çıktı (524 m²'nin %0.3'ü 5 cm'den yüksek).
+  `mine_uneven_dark.world`: aynı maden, dört geçitte 4.8 m çaplı, en çok 5 cm yüksek tümsekler (robot bir kolun dördünden de geçmek zorunda kalabilir).
+- **Değişiklik:** `level_scans`: IMU'ya göre robot 1.5°'den çok eğikken iki lazerin ölçümü de SLAM'e ve costmap'lere verilmez (D-40'ta haritayı bozan buydu).
+- **Yöntem:** `hazir` (D-41'deki gibi) ve `hazirduz` (+ `level_only`), yerleşim 8, 9, 10; 6 tur, ortak sanal makine, ikisi yan yana.
+- **Beklenti (2026-12-14, deneyden önce):** (1) En büyük eğim 3-8°. (2) `hazirduz` 3/3 eve döner, en az 12/15 kazazede. (3) `hazir`da yerde sahte engeller
+  olur; en az bir turda robot takılır ya da keşif erken biter. (4) `hazirduz`un SLAM hatası `hazir`dan küçük. (5) 0.17 m'deki lazer için risk:
+  `hazirduz`da tümseğin üstünde 1-2 s kör gitmek bacağa dokunmaya yol açabilir.

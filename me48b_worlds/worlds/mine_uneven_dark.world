@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Made by me48b_worlds/scripts/make_mine.py; change that script, not this file. The mine of our final experiments
+     (docs/decisions.md, K-033). Dark like test_tunnel_dark.world (K-020). No ground plane: the floor is part of the mesh. -->
+<sdf version="1.6">
+  <world name="mine_uneven_dark">
+    <scene>
+      <ambient>0.02 0.02 0.02 1</ambient>
+      <background>0 0 0 1</background>
+      <shadows>0</shadows>
+    </scene>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <include><uri>model://mine</uri></include>
+    <include><uri>model://mine_bumps</uri></include>
+  </world>
+</sdf>

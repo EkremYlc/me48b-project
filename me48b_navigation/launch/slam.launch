@@ -10,8 +10,11 @@
   Settings and their reasons: config/gmapping.yaml, docs/decisions.md K-027.
 -->
 <launch>
+  <!-- true: ignore the lasers while the robot leans, they see the floor then (D-40, D-42) -->
+  <arg name="level_only" default="false"/>
+  <node pkg="me48b_navigation" type="level_scans" name="me48b_level_scans" output="screen" if="$(arg level_only)"/>
   <node pkg="gmapping" type="slam_gmapping" name="me48b_slam" output="screen">
-    <remap from="scan" to="front/scan"/>
+    <remap from="scan" to="$(eval 'front/scan_level' if arg('level_only') else 'front/scan')"/>
     <rosparam command="load" file="$(find me48b_navigation)/config/gmapping.yaml"/>
   </node>
 </launch>

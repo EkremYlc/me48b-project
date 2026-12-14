@@ -15,6 +15,7 @@
   <arg name="time_limit" default="1500"/>       <!-- s of simulation time; then the robot turns back -->
   <arg name="explorer" default="own"/>          <!-- own or explore_lite (K-032) -->
   <arg name="results" default="~/me48b_results/mission"/>
+  <arg name="level_only" default="false"/>      <!-- ignore the lasers while the robot leans (D-42) -->
   <arg name="rviz" default="false"/>
   <arg name="gui" default="false"/>             <!-- Gazebo window; slow without a GPU -->
 
@@ -29,10 +30,13 @@
   <node pkg="me48b_mission" type="place_victims" name="me48b_place_victims" output="screen" unless="$(eval seed == 0)"
         args="--seed $(arg seed) --areas $(find me48b_mission)/config/victim_areas_$(arg world).yaml"/>
 
-  <include file="$(find me48b_navigation)/launch/slam.launch"/>
+  <include file="$(find me48b_navigation)/launch/slam.launch">
+    <arg name="level_only" value="$(arg level_only)"/>
+  </include>
   <include file="$(find me48b_navigation)/launch/move_base.launch">
     <arg name="turn_filter" value="false"/>
     <arg name="low_clearing" value="false"/>
+    <arg name="level_only" value="$(arg level_only)"/>
   </include>
 
   <include file="$(find me48b_mission)/launch/victim_detection.launch">

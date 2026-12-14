@@ -26,6 +26,8 @@ BOX = (-40.0, 9.0, -11.0, 31.0)         # what is kept of the cave (x min, x max
 FALLS = [(5.5, 0.6, 0, 4.0), (-6.0, -6.0, 90, 4.5), (-26.5, -8.0, 90, 4.0), (-35.0, 0.3, 0, 4.0), (-25.5, 28.5, 90, 5.0), (3.0, 20.0, 0, 4.0)]
 # Rock piles in the way: x, y, radius, in the cave's frame
 PILES = [(-12.0, 1.8, 0.7), (-17.5, -1.2, 0.6), (-27.8, 10.0, 0.6), (-13.0, 18.8, 0.7), (-5.2, 13.5, 0.6), (-31.5, 20.0, 0.5)]
+# Uneven floor, only in mine_uneven_dark.world: x, y, radius in OUR frame, and how high the bumps are at most (m)
+PATCHES, BUMP = [(15.5, 0.8, 2.4), (6.8, -10.5, 2.4), (15.0, -20.0, 2.4), (25.5, -12.0, 2.4)], 0.05
 R = 0.1                                 # m, floor grid
 STEEP = 12                              # degrees; steeper ground does not count as floor
 rng = random.Random(48)
@@ -78,6 +80,20 @@ def heap(x, y, half_length, half_width, height, angle=0.0, step=0.25):
     return np.concatenate([np.stack([p, q, r], 2).reshape(-1, 3, 3), np.stack([p, r, t], 2).reshape(-1, 3, 3)])
 
 
+def bumps(x, y, radius, height, step=0.1):
+    """A round patch of smooth bumps, 0 at its edge, at most `height` high."""
+    n = int(2 * radius / step) + 1
+    w = np.linspace(-radius, radius, n)
+    u, v = np.meshgrid(w, w, indexing="ij")
+    waves = sum(np.sin(2 * math.pi * (u * math.cos(a) + v * math.sin(a)) / length + phase)
+                for a, length, phase in ((rng.uniform(0, math.pi), rng.uniform(0.7, 1.4), rng.uniform(0, 6.28)) for _ in range(6)))
+    waves = (waves - waves.min()) / (waves.max() - waves.min())
+    z = height * waves * np.clip((radius - np.hypot(u, v)) / 0.6, 0, 1) - 0.002       # the edge ends just under the floor
+    top = np.stack([x + u, y + v, z], axis=-1)
+    p, q, r, t = top[:-1, :-1], top[1:, :-1], top[1:, 1:], top[:-1, 1:]
+    return np.concatenate([np.stack([p, q, r], 2).reshape(-1, 3, 3), np.stack([p, r, t], 2).reshape(-1, 3, 3)])
+
+
 def surfaces(triangles):
     """Heights of the not quite vertical surfaces over each floor cell."""
     out = collections.defaultdict(list)
@@ -124,22 +140,22 @@ MODEL = """<?xml version="1.0"?>
 <!-- Made by me48b_worlds/scripts/make_mine.py. walls.stl is a piece of cave_world from github.com/LTU-RAI/gazebo_cave_world,
      Copyright LTU-RAI, MIT License (LICENSE in this folder). rocks.stl is our own. -->
 <sdf version="1.6">
-  <model name="mine">
+  <model name="{0}">
     <static>true</static>
     <link name="link">
-{}    </link>
+{1}    </link>
   </model>
 </sdf>
 """
-PART = """      <collision name="{0}"><geometry><mesh><uri>model://mine/meshes/{0}.stl</uri></mesh></geometry></collision>
-      <visual name="{0}"><geometry><mesh><uri>model://mine/meshes/{0}.stl</uri></mesh></geometry>
+PART = """      <collision name="{0}"><geometry><mesh><uri>model://{2}/meshes/{0}.stl</uri></mesh></geometry></collision>
+      <visual name="{0}"><geometry><mesh><uri>model://{2}/meshes/{0}.stl</uri></mesh></geometry>
         <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/{1}</name></script></material></visual>
 """
 WORLD = """<?xml version="1.0"?>
 <!-- Made by me48b_worlds/scripts/make_mine.py; change that script, not this file. The mine of our final experiments
      (docs/decisions.md, K-033). Dark like test_tunnel_dark.world (K-020). No ground plane: the floor is part of the mesh. -->
 <sdf version="1.6">
-  <world name="mine_dark">
+  <world name="{0}">
     <scene>
       <ambient>0.02 0.02 0.02 1</ambient>
       <background>0 0 0 1</background>
@@ -150,8 +166,7 @@ WORLD = """<?xml version="1.0"?>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
-    <include><uri>model://mine</uri></include>
-  </world>
+{1}  </world>
 </sdf>
 """
 
@@ -170,12 +185,23 @@ def main():
     save_stl(os.path.join(model, "meshes", "walls.stl"), cave)
     save_stl(os.path.join(model, "meshes", "rocks.stl"), rocks)
     with open(os.path.join(model, "model.sdf"), "w") as f:
-        f.write(MODEL.format(PART.format("walls", "Grey") + PART.format("rocks", "DarkGrey")))
+        f.write(MODEL.format("mine", PART.format("walls", "Grey", "mine") + PART.format("rocks", "DarkGrey", "mine")))
     with open(os.path.join(model, "model.config"), "w") as f:
         f.write('<?xml version="1.0"?>\n<model>\n  <name>mine</name>\n  <version>1.0</version>\n  <sdf version="1.6">model.sdf</sdf>\n'
                 "  <description>Piece of the LTU-RAI SubT cave (MIT) closed with rock falls</description>\n</model>\n")
     with open(os.path.join(ROOT, "me48b_worlds", "worlds", "mine_dark.world"), "w") as f:
-        f.write(WORLD)
+        f.write(WORLD.format("mine_dark", "    <include><uri>model://mine</uri></include>\n"))
+    # the same mine with an uneven floor in four places
+    uneven = os.path.join(ROOT, "me48b_worlds", "models", "mine_bumps")
+    os.makedirs(os.path.join(uneven, "meshes"), exist_ok=True)
+    save_stl(os.path.join(uneven, "meshes", "bumps.stl"), np.concatenate([bumps(x, y, r, BUMP) for x, y, r in PATCHES]))
+    with open(os.path.join(uneven, "model.sdf"), "w") as f:
+        f.write(MODEL.format("mine_bumps", PART.format("bumps", "DarkGrey", "mine_bumps")))
+    with open(os.path.join(uneven, "model.config"), "w") as f:
+        f.write('<?xml version="1.0"?>\n<model>\n  <name>mine_bumps</name>\n  <version>1.0</version>\n  <sdf version="1.6">model.sdf</sdf>\n'
+                "  <description>Patches of uneven floor for the mine</description>\n</model>\n")
+    with open(os.path.join(ROOT, "me48b_worlds", "worlds", "mine_uneven_dark.world"), "w") as f:
+        f.write(WORLD.format("mine_uneven_dark", "    <include><uri>model://mine</uri></include>\n    <include><uri>model://mine_bumps</uri></include>\n"))
 
     from PIL import Image
     cells = np.array(list(reached))
@@ -185,10 +211,11 @@ def main():
     for (i, j), z in reached.items():
         heights[j - low[1], i - low[0]] = int(np.clip(round((z + 1.0) * 100), 0, 253)) + 1
     Image.fromarray(heights[::-1]).save(os.path.join(ROOT, "me48b_mission", "config", "mine_floor.png"))
-    with open(os.path.join(ROOT, "me48b_mission", "config", "victim_areas_mine.yaml"), "w") as f:
-        f.write("# The floor of mine_dark.world. Made by me48b_worlds/scripts/make_mine.py.\n"
-                "# Grey value of the picture: 0 = no floor, else height in cm + 101. Upper row = largest y.\n"
-                "floor: {{image: mine_floor.png, resolution: {}, origin: [{:.1f}, {:.1f}]}}\nstart: {{x: 0.0, y: 0.0}}\nvictims: 5\n".format(R, *(low * R)))
+    for name in "mine", "mine_uneven":
+        with open(os.path.join(ROOT, "me48b_mission", "config", "victim_areas_{}.yaml".format(name)), "w") as f:
+            f.write("# The floor of the mine. Made by me48b_worlds/scripts/make_mine.py.\n"
+                    "# Grey value of the picture: 0 = no floor, else height in cm + 101. Upper row = largest y.\n"
+                    "floor: {{image: mine_floor.png, resolution: {}, origin: [{:.1f}, {:.1f}]}}\nstart: {{x: 0.0, y: 0.0}}\nvictims: 5\n".format(R, *(low * R)))
     z = np.array(list(reached.values()))
     print("%d + %d triangles, %.0f m2 of floor, x %.1f to %.1f, y %.1f to %.1f, height %.2f to %.2f m" % (
         len(cave), len(rocks), len(cells) * R * R, *(cells[:, 0].min() * R, cells[:, 0].max() * R, cells[:, 1].min() * R, cells[:, 1].max() * R), z.min(), z.max()))

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Made by me48b_worlds/scripts/make_mine.py. walls.stl is a piece of cave_world from github.com/LTU-RAI/gazebo_cave_world,
+     Copyright LTU-RAI, MIT License (LICENSE in this folder). rocks.stl is our own. -->
+<sdf version="1.6">
+  <model name="mine_bumps">
+    <static>true</static>
+    <link name="link">
+      <collision name="bumps"><geometry><mesh><uri>model://mine_bumps/meshes/bumps.stl</uri></mesh></geometry></collision>
+      <visual name="bumps"><geometry><mesh><uri>model://mine_bumps/meshes/bumps.stl</uri></mesh></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/DarkGrey</name></script></material></visual>
+    </link>
+  </model>
+</sdf>

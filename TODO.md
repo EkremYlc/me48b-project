@@ -21,11 +21,11 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Dünyayı seçme ve hazırlama: engcang madeni elendi (engebeli, 2D LiDAR yeri duvar görüyor); LTU mağarasının hızı ölçülecek; olmazsa kendi madenimiz (Sal 15) | Yalın (Kayra'dan devralındı) |
-| 🔄 | Seçilen dünya için indirme script'i: `scripts/download_worlds.sh` hazır (`kayra/mine-world`), dünya seçilince sadeleşecek | Yalın (Kayra'dan devralındı) |
-| 🔄 | Eğimli zemin: robot ve 2D LiDAR kaç dereceye kadar çalışıyor? Tümsekli tünelde 5°, 10°, 15° denenecek (D-40) | Yalın |
-| ⬜ | Kaza sonrası sahne: enkaz, kapalı geçitler, hafif eğim (Sal 15) | Yalın (Kayra'dan devralındı) |
-| 🔄 | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim: `place_victims` oturan insan, sandık ve kutuyu yerleştiriyor; maden dünyası için alan dosyası eksik (dünya seçilince) | Yalın |
+| ✅ | Final dünyası: LTU mağara modelinden 524 m²'lik parça, göçükler ve kaya yığınlarıyla (`mine_dark.world`, K-033); ilk turlarda 5/5 kazazede | Yalın (Kayra'dan devralındı) |
+| ✅ | İndirme script'i gerekmedi: final dünyası 0.3 MB, depoda duruyor (`make_mine.py` üretir); `download_worlds.sh` diğer dünyalar için kalıyor | Yalın (Kayra'dan devralındı) |
+| ✅ | Eğimli zemin: robot 15°'ye çıkıyor ama 2D LiDAR 5°'yi bile duvar görüyor; final dünyasında rampa yok (D-40, K-035) | Yalın |
+| 🔄 | Kaza sonrası sahne: göçükle kapalı geçitler ve kaya yığınları ✅; yer yer bozuk zemin deneniyor (`mine_uneven_dark.world`, D-42) | Yalın (Kayra'dan devralındı) |
+| ✅ | Kazazede modelleri (AprilTag'li) ve rastgele yerleşim; madende 5 kişi, duvar dibinde, her seferinde farklı yerde (`place_victims`) | Yalın |
 
 ## 3. Robot ve sensörler
 
@@ -49,7 +49,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | Durum | İş | Sorumlu |
 |---|---|---|
 | 🔄 | move_base ayarları (global planlayıcı, DWA; ilerlerken dönüşü sınırlamak SLAM hatasını ciddi azaltıyor, D-15) | Yalın |
-| 🔄 | Frontier keşfi (`yalin/exploration`): kendi programımız yazıldı (K-032), `explore_lite` ile karşılaştırılıyor: 36/36 ve 35/36 kazazede, hepsi girişe döndü (D-32, D-33). Kalan: süreyi kısaltmak (D-34, D-35), dönerken kazazede bacağına çıkmamak | Yalın |
+| 🔄 | Frontier keşfi: kendi programımız 29/30, hazır program 26/30 kazazede, ama bizimki 1.47 kat yavaş (sınır 1.4; D-38, D-39). Madende son karşılaştırma sürüyor (D-41, K-032) | Yalın |
 
 ## 6. Kazazede tespiti
 
@@ -64,7 +64,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 
 | Durum | İş | Sorumlu |
 |---|---|---|
-| 🔄 | Durum makinesi: keşif → inceleme → raporlama → girişe dönüş (keşif ve dönüş `mission_manager` içinde çalışıyor; inceleme ve raporlama yok) | Yalın |
+| 🔄 | Durum makinesi: keşif, girişe dönüş, sonunda rapor (harita + konumlar) çalışıyor; `roslaunch me48b_mission mission.launch` her şeyi başlatır. İnceleme (yaklaşıp bakma) isteğe bağlı | Yalın |
 | 🔄 | Süre sınırı ve keşif bitti kararı (`mission_manager` içinde çalışıyor) | Yalın |
 
 ## 8. Değerlendirme

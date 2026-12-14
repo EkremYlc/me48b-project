@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Passes the scans of both lasers on only while the robot stands level: /front/scan -> /front/scan_level, /front/scan_low -> ...
+
+A leaning robot points its 2D lasers at the floor, and SLAM and the costmaps take the floor for a wall (docs/experiments, D-40).
+Leaning = the IMU's "up" is more than ~limit degrees away from where it was at the start; how the IMU is mounted does not matter.
+"""
+import os
+import sys
+
+import rospy
+from sensor_msgs.msg import Imu, LaserScan
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from level import angle, up  # noqa: E402
+
+
+class Node:
+    def __init__(self):
+        self.limit, self.first, self.leaning = rospy.get_param("~limit", 1.5), None, False
+        rospy.Subscriber("/imu/data", Imu, self.on_imu, queue_size=1)
+        for topic in "/front/scan", "/front/scan_low":
+            pub = rospy.Publisher(topic + "_level", LaserScan, queue_size=5)
+            rospy.Subscriber(topic, LaserScan, lambda msg, pub=pub: self.leaning or pub.publish(msg), queue_size=5)
+
+    def on_imu(self, msg):
+        q = msg.orientation
+        now = up(q.x, q.y, q.z, q.w)
+        if self.first is None and rospy.Time.now().to_sec() > 3.0:      # it drops onto its wheels first
+            self.first = now
+        if self.first:
+            leaning = angle(now, self.first) > self.limit
+            if leaning != self.leaning:
+                rospy.loginfo("leaning: scans ignored" if leaning else "level again")
+            self.leaning = leaning
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_level_scans")
+    Node()
+    rospy.spin()
