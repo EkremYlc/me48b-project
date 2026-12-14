@@ -1,0 +1,14 @@
+date: 2026-12-14 04:43 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: 049a9b1 (yalin/navigation)
+uncommitted changes: 19
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 49
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: husky_xacro:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/planners.yaml

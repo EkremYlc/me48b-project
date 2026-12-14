@@ -1,0 +1,72 @@
+date: 2026-12-14 04:39 +0300
+machine: Yaln-MBP.home, Darwin arm64
+commit: 049a9b1 (yalin/navigation)
+uncommitted changes: 15
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 47
+tour: --round-trip
+slam: yes
+driving: --style navigate
+turn filter: false
+low laser: low_laser:=true
+sim arguments: husky_xacro:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/planners.yaml
+== drive, seed 47
+victim 0: x = 11.61, y = 2.77, turned 114 deg
+victim 1: x = 2.42, y = -1.24, turned 68 deg
+victim 2: x = 9.30, y = 9.51, turned 149 deg
+true positions: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/plan_47/seed_47/victims_truth.csv
+camera: 7.9 Hz (real time), 7.9 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 not found
+3 m: victim 0 not found
+3 m: victim 1 not found
+3 m: victim 2 not found
+6 m: victim 0 not found
+6 m: victim 1 not found
+6 m: victim 2 not found
+9 m: victim 0 at (11.63, 2.75, 0.96), horizontal error 0.031 m, height error 0.012 m
+9 m: victim 1 not found
+9 m: victim 2 not found
+12 m: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.032 m, height error 0.004 m
+12 m: victim 1 not found
+12 m: victim 2 not found
+15 m: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.032 m, height error 0.004 m
+15 m: victim 1 not found
+15 m: victim 2 not found
+18 m: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.032 m, height error 0.004 m
+18 m: victim 1 not found
+18 m: victim 2 at (9.31, 9.48, 0.95), horizontal error 0.033 m, height error 0.005 m
+21 m: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.032 m, height error 0.004 m
+21 m: victim 1 not found
+21 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+move_base: Goal reached.
+end of tour: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.032 m, height error 0.004 m
+end of tour: victim 1 not found
+end of tour: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 3 m: victim 0 at (11.64, 2.78, 0.95), horizontal error 0.035 m, height error 0.004 m
+back 3 m: victim 1 not found
+back 3 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 6 m: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back 6 m: victim 1 not found
+back 6 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 9 m: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back 9 m: victim 1 not found
+back 9 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 12 m: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back 12 m: victim 1 at (2.46, -1.24, 0.96), horizontal error 0.038 m, height error 0.005 m
+back 12 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 15 m: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back 15 m: victim 1 at (2.47, -1.27, 0.95), horizontal error 0.062 m, height error 0.003 m
+back 15 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+back 18 m: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back 18 m: victim 1 at (2.47, -1.27, 0.95), horizontal error 0.061 m, height error 0.003 m
+back 18 m: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+move_base: Goal reached.
+back at start: victim 0 at (11.65, 2.76, 0.95), horizontal error 0.048 m, height error 0.004 m
+back at start: victim 1 at (2.47, -1.27, 0.95), horizontal error 0.061 m, height error 0.003 m
+back at start: victim 2 at (9.34, 9.45, 0.95), horizontal error 0.073 m, height error 0.005 m
+largest tilt: 0.0 degrees
+== done: /Users/yalinb/Desktop/dersler/me48B/me48b-project/docs/experiments/D-23_planlayici_dogrulama/plan_47

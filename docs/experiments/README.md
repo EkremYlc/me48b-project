@@ -667,3 +667,22 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   2. En az 9/10 tur tamamlanır.
   3. En az 28/30 kazazede, ortalama hata 0.10 m'den az; eğim 2°'den az.
 - **Karar kuralı:** Üçü de tutarsa bu ayar ana `planners.yaml`'a geçer ve keşif denemeleri onunla yapılır.
+- **Sonuç** (`D-23_planlayici_dogrulama/sonuc.txt`; boş işlemci ortalama %70, en az %56):
+
+  | Tamamlanan | Kazazede | Ortalama / en büyük hata | Odometri RMS | SLAM RMS | Ortalama süre | Kurtarma hareketi |
+  |---|---|---|---|---|---|---|
+  | **10/10** | 28/30 | 0.072 / 0.25 m | 0.32 m | 0.09 m | 190 s | 0 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | "NO PATH!" hiç çıkmaz | Evet, 10 turda 0 (D-22'de tur başına 65-300) |
+  | 2 | En az 9/10 tur | Evet |
+  | 3 | 28/30, hata 0.10 m'den az, eğim 2°'den az | Kazazede ve hata evet; **eğim hayır:** yerleşim 50'de 13.4° |
+
+- **Yerleşim 50'de robot kişinin ayağına bastı:** dönüşte (139. s, (10.7, 5.0)) ön sol köşe kazazede 1'in kutusuna 0.12 m girdi, 1.5 s eğildi,
+  devam etti. Aynı köşe D-17 sonrası deneme 6'da da sorundu. Alçak lazerin ayağı o anda haritada tutup tutmadığı bilinmiyor; `yakala.py` artık 2°'den
+  büyük eğimde haritaları ve alçak lazeri kaydediyor.
+- **Bulunamayan 2 kazazede** (yerleşim 44 ve 45, hep sol duvar): robot yanından geçti, kamera o yöne bakmadı.
+- **Karar kuralına göre** ayar henüz ana `planners.yaml`'a geçmiyor: eğim beklentisi tutmadı. Eğilme navfn ile de vardı (D-21, 18.2°), yani
+  büyük ihtimalle planlayıcıdan değil (kanıtlanmadı). Keşif denemeleri bu ayarı argüman olarak kullanır; ana ayar, kişiye basma sorunu
+  çözülünce değişir.
