@@ -117,10 +117,10 @@ if __name__ == "__main__":
     planner.set_map(known, R, ORIGIN)
     goal = planner.next_goal((0.0, 0.0, 0.0))
     window = (goal[0] - 3, goal[1] - 3, goal[0] + 3, goal[1] + 3)
-    planner.set_low(np.array([[goal[0] + 0.5, goal[1]]]), window)
+    planner.set_low(np.array([[goal[0] + 0.4, goal[1]]]), window)
     assert not planner.still_good()
     other = planner.next_goal((0.0, 0.0, 0.0))
-    assert math.hypot(other[0] - goal[0] - 0.5, other[1] - goal[1]) > vp.TURN_CLEARANCE and planner.still_good()
+    assert math.hypot(other[0] - goal[0] - 0.4, other[1] - goal[1]) > vp.TURN_CLEARANCE and planner.still_good()
     planner.set_low(np.zeros((0, 2)), window)       # gone again
     assert not len(planner.low)
     # the second leg can not be reached at first (the robot is stuck): it must come back to it

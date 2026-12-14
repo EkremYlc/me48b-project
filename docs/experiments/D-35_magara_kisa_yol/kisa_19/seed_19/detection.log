@@ -1,0 +1,65 @@
+[33m[WARN] [1797267247.995528000, 282.527000000]: Requested description of standalone tag ID [169], but no description was found...[0m
+[0m[INFO] [1797266983.025437000]: Initializing nodelet with 10 worker threads.[0m
+[0m[INFO] [1797266983.062134000]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797266983.062159000]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062171000]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797266983.062179000]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062185000]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797266983.062195000]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797266983.062201000]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062206000]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797266983.062212000]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062218000]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797266983.062222000]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797266983.062234000]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062240000]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797266983.062246000]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797266983.062250000]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[INFO] [1797267030.051573, 70.736000]: victim 1 found at x = 12.62, y = -1.15 in map
+[INFO] [1797267093.982912, 132.829000]: victim 2 found at x = 16.74, y = -5.50 in map
+[INFO] [1797267386.130607, 417.033000]: victim 0 found at x = 1.74, y = 7.30 in map
+... logging to /Users/yalinb/.ros/log/4a2552d8-f7de-11f1-97d1-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-79516.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://127.0.0.1:63066/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /private/tmp/clau...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11708[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/victim_detection.launch http://127.0.0.1:11708
+[1mprocess[me48b_victim_detection-1]: started with pid [79527][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [79528][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

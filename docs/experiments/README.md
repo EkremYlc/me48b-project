@@ -930,6 +930,27 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 6/6 eve döner. (2) `kisa` ve `yakin` en az 17/18 kazazede. (3) İkisi de `hazir`ın süresinin en fazla
   1.4 katı. (4) Kamera her turda en az %90 görür. (5) `yakin` `kisa`dan daha az yol yapar. Kişiye dokunma düzeltilmedi, yine olabilir.
 
+- **Sonuç** (boş işlemci ortalama %64, en az %24):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma | 5 cm'den çok yaklaşma |
+  |---|---|---|---|---|---|---|---|
+  | `hazir` | 6/6 | 17/18 | 0.073 / 0.16 m | 174 s | %86-92 | 0 | 0 |
+  | `kisa` | 6/6 | 16/18 | 0.048 / 0.10 m | 369 s | %54-99 | 0 | 1 |
+  | `yakin` | 6/6 | 16/18 | 0.063 / 0.14 m | 281 s | %96-99 | 0 | 1 |
+
+  | # | Beklenti | Tuttu mu? |
+  |---|---|---|
+  | 1 | Hepsi 6/6 eve döner | Evet (`kisa` 87 süre sınırında döndü) |
+  | 2 | `kisa` ve `yakin` en az 17/18 | **Hayır** (16 ve 16) |
+  | 3 | Süre `hazir`ın en fazla 1.4 katı | **Hayır** (2.1 ve 1.6 kat) |
+  | 4 | Kamera her turda en az %90 | **Hayır:** `kisa` 87 %54 |
+  | 5 | `yakin` `kisa`dan daha az yol yapar | Ayırt edilemedi: 82-86'da ortalama 53'e karşı 49 m, yani **hayır** |
+
+- **`kisa` 87: robot 876 s yerinde kaldı** (7 m yol, 1/3 kazazede). Kaya yığınının yanında yüzü duvara dönük sıkıştı. İki yazılım hatası:
+  1. Geri çıkma ya 0.4 m gidiyor ya hiç gitmiyordu; arkada 0.5 m'ye yakın boşluk vardı ama pay ile birlikte yetmedi. Artık 0.3, 0.2, 0.1 m de deneniyor.
+     Bu kısım iki programda da ortak.
+  2. `kendi` programda hedef seçme ve hedefi bırakma kuralları aynı sınırı farklı yuvarlıyordu: aynı hedef 1603 kez bırakılıp yeniden seçildi. Düzeltildi.
+
 ## D-35: Aynı üç ayar, sahte mağara
 
 - **Yöntem:** Yerleşim 18-20 (hiç kullanılmadı), 9 tur.
@@ -938,9 +959,51 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Karar kuralı (D-34 ve D-35 birlikte):** Süresi `hazir`ın 1.4 katını geçmeyen ve en az onun kadar kazazede bulan ayar seçilir; ikisi de uyarsa daha kısa
   süren. Hiçbiri uymazsa hazır program kullanılır ve K-032 reddedilir. Dokunma ayrı iştir, seçilen programdan bağımsız çözülecek.
 
+- **Sonuç** (boş işlemci ortalama %62, en az %32):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | 3/3 | 8/9 | 0.070 / 0.12 m | 388 s | %91-95 | 0 |
+  | `kisa` | 3/3 | 9/9 | 0.104 / 0.21 m | 494 s | %98 | 0 |
+  | `yakin` | 3/3 | 9/9 | 0.087 / 0.20 m | 642 s | %98 | 0 |
+
+  Beklenti 1, 2 ve 4 tuttu. 3, `kisa`da tuttu (1.27 kat), `yakin`da tutmadı (1.65 kat).
+- **Karar kuralı (D-34 + D-35):** Kazazede üç ayarda da 25/27. Süre `kisa`da 1.67, `yakin`da 1.64 kat: sınır 1.4. **Kurala göre ikisi de geçmedi.** `kisa`nın
+  süresini tek bir tur (87, yazılım hatası) bozdu; o tur olmasa 1.4'ün hemen altında kalırdı. Sonucu bu turu atarak değiştirmiyoruz: hata düzeltilip aynı
+  kuralla, yeni yerleşimlerde bir kez daha denenir (D-38). `yakin` elendi.
+
 ## D-36: Aynı üç ayar ortak sanal makinede; L tünel
 
 - **Soru:** Keşif şimdiye kadar sadece Mac'te çalıştı. `me48b-sim`de (4 çekirdek) de aynı sonucu veriyor mu?
 - **Yöntem:** D-34'ün üç ayarı, yerleşim 88-91 (hiç kullanılmadı), 12 tur; kamera yavaşlamasın diye birer birer (K-023). Sürücü: `sirayla.sh`.
 - **Beklenti (2026-12-14, deneyden önce):** (1) Hepsi 4/4 eve döner. (2) Her ayar en az 11/12 kazazede. (3) Süre sıralaması Mac'teki gibi: `hazir` en hızlı.
   (4) Simülasyon hızı (RTF) ortalama en az 0.8 (D-13'te keşif ve `move_base` olmadan 0.87). Dokunma yine olabilir.
+- **Sonuç** (12 tur, RTF 0.75-0.80):
+
+  | Ayar | Eve döndü | Kazazede | Ortalama / en büyük hata | Süre | Kamera | Dokunma |
+  |---|---|---|---|---|---|---|
+  | `hazir` | 4/4 | 9/12 | 0.118 / 0.30 m | 177 s | %86-92 | 0 |
+  | `kisa` | 4/4 | 11/12 | 0.079 / 0.21 m | 277 s | %96-97 | 0 |
+  | `yakin` | 4/4 | 11/12 | 0.076 / 0.15 m | 302 s | %97-98 | 0 |
+
+  Beklenti 1 ve 3 tuttu. 2, `hazir`da tutmadı; 4 tutmadı (RTF 0.78). `hazir` 88 tünelin %65'ini görüp "bitti" dedi ve 2 kazazedeyi buldurmadan döndü:
+  D-30'daki erken dönüş hâlâ oluyor. Süreler simülasyon zamanıdır.
+
+## D-37: Bacaklara haritada 15 cm pay; L tünel, ortak sanal makine
+
+- **Neden:** D-32 `kendi_76`'da bacağın robota bakan gerçek kenarı ile yerel haritadaki engel karşılaştırıldı: haritadaki kenar ~10 cm geride. Robot
+  boş sandığı yerden geçip ayağa çıktı.
+- **Değişiklik:** `me48b_low_laser_margin`: yalnız alçak lazerin gördüğü, ana LiDAR'ın üstünden baktığı şeyler (bacaklar) 0.15 m büyütülür
+  (`move_base.launch leg_margin:=0.15`). Duvarlar aynı kalır, tünel daralmaz.
+- **Yöntem:** `hazirpay` ve `kisapay` (D-34 `hazir` ve `kisa` + pay + iki düzeltme), yerleşim 76, 81, 86, 87 (kendi programımızın bacağa 5 cm'den çok
+  yaklaştığı ya da sıkıştığı yerler) ve 92, 93 (yeni); 12 tur, birer birer. Karşılaştırma önceki turlarla yapılır (çoğu Mac'te), ayrı kontrol turu yok.
+- **Beklenti (2026-12-14, deneyden önce):** (1) 12/12 eve döner. (2) Dokunma 0, 5 cm'den çok yaklaşma 0. (3) En yakın mesafenin ortancası `kisapay`da en
+  az 0.20 m (D-34 `kisa`: 0.15). (4) Robot hiçbir turda 60 s'den uzun yerinde kalmaz. (5) En az 33/36 kazazede.
+
+## D-38: Son karşılaştırma, düzeltilmiş program ve hazır program; tünel (D-39: mağara)
+
+- **Yöntem:** `hazir` ve `kisa`, iki düzeltmeyle (pay yok). Yerleşim 94-99 tünel (12 tur), 21-24 mağara (8 tur); hiçbiri kullanılmadı. Mac.
+- **Beklenti (2026-12-14, deneyden önce):** (1) 20/20 eve döner. (2) `kisa` en az 28/30 kazazede, `hazir` 26-29. (3) `kisa`nın süresi `hazir`ın 1.4 katını
+  geçmez (D-34 + D-35'te bozuk tur dışında 1.4'e çok yakındı, tutmayabilir). (4) Kimse 60 s'den uzun yerinde kalmaz.
+- **Karar kuralı (D-34 ile aynı, bu deney son):** `kisa` iki dünyada toplam en az `hazir` kadar kazazede bulur **ve** toplam süresi 1.4 katı geçmezse K-032
+  "Geçerli" olur. Yoksa hazır program kullanılır, K-032 reddedilir.

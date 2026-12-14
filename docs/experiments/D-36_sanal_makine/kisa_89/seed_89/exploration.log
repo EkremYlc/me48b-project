@@ -1,0 +1,71 @@
+[1mstarted roslaunch server http://me48b-sim:39029/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797265062.204542, 40.563000]: exploring (start)
+[INFO] [1797265062.223677, 40.582000]: mission state: EXPLORE
+[INFO] [1797265062.969383, 41.162000]: goal (0.5, 0.1, 0 deg), 7.4 m2 of new floor
+[INFO] [1797265064.204855, 42.164000]: goal (2.9, -0.3, 170 deg), 7.6 m2 of new floor
+[INFO] [1797265105.891819, 75.251000]: goal (5.7, -0.3, 15 deg), 8.3 m2 of new floor
+[INFO] [1797265165.190816, 122.776000]: goal (7.7, 0.5, 0 deg), 8.9 m2 of new floor
+[INFO] [1797265173.214778, 129.212000]: goal (10.5, -0.3, 95 deg), 6.0 m2 of new floor
+[INFO] [1797265192.838343, 144.771000]: goal (10.5, 2.1, 90 deg), 6.4 m2 of new floor
+[INFO] [1797265202.295813, 152.146000]: goal (10.9, 4.9, 80 deg), 7.1 m2 of new floor
+[INFO] [1797265223.088804, 168.235000]: goal (10.9, 6.9, 105 deg), 7.4 m2 of new floor
+[INFO] [1797265229.580073, 173.403000]: goal (10.5, 8.5, 90 deg), 4.3 m2 of new floor
+[INFO] [1797265234.314431, 177.203000]: goal (10.5, 10.9, 5 deg), 3.1 m2 of new floor
+[INFO] [1797265243.141801, 184.239000]: goal (10.5, 9.2, 260 deg), 0.9 m2 of new floor
+[INFO] [1797265277.411303, 210.370000]: goal (10.5, 0.1, 140 deg), 1.6 m2 of new floor
+[INFO] [1797265382.209606, 292.234000]: goal (3.7, -0.3, 160 deg), 3.6 m2 of new floor
+[INFO] [1797265412.944443, 316.266000]: goal (3.7, -0.3, 130 deg), 1.4 m2 of new floor
+[INFO] [1797265415.630889, 318.314000]: nothing left to look at; camera has seen 96 % of the known floor
+[INFO] [1797265416.007019, 318.563000]: going home: nothing left to explore
+[INFO] [1797265416.082740, 318.593000]: mission state: RETURN
+[INFO] [1797265490.231297, 377.564000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/c55d4cbc-f7d9-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-37979.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:36417/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [38068][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

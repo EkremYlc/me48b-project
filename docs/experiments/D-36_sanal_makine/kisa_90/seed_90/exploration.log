@@ -1,0 +1,78 @@
+[ERROR] [1797266520.273747, 117.635000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:45785/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797266419.383183, 37.984000]: exploring (start)
+[INFO] [1797266419.417165, 38.011000]: mission state: EXPLORE
+[INFO] [1797266420.124230, 38.595000]: goal (0.5, 0.1, 355 deg), 7.0 m2 of new floor
+[INFO] [1797266420.696601, 39.053000]: goal (2.9, 0.1, 180 deg), 7.5 m2 of new floor
+[INFO] [1797266453.324588, 65.144000]: goal (3.2, -0.3, 170 deg), 8.0 m2 of new floor
+[INFO] [1797266479.540342, 85.626000]: goal (6.1, -0.3, 15 deg), 8.7 m2 of new floor
+[INFO] [1797266497.751759, 99.594000]: goal (7.7, -0.3, 15 deg), 8.4 m2 of new floor
+[INFO] [1797266505.355590, 105.608000]: goal (10.5, -0.3, 95 deg), 6.7 m2 of new floor
+[INFO] [1797266520.269255, 117.635000]: goal (10.9, 1.7, 105 deg), 7.2 m2 of new floor
+[INFO] [1797266528.660503, 124.150000]: goal (10.9, 4.9, 80 deg), 6.3 m2 of new floor
+[INFO] [1797266548.508345, 139.720000]: goal (10.9, 7.7, 95 deg), 8.2 m2 of new floor
+[INFO] [1797266561.882485, 150.160000]: goal (10.5, 7.7, 80 deg), 3.2 m2 of new floor
+[INFO] [1797266566.410100, 153.659000]: goal (10.5, 10.9, 355 deg), 3.0 m2 of new floor
+[INFO] [1797266575.109879, 160.663000]: goal (10.5, 8.9, 265 deg), 1.2 m2 of new floor
+[INFO] [1797266581.320023, 165.619000]: goal (10.5, 10.5, 235 deg), 1.1 m2 of new floor
+[INFO] [1797266589.526886, 171.874000]: goal (10.1, 10.9, 355 deg), 1.2 m2 of new floor
+[INFO] [1797266598.298933, 179.051000]: goal (10.5, 10.9, 235 deg), 1.1 m2 of new floor
+[INFO] [1797266608.068839, 187.017000]: goal (5.2, -0.8, 160 deg), 2.6 m2 of new floor
+[INFO] [1797266773.668278, 316.278000]: goal (5.7, -0.8, 155 deg), 0.8 m2 of new floor
+[INFO] [1797266774.404654, 316.885000]: goal (7.2, -0.8, 105 deg), 0.9 m2 of new floor
+[INFO] [1797266780.577220, 321.848000]: nothing left to look at; camera has seen 96 % of the known floor
+[INFO] [1797266780.808324, 322.022000]: going home: nothing left to explore
+[INFO] [1797266780.828762, 322.031000]: stuck: backing up
+[INFO] [1797266785.052464, 325.356000]: mission state: RETURN
+[INFO] [1797266805.080719, 340.866000]: stuck: backing up
+[INFO] [1797266866.286762, 389.640000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/f014c1f8-f7dc-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-66906.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:42085/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [67017][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

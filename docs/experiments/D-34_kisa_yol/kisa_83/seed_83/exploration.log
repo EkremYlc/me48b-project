@@ -1,0 +1,70 @@
+[1mstarted roslaunch server http://127.0.0.1:64375/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11708[0m
+[INFO] [1797263272.471338, 35.201000]: exploring (start)
+[INFO] [1797263272.473963, 35.204000]: mission state: EXPLORE
+[INFO] [1797263272.986911, 35.716000]: goal (3.2, 0.1, 180 deg), 7.9 m2 of new floor
+[INFO] [1797263298.618956, 61.219000]: goal (6.9, 0.1, 5 deg), 8.8 m2 of new floor
+[INFO] [1797263311.687189, 74.220000]: goal (7.2, 0.5, 355 deg), 5.1 m2 of new floor
+[INFO] [1797263336.443671, 98.223000]: goal (10.9, 0.1, 105 deg), 5.8 m2 of new floor
+[INFO] [1797263355.695641, 117.226000]: goal (10.9, 1.7, 105 deg), 5.4 m2 of new floor
+[INFO] [1797263364.234343, 125.725000]: goal (10.9, 4.9, 80 deg), 6.7 m2 of new floor
+[INFO] [1797263373.279821, 134.726000]: goal (10.9, 7.2, 105 deg), 8.8 m2 of new floor
+[INFO] [1797263382.320950, 143.724000]: goal (10.9, 7.7, 85 deg), 2.9 m2 of new floor
+[INFO] [1797263383.828379, 145.224000]: goal (10.5, 8.1, 75 deg), 1.8 m2 of new floor
+[INFO] [1797263387.344383, 148.724000]: goal (10.9, 9.7, 230 deg), 1.8 m2 of new floor
+[INFO] [1797263398.397590, 159.726000]: goal (10.9, 9.7, 255 deg), 1.6 m2 of new floor
+[INFO] [1797263399.903184, 161.224000]: goal (10.5, 10.1, 235 deg), 1.0 m2 of new floor
+[INFO] [1797263411.462883, 172.724000]: goal (2.5, -0.3, 165 deg), 3.9 m2 of new floor
+[INFO] [1797263485.344041, 246.227000]: goal (1.2, -0.3, 170 deg), 1.2 m2 of new floor
+[INFO] [1797263490.891641, 251.747000]: nothing left to look at; camera has seen 97 % of the known floor
+[INFO] [1797263491.347197, 252.201000]: going home: nothing left to explore
+[INFO] [1797263491.362168, 252.215000]: mission state: RETURN
+[INFO] [1797263535.561173, 296.201000]: mission state: DONE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/a0902336-f7d5-11f1-8e21-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-60047.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:64348/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11708[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kesif/me48b_mission/launch/exploration.launch http://127.0.0.1:11708
+[1mprocess[me48b_mission_manager-1]: started with pid [60067][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

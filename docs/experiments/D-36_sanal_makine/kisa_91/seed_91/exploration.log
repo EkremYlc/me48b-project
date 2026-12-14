@@ -1,0 +1,77 @@
+[ERROR] [1797267684.840793, 61.909000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797267776.641096, 132.512000]: Got a transition callback on a goal handle that we're not tracking
+[ERROR] [1797267805.051528, 155.185000]: Got a transition callback on a goal handle that we're not tracking
+[1mstarted roslaunch server http://me48b-sim:39677/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+[INFO] [1797267653.652806, 38.282000]: exploring (start)
+[INFO] [1797267653.667911, 38.294000]: mission state: EXPLORE
+[INFO] [1797267654.396938, 38.858000]: goal (0.5, 0.1, 355 deg), 7.0 m2 of new floor
+[INFO] [1797267655.025370, 39.355000]: goal (3.2, 0.1, 180 deg), 7.9 m2 of new floor
+[INFO] [1797267684.833684, 61.904000]: goal (6.1, -0.3, 15 deg), 9.0 m2 of new floor
+[INFO] [1797267702.605150, 75.449000]: goal (7.7, -0.3, 15 deg), 8.4 m2 of new floor
+[INFO] [1797267710.236720, 81.434000]: goal (10.5, -0.3, 95 deg), 7.1 m2 of new floor
+[INFO] [1797267728.019303, 95.414000]: goal (10.9, 2.9, 95 deg), 7.2 m2 of new floor
+[INFO] [1797267745.012453, 108.506000]: goal (10.5, 7.2, 85 deg), 8.5 m2 of new floor
+[INFO] [1797267774.423805, 130.927000]: goal (10.5, 7.2, 70 deg), 2.8 m2 of new floor
+[INFO] [1797267776.625370, 132.504000]: goal (10.5, 10.9, 280 deg), 2.2 m2 of new floor
+[INFO] [1797267801.531671, 152.520000]: goal (10.5, 10.5, 280 deg), 1.1 m2 of new floor
+[INFO] [1797267802.119074, 152.934000]: goal (10.5, 10.9, 315 deg), 0.9 m2 of new floor
+[INFO] [1797267805.040226, 155.178000]: goal (10.5, 7.7, 45 deg), 1.2 m2 of new floor
+[INFO] [1797267821.260190, 167.545000]: goal (10.1, 8.1, 30 deg), 1.3 m2 of new floor
+[INFO] [1797267828.268022, 172.956000]: goal (3.7, -0.3, 175 deg), 2.2 m2 of new floor
+[INFO] [1797267904.280561, 230.948000]: goal (3.2, -0.3, 150 deg), 1.2 m2 of new floor
+[INFO] [1797267909.146772, 234.444000]: goal (1.2, -0.3, 170 deg), 1.2 m2 of new floor
+[INFO] [1797267918.474582, 241.556000]: goal (2.1, -0.3, 165 deg), 0.8 m2 of new floor
+[INFO] [1797267920.301664, 243.018000]: nothing left to look at; camera has seen 95 % of the known floor
+[INFO] [1797267920.650949, 243.282000]: going home: nothing left to explore
+[INFO] [1797267920.723226, 243.341000]: mission state: RETURN
+[INFO] [1797267938.176921, 256.782000]: mission state: DONE
+Traceback (most recent call last):
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 179, in <module>
+    manager.run()
+  File "/home/yalin/catkin_ws/src/me48b_mission/scripts/mission_manager", line 172, in run
+    rate.sleep()
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/opt/ros/noetic/lib/python3/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /home/yalin/.ros/log/cf325a60-f7df-11f1-9d83-579f2562ec5b/roslaunch-me48b-sim-93156.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://me48b-sim:40465/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://localhost:11314[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/exploration.launch http://localhost:11314
+[1mprocess[me48b_mission_manager-1]: started with pid [93234][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

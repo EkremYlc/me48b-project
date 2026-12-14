@@ -1,0 +1,73 @@
+date: 2026-12-14 19:32 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 70e325c (yalin/exploration)
+uncommitted changes: 43
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 18
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_cave
+exploration arguments: explorer:=explore_lite back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-18_donus_hizi/tekerlek/husky_yanakaygan.urdf.xacro wheel_multiplier:=1.2
+move_base arguments: planners:=/private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-25_kesif_hizli/planners_hizli.yaml low_clearing:=false
+== drive, seed 18
+victim 0: x = 1.26, y = 9.71, turned 139 deg
+victim 1: x = 5.31, y = 4.79, turned 103 deg
+victim 2: x = 3.41, y = 7.41, turned 92 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-35_magara_kisa_yol/hazir_18/seed_18/victims_truth.csv
+camera: 7.5 Hz (real time), 7.9 Hz (simulation time); real time factor: 0.95
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 not found
+mission at 0 s: EXPLORE
+30 s: victim 0 not found
+30 s: victim 1 not found
+30 s: victim 2 not found
+60 s: victim 0 not found
+60 s: victim 1 not found
+60 s: victim 2 not found
+90 s: victim 0 not found
+90 s: victim 1 at (5.42, 4.80, 0.96), horizontal error 0.109 m, height error 0.008 m
+90 s: victim 2 not found
+120 s: victim 0 at (1.32, 9.64, 0.96), horizontal error 0.091 m, height error 0.014 m
+120 s: victim 1 at (5.39, 4.79, 0.96), horizontal error 0.076 m, height error 0.006 m
+120 s: victim 2 not found
+150 s: victim 0 at (1.34, 9.66, 0.96), horizontal error 0.095 m, height error 0.009 m
+150 s: victim 1 at (5.42, 4.77, 0.95), horizontal error 0.110 m, height error 0.005 m
+150 s: victim 2 at (3.50, 7.32, 0.96), horizontal error 0.126 m, height error 0.006 m
+180 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+180 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+180 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+210 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+210 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+210 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+240 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+240 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+240 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+270 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+270 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+270 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+mission at 291 s: RETURN
+300 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+300 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+300 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+330 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+330 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+330 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+360 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+360 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+360 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+390 s: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+390 s: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+390 s: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+mission at 416 s: DONE
+end: victim 0 at (1.35, 9.68, 0.96), horizontal error 0.096 m, height error 0.009 m
+end: victim 1 at (5.43, 4.76, 0.96), horizontal error 0.118 m, height error 0.006 m
+end: victim 2 at (3.49, 7.39, 0.96), horizontal error 0.083 m, height error 0.005 m
+known part of the tunnel floor: 98 %
+largest tilt: 0.0 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/kesif/docs/experiments/D-35_magara_kisa_yol/hazir_18

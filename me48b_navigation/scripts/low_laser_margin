@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""/front/scan_low -> /front/scan_low_wide: things that only the low laser sees (legs) are ~margin m bigger (leg_margin.py)."""
+import math
+import os
+import sys
+
+import numpy as np
+import rospy
+from sensor_msgs.msg import LaserScan
+import tf2_ros
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from leg_margin import grow, low_only  # noqa: E402
+
+
+class Node:
+    def __init__(self):
+        self.margin, self.main, self.poses = rospy.get_param("~margin", 0.15), None, {}
+        self.tf = tf2_ros.Buffer()
+        tf2_ros.TransformListener(self.tf)
+        self.pub = rospy.Publisher("/front/scan_low_wide", LaserScan, queue_size=1)
+        rospy.Subscriber("/front/scan", LaserScan, self.on_main, queue_size=1)
+        rospy.Subscriber("/front/scan_low", LaserScan, self.on_low, queue_size=1)
+
+    def on_main(self, msg):
+        self.main = msg
+
+    def pose(self, frame):      # the lasers are fixed to the robot: look it up once
+        if frame not in self.poses:
+            t = self.tf.lookup_transform("base_link", frame, rospy.Time(0)).transform
+            self.poses[frame] = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+        return self.poses[frame]
+
+    def on_low(self, msg):
+        main = self.main
+        if main is not None:
+            try:
+                low_pose, main_pose = self.pose(msg.header.frame_id), self.pose(main.header.frame_id)
+            except tf2_ros.TransformException:
+                low_pose = None
+            if low_pose:
+                ranges = np.array(msg.ranges)
+                angles = msg.angle_min + np.arange(len(ranges)) * msg.angle_increment
+                ok = np.isfinite(ranges) & (ranges < msg.range_max)
+                r, a = np.where(ok, ranges, 0.0), angles + low_pose[2]
+                points = np.column_stack([low_pose[0] + r * np.cos(a), low_pose[1] + r * np.sin(a)])
+                which = ok & low_only(points, main.ranges, main.angle_min, main.angle_increment, main_pose)
+                msg.ranges = grow(ranges, angles, which, self.margin).tolist()
+        self.pub.publish(msg)
+
+
+if __name__ == "__main__":
+    rospy.init_node("me48b_low_laser_margin")
+    Node()
+    rospy.spin()

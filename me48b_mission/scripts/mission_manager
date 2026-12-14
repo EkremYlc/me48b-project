@@ -30,6 +30,7 @@ from own_explorer import OwnExplorer
 
 EXPLORER = "me48b_explore"
 BACK_UP, BACK_UP_SPEED = 0.4, 0.15      # m, m/s; tahmin
+BACK_UP_LESS = BACK_UP, 0.3, 0.2, 0.1    # m, when there is not enough room behind
 BLOCKED = 1.5                           # s without a way to drive before backing up (controller_patience is 5 s); tahmin
 MOST_IN_A_MINUTE = 4                    # then move_base gives up by itself, so that it can not go on for ever
 
@@ -84,8 +85,8 @@ class Manager:
         """Backs up if the robot is too close to something to turn."""
         if not self.back_up_allowed or self.costmap is None:
             return
-        driven = 0.0
-        while driven < BACK_UP and not rospy.is_shutdown():
+        driven, goal = 0.0, None
+        while driven < (goal or BACK_UP) and not rospy.is_shutdown():
             info = self.costmap.info
             grid = np.array(self.costmap.data, np.int16).reshape(info.height, info.width)
             t = self.tf.lookup_transform(self.costmap.header.frame_id, "base_link", rospy.Time(0)).transform
@@ -93,7 +94,9 @@ class Manager:
             where = grid, info.resolution, (info.origin.position.x, info.origin.position.y), pose
             if driven == 0.0 and not stuck(*where):
                 return
-            if not room_behind(*where, distance=BACK_UP - driven):
+            if goal is None:        # as far as there is room: waiting for the full way kept it stuck for 15 minutes (D-34)
+                goal = next((d for d in BACK_UP_LESS if room_behind(*where, distance=d)), BACK_UP)
+            if not room_behind(*where, distance=goal - driven):
                 rospy.logwarn("stuck, and no room behind" if driven == 0.0 else "stopped backing up: no room behind")
                 break
             if driven == 0.0:

@@ -192,7 +192,8 @@ class ViewPlanner:
 
     def still_good(self):
         """Is the goal still worth it, or has the camera seen most of it on the way, or is there no room to turn after all?"""
-        if self.goal is None or (np.hypot(*(self.low - self.goal[:2]).T) < TURN_CLEARANCE).any():
+        # two cells less than in next_goal(), which counts in whole cells: else the same goal is dropped and chosen for ever (D-34)
+        if self.goal is None or (np.hypot(*(self.low - self.goal[:2]).T) < TURN_CLEARANCE - 2 * CELL).any():
             return False
         return self.area(self.goal) >= max(MIN_AREA / 2, KEEP * self.goal_area)
 
