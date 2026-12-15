@@ -88,6 +88,8 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 |---|---|---|---|
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
-| ⬜ | Video demo | 20 Aralık | Yalın |
-| 🔄 | IEEE formatında rapor (`report/main.tex`, taslak; final sonuçları ve sonuç bölümü bekliyor) | 19 Aralık | Yalın |
-| ⬜ | Final sunumu ve canlı demo (hazırlık 20 Aralık'ta biter; son teslim 21 Aralık) | 21 Aralık | Takım |
+| ✅ | Video demo: yerleşim 124, 1967 s, 5/5, eve döndü; kısa (25x, 79 s) ve uzun (33 dk) mp4, kareler ve görev raporu Yalın'ın bilgisayarında `me48B/video/` (Git'te değil) | 20 Aralık | Yalın |
+| 🔄 | IEEE formatında rapor (`report/main.tex`): bütün bölümler yazıldı (final sınavı D-45/D-48, rampa, geri sürüş); "Contributions" paragrafını takım okuyup onaylayacak | 19 Aralık | Yalın |
+| 🔄 | Final sunumu ve canlı demo: slaytlar hazır (`presentation/slides.pptx`, notlarıyla); canlı demo nerede çalışacak, TA'ya sorulacak | 21 Aralık | Takım |
+| ⬜ | Videoyu takımın Drive klasörüne yüklemek | 20 Aralık | Yalın |
+| ✅ | Final sınavı (K-037): ilk deneme D-45 geçemedi (99/100); ikinci deneme D-48 geçti (20/20, 100/100, 0.106 m) | 15 Aralık | Yalın |
