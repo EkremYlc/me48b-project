@@ -188,8 +188,8 @@ s.addNotes("We report the failed attempt too. Cause: after clearing its costmaps
 pres.addSection({ title: "Closing" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Closing" });
 s.addText("What it cannot do yet", { placeholder: "title" });
-[["Ramps", "A 2D LiDAR takes a slope for a wall. The robot climbs 15°, but its map breaks from 5°. Three lasers at different heights now tell slope from wall; in a smooth tunnel the position still slides."],
- ["Driving backwards", "With a rear laser it works, but missions took 8-36 % longer. Not used."],
+[["Ramps", "A 2D LiDAR takes a slope for a wall. The robot climbs 15°, but its map breaks from 5°. Three lasers at different heights now tell slope from wall; after the hump the position still slides 1-4 m."],
+ ["Driving backwards", "With a rear laser all 4 missions came back with 20/20, but took 13 % longer on average. Not used."],
  ["Real people", "Tags make detection easy. Everything here is simulation."]].forEach(([a, b], i) => {
   dot(s, i + 1, 0.5, 1.3 + i * 1.2, "ldot" + i);
   text(s, a, { x: 1.2, y: 1.28 + i * 1.2, w: 8.3, h: 0.35, fontSize: 16, bold: true });

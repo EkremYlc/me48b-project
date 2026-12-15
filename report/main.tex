@@ -37,7 +37,8 @@ while the camera looks only ahead and reads markers reliably up to about \SI{7}{
 longer mission.
 \item Many failures during development came not from the planner but from small geometric details: legs below the LiDAR plane, obstacle traces
 smeared by odometry drift, and a robot that may not turn where it stopped. Simple recovery behaviors removed most of them.
-\item A 2D LiDAR takes ramps for walls. The robot can climb \SI{15}{\degree}, but its map breaks at \SI{5}{\degree}.
+\item A 2D LiDAR takes ramps for walls. The robot can climb \SI{15}{\degree}, but its map breaks at \SI{5}{\degree}. Lasers at three heights
+remove the false walls, but not the drift along a smooth tunnel.
 \end{itemize}
 
 \section{Related Work}
@@ -148,6 +149,16 @@ We drove over a \SI{0.6}{m} high hump with slopes of 5, 10 and \SI{15}{\degree}.
 at most \SI{0.13}{m}; on it, the LiDAR pointed at the floor, the floor was mapped as a wall, and the error grew to 2.8--\SI{6.1}{m}, while the filtered
 odometry stayed within \SI{0.5}{m}. With autonomous exploration the robot never crossed the hump, because the ramp looks like a wall from the front. We
 therefore restrict the final world to floors without ramps.
+
+We then tried to tell a ramp from a wall with lasers at three heights (0.17, 0.30 and \SI{0.44}{m}). A wall gives the same range at every height; a
+slope gives ranges that grow with height, by at least $\Delta h/\tan\alpha_{\max}$ between two lasers for slopes up to $\alpha_{\max}=\SI{20}{\degree}$.
+Hits that fit a slope are left out of the map. This removed the false walls, and the explorer crossed the \SI{5}{\degree} and \SI{10}{\degree} humps.
+But in a smooth straight tunnel every place looks alike to a 2D LiDAR, and once the ramp is left out nothing fixes the position along the
+tunnel: the SLAM estimate slid by up to \SI{4}{m}. With rocks along one wall the error fell to \SI{1.0}{m}, still too much to find the way back within
+the time limit. These lasers are not part of the evaluated robot; ramps need a 3D sensor.
+
+Driving backwards with a rear laser was also tried on four placements of the mine: all four missions returned with 20/20 victims, but they took
+\SI{13}{\percent} longer, so the evaluated robot drives forward only.
 
 \subsection{Final Evaluation}
 Before the evaluation we fixed the code and wrote down the pass criteria: of 20 missions on placements never used before, at least 19 end at
