@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from slope import IGNORED, Memory, filter_scans  # noqa: E402
 from level import up  # noqa: E402
 
+FREE = 15.5        # m
 NEAREST = 0.3     # m from the main LiDAR
 DOWN = 3.0        # degrees nose down; then the main LiDAR is left out completely
 INPUTS = "/front/scan_low", "/front/scan_middle", "/rear/scan_low", "/rear/scan_middle", "/rear/scan_high"
@@ -111,7 +112,7 @@ class Node:
             out |= main < NEAREST
             if self.nose_down:
                 out[:] = True
-            self.send("/front/scan", msg, out)
+            self.send("/front/scan", msg, out, free=surface)
             for end, slope in zip(("/front", "/rear"), slopes):
                 if s[end + "/scan_low"].header.stamp != self.sent.get(end + "/scan_low"):
                     self.send(end + "/scan_low", s[end + "/scan_low"], slope)
@@ -122,9 +123,14 @@ class Node:
         finally:
             self.lock.release()
 
-    def send(self, topic, msg, out):
+    def send(self, topic, msg, out, free=None):
         ranges = np.array(msg.ranges)
         ranges[out] = IGNORED
+        if free is not None:
+            # Surely a slope: a "no hit" just beyond what gmapping uses (maxUrange 15 m, gmapping.yaml), so that the floor up to it
+            # becomes free and the robot may plan onto the ramp; left out completely it stayed unknown, and the explorer never went
+            # there (D-46). costmap_2d: beyond obstacle_range, so it only clears.
+            ranges[free & out] = FREE
         flat = LaserScan(msg.header, msg.angle_min, msg.angle_max, msg.angle_increment, msg.time_increment, msg.scan_time,
                          msg.range_min, msg.range_max, ranges.tolist(), msg.intensities)
         self.sent[topic] = msg.header.stamp
