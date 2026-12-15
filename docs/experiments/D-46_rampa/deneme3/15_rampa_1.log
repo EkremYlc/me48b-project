@@ -1,0 +1,53 @@
+date: 2026-12-15 11:24 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 00ae90b (yalin/rampa)
+uncommitted changes: 24
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 1
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_ramp15
+exploration arguments: explorer:=own back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 more_lasers:=true
+move_base arguments: low_clearing:=false slopes:=true
+== drive, seed 1
+victim 0: x = 13.80, y = 1.09, turned -170 deg
+victim 1: x = 18.24, y = 1.13, turned 70 deg
+victim 2: x = 3.26, y = 1.13, turned 125 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/15/rampa_1/seed_1/victims_truth.csv
+camera: 8.5 Hz (real time), 8.5 Hz (simulation time); real time factor: 1.00
+start: victim 0 at (13.40, 1.06, 0.97), horizontal error 0.405 m, height error 0.021 m
+start: victim 1 not found
+start: victim 2 at (3.29, 1.15, 0.96), horizontal error 0.030 m, height error 0.007 m
+mission at 0 s: EXPLORE
+30 s: victim 0 at (13.40, 1.09, 0.97), horizontal error 0.395 m, height error 0.024 m
+30 s: victim 1 not found
+30 s: victim 2 at (3.28, 1.14, 0.95), horizontal error 0.026 m, height error 0.004 m
+60 s: victim 0 at (13.41, 1.07, 0.98), horizontal error 0.388 m, height error 0.025 m
+60 s: victim 1 not found
+60 s: victim 2 at (3.28, 1.15, 0.95), horizontal error 0.026 m, height error 0.004 m
+90 s: victim 0 at (13.41, 1.08, 0.98), horizontal error 0.386 m, height error 0.025 m
+90 s: victim 1 not found
+90 s: victim 2 at (3.28, 1.15, 0.95), horizontal error 0.027 m, height error 0.004 m
+120 s: victim 0 at (13.50, 1.09, 0.97), horizontal error 0.295 m, height error 0.022 m
+120 s: victim 1 at (17.67, 1.19, 0.96), horizontal error 0.572 m, height error 0.009 m
+120 s: victim 2 at (3.29, 1.14, 0.95), horizontal error 0.029 m, height error 0.005 m
+mission at 145 s: RETURN
+150 s: victim 0 at (13.50, 1.07, 0.97), horizontal error 0.300 m, height error 0.022 m
+150 s: victim 1 at (17.67, 1.19, 0.96), horizontal error 0.572 m, height error 0.009 m
+150 s: victim 2 at (3.29, 1.14, 0.95), horizontal error 0.030 m, height error 0.004 m
+180 s: victim 0 at (13.50, 1.07, 0.97), horizontal error 0.303 m, height error 0.023 m
+180 s: victim 1 at (17.67, 1.19, 0.96), horizontal error 0.572 m, height error 0.009 m
+180 s: victim 2 at (3.29, 1.14, 0.95), horizontal error 0.031 m, height error 0.005 m
+mission at 195 s: DONE
+end: victim 0 at (13.50, 1.08, 0.97), horizontal error 0.304 m, height error 0.023 m
+end: victim 1 at (17.67, 1.19, 0.96), horizontal error 0.572 m, height error 0.009 m
+end: victim 2 at (3.29, 1.14, 0.95), horizontal error 0.031 m, height error 0.005 m
+known part of the tunnel floor: 38 %
+camera has seen: 95 %
+largest tilt: 0.0 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/15/rampa_1

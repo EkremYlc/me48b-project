@@ -1,0 +1,62 @@
+[1mstarted roslaunch server http://127.0.0.1:49642/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797323386.463789, 35.429000]: exploring (start)
+[INFO] [1797323386.466050, 35.431000]: mission state: EXPLORE
+[INFO] [1797323386.481422, 35.447000]: goal (0.1, -0.3, 10 deg), 5.4 m2 of new floor
+[INFO] [1797323402.552557, 51.442000]: goal (1.7, -0.3, 170 deg), 5.0 m2 of new floor
+[INFO] [1797323414.108508, 62.941000]: goal (4.5, 0.5, 185 deg), 5.9 m2 of new floor
+[INFO] [1797323461.336253, 109.945000]: goal (4.5, -0.3, 0 deg), 3.4 m2 of new floor
+[INFO] [1797323478.417524, 126.945000]: goal (4.1, -0.3, 0 deg), 2.8 m2 of new floor
+[INFO] [1797323490.504288, 138.962000]: nothing left to look at; camera has seen 93 % of the known floor
+[INFO] [1797323490.976229, 139.429000]: going home: nothing left to explore
+[INFO] [1797323490.992465, 139.445000]: mission state: RETURN
+[INFO] [1797323498.022071, 146.429000]: going home: nothing left to explore
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/97410e6c-f861-11f1-a07b-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-19791.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:49570/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [19812][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

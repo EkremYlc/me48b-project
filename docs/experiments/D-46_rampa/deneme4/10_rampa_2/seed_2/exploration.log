@@ -1,0 +1,56 @@
+[1mstarted roslaunch server http://127.0.0.1:50292/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797324062.879570, 34.807000]: exploring (start)
+[INFO] [1797324062.881363, 34.809000]: mission state: EXPLORE
+[INFO] [1797324062.892904, 34.820000]: goal (0.1, -0.3, 0 deg), 5.2 m2 of new floor
+[INFO] [1797324069.923924, 41.817000]: goal (-0.3, -0.3, 30 deg), 3.2 m2 of new floor
+[INFO] [1797324079.972361, 51.819000]: goal (-0.8, -0.3, 10 deg), 3.5 m2 of new floor
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/2ab1b2fe-f863-11f1-85ae-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-24759.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:50196/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [24819][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

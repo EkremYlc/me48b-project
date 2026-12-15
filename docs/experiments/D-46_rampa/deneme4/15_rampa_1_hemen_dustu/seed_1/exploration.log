@@ -1,0 +1,111 @@
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rosversion.py", line 73, in get_version_from_package_name
+    version = rosstack.get_stack_version(package)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rospack.py", line 449, in get_stack_version
+    return get_stack_version_by_dir(self.get_path(stack))
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rospack.py", line 220, in get_path
+    raise ResourceNotFound(name, ros_paths=self._ros_paths)
+rospkg.common.ResourceNotFound: roslaunch
+ROS path [0]=/Users/yalinb/ros_noetic/env/share/ros
+ROS path [1]=/Users/yalinb/ros_noetic/ekler/share
+ROS path [2]=/private/tmp/claude-501/s/080694116036/scratchpad/rampa
+ROS path [3]=/Users/yalinb/ros_noetic/env/share
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/bin/rosversion", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rosversion.py", line 134, in main
+    version = get_version_from_package_name(args.package)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rosversion.py", line 78, in get_version_from_package_name
+    path = mm.get_path(package)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rospack.py", line 218, in get_path
+    self._update_location_cache()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rospack.py", line 201, in _update_location_cache
+    list_by_path(self._manifest_name, path, cache)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospkg/rospack.py", line 66, in list_by_path
+    for d, dirs, files in os.walk(path, topdown=True, followlinks=True):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 378, in walk
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 271, in _param_tag
+    value = self.param_value(verbose, name, ptype, *vals)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/loader.py", line 543, in param_value
+    raise ValueError("Cannot load command parameter [%s]: command [%s] returned with code [%s]"%(name, command, p.returncode))
+ValueError: Cannot load command parameter [rosversion]: command [['rosversion', 'roslaunch']] returned with code [-2]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 224, in <module>
+    manager = Manager()
+              ^^^^^^^^^
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 47, in __init__
+    self.launcher.start()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/scriptapi.py", line 107, in start
+    self.parent.start(auto_terminate=False)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/parent.py", line 305, in start
+    self._start_infrastructure()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/parent.py", line 254, in _start_infrastructure
+    self._load_config()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/parent.py", line 156, in _load_config
+    self.config = roslaunch.config.load_config_default(self.roslaunch_files, self.port,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/config.py", line 451, in load_config_default
+    load_roscore(loader, config, verbose=verbose)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/config.py", line 94, in load_roscore
+    loader.load(f_roscore, config, core=True, verbose=verbose)    
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 763, in load
+    self._load_launch(launch, ros_config, is_core=core, filename=filename, argv=argv, verbose=verbose)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 735, in _load_launch
+    self._recurse_load(ros_config, launch.childNodes, self.root_context, None, is_core, verbose)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 670, in _recurse_load
+    self._recurse_load(ros_config, tag.childNodes, child_ns, \
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 681, in _recurse_load
+    self._param_tag(tag, context, ros_config, verbose=verbose)
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 96, in call
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/roslaunch/xmlloader.py", line 285, in _param_tag
+    raise XmlParseException(
+roslaunch.xmlloader.XmlParseException: Invalid <param> tag: Cannot load command parameter [rosversion]: command [['rosversion', 'roslaunch']] returned with code [-2]. 
+
+Param xml is <param name="rosversion" command="rosversion roslaunch"/>
+... logging to /Users/yalinb/.ros/log/2ab1b2fe-f863-11f1-85ae-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-25630.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:56603/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [25648][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

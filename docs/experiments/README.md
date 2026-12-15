@@ -1154,3 +1154,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   rampa yanına geliyor; orada ön ve arka tampon lazeri görmüyor (ikisi de ±86°), süzgeç 3 m'ye kadar olan yan ölçümleri geçiriyordu. Düzeltme: bir kez
   rampa olduğu doğrulanan yer `odom` çerçevesinde hatırlanır (`Memory`, 0.15 m'lik hücreler, 300 s), sonra oraya düşen her ölçüm haritaya verilmez.
   Üç kayıtta da kaçak: 0. Keşif turları bu kodla.
+
+## D-49: Geri sürüş, arka lazerle
+
+- **Neden:** D-22'de geri sürüşe izin verince 10 turdan 7'si bitti (izin yokken 9). Sebep geri gitmenin kendisi değildi: robot arkasını görmeden
+  duvara geri girdi, tekerlekler döndü, odometri 2 s'de 0.39 m yürüdü sandı, SLAM 6 m kaydı. Şimdi arkada alçak lazer var (`more_lasers`),
+  yerel haritaya arkadaki engeller de giriyor; DWA'ya en çok 0.2 m/s geri izni verildi (`reverse:=true`).
+- **Yöntem:** D-44 ile aynı ayarlar + `more_lasers:=true reverse:=true`; yerleşim 11-14 (D-44 Mac turlarıyla eşlenik), Mac'te tek tek.
+- **Beklenti (2026-12-15, deneyden önce):** (1) 4/4 eve döner, 20/20 kazazede. (2) Ortalama hata en çok 0.12 m (D-44'te bu turlar 0.08).
+  (3) Hiçbir turda robot arkasındaki duvara çarpıp takılmaz (en uzun durma 60 s'den kısa, SLAM hatası en çok 0.5 m). (4) Tur süresi D-44'teki
+  eşinden ortalamada en çok %10 farklı; geri sürüş dar yerde dönüşü kısaltır ama DWA geri yolları da dener, kazanç küçük olur. Kazanç yoksa
+  sınav ayarına alınmaz (sınav tekrarı gerekir).
+
