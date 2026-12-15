@@ -46,7 +46,7 @@ areas:
   - {{x: [{2:.2f}, {3:.2f}], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}}
 passages:
   - {{x: [{1:.2f}, {2:.2f}], y: [-1.5, 1.5]}}
-obstacles: [{5}]
+obstacles: []
 start: {{x: 0.0, y: 0.0}}
 tour_goal: {{x: {4:.2f}, y: 0.0}}
 navigation_goal: {{x: {4:.2f}, y: 0.0}}
@@ -66,10 +66,11 @@ def ramp(name, x0, x1, up, angle):
 
 
 # Rocky walls: blocks that stick out of the side walls at irregular places. In the smooth tunnel every place along it looks the same
-# to a 2D LiDAR and the SLAM position slid 1-3 m along it on the ramp (D-46); a real mine wall is not smooth.
-BUMPS = [(1.3, 1, 0.30, 0.8), (3.1, -1, 0.25, 1.2), (4.6, 1, 0.35, 0.6), (6.4, -1, 0.30, 0.9), (8.2, 1, 0.25, 1.4), (9.9, -1, 0.35, 0.7),
-         (11.7, 1, 0.30, 1.0), (13.2, -1, 0.25, 0.6), (15.0, 1, 0.35, 1.1), (16.9, -1, 0.30, 0.8), (18.5, 1, 0.25, 0.7),
-         (20.3, -1, 0.35, 1.2), (22.2, 1, 0.30, 0.9), (24.0, -1, 0.25, 0.6), (25.7, 1, 0.35, 1.0), (27.6, -1, 0.30, 0.8)]   # x, side, depth, length
+# to a 2D LiDAR and the SLAM position slid 1-3 m along it on the ramp (D-46); a real mine wall is not smooth. Only on the left
+# wall: the victims sit at the right one (with blocks on both walls three victims did not fit).
+BUMPS = [(1.3, 1, 0.30, 0.8), (3.1, 1, 0.25, 1.2), (4.6, 1, 0.35, 0.6), (6.4, 1, 0.30, 0.9), (8.2, 1, 0.25, 1.4), (9.9, 1, 0.35, 0.7),
+         (11.7, 1, 0.30, 1.0), (13.2, 1, 0.25, 0.6), (15.0, 1, 0.35, 1.1), (16.9, 1, 0.30, 0.8), (18.5, 1, 0.25, 0.7),
+         (20.3, 1, 0.35, 1.2), (22.2, 1, 0.30, 0.9), (24.0, 1, 0.25, 0.6), (25.7, 1, 0.35, 1.0), (27.6, 1, 0.30, 0.8)]   # x, side, depth, length
 
 
 def make(degrees, rocky=False):
@@ -89,10 +90,11 @@ def make(degrees, rocky=False):
     name = "test_ramp%d%s" % (degrees, "_rocky" if rocky else "")
     with open(os.path.join(HERE, "..", "worlds", name + "_dark.world"), "w") as f:
         f.write(WORLD.replace("test_ramp%d_dark", name + "_dark") % parts)
-    obstacles = ", ".join("{x: %.2f, y: %.2f, radius: %.2f}" % (x, side * (WIDTH / 2 - depth / 2), math.hypot(length, depth) / 2)
-                          for x, side, depth, length in bumps)
+    areas = AREAS.replace("test_ramp{0}_dark", name + "_dark")
+    if rocky:
+        areas = areas.replace("walls: [y_min, y_max]", "walls: [y_min]")
     with open(os.path.join(HERE, "..", "..", "me48b_mission", "config", "victim_areas_%s.yaml" % name), "w") as f:
-        f.write(AREAS.replace("test_ramp{0}_dark", name + "_dark").format(degrees, FLAT, down, last, last - 1.7, obstacles))
+        f.write(areas.format(degrees, FLAT, down, last, last - 1.7))
     print("%d degrees: hump from x = %.1f to %.1f m, tunnel ends at %.1f m" % (degrees, FLAT, down, last))
 
 

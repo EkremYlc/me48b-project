@@ -1,10 +1,10 @@
 # Where place_victims may put victims in test_ramp15_rocky_dark.world. Made by me48b_worlds/scripts/make_test_ramp.py.
 areas:
-  - {x: [-2, 5.00], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
-  - {x: [11.98, 20.98], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}
+  - {x: [-2, 5.00], y: [-1.5, 1.5], z: 0.0, walls: [y_min]}
+  - {x: [11.98, 20.98], y: [-1.5, 1.5], z: 0.0, walls: [y_min]}
 passages:
   - {x: [5.00, 11.98], y: [-1.5, 1.5]}
-obstacles: [{x: 1.30, y: 1.35, radius: 0.43}, {x: 3.10, y: -1.38, radius: 0.61}, {x: 4.60, y: 1.32, radius: 0.35}, {x: 6.40, y: -1.35, radius: 0.47}, {x: 8.20, y: 1.38, radius: 0.71}, {x: 9.90, y: -1.32, radius: 0.39}, {x: 11.70, y: 1.35, radius: 0.52}, {x: 13.20, y: -1.38, radius: 0.33}, {x: 15.00, y: 1.32, radius: 0.58}, {x: 16.90, y: -1.35, radius: 0.43}, {x: 18.50, y: 1.38, radius: 0.37}, {x: 20.30, y: -1.32, radius: 0.62}]
+obstacles: []
 start: {x: 0.0, y: 0.0}
 tour_goal: {x: 19.28, y: 0.0}
 navigation_goal: {x: 19.28, y: 0.0}
