@@ -1,0 +1,80 @@
+[33m[WARN] [1797289445.610885081, 317.795000000]: Requested description of standalone tag ID [282], but no description was found...[0m
+[0m[INFO] [1797289044.068600518]: Initializing nodelet with 8 worker threads.[0m
+[0m[INFO] [1797289044.277453780]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797289044.277814310]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.277880020]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797289044.277925920]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.278217470]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797289044.278265560]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797289044.278309160]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.278432190]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797289044.278482350]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.278525170]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797289044.278558320]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797289044.278597340]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.278633760]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797289044.278669930]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.278705219]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797289044.278737859]: Loading tag bundle 'victim_box_3'[0m
+[0m[INFO] [1797289044.278962259]:  0) id: 12, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.279009770]:  1) id: 13, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797289044.279050890]:  2) id: 14, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.279090729]:  3) id: 15, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797289044.279128100]: Loading tag bundle 'victim_box_4'[0m
+[0m[INFO] [1797289044.279169360]:  0) id: 16, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.279212619]:  1) id: 17, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797289044.279254179]:  2) id: 18, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797289044.279293999]:  3) id: 19, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[WARN] [1797289045.349085, 24.125000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.036000000s into the past.  Requested time 23.824000000 but the earliest data is at time 23.860000000, when looking up transform from frame [camera_optical] to frame [map]
+[WARN] [1797292041.822394, 2235.070000]: victim seen, but its position in map is unknown: Lookup would require extrapolation 0.045000000s into the future.  Requested time 2234.825000000 but the latest data is at time 2234.780000000, when looking up transform from frame [camera_optical] to frame [map]
+[INFO] [1797289046.167210, 24.684000]: victim 1 found at x = 7.59, y = -0.89 in map
+[INFO] [1797289075.674627, 44.999000]: victim 0 found at x = 18.03, y = 1.25 in map
+[INFO] [1797289194.400222, 128.567000]: victim 3 found at x = 10.59, y = -25.05 in map
+[INFO] [1797289230.938005, 154.793000]: victim 4 found at x = 1.11, y = -20.97 in map
+[INFO] [1797289649.676247, 471.169000]: victim 2 found at x = 30.85, y = 5.87 in map
+... logging to /home/yalin/.ros/log/a55386c4-f811-11f1-becc-e17a5aad8690/roslaunch-me48b-sim-426712.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://me48b-sim:34389/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /home/yalin/catki...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://localhost:12010[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch http://localhost:12010
+[1mprocess[me48b_victim_detection-1]: started with pid [426865][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [426867][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

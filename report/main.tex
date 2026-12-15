@@ -15,7 +15,9 @@ simulated ground robot that enters a dark, GPS-denied mine without a prior map, 
 the entrance with a map and a list of victim positions. The system runs on ROS Noetic and Gazebo with a Clearpath Husky that carries two 2D
 LiDARs, a camera with a light, an IMU and wheel encoders. Existing packages provide SLAM, path planning and marker detection; we add a
 mission manager with recovery behaviors, a victim localizer, and an exploration planner that chooses the next viewpoint by how much unseen
-floor the \emph{camera}, rather than the LiDAR, will see. \todo{Result of the final evaluation: victims found, position error, area, time.}
+floor the \emph{camera}, rather than the LiDAR, will see. In a final evaluation on 20 unseen placements in a \SI{524}{m^2} mine, after one failed
+attempt and a fix, the robot returned in 20 of 20 missions and found all 100 victims with a mean horizontal error of \SI{0.11}{m}, in
+\SI{2000}{s} per mission on average.
 \end{abstract}
 
 \section{Introduction}
@@ -98,11 +100,14 @@ zero, while the path grew from 289 to \SI{441}{m}.
 A small state machine runs the mission: \textsc{explore}, \textsc{return}, then \textsc{done} or \textsc{failed}. The robot returns when nothing is left to see or
 when the time limit is reached. At the end it writes a map with the victims and a text report.
 
-\subsection{Recovery}
+\subsection{Recovery}\label{sec:recovery}
 The manager watches for a blocked local planner. It first backs up by up to \SI{0.4}{m}, only over floor that the costmap shows as free. If this
 does not help twice within a minute, it clears the costmaps. The reason is a side effect of the low laser: legs must stay in the costmap after
 they leave the laser's view, so cells are never erased; with odometry drift, copies of old legs slowly surround the robot. In two
-test runs the robot stood still for more than eight minutes because of this.
+test runs the robot stood still for more than eight minutes because of this. Clearing has its own risk: in the first final evaluation the robot backed up right after clearing, over floor that the
+fresh costmap showed as free, into a wall behind it, and stayed there for \SI{1732}{s} because the planner found no path from inside the wall.
+Since then the manager also checks the SLAM map, whose walls are never cleared, drives forward when there is no room behind, and treats
+repeated planning failures near an obstacle like a blocked local planner.
 
 \section{Experimental Setup}
 \subsection{Environments}
@@ -111,7 +116,7 @@ We developed the system in two worlds of our own (an L-shaped tunnel and a cave 
 dead ends. We closed the cut tunnels with rock falls and added rock piles. The world is dark.
 
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/mission_map}
-\caption{Map written by the robot after one mission in the mine (\SI{1315}{s}, \SI{294}{m}). Blue: path, S: entrance, squares: the five victims. Gray floor was mapped but not seen by the camera.}\label{fig:mine}\end{figure}
+\caption{Map written by the robot in one mission of the final evaluation (placement 124, \SI{1661}{s}, \SI{396}{m}). Blue: path, S: entrance, squares: the five victims as reported. Light gray floor was mapped but not seen by the camera.}\label{fig:mine}\end{figure}
 
 \subsection{Procedure and Metrics}
 For every run, the victims are placed at random along the walls (five in the mine, three in the other worlds). A placement is decided by a seed; seeds used for
@@ -121,8 +126,11 @@ available to the robot. We report victims found, horizontal position error, know
 \section{Results}
 \subsection{Exploration Strategies}
 Table~\ref{tab:explore} compares our planner with \texttt{explore\_lite} on ten placements that neither had been tuned on. Both used the same
-recovery behaviors. Our planner found more victims but needed 1.47 times as long in total. \todo{Update with the mine, D-41. State that our own
-rule, at most 1.4 times the time, was not met.}
+recovery behaviors. Our planner found more victims but needed 1.47 times as long in total; we had set ourselves a limit of 1.4 before the runs,
+so this rule was not met. In the mine (11 runs, placements 1--7) both planners found every victim, \texttt{explore\_lite} 30/30 in \SI{748}{s} and ours
+25/25 in \SI{1298}{s}. The difference lies in the path. Replaying the actual paths with 300 random sitting places along the walls, a tag would never
+have entered the image (taking \SI{7}{m} as reading range) for \SI{10.6}{\percent} of the places with \texttt{explore\_lite} and for \SI{0.2}{\percent} with
+our planner. For 100 victims this means roughly six to eleven missed people with \texttt{explore\_lite}.
 
 \begin{table}[t]\caption{Exploration strategies (new placements)}\label{tab:explore}\centering
 \begin{tabular}{llcccc}\toprule
@@ -130,7 +138,9 @@ World & Planner & Runs & Victims & Error [m] & Time [s]\\\midrule
 Tunnel & explore\_lite & 6 & 16/18 & 0.065 & 244\\
 Tunnel & ours & 6 & 18/18 & 0.085 & 269\\
 Cave & explore\_lite & 4 & 10/12 & 0.094 & 373\\
-Cave & ours & 4 & 11/12 & 0.092 & 686\\\bottomrule
+Cave & ours & 4 & 11/12 & 0.092 & 686\\
+Mine & explore\_lite & 6 & 30/30 & 0.11 & 748\\
+Mine & ours & 5 & 25/25 & 0.12 & 1298\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Sloped Floor}
@@ -140,17 +150,55 @@ odometry stayed within \SI{0.5}{m}. With autonomous exploration the robot never 
 therefore restrict the final world to floors without ramps.
 
 \subsection{Final Evaluation}
-\todo{At least 20 new placements in the mine: table with victims, error, area, time, contacts; figure of one mission.}
+Before the evaluation we fixed the code and wrote down the pass criteria: of 20 missions on placements never used before, at least 19 end at
+the entrance, all 100 victims are found, the mean horizontal error is at most \SI{0.30}{m}, at most one mission touches a person, and every
+mission writes a map and a report. Every started mission counts, and nobody intervenes. Table~\ref{tab:final} gives both attempts.
+
+\begin{table}[t]\caption{Final evaluation in the mine (20 new placements each)}\label{tab:final}\centering
+\begin{tabular}{lccc}\toprule
+ & Criterion & First & Second\\\midrule
+Returned to entrance & $\ge 19$ & 19 & 20\\
+Victims found & 100 & 99 & 100\\
+Mean error [m] & $\le 0.30$ & 0.10 & 0.11\\
+Worst error [m] & -- & 0.35 & 0.30\\
+Missions touching a person & $\le 1$ & 0 & 0\\
+Mean time [s] & -- & 2019 & 1997\\
+Mean path [m] & -- & 446 & 457\\
+Largest SLAM error [m] & -- & 0.59 & 0.56\\\midrule
+Passed & & no & yes\\\bottomrule
+\end{tabular}\end{table}
+
+The first attempt failed in one mission. The robot got stuck next to a wall, cleared its costmaps, backed up into the wall behind it and stayed
+there for the rest of the mission; four of its five victims had been found. We changed the recovery as described in Section~\ref{sec:recovery},
+repeated two missions to check that nothing else broke, and ran the evaluation again on 20 new placements. The second attempt passed every
+criterion. Fig.~\ref{fig:mine} shows one of its maps. In all 40 missions the camera saw at least \SI{97}{\percent} of the floor and no victim was
+reported twice or at a wrong place. In two missions of each attempt the robot came within \SI{1}{cm} of a person without touching.
 
 \section{Discussion and Limitations}
 All results are from simulation. Tags make the detection easier than finding a real person. The 2D map excludes ramps and steps; a 3D LiDAR would be the
-natural next step. \todo{Failure cases of the final evaluation.}
+natural next step. The evaluation used one world; its 20 placements change where the people sit, not the tunnels. A mission takes about
+\SI{33}{min} of simulated time, because the planner looks at every wall with the camera; an operator could trade time for coverage with the
+weight $\lambda$. The one failure we saw came from a recovery behavior, not from planning, and the margin to the people is small: the
+low laser keeps the robot off their legs, but in four of 40 missions it passed closer than \SI{1}{cm}. Recovery that backs up blindly remains
+the weakest part, since nothing looks behind the robot.
 
 \section{Conclusion}
-\todo{After the final evaluation.}
+We built a simulated mine rescue robot from standard ROS components and three parts of our own: an exploration planner that plans for
+the camera instead of the LiDAR, a wall check before returning, and a mission manager with recovery behaviors. In a mine-like world it found
+all 100 victims of 20 unseen placements and came back every time, with positions accurate to about \SI{0.1}{m}. The hardest problems were
+not the algorithms but contact with the world: legs below the scan plane, wheels that slip, and recovery moves into walls. Ramps remain
+open; a 2D map cannot represent them.
 
 \section*{Contributions}
-\todo{Who did what. Also state the use of AI tools, as the course requires.}
+Y.~E.~Yolcu set up the shared simulation machine, the installation script, the repository, the robot and sensor bringup, ground-truth logging,
+and the first SLAM configuration and measurements. H.~K.~Timzan prepared the first mine and cave worlds. Y.~\"Ozsoy built the final mine world,
+the victims and their detection and localization, the navigation and recovery settings, the exploration planner, the mission manager, the
+sloped-floor work, and ran and evaluated the experiments.
+
+\emph{Use of AI tools.} We used Claude Code (Anthropic) throughout the project: to write and debug code, to run and evaluate simulation
+experiments, to search the literature, and to draft this report. The authors set the goals, made the decisions recorded in the repository, and
+checked the results. Every number in this report comes from a run whose logs and settings are in the project repository, with the expected
+outcome written down before the run. \todo{Team: check this paragraph and the split of work.}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

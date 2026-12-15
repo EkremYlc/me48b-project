@@ -1121,6 +1121,10 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   8 tur, 40 kazazede; Mac ve ortak makine yarı yarıya. (İlk planda `hazir` de vardı; K-032 kararından sonra, hiç tur atılmadan çıkarıldı.)
 - **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) 40/40 kazazede. (3) Ortalama konum hatası en çok 0.16 m (D-41'de 0.11). (4) SLAM hatası en
   çok 0.5 m. (5) 60 s'den uzun duran yok. (6) Duvar kontrolü turu en çok 300 s uzatır. (7) `gorulen_yer.py`de kaçan yer %1'in altında.
+- **Sonuç (`D-44_son_kod/`; 11-14 Mac, 15-18 ortak makine):** 8/8 eve döndü, 40/40 kazazede, yanlış yok, ortalama hata 0.085 m (en kötü 0.25 m),
+  zemin %100 görüldü, ortalama süre 2168 s, yol 497 m, en uzun durma 9 s, SLAM hatası en çok 0.43 m. Tur 14'te robot bir kazazedeye değdi
+  (en yakın mesafe 0.00 m). Beklenti (1)-(5) tuttu. (6) ayrı ölçülmedi: duvar kontrolsüz eşlenik tur yok; turlar D-41'den ~900 s uzun ama keşif süresi
+  sınırı da 1500'den 2400 s'ye çıktı. (7) zemin %100 (değerlendirme betiğinin ölçüsü). Bu ayarlar final sınavına (D-45) gitti.
 
 ## D-45: Final sınavı (K-037)
 
@@ -1129,6 +1133,61 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
   harita ve rapor.
 - **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.
+- **Sonuç (`olcumler.csv`, `evaluate_runs`; 2026-12-15 02:51-11:05): GEÇEMEDİ.**
+
+  | Şart | Sonuç | Tuttu mu? |
+  |---|---|---|
+  | En az 19/20 eve dönüş | 19/20 | Evet |
+  | 100/100 kazazede | **99/100** | **Hayır** (tur 105) |
+  | Ortalama hata en çok 0.30 m | 0.10 m (en büyük 0.35 m) | Evet |
+  | En çok 1 turda dokunma | 0 tur | Evet |
+  | Her turda harita ve rapor | 20/20 | Evet |
+
+  Beklentiler: (1) 20/20 tutmadı (19); (2) tuttu (99, aralıkta); (3) tuttu (0.10); (4) ortalama 2019 s, beklenenden biraz uzun.
+  Ortalama yol 446 m, SLAM hatası en çok 0.59 m, tur 105 dışında en uzun durma 8 s. Tur 105'in nedeni ve düzeltmesi: D-47.
+
+## D-47: Duvara gömülme düzeltmesi (D-45, tur 105)
+
+- **Ne oldu (D-45, tur 105):** Robot 665. saniyede bir duvarın yanında takıldı; iki kez geri çıkamayınca haritaları temizledi ve hemen geri gitti.
+  Arkasını gören bir sensör yok; temizlenen yerel haritada arkası boş görünüyordu, 1 m geri gidip duvara girdi (SLAM haritasında robotun durduğu yer
+  duvar). Sonra `move_base` hiçbir hedefe yol bulamadı ("Failed to get a plan"); bu mesaj geri çıkma kontrolünü tetiklemiyordu. 1732 s orada kaldı,
+  5 kazazededen 4'ü, eve dönmedi.
+- **Düzeltme (`mission_manager`, `back_up.py`):** (1) Geri gitmeden önce SLAM haritasına da bakılır; haritadaki duvarlar temizlenmez. (2) Arkada yer
+  yoksa ve önü boşsa 0.1-0.4 m ileri gider. (3) 10 s içinde 4 kez "Failed to get a plan" gelir ve robot bir şeye çok yakınsa, bu da takılma sayılır
+  (yalnız yakınken: ulaşılamayan hedef de aynı mesajı veriyor).
+- **Yöntem:** Önce Mac'te yerleşim 105 (aynı yerleşim, olay tekrar olmayabilir) ve 19; sonra yeni final sınavı (D-48).
+- **Beklenti (2026-12-15, deneyden önce):** İki tur da eve döner, 10/10 kazazede, 60 s'den uzun duran yok.
+- **Sonuç (Mac, `D-47_gomulme/`):**
+
+  | Tur | Eve döndü | Bulunan | Ort. hata | En kötü | Süre | En uzun durma | SLAM hatası |
+  |---|---|---|---|---|---|---|---|
+  | 105 | evet | 5/5 | 0.11 m | 0.22 m | 2215 s | 2 s | 0.40 m |
+  | 19 | evet | 5/5 | 0.10 m | 0.19 m | 2430 s | 3 s | 0.33 m |
+
+  Beklenti tuttu: iki tur eve döndü, 10/10, en uzun durma 3 s. Tur 105'teki olay bu sefer çıkmadı (aynı yerleşimde robot başka yoldan gitti),
+  yani düzeltmenin o anı kurtardığını bu koşu tek başına göstermiyor; yalnız düzeltmenin bir şeyi bozmadığını gösteriyor. Asıl sınav D-48.
+
+## D-48: Final sınavı, ikinci deneme (K-037)
+
+- **Neden:** D-45'te tur 105 eve dönmedi ve bir kazazede bulunmadı; K-037'nin "100/100" şartı tutmadı. Sebep düzeltildi (D-47).
+- **Yöntem:** D-45 ile aynı ayarlar, tek fark D-47 düzeltmesi (commit `5b885fa`); yerleşim 121-140 (hiç kullanılmadı), 20 tur, 100 kazazede, ortak
+  makinede ikişer ikişer, müdahale yok. Başlayan her tur sayılır. D-47'nin Mac turu temizse kendiliğinden başlar.
+- **Geçme şartları (K-037, değişmedi):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
+  harita ve rapor.
+- **Beklenti (2026-12-15, deneyden önce):** (1) 20/20 eve döner. (2) 99-100 kazazede; 100/100 olmasına %60 ihtimal veriyorum (D-44 ve D-45'in 27 temiz
+  turunda 135/135, ama 105 gibi bir olay her 20-30 turda bir çıkabilir). (3) Ortalama hata 0.09-0.12 m. (4) Süre ~2000 s.
+- **Sonuç (2026-12-15, `D-48_final_sinavi_2/`): GEÇTİ.**
+
+  | Şart (K-037) | Gereken | Sonuç |
+  |---|---|---|
+  | Girişte biten tur | en az 19/20 | **20/20** |
+  | Bulunan kazazede | 100/100 | **100/100**, yanlış 0 |
+  | Ortalama yatay hata | en çok 0.30 m | **0.106 m** (en kötü 0.30 m) |
+  | Kişiye dokunan tur | en çok 1 | **0** (`evaluate_runs`); ama tur 136'da robot bir kişiye 1 mm yaklaştı, dokunma sayılsa da şart tutar |
+  | Harita ve rapor | her turda | 20/20 |
+
+  Ortalama süre 1997 s, yol 457 m, en uzun durma 8 s, SLAM hatası en çok 0.56 m, zemin %99-100 görüldü. Beklenti 1-4 tuttu (ortalama hata 0.106 m,
+  süre 1997 s). Tur 127, 128 ve 136'da robot bir kişiye 2 cm'den yakın geçti; dokunma sınırında.
 
 ## D-46: Rampa, üç yükseklikte lazerle
 

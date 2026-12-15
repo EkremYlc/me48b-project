@@ -33,4 +33,8 @@ assert room_behind(grid((-0.8, 0.0)), R, ORIGIN, (0, 0, math.pi / 2), 0.4)
 unknown = grid()
 unknown[58:62, 40:46] = -1
 assert not room_behind(unknown, R, ORIGIN, free, 0.4)           # unknown is not free
+# ahead (negative distance)
+assert room_behind(grid((-0.8, 0.0)), R, ORIGIN, free, -0.4) and not room_behind(grid((0.8, 0.0)), R, ORIGIN, free, -0.4)
+# a SLAM map (walls 100, but anything above 50 counts as a wall there)
+assert not room_behind(grid() + 60 * (np.arange(120)[None, :] < 50), R, ORIGIN, free, 0.4, wall=51)
 print("OK")
