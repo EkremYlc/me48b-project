@@ -35,7 +35,7 @@ class Node:
         for topic in INPUTS:
             rospy.Subscriber(topic, LaserScan, lambda msg, topic=topic: self.scans.__setitem__(topic, msg), queue_size=1)
         rospy.Subscriber("/front/scan", LaserScan, self.on_main, queue_size=1)
-        self.first, self.nose_down, self.memory = None, False, Memory()
+        self.first, self.nose_down, self.tilted, self.memory = None, False, False, Memory()
         rospy.Subscriber("/imu/data", Imu, self.on_imu, queue_size=1)
 
     def on_imu(self, msg):
@@ -60,6 +60,9 @@ class Node:
             if (down > DOWN) != self.nose_down:
                 rospy.loginfo("nose down: main LiDAR left out" if down > DOWN else "main LiDAR back")
             self.nose_down = down > DOWN
+            # Tilted any way (on the ramp itself), the flat floor ahead also looks like a slope to the bumper lasers; sent as free space it
+            # erased the wall at the end of the tunnel and the explorer chose goals behind it (D-46, 5 degrees, run 1).
+            self.tilted = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(self.first, u) / np.linalg.norm(self.first) / np.linalg.norm(u)))))) > DOWN
 
     def pose(self, frame):      # the lasers are fixed to the robot: look it up once
         if frame not in self.poses:
@@ -112,7 +115,7 @@ class Node:
             out |= main < NEAREST
             if self.nose_down:
                 out[:] = True
-            self.send("/front/scan", msg, out, free=surface)
+            self.send("/front/scan", msg, out, free=None if self.tilted else surface)
             for end, slope in zip(("/front", "/rear"), slopes):
                 if s[end + "/scan_low"].header.stamp != self.sent.get(end + "/scan_low"):
                     self.send(end + "/scan_low", s[end + "/scan_low"], slope)
