@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!-- Made by me48b_worlds/scripts/make_test_ramp.py; change that script, not this file.
+     Dark like test_tunnel_dark.world (docs/decisions.md, K-020). -->
+<sdf version="1.6">
+  <world name="test_ramp10_rocky_dark">
+    <include><uri>model://ground_plane</uri></include>
+    <scene>
+      <ambient>0.02 0.02 0.02 1</ambient>
+      <background>0 0 0 1</background>
+      <shadows>0</shadows>
+    </scene>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <model name="ramp_tunnel">
+      <static>true</static>
+      <link name="parts">
+        <collision name="cup"><pose>6.719 0.000 0.202 0 -0.1745 0</pose><geometry><box><size>3.455 3.000 0.200</size></box></geometry></collision>
+        <visual name="vup"><pose>6.719 0.000 0.202 0 -0.1745 0</pose><geometry><box><size>3.455 3.000 0.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cdown"><pose>12.587 0.000 0.202 0 0.1745 0</pose><geometry><box><size>3.455 3.000 0.200</size></box></geometry></collision>
+        <visual name="vdown"><pose>12.587 0.000 0.202 0 0.1745 0</pose><geometry><box><size>3.455 3.000 0.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="ctop"><pose>9.653 0.000 0.300 0 0.0000 0</pose><geometry><box><size>2.500 3.000 0.600</size></box></geometry></collision>
+        <visual name="vtop"><pose>9.653 0.000 0.300 0 0.0000 0</pose><geometry><box><size>2.500 3.000 0.600</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cleft"><pose>10.653 1.750 1.600 0 0.0000 0</pose><geometry><box><size>25.306 0.500 3.200</size></box></geometry></collision>
+        <visual name="vleft"><pose>10.653 1.750 1.600 0 0.0000 0</pose><geometry><box><size>25.306 0.500 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cright"><pose>10.653 -1.750 1.600 0 0.0000 0</pose><geometry><box><size>25.306 0.500 3.200</size></box></geometry></collision>
+        <visual name="vright"><pose>10.653 -1.750 1.600 0 0.0000 0</pose><geometry><box><size>25.306 0.500 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cback"><pose>-2.250 0.000 1.600 0 0.0000 0</pose><geometry><box><size>0.500 4.000 3.200</size></box></geometry></collision>
+        <visual name="vback"><pose>-2.250 0.000 1.600 0 0.0000 0</pose><geometry><box><size>0.500 4.000 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cfront"><pose>23.556 0.000 1.600 0 0.0000 0</pose><geometry><box><size>0.500 4.000 3.200</size></box></geometry></collision>
+        <visual name="vfront"><pose>23.556 0.000 1.600 0 0.0000 0</pose><geometry><box><size>0.500 4.000 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump0"><pose>1.300 1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.800 0.300 3.200</size></box></geometry></collision>
+        <visual name="vbump0"><pose>1.300 1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.800 0.300 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump1"><pose>3.100 -1.375 1.600 0 0.0000 0</pose><geometry><box><size>1.200 0.250 3.200</size></box></geometry></collision>
+        <visual name="vbump1"><pose>3.100 -1.375 1.600 0 0.0000 0</pose><geometry><box><size>1.200 0.250 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump2"><pose>4.600 1.325 1.600 0 0.0000 0</pose><geometry><box><size>0.600 0.350 3.200</size></box></geometry></collision>
+        <visual name="vbump2"><pose>4.600 1.325 1.600 0 0.0000 0</pose><geometry><box><size>0.600 0.350 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump3"><pose>6.400 -1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.900 0.300 3.200</size></box></geometry></collision>
+        <visual name="vbump3"><pose>6.400 -1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.900 0.300 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump4"><pose>8.200 1.375 1.600 0 0.0000 0</pose><geometry><box><size>1.400 0.250 3.200</size></box></geometry></collision>
+        <visual name="vbump4"><pose>8.200 1.375 1.600 0 0.0000 0</pose><geometry><box><size>1.400 0.250 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump5"><pose>9.900 -1.325 1.600 0 0.0000 0</pose><geometry><box><size>0.700 0.350 3.200</size></box></geometry></collision>
+        <visual name="vbump5"><pose>9.900 -1.325 1.600 0 0.0000 0</pose><geometry><box><size>0.700 0.350 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump6"><pose>11.700 1.350 1.600 0 0.0000 0</pose><geometry><box><size>1.000 0.300 3.200</size></box></geometry></collision>
+        <visual name="vbump6"><pose>11.700 1.350 1.600 0 0.0000 0</pose><geometry><box><size>1.000 0.300 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump7"><pose>13.200 -1.375 1.600 0 0.0000 0</pose><geometry><box><size>0.600 0.250 3.200</size></box></geometry></collision>
+        <visual name="vbump7"><pose>13.200 -1.375 1.600 0 0.0000 0</pose><geometry><box><size>0.600 0.250 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump8"><pose>15.000 1.325 1.600 0 0.0000 0</pose><geometry><box><size>1.100 0.350 3.200</size></box></geometry></collision>
+        <visual name="vbump8"><pose>15.000 1.325 1.600 0 0.0000 0</pose><geometry><box><size>1.100 0.350 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump9"><pose>16.900 -1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.800 0.300 3.200</size></box></geometry></collision>
+        <visual name="vbump9"><pose>16.900 -1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.800 0.300 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump10"><pose>18.500 1.375 1.600 0 0.0000 0</pose><geometry><box><size>0.700 0.250 3.200</size></box></geometry></collision>
+        <visual name="vbump10"><pose>18.500 1.375 1.600 0 0.0000 0</pose><geometry><box><size>0.700 0.250 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump11"><pose>20.300 -1.325 1.600 0 0.0000 0</pose><geometry><box><size>1.200 0.350 3.200</size></box></geometry></collision>
+        <visual name="vbump11"><pose>20.300 -1.325 1.600 0 0.0000 0</pose><geometry><box><size>1.200 0.350 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+        <collision name="cbump12"><pose>22.200 1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.900 0.300 3.200</size></box></geometry></collision>
+        <visual name="vbump12"><pose>22.200 1.350 1.600 0 0.0000 0</pose><geometry><box><size>0.900 0.300 3.200</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

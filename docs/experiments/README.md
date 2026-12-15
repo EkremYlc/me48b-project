@@ -1155,6 +1155,20 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   rampa olduğu doğrulanan yer `odom` çerçevesinde hatırlanır (`Memory`, 0.15 m'lik hücreler, 300 s), sonra oraya düşen her ölçüm haritaya verilmez.
   Üç kayıtta da kaçak: 0. Keşif turları bu kodla.
 
+- **Kuyruktaki turlar (eski kod, 3cf878b):** 5°: 2 tur, ikisi de tümseği aştı ama eve dönmedi (SLAM 1.3 ve 2.6 m kaydı; birinde 538 s durdu).
+  10°: 1 tur aştı, dönmedi (SLAM 2.2 m). 15°: 2 tur, tümseğe çıkamadı (yol 8-11 m), biri eve döndü.
+- **538 s durmanın nedeni (5°, tur 1):** Robot rampadan inerken burnu eğik; ön lazerler düz zemini de rampa sanıyor, o ışınlar haritaya "boş"
+  yazılınca tünelin sonundaki duvar silindi, keşif programı duvarın arkasına (x 32-35 m, tünel 30.2 m'de bitiyor) hedef seçip ulaşamadı.
+  **Düzeltme (b18349e):** robot 3°'den fazla eğikken "boş" yazılmaz, yalnız yok sayılır.
+- **Düzeltmeden sonra 5° (`05b/`):** sahte boşluk gitti, ama SLAM yine 4 m kaydı. Kayma yana değil, tünel boyunca: 230. saniyede robot duruyorken
+  harita konumu 2.3 m geri atladı. 3 m genişliğinde düz duvarlı tünelde her yer lazere aynı görünüyor; boyuna konumu yalnız uçlardaki duvarlar
+  ve rampanın kendisi belli ediyordu, rampayı artık yok saydığımız için o da gitti. D-40'ta `elle` turlarında da 2.8-6.1 m kayma vardı.
+- **Soru:** Kayma rampadan mı, yoksa tünelin pürüzsüz olmasından mı? **Yöntem:** Aynı dünyalar, duvarlardan 0.25-0.35 m çıkıntılı 16 blok
+  (`test_rampN_rocky`, `make_test_ramp.py`); gerçek maden duvarı da düz değil. 5° ve 10°, yerleşim 1, düzeltilmiş kod.
+- **Beklenti (2026-12-15, deneyden önce):** (1) SLAM hatası en çok 0.5 m. (2) 5°'de robot tümseği aşar ve eve döner; 10°'de de aşar, dönüş
+  belirsiz (tümseğin tepesinde eğik giderken kayma olabilir). (3) Haritada rampada yanlış duvar yok. Tutarsa rampanın asıl sorunu düz tünelde
+  boyuna konum belirsizliği, robot değil.
+
 ## D-49: Geri sürüş, arka lazerle
 
 - **Neden:** D-22'de geri sürüşe izin verince 10 turdan 7'si bitti (izin yokken 9). Sebep geri gitmenin kendisi değildi: robot arkasını görmeden

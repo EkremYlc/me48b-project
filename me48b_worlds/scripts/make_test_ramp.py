@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes worlds/test_rampN_dark.world and me48b_mission/config/victim_areas_test_rampN.yaml for N = 5, 10 and 15 degrees.
+"""Writes worlds/test_rampN_dark.world and me48b_mission/config/victim_areas_test_rampN.yaml for N = 5, 10 and 15 degrees,
+and the same with rocky side walls (test_rampN_rocky).
 
     python3 me48b_worlds/scripts/make_test_ramp.py
 
@@ -45,7 +46,7 @@ areas:
   - {{x: [{2:.2f}, {3:.2f}], y: [-1.5, 1.5], z: 0.0, walls: [y_min, y_max]}}
 passages:
   - {{x: [{1:.2f}, {2:.2f}], y: [-1.5, 1.5]}}
-obstacles: []
+obstacles: [{5}]
 start: {{x: 0.0, y: 0.0}}
 tour_goal: {{x: {4:.2f}, y: 0.0}}
 navigation_goal: {{x: {4:.2f}, y: 0.0}}
@@ -64,7 +65,14 @@ def ramp(name, x0, x1, up, angle):
     return box(name, x, 0, z, -sign * angle, HEIGHT / math.sin(angle), WIDTH, THICK)
 
 
-def make(degrees):
+# Rocky walls: blocks that stick out of the side walls at irregular places. In the smooth tunnel every place along it looks the same
+# to a 2D LiDAR and the SLAM position slid 1-3 m along it on the ramp (D-46); a real mine wall is not smooth.
+BUMPS = [(1.3, 1, 0.30, 0.8), (3.1, -1, 0.25, 1.2), (4.6, 1, 0.35, 0.6), (6.4, -1, 0.30, 0.9), (8.2, 1, 0.25, 1.4), (9.9, -1, 0.35, 0.7),
+         (11.7, 1, 0.30, 1.0), (13.2, -1, 0.25, 0.6), (15.0, 1, 0.35, 1.1), (16.9, -1, 0.30, 0.8), (18.5, 1, 0.25, 0.7),
+         (20.3, -1, 0.35, 1.2), (22.2, 1, 0.30, 0.9), (24.0, -1, 0.25, 0.6), (25.7, 1, 0.35, 1.0), (27.6, -1, 0.30, 0.8)]   # x, side, depth, length
+
+
+def make(degrees, rocky=False):
     angle = math.radians(degrees)
     run = HEIGHT / math.tan(angle)
     up, top, down = FLAT + run, FLAT + run + TOP, FLAT + 2 * run + TOP
@@ -75,13 +83,20 @@ def make(degrees):
         parts += box(name, (last - 2) / 2, side * (WIDTH + WALL) / 2, high / 2, 0, last + 2, WALL, high)
     parts += box("back", -2 - WALL / 2, 0, high / 2, 0, WALL, WIDTH + 2 * WALL, high)
     parts += box("front", last + WALL / 2, 0, high / 2, 0, WALL, WIDTH + 2 * WALL, high)
-    with open(os.path.join(HERE, "..", "worlds", "test_ramp%d_dark.world" % degrees), "w") as f:
-        f.write(WORLD % (degrees, parts))
-    with open(os.path.join(HERE, "..", "..", "me48b_mission", "config", "victim_areas_test_ramp%d.yaml" % degrees), "w") as f:
-        f.write(AREAS.format(degrees, FLAT, down, last, last - 1.7))
+    bumps = [b for b in BUMPS if b[0] + b[3] / 2 < last] if rocky else []
+    for i, (x, side, depth, length) in enumerate(bumps):
+        parts += box("bump%d" % i, x, side * (WIDTH / 2 - depth / 2), high / 2, 0, length, depth, high)
+    name = "test_ramp%d%s" % (degrees, "_rocky" if rocky else "")
+    with open(os.path.join(HERE, "..", "worlds", name + "_dark.world"), "w") as f:
+        f.write(WORLD.replace("test_ramp%d_dark", name + "_dark") % parts)
+    obstacles = ", ".join("{x: %.2f, y: %.2f, radius: %.2f}" % (x, side * (WIDTH / 2 - depth / 2), math.hypot(length, depth) / 2)
+                          for x, side, depth, length in bumps)
+    with open(os.path.join(HERE, "..", "..", "me48b_mission", "config", "victim_areas_%s.yaml" % name), "w") as f:
+        f.write(AREAS.replace("test_ramp{0}_dark", name + "_dark").format(degrees, FLAT, down, last, last - 1.7, obstacles))
     print("%d degrees: hump from x = %.1f to %.1f m, tunnel ends at %.1f m" % (degrees, FLAT, down, last))
 
 
 if __name__ == "__main__":
     for n in (5, 10, 15):
         make(n)
+        make(n, rocky=True)
