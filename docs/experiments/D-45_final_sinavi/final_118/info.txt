@@ -1,0 +1,16 @@
+date: 2026-12-15 08:56 +0300
+machine: me48b-sim, Linux x86_64
+commit: 24e12ea (yalin/exploration)
+uncommitted changes: 38
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 118
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: mine
+exploration arguments: explorer:=own back_up:=true time_limit:=2400
+sim arguments: husky_xacro:=/home/yalin/catkin_ws/src/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 laser_noise:=0.012
+move_base arguments: low_clearing:=false

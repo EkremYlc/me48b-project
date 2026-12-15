@@ -581,6 +581,8 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   rapor yazılır. Ölçen program: `evaluate_runs`.
 - **Neden:** Şart deneyden önce yazılmazsa sonuca göre şart seçilebilir. Sayılar bizim seçimimiz, dersin şartı değil.
 - **Sonuçları:** Geçemezsek sebep düzeltilir ve yeni yerleşimlerle tekrarlanır; ilk sonuç da raporda yazılır.
+- **İlk deneme (D-45, 2026-12-15): geçemedi.** 19/20 girişte bitti, **99/100** kazazede, ortalama hata 0.10 m, dokunma 0, her turda harita ve rapor.
+  Tek kayıp tur 105: robot geri giderken duvara girdi ve 29 dakika orada kaldı. Düzeltme D-47; ikinci deneme D-48 (yerleşim 121-140).
 
 ## Bekleyen kararlar
 

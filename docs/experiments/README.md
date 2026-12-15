@@ -1129,6 +1129,18 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
   harita ve rapor.
 - **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.
+- **Sonuç (`olcumler.csv`, `evaluate_runs`; 2026-12-15 02:51-11:05): GEÇEMEDİ.**
+
+  | Şart | Sonuç | Tuttu mu? |
+  |---|---|---|
+  | En az 19/20 eve dönüş | 19/20 | Evet |
+  | 100/100 kazazede | **99/100** | **Hayır** (tur 105) |
+  | Ortalama hata en çok 0.30 m | 0.10 m (en büyük 0.35 m) | Evet |
+  | En çok 1 turda dokunma | 0 tur | Evet |
+  | Her turda harita ve rapor | 20/20 | Evet |
+
+  Beklentiler: (1) 20/20 tutmadı (19); (2) tuttu (99, aralıkta); (3) tuttu (0.10); (4) ortalama 2019 s, beklenenden biraz uzun.
+  Ortalama yol 446 m, SLAM hatası en çok 0.59 m, tur 105 dışında en uzun durma 8 s. Tur 105'in nedeni ve düzeltmesi: D-47.
 
 ## D-47: Duvara gömülme düzeltmesi (D-45, tur 105)
 
