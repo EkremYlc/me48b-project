@@ -12,12 +12,15 @@ import threading
 
 import numpy as np
 import rospy
-from sensor_msgs.msg import LaserScan
+from sensor_msgs.msg import Imu, LaserScan
 import tf2_ros
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from slope import IGNORED, filter_scans  # noqa: E402
+from level import up  # noqa: E402
 
+NEAREST = 0.3     # m from the main LiDAR
+DOWN = 3.0        # degrees nose down; then the main LiDAR is left out completely
 INPUTS = "/front/scan_low", "/front/scan_middle", "/rear/scan_low", "/rear/scan_middle", "/rear/scan_high"
 
 
@@ -31,6 +34,31 @@ class Node:
         for topic in INPUTS:
             rospy.Subscriber(topic, LaserScan, lambda msg, topic=topic: self.scans.__setitem__(topic, msg), queue_size=1)
         rospy.Subscriber("/front/scan", LaserScan, self.on_main, queue_size=1)
+        self.first, self.nose_down = None, False
+        rospy.Subscriber("/imu/data", Imu, self.on_imu, queue_size=1)
+
+    def on_imu(self, msg):
+        """Going down a ramp, where it ends the main LiDAR sees a wall that is not there (D-46, recording at 15 degrees; the cause was
+        not found). """
+        try:
+            t = self.tf.lookup_transform("base_link", msg.header.frame_id, rospy.Time(0)).transform.rotation
+        except tf2_ros.TransformException:
+            return
+        q = msg.orientation
+        u = np.array(up(q.x, q.y, q.z, q.w))
+        x, y, z, w = t.x, t.y, t.z, t.w        # the IMU's frame -> base_link
+        r = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        u = r @ u
+        if self.first is None and rospy.Time.now().to_sec() > 3.0:     # it drops onto its wheels first
+            self.first = u
+        if self.first is not None:
+            # nose down: the robot's x axis points below the horizon, so "up" lies behind it (x < 0)
+            down = math.degrees(math.asin(max(-1.0, min(1.0, self.first[0]))) - math.asin(max(-1.0, min(1.0, u[0]))))
+            if (down > DOWN) != self.nose_down:
+                rospy.loginfo("nose down: main LiDAR left out" if down > DOWN else "main LiDAR back")
+            self.nose_down = down > DOWN
 
     def pose(self, frame):      # the lasers are fixed to the robot: look it up once
         if frame not in self.poses:
@@ -68,6 +96,11 @@ class Node:
                 angles = low.angle_min + np.arange(len(low.ranges)) * low.angle_increment
                 pairs.append(((px, py), pyaw, angles, self.ranges(low), self.ranges(s[end + "/scan_middle"]), self.ranges(s[high]) if high else None))
             slopes, out = filter_scans(pairs, points)
+            # Going down a ramp the main LiDAR sees something 0.15 m in front of itself, probably the robot's own body (D-46,
+            # recording at 15 degrees); in the map that is a wall where the robot stands. Nothing real is that close: the bumper is further.
+            out |= main < NEAREST
+            if self.nose_down:
+                out[:] = True
             self.send("/front/scan", msg, out)
             for end, slope in zip(("/front", "/rear"), slopes):
                 if s[end + "/scan_low"].header.stamp != self.sent.get(end + "/scan_low"):

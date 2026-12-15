@@ -14,7 +14,7 @@ STEEPEST = 20.0     # degrees; the Husky drove up 15 (D-40)
 WIDTH = 0.8         # m that a slope must be wide; sitting people are ~0.5 m
 TOLERANCE = 0.2     # m plus 10 % of the distance between the lowest and the highest hit
 STEP = (MIDDLE - LOW) / math.tan(math.radians(STEEPEST))    # m between the lowest and the middle hit on the steepest slope
-REACH = 9.5         # m; further away the two bumper lasers see nothing, so nothing can be checked
+REACH = 8.0         # m; further away the two bumper lasers see nothing, so nothing can be checked
 IGNORED = 1000.0    # range of a hit that is left out: neither an obstacle nor free (gmapping and costmap_2d skip it)
 
 
