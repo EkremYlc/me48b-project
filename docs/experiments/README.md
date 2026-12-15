@@ -1121,6 +1121,10 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   8 tur, 40 kazazede; Mac ve ortak makine yarı yarıya. (İlk planda `hazir` de vardı; K-032 kararından sonra, hiç tur atılmadan çıkarıldı.)
 - **Beklenti (2026-12-14, deneyden önce):** (1) 8/8 eve döner. (2) 40/40 kazazede. (3) Ortalama konum hatası en çok 0.16 m (D-41'de 0.11). (4) SLAM hatası en
   çok 0.5 m. (5) 60 s'den uzun duran yok. (6) Duvar kontrolü turu en çok 300 s uzatır. (7) `gorulen_yer.py`de kaçan yer %1'in altında.
+- **Sonuç (`D-44_son_kod/`; 11-14 Mac, 15-18 ortak makine):** 8/8 eve döndü, 40/40 kazazede, yanlış yok, ortalama hata 0.085 m (en kötü 0.25 m),
+  zemin %100 görüldü, ortalama süre 2168 s, yol 497 m, en uzun durma 9 s, SLAM hatası en çok 0.43 m. Tur 14'te robot bir kazazedeye değdi
+  (en yakın mesafe 0.00 m). Beklenti (1)-(5) tuttu. (6) ayrı ölçülmedi: duvar kontrolsüz eşlenik tur yok; turlar D-41'den ~900 s uzun ama keşif süresi
+  sınırı da 1500'den 2400 s'ye çıktı. (7) zemin %100 (değerlendirme betiğinin ölçüsü). Bu ayarlar final sınavına (D-45) gitti.
 
 ## D-45: Final sınavı (K-037)
 
