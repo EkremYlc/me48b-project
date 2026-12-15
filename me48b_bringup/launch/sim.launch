@@ -28,7 +28,7 @@
 
   <arg name="laser" default="true"/>
   <arg name="low_laser" default="false"/>   <!-- small laser on the bumper that sees legs on the floor (K-031) -->
-  <arg name="more_lasers" default="false"/>   <!-- 0.30 m at the front and three at the back: ramps, driving backwards (K-038) -->
+  <arg name="more_lasers" default="false"/>   <!-- 0.30 m at the front and three at the back: ramps, driving backwards (K-039) -->
   <arg name="laser_noise" default="0.012"/>   <!-- m, standard deviation; only me48b_husky.urdf.xacro uses it (K-036) -->
   <arg name="wheel_multiplier" default="1.875"/>   <!-- value of husky_control; tested in experiment D-20 -->
   <arg name="camera" default="true"/>

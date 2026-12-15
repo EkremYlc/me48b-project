@@ -13,7 +13,7 @@
   <!-- true: ignore the lasers while the robot leans, they see the floor then (D-40, D-42) -->
   <arg name="level_only" default="false"/>
   <node pkg="me48b_navigation" type="level_scans" name="me48b_level_scans" output="screen" if="$(arg level_only)"/>
-  <!-- true: leave out the laser hits on slopes (slope.py, K-038); needs sim.launch more_lasers:=true. Not together with level_only. -->
+  <!-- true: leave out the laser hits on slopes (slope.py, K-039); needs sim.launch more_lasers:=true. Not together with level_only. -->
   <arg name="slopes" default="false"/>
   <node pkg="me48b_navigation" type="slope_filter" name="me48b_slope_filter" output="screen" if="$(arg slopes)"/>
   <node pkg="gmapping" type="slam_gmapping" name="me48b_slam" output="screen">

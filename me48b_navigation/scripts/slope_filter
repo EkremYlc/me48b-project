@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leaves the hits on ramps out of the laser scans, so that SLAM and the costmaps do not take a ramp for a wall (slope.py, K-038).
+"""Leaves the hits on ramps out of the laser scans, so that SLAM and the costmaps do not take a ramp for a wall (slope.py, K-039).
 
 /front/scan -> /front/scan_flat, /front/scan_low -> /front/scan_low_flat, /rear/scan_low -> /rear/scan_low_flat. Helpers that are
 only compared: /front/scan_middle, /rear/scan_middle, /rear/scan_high (sim.launch more_lasers:=true).

@@ -611,6 +611,16 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   (tur 136'da 1 mm yaklaştı), her turda harita ve rapor. Sınav kodu: `yalin/exploration` `5b885fa`. Bu koddan sonra robota eklenen her özellik
   sınavın tekrarını gerektirir.
 
+### K-039: Rampa ayırıcı ve geri sürüş denendi, sınav koduna alınmadı
+
+- **Tarih:** 2026-12-15 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Karar:** Ön tamponda 0.30 m'de ikinci, arkada üç küçük lazer (`more_lasers`), rampayı duvardan ayıran filtre (`slopes`, `slope_filter`) ve
+  DWA'ya geri sürüş izni (`reverse`) depoda kalır ama **varsayılan olarak kapalı**; sınavı geçen ayarlar (D-48) değişmez.
+- **Seçenekler:** (a) sınav ayarına almak ve sınavı tekrarlamak, (b) kapalı tutup raporda ayrı deney olarak yazmak.
+- **Neden (b):** Geri sürüşte kazanç yok: 4/4 eve döndü ama turlar ortalamada %13 uzun (D-49). Rampa ayırıcı sahte duvarı kaldırıyor, ama tümsekten
+  sonra konum 0.7-4 m kayıyor ve robot süresinde dönemiyor (D-46); final dünyasında rampa yok (K-035). İkisi de 20 turluk sınavın tekrarını gerektirirdi.
+- **Sonuçları:** `sim.launch more_lasers:=true`, `slam.launch slopes:=true`, `move_base.launch slopes:=true reverse:=true` ile açılır.
+
 ## Bekleyen kararlar
 
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya

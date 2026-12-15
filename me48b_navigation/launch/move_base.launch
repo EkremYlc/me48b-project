@@ -25,9 +25,9 @@
   <!-- true: use the scans of level_scans, which slam.launch level_only:=true starts (D-42). Not together with leg_margin. -->
   <arg name="level_only" default="false"/>
 
-  <!-- true: use the scans of slope_filter, which slam.launch slopes:=true starts (K-038). Not together with the two above. -->
+  <!-- true: use the scans of slope_filter, which slam.launch slopes:=true starts (K-039). Not together with the two above. -->
   <arg name="slopes" default="false"/>
-  <!-- true: the robot may drive backwards; the rear laser shows what is there (K-038). Needs sim.launch more_lasers:=true. -->
+  <!-- true: the robot may drive backwards; the rear laser shows what is there (K-039). Needs sim.launch more_lasers:=true. -->
   <arg name="reverse" default="false"/>
   <arg name="rear" value="$(eval arg('reverse') or arg('slopes'))"/>
 
