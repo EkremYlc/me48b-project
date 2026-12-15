@@ -48,7 +48,7 @@ def look(**world):
     r = scan(MAIN_AT, 0.0, MAIN_ANGLES, MAIN, 30, **dict(world, noise=0.012))
     pts = np.column_stack([MAIN_AT[0] + r * np.cos(MAIN_ANGLES), MAIN_AT[1] + r * np.sin(MAIN_ANGLES)])
     pts[~np.isfinite(r)] = np.nan
-    slopes, out = filter_scans(pairs, pts)
+    slopes, out, _ = filter_scans(pairs, pts)
     with np.errstate(invalid="ignore"):
         low = [np.column_stack([o[0] + p[3] * np.cos(ANGLES + y), o[1] + p[3] * np.sin(ANGLES + y)]) for p, (o, y) in zip(pairs, ((FRONT, 0.0), (REAR, math.pi)))]
     return slopes, out, pts, low
@@ -82,4 +82,10 @@ for world in (dict(ramps=[(2.0, 40, 1)]), dict(boxes=[(2, 2.4, -1.5, 1.5, 0.25)]
     slopes, out, pts, low = look(**dict(dict(end=8.0), **world))
     near = (np.abs(low[0][:, 1]) < 0.25) & (low[0][:, 0] < 2.6)
     assert near.sum() > 5 and not slopes[0][near].any(), world
+# the memory: a slope seen once stays a slope
+from slope import Memory  # noqa: E402
+m = Memory()
+m.add(np.array([[5.0, 0.0], [5.1, 0.3]]), 10.0)
+assert m.near(np.array([[5.05, 0.1], [7.0, 0.0], [np.nan, np.nan]]), 20.0).tolist() == [True, False, False]
+assert not m.near(np.array([[5.05, 0.1]]), 400.0).any()        # forgotten after 300 s
 print("OK")

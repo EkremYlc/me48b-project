@@ -1149,4 +1149,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   15°'de 1367 ölçümün 56'sında kaçak vardı. Hepsi inişte: (1) ana lazer 0.15 m önünde bir şey görüyor (robotun kendisi olmalı); haritada robotun durduğu
   yer duvar oluyor; (2) inişin sonunda alçak ve orta lazer dik bir yüzey, ana lazer ise ondan yakın bir şey görüyor; sebebini bulamadım. Düzeltme:
   0.3 m'den yakın ölçüm ve burun 3°'den çok aşağıdayken ana lazerin tamamı haritaya verilmez; uzaklık sınırı 9.5 → 8 m. Sonra kaçak: 15°'de 3 / 1367,
-  10°'de 13 / 1395 (yan duvarın dibinde 0.2 m'lik parçalar). Keşif turları bu kodla (`D-46_rampa/05`, `10`, `15`).
+  10°'de 13 / 1395 (yan duvarın dibinde 0.2 m'lik parçalar).
+- **Üçüncü deneme (`deneme3/`):** 10° keşif turunda yine 7.6 m'de duvar; robot aşamadı. 15° turu kaydedildi (`kapk15`): robot rampanın önünde dönerken
+  rampa yanına geliyor; orada ön ve arka tampon lazeri görmüyor (ikisi de ±86°), süzgeç 3 m'ye kadar olan yan ölçümleri geçiriyordu. Düzeltme: bir kez
+  rampa olduğu doğrulanan yer `odom` çerçevesinde hatırlanır (`Memory`, 0.15 m'lik hücreler, 300 s), sonra oraya düşen her ölçüm haritaya verilmez.
+  Üç kayıtta da kaçak: 0. Keşif turları bu kodla.

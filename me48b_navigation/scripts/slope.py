@@ -61,9 +61,10 @@ def slope_beams(low, middle, main, angles):
 def filter_scans(pairs, main_points, side=3.0):
     """pairs: (origin, yaw, angles, low, middle, high) of the front and the rear bumper; high = None: take the main LiDAR (it does
     not look straight back). main_points: (n, 2), nan = no hit. All in the robot frame.
-    Returns the slope beams of every pair and which main hits to leave out."""
+    Returns the slope beams of every pair, which main hits to leave out, and which of them surely lie on a slope."""
     hit = np.isfinite(main_points[:, 0])
     out, checked, slopes = np.zeros(len(main_points), bool), np.zeros(len(main_points), bool), []
+    surface = np.zeros(len(main_points), bool)
     number = np.nonzero(hit)[0]
     for origin, yaw, angles, low, middle, high in pairs:
         if high is None:
@@ -82,5 +83,30 @@ def filter_scans(pairs, main_points, side=3.0):
             maybe = maybe | np.roll(maybe, 1) | np.roll(maybe, -1)
             behind = distance > np.where(np.isfinite(middle), middle, low + STEP)[k] + 0.15
         out[number[inside & ((maybe[k] & behind) | (distance > REACH))]] = True
+        with np.errstate(invalid="ignore"):
+            ends = low[k] + (middle[k] - low[k]) * (MAIN - LOW) / (MIDDLE - LOW)
+            surface[number[inside & slope[k] & (np.abs(distance - ends) < TOLERANCE + 0.1 * (ends - low[k]))]] = True
     far = np.hypot(*np.where(hit, main_points.T, 0.0)) > side
-    return slopes, out | (hit & ~checked & far)     # beside the robot nobody checks: keep only what is near
+    return slopes, out | (hit & ~checked & far), surface     # beside the robot nobody checks: keep only what is near
+
+
+class Memory:
+    """Where the main LiDAR has hit a slope, in a fixed frame (odom). Later hits there are left out too, also from the side of the
+    robot where the bumper lasers do not look: turning next to a ramp, that put a wall into the map (D-46)."""
+
+    def __init__(self, cell=0.15, keep=300.0):
+        self.cell, self.keep, self.cells = cell, keep, {}
+
+    def add(self, points, now):
+        for c in map(tuple, np.floor(np.asarray(points) / self.cell).astype(int)):
+            self.cells[c] = now
+        if len(self.cells) > 50000:
+            self.cells = {c: t for c, t in self.cells.items() if t > now - self.keep}
+
+    def near(self, points, now):
+        """For each point (n, 2; nan = none): is it in or next to a remembered cell?"""
+        out = np.zeros(len(points), bool)
+        ok = np.isfinite(points[:, 0])
+        for i, (a, b) in zip(np.nonzero(ok)[0], np.floor(points[ok] / self.cell).astype(int)):
+            out[i] = any(self.cells.get((a + da, b + db), -1e9) > now - self.keep for da in (-1, 0, 1) for db in (-1, 0, 1))
+        return out

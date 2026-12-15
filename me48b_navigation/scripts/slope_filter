@@ -16,7 +16,7 @@ from sensor_msgs.msg import Imu, LaserScan
 import tf2_ros
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
-from slope import IGNORED, filter_scans  # noqa: E402
+from slope import IGNORED, Memory, filter_scans  # noqa: E402
 from level import up  # noqa: E402
 
 NEAREST = 0.3     # m from the main LiDAR
@@ -34,7 +34,7 @@ class Node:
         for topic in INPUTS:
             rospy.Subscriber(topic, LaserScan, lambda msg, topic=topic: self.scans.__setitem__(topic, msg), queue_size=1)
         rospy.Subscriber("/front/scan", LaserScan, self.on_main, queue_size=1)
-        self.first, self.nose_down = None, False
+        self.first, self.nose_down, self.memory = None, False, Memory()
         rospy.Subscriber("/imu/data", Imu, self.on_imu, queue_size=1)
 
     def on_imu(self, msg):
@@ -95,7 +95,17 @@ class Node:
                 low = s[end + "/scan_low"]
                 angles = low.angle_min + np.arange(len(low.ranges)) * low.angle_increment
                 pairs.append(((px, py), pyaw, angles, self.ranges(low), self.ranges(s[end + "/scan_middle"]), self.ranges(s[high]) if high else None))
-            slopes, out = filter_scans(pairs, points)
+            slopes, out, surface = filter_scans(pairs, points)
+            try:        # into the odom frame, which does not jump
+                o = self.tf.lookup_transform("odom", "base_link", rospy.Time(0)).transform
+                c, s_ = math.cos(2 * math.atan2(o.rotation.z, o.rotation.w)), math.sin(2 * math.atan2(o.rotation.z, o.rotation.w))
+                fixed = np.column_stack([o.translation.x + c * points[:, 0] - s_ * points[:, 1],
+                                         o.translation.y + s_ * points[:, 0] + c * points[:, 1]])
+                now = msg.header.stamp.to_sec()
+                out |= self.memory.near(fixed, now)
+                self.memory.add(fixed[surface], now)
+            except tf2_ros.TransformException:
+                pass
             # Going down a ramp the main LiDAR sees something 0.15 m in front of itself, probably the robot's own body (D-46,
             # recording at 15 degrees); in the map that is a wall where the robot stands. Nothing real is that close: the bumper is further.
             out |= main < NEAREST
