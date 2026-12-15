@@ -1141,3 +1141,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (yalnız yakınken: ulaşılamayan hedef de aynı mesajı veriyor).
 - **Yöntem:** Önce Mac'te yerleşim 105 (aynı yerleşim, olay tekrar olmayabilir) ve 19; sonra yeni final sınavı (D-48).
 - **Beklenti (2026-12-15, deneyden önce):** İki tur da eve döner, 10/10 kazazede, 60 s'den uzun duran yok.
+
+## D-48: Final sınavı, ikinci deneme (K-037)
+
+- **Neden:** D-45'te tur 105 eve dönmedi ve bir kazazede bulunmadı; K-037'nin "100/100" şartı tutmadı. Sebep düzeltildi (D-47).
+- **Yöntem:** D-45 ile aynı ayarlar, tek fark D-47 düzeltmesi (commit `5b885fa`); yerleşim 121-140 (hiç kullanılmadı), 20 tur, 100 kazazede, ortak
+  makinede ikişer ikişer, müdahale yok. Başlayan her tur sayılır. D-47'nin Mac turu temizse kendiliğinden başlar.
+- **Geçme şartları (K-037, değişmedi):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
+  harita ve rapor.
+- **Beklenti (2026-12-15, deneyden önce):** (1) 20/20 eve döner. (2) 99-100 kazazede; 100/100 olmasına %60 ihtimal veriyorum (D-44 ve D-45'in 27 temiz
+  turunda 135/135, ama 105 gibi bir olay her 20-30 turda bir çıkabilir). (3) Ortalama hata 0.09-0.12 m. (4) Süre ~2000 s.
