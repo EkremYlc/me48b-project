@@ -1,0 +1,77 @@
+[0m[INFO] [1797343926.877697072]: Initializing nodelet with 8 worker threads.[0m
+[0m[INFO] [1797343927.067460706]: Loading tag bundle 'victim_box_0'[0m
+[0m[INFO] [1797343927.067576516]:  0) id: 0, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067645996]:  1) id: 1, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797343927.067667776]:  2) id: 2, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067755556]:  3) id: 3, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797343927.067780806]: Loading tag bundle 'victim_box_1'[0m
+[0m[INFO] [1797343927.067799416]:  0) id: 4, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067822166]:  1) id: 5, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797343927.067840086]:  2) id: 6, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067857266]:  3) id: 7, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797343927.067869116]: Loading tag bundle 'victim_box_2'[0m
+[0m[INFO] [1797343927.067896926]:  0) id: 8, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067923166]:  1) id: 9, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797343927.067950486]:  2) id: 10, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.067969106]:  3) id: 11, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797343927.067982456]: Loading tag bundle 'victim_box_3'[0m
+[0m[INFO] [1797343927.068004696]:  0) id: 12, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.068021526]:  1) id: 13, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797343927.068040496]:  2) id: 14, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.068058016]:  3) id: 15, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[0m[INFO] [1797343927.068068596]: Loading tag bundle 'victim_box_4'[0m
+[0m[INFO] [1797343927.068088126]:  0) id: 16, size: 0.2, p = [0.151,0,0], q = [0.5,0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.068215496]:  1) id: 17, size: 0.2, p = [0,0.151,0], q = [0,0,0.707107,0.707107][0m
+[0m[INFO] [1797343927.068234906]:  2) id: 18, size: 0.2, p = [-0.151,0,0], q = [-0.5,-0.5,0.5,0.5][0m
+[0m[INFO] [1797343927.068248836]:  3) id: 19, size: 0.2, p = [0,-0.151,0], q = [-0.707107,-0.707107,0,0][0m
+[INFO] [1797344030.278988, 104.190000]: victim 1 found at x = 12.19, y = -21.56 in map
+[INFO] [1797344071.598495, 135.525000]: victim 4 found at x = 4.81, y = -17.04 in map
+[INFO] [1797344250.852030, 268.288000]: victim 0 found at x = 31.39, y = -19.33 in map
+[INFO] [1797344519.945975, 475.304000]: victim 2 found at x = 19.91, y = 1.60 in map
+[INFO] [1797344545.021790, 493.109000]: victim 3 found at x = 32.44, y = -0.90 in map
+... logging to /home/yalin/.ros/log/6d6338b0-f891-11f1-becc-e17a5aad8690/roslaunch-me48b-sim-2729319.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch
+[1mstarted roslaunch server http://me48b-sim:37367/[0m
+
+SUMMARY
+========
+
+CLEAR PARAMETERS
+ * /me48b_victim_detection/
+
+PARAMETERS
+ * /me48b_victim_detection/max_hamming_dist: 2
+ * /me48b_victim_detection/publish_tag_detections_image: True
+ * /me48b_victim_detection/publish_tf: True
+ * /me48b_victim_detection/remove_duplicates: True
+ * /me48b_victim_detection/standalone_tags: []
+ * /me48b_victim_detection/tag_blur: 0.0
+ * /me48b_victim_detection/tag_bundles: [{'name': 'victim...
+ * /me48b_victim_detection/tag_debug: 0
+ * /me48b_victim_detection/tag_decimate: 1.0
+ * /me48b_victim_detection/tag_family: tag36h11
+ * /me48b_victim_detection/tag_refine_edges: 1
+ * /me48b_victim_detection/tag_threads: 2
+ * /me48b_victim_detection/transport_hint: raw
+ * /me48b_victim_localizer/output_file: /home/yalin/catki...
+ * /me48b_victim_localizer/target_frame: map
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_victim_detection (apriltag_ros/apriltag_ros_continuous_node)
+    me48b_victim_localizer (me48b_mission/victim_localizer)
+
+[1mROS_MASTER_URI=http://localhost:12020[0m
+]2;/home/yalin/catkin_ws/src/me48b_mission/launch/victim_detection.launch http://localhost:12020
+[1mprocess[me48b_victim_detection-1]: started with pid [2729440][0m
+[1mprocess[me48b_victim_localizer-2]: started with pid [2729441][0m
+[me48b_victim_localizer-2] killing on exit
+[me48b_victim_detection-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

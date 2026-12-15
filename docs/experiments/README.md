@@ -1176,3 +1176,16 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   harita ve rapor.
 - **Beklenti (2026-12-15, deneyden önce):** (1) 20/20 eve döner. (2) 99-100 kazazede; 100/100 olmasına %60 ihtimal veriyorum (D-44 ve D-45'in 27 temiz
   turunda 135/135, ama 105 gibi bir olay her 20-30 turda bir çıkabilir). (3) Ortalama hata 0.09-0.12 m. (4) Süre ~2000 s.
+- **Sonuç (2026-12-15, `D-48_final_sinavi_2/`): GEÇTİ.**
+
+  | Şart (K-037) | Gereken | Sonuç |
+  |---|---|---|
+  | Girişte biten tur | en az 19/20 | **20/20** |
+  | Bulunan kazazede | 100/100 | **100/100**, yanlış 0 |
+  | Ortalama yatay hata | en çok 0.30 m | **0.106 m** (en kötü 0.30 m) |
+  | Kişiye dokunan tur | en çok 1 | **0** (`evaluate_runs`); ama tur 136'da robot bir kişiye 1 mm yaklaştı, dokunma sayılsa da şart tutar |
+  | Harita ve rapor | her turda | 20/20 |
+
+  Ortalama süre 1997 s, yol 457 m, en uzun durma 8 s, SLAM hatası en çok 0.56 m, zemin %99-100 görüldü. Beklenti 1-4 tuttu (ortalama hata 0.106 m,
+  süre 1997 s). Tur 127, 128 ve 136'da robot bir kişiye 2 cm'den yakın geçti; dokunma sınırında.
+

@@ -583,6 +583,9 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Geçemezsek sebep düzeltilir ve yeni yerleşimlerle tekrarlanır; ilk sonuç da raporda yazılır.
 - **İlk deneme (D-45, 2026-12-15): geçemedi.** 19/20 girişte bitti, **99/100** kazazede, ortalama hata 0.10 m, dokunma 0, her turda harita ve rapor.
   Tek kayıp tur 105: robot geri giderken duvara girdi ve 29 dakika orada kaldı. Düzeltme D-47; ikinci deneme D-48 (yerleşim 121-140).
+- **İkinci deneme (D-48, 2026-12-15): geçti.** 20/20 girişte bitti, **100/100** kazazede, ortalama hata 0.106 m (en kötü 0.30 m), dokunma 0
+  (tur 136'da 1 mm yaklaştı), her turda harita ve rapor. Sınav kodu: `yalin/exploration` `5b885fa`. Bu koddan sonra robota eklenen her özellik
+  sınavın tekrarını gerektirir.
 
 ## Bekleyen kararlar
 
