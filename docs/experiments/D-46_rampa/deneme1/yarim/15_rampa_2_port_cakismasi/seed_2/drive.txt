@@ -1,0 +1,28 @@
+camera: 7.9 Hz (real time), 7.9 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+mission at 0 s: EXPLORE
+30 s: victim 0 at (15.26, -1.00, 0.97), horizontal error 0.378 m, height error 0.021 m
+30 s: victim 1 not found
+30 s: victim 2 at (2.33, 1.07, 0.96), horizontal error 0.037 m, height error 0.007 m
+60 s: victim 0 at (15.22, -0.98, 0.97), horizontal error 0.420 m, height error 0.022 m
+60 s: victim 1 not found
+60 s: victim 2 at (2.33, 1.07, 0.96), horizontal error 0.038 m, height error 0.006 m
+90 s: victim 0 at (15.35, -1.02, 0.97), horizontal error 0.298 m, height error 0.018 m
+90 s: victim 1 not found
+90 s: victim 2 at (2.33, 1.08, 0.96), horizontal error 0.038 m, height error 0.006 m
+shutdown request: [/me48b_victim_drive_test] Reason: new node registered with same name
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 357, in <module>
+    DriveTest(args.truth, args.out, args.areas).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 331, in run
+    return self.follow_mission()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 189, in follow_mission
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request

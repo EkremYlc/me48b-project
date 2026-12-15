@@ -1145,3 +1145,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   noktayı kaçırmış: robot yan dönükken görüş sınırında rampanın dar bir şeridi görünüyor, "en az 0.8 m geniş" şartı da onu duvar sayıyor. Oradan hiç ışın
   geçmediği için haritada tek ölçüm duvar çizmeye yetiyor. Düzeltme: genişlik şartı yalnız engel haritası için (insan bacağı) kaldı, SLAM'e giden
   ölçümde aranmıyor. Aynı kayıtta yeni kodla kaçak: 0 / 446. Turlar bu kodla baştan başlatıldı.
+- **Kayıt (`kayit15`, `kayit10`: robot gerçek konumla tümsekten geçip döner, bütün lazerler kaydedilir, sonra süzgeç bilgisayarda tekrar çalıştırılır):**
+  15°'de 1367 ölçümün 56'sında kaçak vardı. Hepsi inişte: (1) ana lazer 0.15 m önünde bir şey görüyor (robotun kendisi olmalı); haritada robotun durduğu
+  yer duvar oluyor; (2) inişin sonunda alçak ve orta lazer dik bir yüzey, ana lazer ise ondan yakın bir şey görüyor; sebebini bulamadım. Düzeltme:
+  0.3 m'den yakın ölçüm ve burun 3°'den çok aşağıdayken ana lazerin tamamı haritaya verilmez; uzaklık sınırı 9.5 → 8 m. Sonra kaçak: 15°'de 3 / 1367,
+  10°'de 13 / 1395 (yan duvarın dibinde 0.2 m'lik parçalar). Keşif turları bu kodla (`D-46_rampa/05`, `10`, `15`).

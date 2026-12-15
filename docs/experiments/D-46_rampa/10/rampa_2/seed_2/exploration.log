@@ -1,0 +1,75 @@
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 261.724000 according to authority /me48b_slam
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+[1mstarted roslaunch server http://127.0.0.1:56148/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797296540.317149, 40.126000]: exploring (start)
+[INFO] [1797296540.320124, 40.129000]: mission state: EXPLORE
+[INFO] [1797296540.340929, 40.149000]: goal (0.1, -0.3, 0 deg), 5.2 m2 of new floor
+[INFO] [1797296547.909015, 47.646000]: goal (0.1, -0.3, 30 deg), 3.5 m2 of new floor
+[INFO] [1797296549.429355, 49.144000]: goal (-0.8, -0.3, 10 deg), 3.6 m2 of new floor
+[INFO] [1797297541.534449, 114.126000]: too slow: (-0.8, -0.3)
+[INFO] [1797297541.562349, 114.154000]: goal (3.2, 0.1, 180 deg), 7.3 m2 of new floor
+[INFO] [1797299015.097464, 175.143000]: goal (3.7, 0.1, 175 deg), 3.2 m2 of new floor
+[INFO] [1797299021.643454, 181.649000]: goal (3.7, 0.1, 205 deg), 2.4 m2 of new floor
+[INFO] [1797299023.162228, 183.157000]: goal (4.1, 0.5, 340 deg), 2.1 m2 of new floor
+[INFO] [1797299037.422941, 197.155000]: goal (3.7, 0.1, 0 deg), 1.8 m2 of new floor
+[INFO] [1797299962.046733, 221.142000]: goal (3.2, 0.1, 0 deg), 2.2 m2 of new floor
+[INFO] [1797299985.283806, 244.155000]: goal (3.2, 0.1, 325 deg), 1.7 m2 of new floor
+[INFO] [1797299986.294439, 245.158000]: goal (3.7, 0.1, 320 deg), 1.3 m2 of new floor
+[INFO] [1797299996.441188, 255.154000]: goal (2.5, -0.3, 0 deg), 1.4 m2 of new floor
+[INFO] [1797300948.183979, 282.256000]: nothing left to look at; camera has seen 85 % of the known floor
+[INFO] [1797300948.555866, 282.626000]: going home: nothing left to explore
+[INFO] [1797300948.581913, 282.651000]: mission state: RETURN
+[INFO] [1797300968.014069, 301.626000]: going home: nothing left to explore
+[INFO] [1797301686.829556, 308.626000]: going home: nothing left to explore
+[INFO] [1797301693.872663, 315.626000]: mission state: FAILED
+[INFO] [1797301693.945795, 315.699000]: report with 2 victims written to /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/10/rampa_2/seed_2/report
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/ea697bc4-f820-11f1-bbd8-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-83213.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:55944/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [83235][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

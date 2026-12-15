@@ -1,0 +1,117 @@
+/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/scripts/virtual_display: line 18: exec: Xvfb: not found
+[31m[me48b_virtual_display-1] process has died [pid 79621, exit code 127, cmd /private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/scripts/virtual_display :99 __name:=me48b_virtual_display __log:=/Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/me48b_virtual_display-1.log].
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/me48b_virtual_display-1*.log[0m
+[33m[WARN] [1797290627.216861000]: Shutdown request received.[0m
+[33m[WARN] [1797290627.249823000]: Reason given for shutdown: [[/robot_state_publisher] Reason: new node registered with same name][0m
+[33m[WARN] [1797290627.394865000, 160.559000000]: Failed to meet update rate! Took 160.5589999999999975[0m
+[33m[WARN] [1797290627.396275000, 160.560000000]: Failed to meet update rate! Took 160.53999999999999204[0m
+[ERROR] [1797290627.953877, 161.124000]: Spawn service failed. Exiting.
+[31m[gazebo-2] process has died [pid 79622, exit code 255, cmd /Users/yalinb/ros_noetic/env/lib/gazebo_ros/gzserver -e ode /private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_worlds/worlds/test_ramp10_dark.world __name:=gazebo __log:=/Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/gazebo-2.log].
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/gazebo-2*.log[0m
+[31m[spawn_husky_model-8] process has died [pid 79632, exit code 1, cmd /Users/yalinb/ros_noetic/env/lib/gazebo_ros/spawn_model -x 0.0 -y 0.0 -z 0.1 -Y 0.0 -unpause -urdf -param robot_description -model husky __name:=spawn_husky_model __log:=/Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/spawn_husky_model-8.log].
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/spawn_husky_model-8*.log[0m
+[ERROR] [1797290628.875869, 161.099000]: Failed to load husky_joint_publisher
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/lib/controller_manager/spawner", line 220, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/controller_manager/spawner", line 198, in main
+    resp = load_controller(name)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 442, in __call__
+    return self.call(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 525, in call
+    raise ServiceException("service [%s] returned no response"%self.resolved_name)
+rospy.service.ServiceException: service [/controller_manager/load_controller] returned no response
+[31m[base_controller_spawner-3] process has died [pid 79623, exit code 1, cmd /Users/yalinb/ros_noetic/env/lib/controller_manager/spawner husky_joint_publisher husky_velocity_controller __name:=base_controller_spawner __log:=/Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/base_controller_spawner-3.log].
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/base_controller_spawner-3*.log[0m
+... logging to /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-79603.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/launch/sim.launch
+[1mstarted roslaunch server http://127.0.0.1:52268/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /ekf_localization/base_link_frame: base_link
+ * /ekf_localization/frequency: 50
+ * /ekf_localization/imu0: imu/data
+ * /ekf_localization/imu0_config: [False, False, Fa...
+ * /ekf_localization/imu0_differential: True
+ * /ekf_localization/imu0_queue_size: 10
+ * /ekf_localization/imu0_remove_gravitational_acceleration: True
+ * /ekf_localization/odom0: husky_velocity_co...
+ * /ekf_localization/odom0_config: [False, False, Fa...
+ * /ekf_localization/odom0_differential: False
+ * /ekf_localization/odom0_queue_size: 10
+ * /ekf_localization/odom_frame: odom
+ * /ekf_localization/predict_to_current_time: True
+ * /ekf_localization/two_d_mode: True
+ * /ekf_localization/world_frame: odom
+ * /gazebo/enable_ros_network: True
+ * /husky_joint_publisher/publish_rate: 50
+ * /husky_joint_publisher/type: joint_state_contr...
+ * /husky_velocity_controller/angular/z/has_acceleration_limits: True
+ * /husky_velocity_controller/angular/z/has_velocity_limits: True
+ * /husky_velocity_controller/angular/z/max_acceleration: 6.0
+ * /husky_velocity_controller/angular/z/max_velocity: 2.0
+ * /husky_velocity_controller/base_frame_id: base_link
+ * /husky_velocity_controller/cmd_vel_timeout: 0.25
+ * /husky_velocity_controller/enable_odom_tf: False
+ * /husky_velocity_controller/left_wheel: ['front_left_whee...
+ * /husky_velocity_controller/linear/x/has_acceleration_limits: True
+ * /husky_velocity_controller/linear/x/has_velocity_limits: True
+ * /husky_velocity_controller/linear/x/max_acceleration: 3.0
+ * /husky_velocity_controller/linear/x/max_velocity: 1.0
+ * /husky_velocity_controller/pose_covariance_diagonal: [0.001, 0.001, 0....
+ * /husky_velocity_controller/publish_cmd: True
+ * /husky_velocity_controller/publish_rate: 50
+ * /husky_velocity_controller/right_wheel: ['front_right_whe...
+ * /husky_velocity_controller/twist_covariance_diagonal: [0.001, 0.001, 0....
+ * /husky_velocity_controller/type: diff_drive_contro...
+ * /husky_velocity_controller/velocity_rolling_window_size: 2
+ * /husky_velocity_controller/wheel_radius_multiplier: 1.0
+ * /husky_velocity_controller/wheel_separation_multiplier: 1.2
+ * /me48b/spawn_pose/x: 0.0
+ * /me48b/spawn_pose/y: 0.0
+ * /me48b/spawn_pose/yaw: 0.0
+ * /robot_description: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /twist_marker_server/link_name: base_link
+ * /twist_mux/locks: [{'name': 'e_stop...
+ * /twist_mux/topics: [{'name': 'joy', ...
+ * /use_sim_time: True
+
+NODES
+  /
+    base_controller_spawner (controller_manager/spawner)
+    ekf_localization (robot_localization/ekf_localization_node)
+    gazebo (gazebo_ros/gzserver)
+    me48b_virtual_display (me48b_bringup/virtual_display)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    spawn_husky_model (gazebo_ros/spawn_model)
+    twist_marker_server (interactive_marker_twist_server/marker_server)
+    twist_mux (twist_mux/twist_mux)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/launch/sim.launch http://127.0.0.1:11700
+[1mprocess[me48b_virtual_display-1]: started with pid [79621][0m
+[1mprocess[gazebo-2]: started with pid [79622][0m
+[1mprocess[base_controller_spawner-3]: started with pid [79623][0m
+[1mprocess[robot_state_publisher-4]: started with pid [79626][0m
+[1mprocess[ekf_localization-5]: started with pid [79629][0m
+[1mprocess[twist_mux-6]: started with pid [79630][0m
+[1mprocess[twist_marker_server-7]: started with pid [79631][0m
+[1mprocess[spawn_husky_model-8]: started with pid [79632][0m
+[1m[robot_state_publisher-4] process has finished cleanly
+log file: /Users/yalinb/.ros/log/06236b74-f815-11f1-ad20-0e4ac04ca94f/robot_state_publisher-4*.log[0m
+[twist_marker_server-7] killing on exit
+[twist_mux-6] killing on exit
+[ekf_localization-5] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

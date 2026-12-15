@@ -1,0 +1,253 @@
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 144.032000 according to authority /me48b_slam
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 189.729000 according to authority /me48b_slam
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 459.877000 according to authority /me48b_slam
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+[1mstarted roslaunch server http://127.0.0.1:61017/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797302697.171821, 41.608000]: exploring (start)
+[INFO] [1797302697.174843, 41.610000]: mission state: EXPLORE
+[INFO] [1797302697.197178, 41.633000]: goal (0.1, -0.3, 0 deg), 5.5 m2 of new floor
+[INFO] [1797303604.194256, 49.118000]: goal (0.1, -0.3, 30 deg), 3.7 m2 of new floor
+[INFO] [1797303605.703131, 50.620000]: goal (3.7, 0.5, 190 deg), 6.1 m2 of new floor
+[INFO] [1797303626.956920, 71.632000]: goal (2.9, -0.3, 170 deg), 5.6 m2 of new floor
+[INFO] [1797303628.485885, 73.131000]: goal (3.7, -0.3, 0 deg), 3.1 m2 of new floor
+[INFO] [1797303636.617849, 81.133000]: goal (3.2, -0.3, 0 deg), 2.5 m2 of new floor
+[INFO] [1797304582.069415, 101.133000]: goal (3.2, 0.1, 335 deg), 2.1 m2 of new floor
+[INFO] [1797304582.570270, 101.633000]: goal (2.9, -0.3, 30 deg), 2.1 m2 of new floor
+[INFO] [1797304597.259943, 116.142000]: goal (4.1, 0.1, 0 deg), 2.1 m2 of new floor
+[INFO] [1797304600.300569, 119.135000]: goal (5.7, 0.5, 345 deg), 2.6 m2 of new floor
+[INFO] [1797304605.916325, 124.634000]: goal (5.7, 0.1, 170 deg), 1.7 m2 of new floor
+[INFO] [1797304612.018048, 130.644000]: goal (8.1, -0.3, 5 deg), 4.8 m2 of new floor
+[INFO] [1797304616.061659, 134.608000]: still stuck: clearing the costmaps
+[INFO] [1797305527.062030, 143.628000]: goal (8.5, -0.3, 160 deg), 2.4 m2 of new floor
+[INFO] [1797305562.131180, 154.143000]: goal (8.5, -0.3, 190 deg), 2.3 m2 of new floor
+[INFO] [1797305563.680003, 155.639000]: goal (9.7, -0.3, 0 deg), 2.7 m2 of new floor
+[INFO] [1797305590.755421, 182.147000]: goal (9.7, 0.5, 0 deg), 1.7 m2 of new floor
+[INFO] [1797306527.688495, 194.628000]: goal (9.7, 0.1, 165 deg), 1.2 m2 of new floor
+[INFO] [1797306535.776168, 202.645000]: goal (10.5, 0.1, 0 deg), 3.2 m2 of new floor
+[INFO] [1797307495.258100, 236.129000]: goal (10.5, -0.3, 0 deg), 1.4 m2 of new floor
+[INFO] [1797307509.403252, 250.145000]: goal (13.2, -0.3, 10 deg), 4.0 m2 of new floor
+[INFO] [1797307519.078146, 259.668000]: goal (13.6, -0.3, 15 deg), 3.3 m2 of new floor
+[INFO] [1797307520.605073, 261.156000]: goal (14.9, 0.5, 5 deg), 3.4 m2 of new floor
+[INFO] [1797308503.367911, 318.166000]: goal (16.5, -0.3, 0 deg), 4.4 m2 of new floor
+[INFO] [1797308507.409972, 322.173000]: goal (17.6, -0.3, 15 deg), 2.8 m2 of new floor
+[INFO] [1797308995.878130, 328.137000]: goal (18.9, -0.3, 5 deg), 1.4 m2 of new floor
+[INFO] [1797309002.408681, 334.608000]: not reached: (18.9, -0.3)
+[INFO] [1797309002.463878, 334.662000]: goal (18.1, 0.5, 5 deg), 1.2 m2 of new floor
+[INFO] [1797309008.975002, 341.108000]: not reached: (18.1, 0.5)
+[INFO] [1797309009.046438, 341.179000]: goal (16.9, 0.5, 0 deg), 1.7 m2 of new floor
+[INFO] [1797309015.677531, 347.608000]: not reached: (16.9, 0.5)
+[INFO] [1797309015.782138, 347.702000]: goal (18.9, 0.5, 30 deg), 0.6 m of wall
+[INFO] [1797309022.270286, 354.108000]: not reached: (18.9, 0.5)
+[INFO] [1797309022.419949, 354.247000]: goal (13.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797309028.894991, 360.608000]: not reached: (13.2, -0.3)
+[INFO] [1797309028.995230, 360.704000]: goal (12.1, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797309035.465826, 367.108000]: not reached: (12.1, -0.3)
+[INFO] [1797309035.566654, 367.207000]: goal (11.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797309966.879552, 374.108000]: not reached: (11.2, -0.3)
+[INFO] [1797309966.936165, 374.164000]: goal (10.5, -0.3, 0 deg), 0.4 m of wall
+[INFO] [1797309973.473761, 380.608000]: not reached: (10.5, -0.3)
+[INFO] [1797309973.570799, 380.703000]: goal (0.1, -0.3, 70 deg), 1.4 m of wall
+[INFO] [1797309980.048606, 387.108000]: not reached: (0.1, -0.3)
+[INFO] [1797309980.159186, 387.217000]: goal (-0.8, -0.3, 50 deg), 1.4 m of wall
+[INFO] [1797309987.206797, 394.108000]: not reached: (-0.8, -0.3)
+[INFO] [1797309987.319951, 394.219000]: goal (20.5, 0.9, 0 deg), 1.3 m of wall
+[INFO] [1797309994.314244, 401.108000]: not reached: (20.5, 0.9)
+[INFO] [1797309994.452261, 401.243000]: goal (19.7, -0.3, 25 deg), 0.9 m of wall
+[INFO] [1797310000.881403, 407.608000]: not reached: (19.7, -0.3)
+[INFO] [1797310000.989531, 407.714000]: goal (12.9, 0.5, 345 deg), 0.5 m of wall
+[INFO] [1797310933.256955, 414.608000]: not reached: (12.9, 0.5)
+[INFO] [1797310933.353819, 414.708000]: goal (12.1, 0.5, 350 deg), 0.5 m of wall
+[INFO] [1797310940.294109, 421.608000]: not reached: (12.1, 0.5)
+[INFO] [1797310940.386001, 421.699000]: goal (11.2, 0.5, 355 deg), 0.5 m of wall
+[INFO] [1797310946.907657, 428.108000]: not reached: (11.2, 0.5)
+[INFO] [1797310947.060419, 428.256000]: goal (14.5, 0.5, 340 deg), 0.3 m of wall
+[INFO] [1797310953.487263, 434.608000]: not reached: (14.5, 0.5)
+[INFO] [1797310953.601875, 434.721000]: goal (13.6, 0.5, 345 deg), 0.3 m of wall
+[INFO] [1797310960.068929, 441.108000]: not reached: (13.6, 0.5)
+[INFO] [1797310960.180666, 441.219000]: goal (10.5, 0.5, 350 deg), 0.4 m of wall
+[INFO] [1797310967.232813, 448.108000]: not reached: (10.5, 0.5)
+[INFO] [1797310967.341936, 448.215000]: goal (0.1, 0.5, 160 deg), 0.8 m of wall
+[INFO] [1797310973.806152, 454.608000]: not reached: (0.1, 0.5)
+[INFO] [1797310973.913208, 454.713000]: goal (-0.8, 0.5, 30 deg), 0.8 m of wall
+[INFO] [1797311904.703052, 461.108000]: not reached: (-0.8, 0.5)
+[INFO] [1797311904.805971, 461.209000]: goal (18.9, -0.3, 5 deg), 1.4 m2 of new floor
+[INFO] [1797311911.752243, 468.108000]: not reached: (18.9, -0.3)
+[INFO] [1797311911.803860, 468.159000]: goal (18.1, 0.5, 5 deg), 1.2 m2 of new floor
+[INFO] [1797311918.321560, 474.608000]: not reached: (18.1, 0.5)
+[INFO] [1797311918.416916, 474.701000]: goal (16.9, 0.5, 0 deg), 1.7 m2 of new floor
+[INFO] [1797311924.947184, 481.108000]: not reached: (16.9, 0.5)
+[INFO] [1797311925.063358, 481.222000]: goal (18.9, 0.5, 30 deg), 0.6 m of wall
+[INFO] [1797311931.528765, 487.608000]: not reached: (18.9, 0.5)
+[INFO] [1797311931.642380, 487.720000]: goal (13.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797311938.122199, 494.108000]: not reached: (13.2, -0.3)
+[INFO] [1797311938.234446, 494.219000]: goal (12.1, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797311944.760480, 500.608000]: not reached: (12.1, -0.3)
+[INFO] [1797311944.853922, 500.700000]: goal (11.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797312654.777956, 507.108000]: not reached: (11.2, -0.3)
+[INFO] [1797312654.845866, 507.174000]: goal (10.5, -0.3, 0 deg), 0.4 m of wall
+[INFO] [1797312661.386168, 513.608000]: not reached: (10.5, -0.3)
+[INFO] [1797312661.573322, 513.783000]: goal (0.1, -0.3, 70 deg), 1.4 m of wall
+[INFO] [1797312668.039954, 520.108000]: not reached: (0.1, -0.3)
+[INFO] [1797312668.149995, 520.215000]: goal (-0.8, -0.3, 50 deg), 1.4 m of wall
+[INFO] [1797312675.173826, 527.108000]: not reached: (-0.8, -0.3)
+[INFO] [1797312675.304655, 527.237000]: goal (20.5, 0.9, 0 deg), 1.3 m of wall
+[INFO] [1797312681.777782, 533.608000]: not reached: (20.5, 0.9)
+[INFO] [1797312681.922904, 533.751000]: goal (19.7, -0.3, 25 deg), 0.9 m of wall
+[INFO] [1797312688.357501, 540.108000]: not reached: (19.7, -0.3)
+[INFO] [1797312688.485794, 540.230000]: goal (12.9, 0.5, 345 deg), 0.5 m of wall
+[INFO] [1797312695.018332, 546.608000]: not reached: (12.9, 0.5)
+[INFO] [1797312695.187849, 546.775000]: goal (12.1, 0.5, 350 deg), 0.5 m of wall
+[INFO] [1797313601.193665, 553.108000]: not reached: (12.1, 0.5)
+[INFO] [1797313601.268189, 553.181000]: goal (11.2, 0.5, 355 deg), 0.5 m of wall
+[INFO] [1797313607.749431, 559.608000]: not reached: (11.2, 0.5)
+[INFO] [1797313607.875352, 559.731000]: goal (14.5, 0.5, 340 deg), 0.3 m of wall
+[INFO] [1797313614.825341, 566.608000]: not reached: (14.5, 0.5)
+[INFO] [1797313614.932433, 566.713000]: goal (13.6, 0.5, 345 deg), 0.3 m of wall
+[INFO] [1797313621.351942, 573.108000]: not reached: (13.6, 0.5)
+[INFO] [1797313621.423793, 573.179000]: goal (10.5, 0.5, 350 deg), 0.4 m of wall
+[INFO] [1797313627.878304, 579.608000]: not reached: (10.5, 0.5)
+[INFO] [1797313627.949493, 579.678000]: goal (0.1, 0.5, 160 deg), 0.8 m of wall
+[INFO] [1797313634.414541, 586.108000]: not reached: (0.1, 0.5)
+[INFO] [1797313634.485324, 586.178000]: goal (-0.8, 0.5, 30 deg), 0.8 m of wall
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 641.538000 according to authority /me48b_slam
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+[INFO] [1797313640.947519, 592.608000]: not reached: (-0.8, 0.5)
+[INFO] [1797313641.064421, 592.725000]: goal (18.9, -0.3, 5 deg), 1.4 m2 of new floor
+[INFO] [1797314571.742533, 599.108000]: not reached: (18.9, -0.3)
+[INFO] [1797314571.789206, 599.154000]: goal (18.1, 0.5, 5 deg), 1.2 m2 of new floor
+[INFO] [1797314578.273544, 605.608000]: not reached: (18.1, 0.5)
+[INFO] [1797314578.335507, 605.669000]: goal (16.9, 0.5, 0 deg), 1.7 m2 of new floor
+[INFO] [1797314584.813029, 612.108000]: not reached: (16.9, 0.5)
+[INFO] [1797314584.886899, 612.180000]: goal (18.9, 0.5, 30 deg), 0.6 m of wall
+[INFO] [1797314591.345009, 618.608000]: not reached: (18.9, 0.5)
+[INFO] [1797314591.417051, 618.679000]: goal (13.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797314597.876824, 625.108000]: not reached: (13.2, -0.3)
+[INFO] [1797314597.949812, 625.181000]: goal (12.1, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797314604.408716, 631.608000]: not reached: (12.1, -0.3)
+[INFO] [1797314604.482122, 631.681000]: goal (11.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797314610.940722, 638.108000]: not reached: (11.2, -0.3)
+[INFO] [1797314611.010957, 638.178000]: goal (10.5, -0.3, 0 deg), 0.4 m of wall
+[INFO] [1797315541.763609, 644.608000]: not reached: (10.5, -0.3)
+[INFO] [1797315541.835748, 644.680000]: goal (0.1, -0.3, 70 deg), 1.4 m of wall
+[INFO] [1797315548.295118, 651.108000]: not reached: (0.1, -0.3)
+[INFO] [1797315548.366458, 651.179000]: goal (-0.8, -0.3, 50 deg), 1.4 m of wall
+[INFO] [1797315554.826816, 657.608000]: not reached: (-0.8, -0.3)
+[INFO] [1797315554.907249, 657.687000]: goal (20.5, 0.9, 0 deg), 1.3 m of wall
+[INFO] [1797315561.358750, 664.108000]: not reached: (20.5, 0.9)
+[INFO] [1797315561.438850, 664.188000]: goal (19.7, -0.3, 25 deg), 0.9 m of wall
+[INFO] [1797315567.891357, 670.608000]: not reached: (19.7, -0.3)
+[INFO] [1797315567.969957, 670.685000]: goal (12.9, 0.5, 345 deg), 0.5 m of wall
+[INFO] [1797315574.423105, 677.108000]: not reached: (12.9, 0.5)
+[INFO] [1797315574.503014, 677.187000]: goal (12.1, 0.5, 350 deg), 0.5 m of wall
+[INFO] [1797315580.955482, 683.608000]: not reached: (12.1, 0.5)
+[INFO] [1797315581.036428, 683.688000]: goal (11.2, 0.5, 355 deg), 0.5 m of wall
+[INFO] [1797316487.328326, 690.608000]: not reached: (11.2, 0.5)
+[INFO] [1797316487.408731, 690.688000]: goal (14.5, 0.5, 340 deg), 0.3 m of wall
+[INFO] [1797316493.859039, 697.108000]: not reached: (14.5, 0.5)
+[INFO] [1797316493.936639, 697.185000]: goal (13.6, 0.5, 345 deg), 0.3 m of wall
+[INFO] [1797316500.391471, 703.608000]: not reached: (13.6, 0.5)
+[INFO] [1797316500.469524, 703.685000]: goal (10.5, 0.5, 350 deg), 0.4 m of wall
+[INFO] [1797316506.923511, 710.108000]: not reached: (10.5, 0.5)
+[INFO] [1797316507.002292, 710.186000]: goal (0.1, 0.5, 160 deg), 0.8 m of wall
+[INFO] [1797316513.455178, 716.608000]: not reached: (0.1, 0.5)
+[INFO] [1797316513.533831, 716.686000]: goal (-0.8, 0.5, 30 deg), 0.8 m of wall
+[INFO] [1797316519.987250, 723.108000]: not reached: (-0.8, 0.5)
+[INFO] [1797316520.123565, 723.244000]: goal (18.9, -0.3, 5 deg), 1.4 m2 of new floor
+[INFO] [1797316526.519017, 729.608000]: not reached: (18.9, -0.3)
+[INFO] [1797316526.572802, 729.662000]: goal (18.1, 0.5, 5 deg), 1.2 m2 of new floor
+[INFO] [1797316875.722294, 736.108000]: not reached: (18.1, 0.5)
+[INFO] [1797316875.797432, 736.182000]: goal (16.9, 0.5, 0 deg), 1.7 m2 of new floor
+[INFO] [1797316882.268300, 742.608000]: not reached: (16.9, 0.5)
+[INFO] [1797316882.352758, 742.692000]: goal (18.9, 0.5, 30 deg), 0.6 m of wall
+[INFO] [1797316888.820242, 749.108000]: not reached: (18.9, 0.5)
+[INFO] [1797316888.949529, 749.228000]: goal (13.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797316895.370090, 755.608000]: not reached: (13.2, -0.3)
+[INFO] [1797316895.453260, 755.690000]: goal (12.1, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797316901.900337, 762.108000]: not reached: (12.1, -0.3)
+[INFO] [1797316901.990144, 762.198000]: goal (11.2, -0.3, 5 deg), 0.5 m of wall
+[INFO] [1797316908.452975, 768.608000]: not reached: (11.2, -0.3)
+[INFO] [1797316908.539323, 768.693000]: goal (10.5, -0.3, 0 deg), 0.4 m of wall
+[INFO] [1797316914.983198, 775.108000]: not reached: (10.5, -0.3)
+[INFO] [1797316915.060215, 775.184000]: goal (0.1, -0.3, 70 deg), 1.4 m of wall
+[INFO] [1797316921.529709, 781.608000]: not reached: (0.1, -0.3)
+[INFO] [1797316921.611411, 781.689000]: goal (-0.8, -0.3, 50 deg), 1.4 m of wall
+[INFO] [1797316928.057718, 788.108000]: not reached: (-0.8, -0.3)
+[INFO] [1797316928.143443, 788.194000]: goal (20.5, 0.9, 0 deg), 1.3 m of wall
+[INFO] [1797316934.589276, 794.608000]: not reached: (20.5, 0.9)
+[INFO] [1797316934.676771, 794.695000]: goal (19.7, -0.3, 25 deg), 0.9 m of wall
+[INFO] [1797316941.116167, 801.108000]: not reached: (19.7, -0.3)
+[INFO] [1797316941.201256, 801.192000]: goal (12.9, 0.5, 345 deg), 0.5 m of wall
+[INFO] [1797316947.645446, 807.608000]: not reached: (12.9, 0.5)
+[INFO] [1797316947.731590, 807.693000]: goal (12.1, 0.5, 350 deg), 0.5 m of wall
+[INFO] [1797316954.174863, 814.108000]: not reached: (12.1, 0.5)
+[INFO] [1797316954.261372, 814.193000]: goal (11.2, 0.5, 355 deg), 0.5 m of wall
+[INFO] [1797316960.703304, 820.608000]: not reached: (11.2, 0.5)
+[INFO] [1797316960.789244, 820.694000]: goal (14.5, 0.5, 340 deg), 0.3 m of wall
+[INFO] [1797316967.230457, 827.108000]: not reached: (14.5, 0.5)
+[INFO] [1797316967.317346, 827.194000]: goal (13.6, 0.5, 345 deg), 0.3 m of wall
+[INFO] [1797316973.758293, 833.608000]: not reached: (13.6, 0.5)
+[INFO] [1797316973.845814, 833.694000]: goal (10.5, 0.5, 350 deg), 0.4 m of wall
+[INFO] [1797316980.287332, 840.108000]: not reached: (10.5, 0.5)
+[INFO] [1797316980.373674, 840.193000]: goal (0.1, 0.5, 160 deg), 0.8 m of wall
+[INFO] [1797316986.814711, 846.608000]: not reached: (0.1, 0.5)
+[INFO] [1797316986.903762, 846.696000]: goal (-0.8, 0.5, 30 deg), 0.8 m of wall
+[INFO] [1797316993.340730, 853.108000]: not reached: (-0.8, 0.5)
+[INFO] [1797316993.426550, 853.193000]: nothing left to look at; camera has seen 88 % of the known floor
+[INFO] [1797316993.846195, 853.608000]: going home: nothing left to explore
+[INFO] [1797316993.864018, 853.625000]: mission state: RETURN
+[INFO] [1797317084.239198, 943.608000]: going home: nothing left to explore
+[INFO] [1797317091.272241, 950.608000]: going home: nothing left to explore
+[INFO] [1797317098.301782, 957.608000]: mission state: FAILED
+[INFO] [1797317098.381472, 957.686000]: report with 3 victims written to /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/05/rampa_2/seed_2/report
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/3edbce56-f82f-11f1-8d36-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-85720.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:60906/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [85743][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -33,3 +33,38 @@ mission at 0 s: EXPLORE
 90 s: victim 0 at (20.91, 1.10, -0.57), horizontal error 2.130 m, height error -1.520 m
 90 s: victim 1 not found
 90 s: victim 2 at (3.28, 1.14, 0.96), horizontal error 0.026 m, height error 0.007 m
+120 s: victim 0 at (20.69, 1.07, -0.56), horizontal error 2.353 m, height error -1.513 m
+120 s: victim 1 not found
+120 s: victim 2 at (3.01, 1.14, 1.00), horizontal error 0.248 m, height error 0.053 m
+mission at 129 s: RETURN
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 523, in call
+    responses = transport.receive_once()
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_base.py", line 744, in receive_once
+    self.stat_bytes += recv_buff(sock, b, p.buff_size)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_base.py", line 111, in recv_buff
+    raise TransportTerminated("unable to receive data from sender, check sender's logs for details")
+rospy.exceptions.TransportTerminated: unable to receive data from sender, check sender's logs for details
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 357, in <module>
+    DriveTest(args.truth, args.out, args.areas).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 331, in run
+    return self.follow_mission()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/victim_drive_test", line 182, in follow_mission
+    self.record(self.get_state("husky", "world").pose)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 442, in __call__
+    return self.call(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 533, in call
+    raise ServiceException("transport error completing service call: %s"%(str(e)))
+rospy.service.ServiceException: transport error completing service call: unable to receive data from sender, check sender's logs for details
+me48b_mission/scripts/run_victim_experiment: line 90: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/05/rampa_1/seed_1/map_saver.log: No such file or directory
+me48b_mission/scripts/run_victim_experiment: line 91: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/05/rampa_1/seed_1/top.txt: No such file or directory
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/05/rampa_1

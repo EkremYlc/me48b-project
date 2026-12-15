@@ -1,0 +1,63 @@
+[1mstarted roslaunch server http://127.0.0.1:59743/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+[INFO] [1797317151.233845, 34.818000]: exploring (start)
+[INFO] [1797317151.235696, 34.820000]: mission state: EXPLORE
+[INFO] [1797317151.247253, 34.831000]: goal (0.1, -0.3, 0 deg), 4.4 m2 of new floor
+[INFO] [1797317158.277239, 41.829000]: goal (0.1, -0.3, 30 deg), 2.7 m2 of new floor
+[INFO] [1797317159.780299, 43.328000]: goal (-0.8, -0.3, 10 deg), 3.9 m2 of new floor
+[INFO] [1797317225.062168, 108.318000]: too slow: (-0.8, -0.3)
+[INFO] [1797317225.078095, 108.334000]: goal (3.7, 0.5, 185 deg), 5.2 m2 of new floor
+[INFO] [1797317235.610848, 118.818000]: still stuck: clearing the costmaps
+[INFO] [1797317257.736484, 140.832000]: goal (2.1, -0.3, 170 deg), 5.5 m2 of new floor
+[INFO] [1797317264.250760, 147.318000]: not reached: (2.1, -0.3)
+[INFO] [1797317264.267987, 147.335000]: goal (5.2, 0.1, 165 deg), 2.3 m2 of new floor
+shutdown request: [/me48b_mission_manager] Reason: new node registered with same name
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 226, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/mission_manager", line 219, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/12f2ffd4-f853-11f1-804b-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-92284.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:59725/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 900
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/launch/exploration.launch http://127.0.0.1:11700
+[1mprocess[me48b_mission_manager-1]: started with pid [92303][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,32 @@
+victim 0: x = 16.13, y = 1.09, turned -170 deg
+victim 1: x = 20.57, y = 1.13, turned 70 deg
+victim 2: x = 3.26, y = 1.13, turned 125 deg
+Traceback (most recent call last):
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 523, in call
+    responses = transport.receive_once()
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_base.py", line 744, in receive_once
+    self.stat_bytes += recv_buff(sock, b, p.buff_size)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_base.py", line 111, in recv_buff
+    raise TransportTerminated("unable to receive data from sender, check sender's logs for details")
+rospy.exceptions.TransportTerminated: unable to receive data from sender, check sender's logs for details
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/place_victims", line 100, in <module>
+    main()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/place_victims", line 87, in main
+    spawn(boxes)
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/place_victims", line 64, in spawn
+    add("victim_box_{}".format(number), "victim_box_{}".format(number), x, y, z + CRATE, yaw)
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_mission/scripts/place_victims", line 58, in add
+    result = spawn_model(name, sdf, "", pose, "world")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 442, in __call__
+    return self.call(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/impl/tcpros_service.py", line 533, in call
+    raise ServiceException("transport error completing service call: %s"%(str(e)))
+rospy.service.ServiceException: transport error completing service call: unable to receive data from sender, check sender's logs for details
