@@ -1153,6 +1153,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (yalnız yakınken: ulaşılamayan hedef de aynı mesajı veriyor).
 - **Yöntem:** Önce Mac'te yerleşim 105 (aynı yerleşim, olay tekrar olmayabilir) ve 19; sonra yeni final sınavı (D-48).
 - **Beklenti (2026-12-15, deneyden önce):** İki tur da eve döner, 10/10 kazazede, 60 s'den uzun duran yok.
+- **Sonuç (Mac, `D-47_gomulme/`):**
+
+  | Tur | Eve döndü | Bulunan | Ort. hata | En kötü | Süre | En uzun durma | SLAM hatası |
+  |---|---|---|---|---|---|---|---|
+  | 105 | evet | 5/5 | 0.11 m | 0.22 m | 2215 s | 2 s | 0.40 m |
+  | 19 | evet | 5/5 | 0.10 m | 0.19 m | 2430 s | 3 s | 0.33 m |
+
+  Beklenti tuttu: iki tur eve döndü, 10/10, en uzun durma 3 s. Tur 105'teki olay bu sefer çıkmadı (aynı yerleşimde robot başka yoldan gitti),
+  yani düzeltmenin o anı kurtardığını bu koşu tek başına göstermiyor; yalnız düzeltmenin bir şeyi bozmadığını gösteriyor. Asıl sınav D-48.
 
 ## D-48: Final sınavı, ikinci deneme (K-037)
 
