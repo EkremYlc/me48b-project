@@ -28,8 +28,10 @@ def stuck(grid, resolution, origin, pose, margin=0.25):
     return bool((_cells(grid, resolution, origin, pose, (-x, x), (-y, y)) >= LETHAL).any())
 
 
-def room_behind(grid, resolution, origin, pose, distance, margin=0.08):
-    """The strip that the robot needs to drive `distance` backwards is known and free of obstacles."""
+def room_behind(grid, resolution, origin, pose, distance, margin=0.08, wall=LETHAL):
+    """The strip that the robot needs to drive `distance` backwards is known and free of obstacles (cells >= `wall`).
+    A negative distance: the same in front of the robot."""
     y = WIDTH / 2 + margin
-    strip = _cells(grid, resolution, origin, pose, (-LENGTH / 2 - distance - margin, -LENGTH / 2), (-y, y))
-    return bool(((strip >= 0) & (strip < LETHAL)).all())
+    x = (-LENGTH / 2 - distance - margin, -LENGTH / 2) if distance > 0 else (LENGTH / 2, LENGTH / 2 - distance + margin)
+    strip = _cells(grid, resolution, origin, pose, x, (-y, y))
+    return bool(((strip >= 0) & (strip < wall)).all())

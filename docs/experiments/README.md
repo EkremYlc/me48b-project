@@ -1129,3 +1129,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Geçme şartları (2026-12-15, deneyden önce; K-037):** en az 19/20 eve dönüş, 100/100 kazazede, ortalama hata en çok 0.30 m, en çok 1 turda dokunma, her turda
   harita ve rapor.
 - **Beklenti:** (1) 20/20 eve döner. (2) 98-100 kazazede; 100/100 olmasına yarı yarıya ihtimal veriyorum. (3) Ortalama hata 0.10-0.15 m. (4) Süre ~1900 s.
+
+## D-47: Duvara gömülme düzeltmesi (D-45, tur 105)
+
+- **Ne oldu (D-45, tur 105):** Robot 665. saniyede bir duvarın yanında takıldı; iki kez geri çıkamayınca haritaları temizledi ve hemen geri gitti.
+  Arkasını gören bir sensör yok; temizlenen yerel haritada arkası boş görünüyordu, 1 m geri gidip duvara girdi (SLAM haritasında robotun durduğu yer
+  duvar). Sonra `move_base` hiçbir hedefe yol bulamadı ("Failed to get a plan"); bu mesaj geri çıkma kontrolünü tetiklemiyordu. 1732 s orada kaldı,
+  5 kazazededen 4'ü, eve dönmedi.
+- **Düzeltme (`mission_manager`, `back_up.py`):** (1) Geri gitmeden önce SLAM haritasına da bakılır; haritadaki duvarlar temizlenmez. (2) Arkada yer
+  yoksa ve önü boşsa 0.1-0.4 m ileri gider. (3) 10 s içinde 4 kez "Failed to get a plan" gelir ve robot bir şeye çok yakınsa, bu da takılma sayılır
+  (yalnız yakınken: ulaşılamayan hedef de aynı mesajı veriyor).
+- **Yöntem:** Önce Mac'te yerleşim 105 (aynı yerleşim, olay tekrar olmayabilir) ve 19; sonra yeni final sınavı (D-48).
+- **Beklenti (2026-12-15, deneyden önce):** İki tur da eve döner, 10/10 kazazede, 60 s'den uzun duran yok.

@@ -47,7 +47,7 @@ class Manager:
         self.launcher.start()
         self.explorer, self.nothing_left = None, False
         self.back_up_allowed = rospy.get_param("~back_up", True)
-        self.costmap, self.failures, self.backed_up, self.tries = None, [], [], []
+        self.costmap, self.failures, self.backed_up, self.tries, self.plan_failures = None, [], [], [], []
         self.cmd = rospy.Publisher("/back_up/cmd_vel", Twist, queue_size=1)
         # full map every time: always_send_full_costmap in costmap_local.yaml
         rospy.Subscriber("/move_base/local_costmap/costmap", OccupancyGrid, self.on_costmap, queue_size=1)
@@ -99,12 +99,23 @@ class Manager:
             self.nothing_left = True
         elif msg.name == "/move_base" and "failed to produce path" in msg.msg:
             self.failures.append(msg.header.stamp.to_sec())     # about 10 per second while it is blocked
+        elif msg.name == "/move_base" and "Failed to get a plan" in msg.msg:
+            # no path from where the robot stands, about once a second; it once stood in a wall for 29 minutes (D-45, run 105)
+            self.plan_failures.append(msg.header.stamp.to_sec())
 
     def watch_out(self):
         now = rospy.Time.now().to_sec()
         self.failures = [t for t in self.failures if t > now - BLOCKED]
         self.backed_up = [t for t in self.backed_up if t > now - 60]
-        if len(self.failures) > 6 * BLOCKED and len(self.backed_up) < MOST_IN_A_MINUTE:
+        self.plan_failures = [t for t in self.plan_failures if t > now - 10]
+        # a goal that can not be reached gives the same message: only when the robot really stands at something
+        try:
+            no_plan = len(self.plan_failures) >= 4 and self.costmap is not None and stuck(*self.where())
+        except tf2_ros.TransformException:
+            no_plan = False
+        if no_plan:
+            self.plan_failures = []
+        if (len(self.failures) > 6 * BLOCKED or no_plan) and len(self.backed_up) < MOST_IN_A_MINUTE:
             tries = self.tries = [t for t in self.tries if t > now - 60] + [now]
             if len(tries) > FORGET_AFTER:
                 # Legs seen by the low laser are never erased, and odometry drifts: after a while copies of them stand all
@@ -119,29 +130,49 @@ class Manager:
     def on_costmap(self, msg):
         self.costmap = msg
 
+    def where(self):
+        """The local costmap and the robot's pose in it, for back_up.py."""
+        info = self.costmap.info
+        grid = np.array(self.costmap.data, np.int16).reshape(info.height, info.width)
+        t = self.tf.lookup_transform(self.costmap.header.frame_id, "base_link", rospy.Time(0)).transform
+        pose = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
+        return grid, info.resolution, (info.origin.position.x, info.origin.position.y), pose
+
+    def room(self, where, distance):
+        """Room to drive `distance` backwards (forwards if negative), in the local costmap and in the SLAM map. The costmap
+        alone is not enough: nothing looks behind the robot, and after clear_costmaps everything there looks free. That is
+        how the robot once backed into a wall (D-45, run 105). The map keeps the walls it has seen."""
+        if not room_behind(*where, distance=distance):
+            return False
+        pose, m = self.pose(), self.map
+        if pose is None or m is None:
+            return True
+        grid = np.maximum(np.array(m.data, np.int16).reshape(m.info.height, m.info.width), 0)    # only walls count here
+        return room_behind(grid, m.info.resolution, (m.info.origin.position.x, m.info.origin.position.y), pose, distance, wall=51)
+
     def free_itself(self):
         """Backs up if the robot is too close to something to turn."""
         if not self.back_up_allowed or self.costmap is None:
             return
         driven, goal = 0.0, None
-        while driven < (goal or BACK_UP) and not rospy.is_shutdown():
-            info = self.costmap.info
-            grid = np.array(self.costmap.data, np.int16).reshape(info.height, info.width)
-            t = self.tf.lookup_transform(self.costmap.header.frame_id, "base_link", rospy.Time(0)).transform
-            pose = t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w)
-            where = grid, info.resolution, (info.origin.position.x, info.origin.position.y), pose
+        while driven < abs(goal or BACK_UP) and not rospy.is_shutdown():
+            where = self.where()
             if driven == 0.0 and not stuck(*where):
                 return
             if goal is None:        # as far as there is room: waiting for the full way kept it stuck for 15 minutes (D-34)
-                goal = next((d for d in BACK_UP_LESS if room_behind(*where, distance=d)), BACK_UP)
-            if not room_behind(*where, distance=goal - driven):
+                goal = next((d for d in BACK_UP_LESS if self.room(where, d)), None)
+                if goal is None:    # else forward, if the way is free there
+                    goal = next((-d for d in BACK_UP_LESS if self.room(where, -d)), BACK_UP)
+                    if goal < 0:
+                        rospy.loginfo("stuck, no room behind: forward")
+            if not self.room(where, (abs(goal) - driven) * (1 if goal > 0 else -1)):
                 rospy.logwarn("stuck, and no room behind" if driven == 0.0 else "stopped backing up: no room behind")
                 break
             if driven == 0.0:
-                rospy.loginfo("stuck: backing up")
+                rospy.loginfo("stuck: backing up" if goal > 0 else "stuck: driving forward")
                 self.backed_up.append(rospy.Time.now().to_sec())
             msg = Twist()
-            msg.linear.x = -BACK_UP_SPEED
+            msg.linear.x = -BACK_UP_SPEED if goal > 0 else BACK_UP_SPEED
             self.cmd.publish(msg)
             rospy.sleep(0.1)
             driven += 0.1 * BACK_UP_SPEED
