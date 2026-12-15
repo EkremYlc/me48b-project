@@ -102,7 +102,10 @@ when the time limit is reached. At the end it writes a map with the victims and 
 The manager watches for a blocked local planner. It first backs up by up to \SI{0.4}{m}, only over floor that the costmap shows as free. If this
 does not help twice within a minute, it clears the costmaps. The reason is a side effect of the low laser: legs must stay in the costmap after
 they leave the laser's view, so cells are never erased; with odometry drift, copies of old legs slowly surround the robot. In two
-test runs the robot stood still for more than eight minutes because of this.
+test runs the robot stood still for more than eight minutes because of this. Clearing has its own risk: in the first final evaluation the robot backed up right after clearing, over floor that the
+fresh costmap showed as free, into a wall behind it, and stayed there for \SI{1732}{s} because the planner found no path from inside the wall.
+Since then the manager also checks the SLAM map, whose walls are never cleared, drives forward when there is no room behind, and treats
+repeated planning failures near an obstacle like a blocked local planner.
 
 \section{Experimental Setup}
 \subsection{Environments}
@@ -121,8 +124,11 @@ available to the robot. We report victims found, horizontal position error, know
 \section{Results}
 \subsection{Exploration Strategies}
 Table~\ref{tab:explore} compares our planner with \texttt{explore\_lite} on ten placements that neither had been tuned on. Both used the same
-recovery behaviors. Our planner found more victims but needed 1.47 times as long in total. \todo{Update with the mine, D-41. State that our own
-rule, at most 1.4 times the time, was not met.}
+recovery behaviors. Our planner found more victims but needed 1.47 times as long in total; we had set ourselves a limit of 1.4 before the runs,
+so this rule was not met. In the mine (11 runs, placements 1--7) both planners found every victim, \texttt{explore\_lite} 30/30 in \SI{748}{s} and ours
+25/25 in \SI{1298}{s}. The difference lies in the path. Replaying the actual paths with 300 random sitting places along the walls, a tag would never
+have entered the image (taking \SI{7}{m} as reading range) for \SI{10.6}{\percent} of the places with \texttt{explore\_lite} and for \SI{0.2}{\percent} with
+our planner. For 100 victims this means roughly six to eleven missed people with \texttt{explore\_lite}.
 
 \begin{table}[t]\caption{Exploration strategies (new placements)}\label{tab:explore}\centering
 \begin{tabular}{llcccc}\toprule
@@ -130,7 +136,9 @@ World & Planner & Runs & Victims & Error [m] & Time [s]\\\midrule
 Tunnel & explore\_lite & 6 & 16/18 & 0.065 & 244\\
 Tunnel & ours & 6 & 18/18 & 0.085 & 269\\
 Cave & explore\_lite & 4 & 10/12 & 0.094 & 373\\
-Cave & ours & 4 & 11/12 & 0.092 & 686\\\bottomrule
+Cave & ours & 4 & 11/12 & 0.092 & 686\\
+Mine & explore\_lite & 6 & 30/30 & 0.11 & 748\\
+Mine & ours & 5 & 25/25 & 0.12 & 1298\\\bottomrule
 \end{tabular}\end{table}
 
 \subsection{Sloped Floor}
