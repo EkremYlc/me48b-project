@@ -1,0 +1,125 @@
+date: 2026-12-15 12:16 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 93bbc8f (yalin/rampa)
+uncommitted changes: 29
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 2
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_ramp15
+exploration arguments: explorer:=own back_up:=true time_limit:=900
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 more_lasers:=true
+move_base arguments: low_clearing:=false slopes:=true
+== drive, seed 2
+victim 0: x = 15.56, y = -1.23, turned -119 deg
+victim 1: x = 19.01, y = 1.17, turned -121 deg
+victim 2: x = 2.30, y = 1.05, turned -115 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/15/rampa_2/seed_2/victims_truth.csv
+camera: 8.0 Hz (real time), 8.0 Hz (simulation time); real time factor: 1.00
+start: victim 0 at (15.26, -1.05, 0.97), horizontal error 0.350 m, height error 0.018 m
+start: victim 1 not found
+start: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+mission at 0 s: EXPLORE
+30 s: victim 0 at (15.30, -1.13, -0.30), horizontal error 0.279 m, height error -1.246 m
+30 s: victim 1 not found
+30 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+60 s: victim 0 at (15.38, -1.16, -0.30), horizontal error 0.194 m, height error -1.251 m
+60 s: victim 1 not found
+60 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+90 s: victim 0 at (15.41, -1.13, -0.29), horizontal error 0.188 m, height error -1.241 m
+90 s: victim 1 not found
+90 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+120 s: victim 0 at (15.41, -1.09, -0.28), horizontal error 0.211 m, height error -1.235 m
+120 s: victim 1 not found
+120 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+150 s: victim 0 at (15.40, -1.07, -0.28), horizontal error 0.228 m, height error -1.227 m
+150 s: victim 1 not found
+150 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+180 s: victim 0 at (15.41, -1.07, -0.27), horizontal error 0.228 m, height error -1.220 m
+180 s: victim 1 not found
+180 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+210 s: victim 0 at (15.41, -1.06, -0.26), horizontal error 0.227 m, height error -1.213 m
+210 s: victim 1 not found
+210 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+240 s: victim 0 at (15.42, -1.06, -0.26), horizontal error 0.222 m, height error -1.207 m
+240 s: victim 1 not found
+240 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+270 s: victim 0 at (15.43, -1.06, -0.25), horizontal error 0.221 m, height error -1.200 m
+270 s: victim 1 not found
+270 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+300 s: victim 0 at (15.44, -1.06, -0.24), horizontal error 0.217 m, height error -1.194 m
+300 s: victim 1 not found
+300 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+330 s: victim 0 at (15.45, -1.05, -0.24), horizontal error 0.212 m, height error -1.188 m
+330 s: victim 1 not found
+330 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+360 s: victim 0 at (15.45, -1.05, -0.23), horizontal error 0.210 m, height error -1.181 m
+360 s: victim 1 not found
+360 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+390 s: victim 0 at (15.46, -1.05, -0.23), horizontal error 0.207 m, height error -1.175 m
+390 s: victim 1 not found
+390 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+420 s: victim 0 at (15.46, -1.05, -0.22), horizontal error 0.205 m, height error -1.169 m
+420 s: victim 1 not found
+420 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+450 s: victim 0 at (15.47, -1.05, -0.21), horizontal error 0.202 m, height error -1.163 m
+450 s: victim 1 not found
+450 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+480 s: victim 0 at (15.47, -1.05, -0.21), horizontal error 0.200 m, height error -1.156 m
+480 s: victim 1 not found
+480 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+510 s: victim 0 at (15.48, -1.05, -0.20), horizontal error 0.198 m, height error -1.150 m
+510 s: victim 1 not found
+510 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+540 s: victim 0 at (15.47, -1.05, -0.19), horizontal error 0.200 m, height error -1.143 m
+540 s: victim 1 not found
+540 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+570 s: victim 0 at (15.47, -1.05, -0.18), horizontal error 0.203 m, height error -1.135 m
+570 s: victim 1 not found
+570 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+600 s: victim 0 at (15.47, -1.05, -0.18), horizontal error 0.205 m, height error -1.127 m
+600 s: victim 1 not found
+600 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+630 s: victim 0 at (15.47, -1.05, -0.17), horizontal error 0.206 m, height error -1.120 m
+630 s: victim 1 not found
+630 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+660 s: victim 0 at (15.47, -1.05, -0.16), horizontal error 0.205 m, height error -1.113 m
+660 s: victim 1 not found
+660 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+690 s: victim 0 at (15.47, -1.05, -0.16), horizontal error 0.204 m, height error -1.106 m
+690 s: victim 1 not found
+690 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+720 s: victim 0 at (15.47, -1.05, -0.15), horizontal error 0.204 m, height error -1.099 m
+720 s: victim 1 not found
+720 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+750 s: victim 0 at (15.47, -1.05, -0.14), horizontal error 0.203 m, height error -1.092 m
+750 s: victim 1 not found
+750 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+780 s: victim 0 at (15.48, -1.05, -0.14), horizontal error 0.201 m, height error -1.086 m
+780 s: victim 1 not found
+780 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+810 s: victim 0 at (15.48, -1.05, -0.13), horizontal error 0.200 m, height error -1.079 m
+810 s: victim 1 not found
+810 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+840 s: victim 0 at (15.48, -1.05, -0.12), horizontal error 0.200 m, height error -1.072 m
+840 s: victim 1 not found
+840 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+870 s: victim 0 at (15.49, -1.05, -0.12), horizontal error 0.198 m, height error -1.065 m
+870 s: victim 1 not found
+870 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+mission at 892 s: RETURN
+900 s: victim 0 at (15.49, -1.05, -0.11), horizontal error 0.196 m, height error -1.059 m
+900 s: victim 1 not found
+900 s: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+mission at 912 s: FAILED
+end: victim 0 at (15.49, -1.05, -0.11), horizontal error 0.196 m, height error -1.057 m
+end: victim 1 not found
+end: victim 2 at (2.33, 1.06, 0.96), horizontal error 0.033 m, height error 0.009 m
+known part of the tunnel floor: 91 %
+camera has seen: 17 %
+largest tilt: 7.8 degrees
+== done: /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-46_rampa/15/rampa_2

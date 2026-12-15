@@ -1,0 +1,72 @@
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 13.261000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+[0m[INFO] [1797331905.981592000, 13.653000000]: Laser is mounted upside down.[0m
+ -maxUrange 15 -maxUrange 30 -sigma     0.05 -kernelSize 1 -lstep 0.05 -lobsGain 3 -astep 0.05
+ -srr 0.1 -srt 0.2 -str 0.1 -stt 0.2
+ -linearUpdate 1 -angularUpdate 0.5 -resampleThreshold 0.5
+ -xmin -20 -xmax 20 -ymin -20 -ymax 20 -delta 0.05 -particles 30
+[0m[INFO] [1797331905.982729000, 13.654000000]: Initialization complete[0m
+update frame 0
+update ld=0 ad=0
+Laser Pose= 0.337005 -5.79344e-06 -1.7191e-05
+m_count 0
+Registering First Scan
+~GridSlamProcessor: Start
+~GridSlamProcessor: Deleting tree
+[INFO] [1797331905.789949, 13.461000]: slope: 25 front, 0 rear beams; 52 main hits left out
+... logging to /Users/yalinb/.ros/log/7a625d1e-f875-11f1-a244-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-70923.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_navigation/launch/slam.launch
+[1mstarted roslaunch server http://127.0.0.1:58619/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_slam/angularUpdate: 0.5
+ * /me48b_slam/astep: 0.05
+ * /me48b_slam/base_frame: base_link
+ * /me48b_slam/delta: 0.05
+ * /me48b_slam/iterations: 5
+ * /me48b_slam/kernelSize: 1
+ * /me48b_slam/linearUpdate: 1.0
+ * /me48b_slam/lsigma: 0.075
+ * /me48b_slam/lskip: 0
+ * /me48b_slam/lstep: 0.05
+ * /me48b_slam/map_frame: map
+ * /me48b_slam/map_update_interval: 5.0
+ * /me48b_slam/maxRange: 30.0
+ * /me48b_slam/maxUrange: 15.0
+ * /me48b_slam/minimumScore: 0.0
+ * /me48b_slam/odom_frame: odom
+ * /me48b_slam/ogain: 3.0
+ * /me48b_slam/particles: 30
+ * /me48b_slam/resampleThreshold: 0.5
+ * /me48b_slam/sigma: 0.05
+ * /me48b_slam/srr: 0.1
+ * /me48b_slam/srt: 0.2
+ * /me48b_slam/str: 0.1
+ * /me48b_slam/stt: 0.2
+ * /me48b_slam/temporalUpdate: -1.0
+ * /me48b_slam/xmax: 20.0
+ * /me48b_slam/xmin: -20.0
+ * /me48b_slam/ymax: 20.0
+ * /me48b_slam/ymin: -20.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_slam (gmapping/slam_gmapping)
+    me48b_slope_filter (me48b_navigation/slope_filter)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_navigation/launch/slam.launch http://127.0.0.1:11700
+[1mprocess[me48b_slope_filter-1]: started with pid [70937][0m
+[1mprocess[me48b_slam-2]: started with pid [70938][0m
+[me48b_slam-2] killing on exit
+[me48b_slope_filter-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

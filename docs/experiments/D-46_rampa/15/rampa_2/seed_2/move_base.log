@@ -1,0 +1,845 @@
+[33m[WARN] [1797326235.905181000, 59.695000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797326235.907586000, 59.698000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326238.214119000, 61.995000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326240.321632000, 64.095000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326241.028752000, 64.797000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326242.433253000, 66.196000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326244.726918000, 68.479000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326246.134468000, 69.881000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326246.833755000, 70.579000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326248.945096000, 72.680000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326251.252378000, 74.976000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326251.355751000, 75.079000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326253.360814000, 77.077000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326255.469752000, 79.176000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326256.473159000, 80.175000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326257.778536000, 81.473000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326259.885104000, 83.573000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326261.495066000, 85.175000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326261.994986000, 85.673000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326264.303356000, 87.971000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326266.413381000, 90.071000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326266.617008000, 90.274000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326268.518883000, 92.171000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[0m[INFO] [1797326198.170461000, 22.128000000]: global_costmap: Using plugin "static"[0m
+[0m[INFO] [1797326198.177937000, 22.135000000]: Requesting the map...[0m
+[0m[INFO] [1797326198.380989000, 22.337000000]: Resizing costmap to 800 X 800 at 0.050000 m/pix[0m
+[0m[INFO] [1797326198.481069000, 22.436000000]: Received a 800 X 800 map at 0.050000 m/pix[0m
+[0m[INFO] [1797326198.481085000, 22.436000000]: Subscribing to updates[0m
+[0m[INFO] [1797326198.483669000, 22.438000000]: global_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797326198.485431000, 22.440000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797326198.496313000, 22.451000000]: global_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797326198.498191000, 22.453000000]:     Subscribed to Topics: low_laser rear_laser[0m
+[0m[INFO] [1797326198.508289000, 22.463000000]: global_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797326198.531029000, 22.485000000]: local_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797326198.532081000, 22.486000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797326198.537501000, 22.491000000]: local_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797326198.538444000, 22.492000000]:     Subscribed to Topics: low_laser rear_laser[0m
+[0m[INFO] [1797326198.545904000, 22.499000000]: local_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797326198.560377000, 22.514000000]: Created local_planner dwa_local_planner/DWAPlannerROS[0m
+[0m[INFO] [1797326198.561353000, 22.514000000]: Sim period is set to 0.10[0m
+[0m[INFO] [1797326198.763057000, 22.717000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797326198.763848000, 22.718000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797326198.785387000, 22.739000000]: odom received![0m
+[0m[INFO] [1797326210.997437000, 34.897000000]: Got new plan[0m
+[0m[INFO] [1797326211.998484000, 35.896000000]: Got new plan[0m
+[0m[INFO] [1797326213.005665000, 36.896000000]: Got new plan[0m
+[0m[INFO] [1797326214.008578000, 37.897000000]: Got new plan[0m
+[0m[INFO] [1797326215.014514000, 38.896000000]: Got new plan[0m
+[0m[INFO] [1797326216.017517000, 39.896000000]: Got new plan[0m
+[0m[INFO] [1797326217.023888000, 40.896000000]: Got new plan[0m
+[0m[INFO] [1797326218.028192000, 41.896000000]: Got new plan[0m
+[0m[INFO] [1797326218.327048000, 42.196000000]: Goal reached[0m
+[0m[INFO] [1797326218.528597000, 42.395000000]: Got new plan[0m
+[0m[INFO] [1797326219.532745000, 43.396000000]: Got new plan[0m
+[0m[INFO] [1797326220.537733000, 44.395000000]: Got new plan[0m
+[0m[INFO] [1797326221.540148000, 45.395000000]: Got new plan[0m
+[0m[INFO] [1797326222.543069000, 46.395000000]: Got new plan[0m
+[0m[INFO] [1797326223.550187000, 47.395000000]: Got new plan[0m
+[0m[INFO] [1797326224.554964000, 48.395000000]: Got new plan[0m
+[0m[INFO] [1797326225.558182000, 49.395000000]: Got new plan[0m
+[0m[INFO] [1797326226.160773000, 49.995000000]: Got new plan[0m
+[0m[INFO] [1797326227.165841000, 50.996000000]: Got new plan[0m
+[0m[INFO] [1797326228.171988000, 51.995000000]: Got new plan[0m
+[0m[INFO] [1797326229.175446000, 52.995000000]: Got new plan[0m
+[0m[INFO] [1797326230.179948000, 53.995000000]: Got new plan[0m
+[0m[INFO] [1797326231.183488000, 54.995000000]: Got new plan[0m
+[0m[INFO] [1797326232.188058000, 55.995000000]: Got new plan[0m
+[0m[INFO] [1797326233.192008000, 56.995000000]: Got new plan[0m
+[0m[INFO] [1797326234.196404000, 57.995000000]: Got new plan[0m
+[0m[INFO] [1797326235.200560000, 58.995000000]: Got new plan[0m
+[0m[INFO] [1797326268.822782000, 92.472000000]: Got new plan[0m
+[0m[INFO] [1797326269.828816000, 93.472000000]: Got new plan[0m
+[0m[INFO] [1797326270.831986000, 94.472000000]: Got new plan[0m
+[0m[INFO] [1797326271.835911000, 95.472000000]: Got new plan[0m
+[0m[INFO] [1797326272.839430000, 96.472000000]: Got new plan[0m
+[0m[INFO] [1797326273.844524000, 97.472000000]: Got new plan[0m
+[0m[INFO] [1797326273.944013000, 97.572000000]: Goal reached[0m
+[0m[INFO] [17973262[33m[WARN] [1797326274.358561000, 97.985000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.460635000, 98.085000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.560518000, 98.184000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.663568000, 98.285000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.761737000, 98.385000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.861966000, 98.484000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326274.963043000, 98.585000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.064124000, 98.685000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.163858000, 98.785000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.265021000, 98.884000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.364549000, 98.984000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.463381000, 99.085000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.563670000, 99.185000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.664554000, 99.285000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.767141000, 99.385000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.866817000, 99.485000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326275.965825000, 99.585000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.066567000, 99.685000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.168794000, 99.785000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.269364000, 99.885000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.370715000, 99.985000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.471377000, 100.085000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.570788000, 100.185000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.672070000, 100.285000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.772168000, 100.385000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.872020000, 100.485000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326276.973414000, 100.585000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.072625000, 100.685000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.172557000, 100.785000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.271355000, 100.884000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.371284000, 100.984000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.472361000, 101.084000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326277.575109000, 101.185000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797326294.650796000, 118.185000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797326294.653258000, 118.188000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326296.757077000, 120.284000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326298.867201000, 122.384000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326299.774239000, 123.287000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326300.976864000, 124.484000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326303.479839000, 126.979000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326304.890978000, 128.382000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326305.690582000, 129.179000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326307.802012000, 131.279000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326309.920795000, 133.391000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326310.521497000, 133.988000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326312.631302000, 136.088000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326314.740585000, 138.188000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326315.040553000, 138.486000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326317.046898000, 140.484000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326319.154544000, 142.583000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326320.062436000, 143.486000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326321.264815000, 144.684000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326323.570971000, 146.981000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326325.181442000, 148.584000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326325.681614000, 149.081000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326327.790350000, 151.181000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326330.104662000, 153.485000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326330.207810000, 153.587000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326332.213553000, 155.585000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326334.323222000, 157.685000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326335.232226000, 158.591000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326336.636709000, 159.988000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326338.744771000, 162.088000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326340.354367000, 163.690000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326340.854546000, 164.188000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326343.172359000, 166.496000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326345.281753000, 168.596000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326345.383008000, 168.698000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326347.390934000, 170.696000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326349.691090000, 172.986000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326350.496809000, 173.788000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326351.800252000, 175.086000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326353.907576000, 177.186000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326355.615995000, 178.885000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326356.215875000, 179.483000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326358.325781000, 181.584000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326360.534701000, 183.783000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326361.141262000, 184.388000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326363.249663000, 186.486000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326365.359020000, 188.587000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326366.163791000, 189.388000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326367.568385000, 190.786000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326370.275458000, 193.481000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326371.280024000, 194.483000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326372.385296000, 195.581000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326374.494526000, 197.681000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326376.310971000, 199.490000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326376.809325000, 199.987000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326378.919353000, 202.088000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326381.128790000, 204.287000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326381.728191000, 204.883000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326383.834046000, 206.981000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326385.942717000, 209.081000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326386.747577000, 209.883000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326388.052176000, 211.181000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326390.366426000, 213.485000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326391.775878000, 214.888000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326392.575577000, 215.685000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326395.890981000, 218.985000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326396.797238000, 219.888000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326397.999829000, 221.086000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326400.209420000, 223.285000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326401.914269000, 224.984000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326402.917449000, 225.981000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326405.026879000, 228.081000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326407.038918000, 230.084000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326407.136691000, 230.181000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326409.445748000, 232.481000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326411.556501000, 234.581000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326412.160413000, 235.183000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326413.664140000, 236.681000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326415.976449000, 238.982000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326417.183476000, 240.184000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326418.084996000, 241.083000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326420.193899000, 243.182000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326422.304032000, 245.282000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326422.502722000, 245.480000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326424.612422000, 247.581000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326426.720599000, 249.680000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326427.327235000, 250.284000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326429.032088000, 251.981000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326431.140938000, 254.081000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326432.348947000, 255.284000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326433.250384000, 256.181000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326435.552651000, 258.473000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326437.462354000, 260.375000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326437.662661000, 260.573000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326439.771173000, 262.674000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326442.082428000, 264.974000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326442.486009000, 265.376000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326444.191120000, 267.075000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326446.299954000, 269.174000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326447.514988000, 270.383000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326448.617304000, 271.481000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326450.723809000, 273.581000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326452.536597000, 275.383000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326452.936788000, 275.781000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326455.656940000, 278.489000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326457.566403000, 280.392000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326457.764538000, 280.590000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326459.975155000, 282.789000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326462.674428000, 285.478000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326462.776893000, 285.580000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326464.785598000, 287.578000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326466.893268000, 289.678000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326467.798877000, 290.580000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326469.204509000, 291.978000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326471.313255000, 294.078000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326472.821924000, 295.580000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326473.423406000, 296.178000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326475.734949000, 298.481000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326477.844518000, 300.581000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326477.946474000, 300.684000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326479.954363000, 302.682000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326482.256178000, 304.975000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326483.063415000, 305.777000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326484.366030000, 307.075000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326486.476546000, 309.175000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326488.184439000, 310.876000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326488.784126000, 311.473000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326490.891546000, 313.573000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326493.002052000, 315.673000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326493.206627000, 315.876000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326495.314071000, 317.975000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326497.523116000, 320.174000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326498.228290000, 320.877000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326499.632177000, 322.274000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326502.346716000, 324.977000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326503.254783000, 325.880000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326504.456272000, 327.077000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326506.564619000, 329.177000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326508.359014000, 330.963000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326508.858170000, 331.460000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326510.967050000, 333.560000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326513.076624000, 335.660000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326513.394444000, 335.977000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326515.399960000, 337.974000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326517.609720000, 340.175000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326518.415701000, 340.977000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326519.719170000, 342.274000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326522.436949000, 344.980000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326523.444063000, 345.983000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326524.546603000, 347.080000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326526.655681000, 349.180000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326528.557914000, 351.075000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326528.957662000, 351.472000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326531.067954000, 353.573000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326533.175966000, 355.672000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326533.669355000, 356.165000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326535.475912000, 357.963000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326537.585297000, 360.063000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326538.692137000, 361.165000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326539.695546000, 362.163000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326542.013854000, 364.472000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326543.723632000, 366.174000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326544.123063000, 366.571000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326546.231481000, 368.671000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326548.530488000, 370.960000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326548.834685000, 371.262000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326550.639829000, 373.060000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326552.848635000, 375.260000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326553.864010000, 376.272000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326555.570550000, 377.970000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326557.681439000, 380.071000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326558.888541000, 381.273000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326559.790031000, 382.170000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326562.102573000, 384.473000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326563.911738000, 386.274000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326564.209931000, 386.572000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326566.321469000, 388.673000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326568.615726000, 390.958000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326569.018147000, 391.359000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326570.723823000, 393.057000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326572.832634000, 395.157000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326574.046219000, 396.366000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326575.150702000, 397.464000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326577.259442000, 399.564000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326579.069865000, 401.366000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326579.368395000, 401.664000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326581.680667000, 403.965000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326583.787544000, 406.065000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326584.092869000, 406.367000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326585.902542000, 408.165000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326588.213103000, 410.467000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326589.119914000, 411.369000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326590.320927000, 412.567000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326592.432935000, 414.667000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326594.144849000, 416.373000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326594.745433000, 416.971000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326596.854482000, 419.070000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326598.962746000, 421.170000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326599.257418000, 421.464000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326601.263786000, 423.461000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326603.374155000, 425.562000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326604.280057000, 426.464000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326605.582356000, 427.761000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326608.303498000, 430.469000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326609.308788000, 431.471000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326610.410193000, 432.569000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326612.522468000, 434.669000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326614.427511000, 436.567000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326614.828226000, 436.965000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326616.935987000, 439.065000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326619.046338000, 441.165000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326619.540445000, 441.657000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326621.346417000, 443.454000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326623.555638000, 445.654000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326624.663228000, 446.756000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326625.660437000, 447.754000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326628.385212000, 450.464000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326629.692235000, 451.767000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326630.495977000, 452.564000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326632.602667000, 454.664000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326634.814927000, 456.865000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326634.912054000, 456.962000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326637.021559000, 459.062000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326639.131198000, 461.163000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326639.937145000, 461.964000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326641.442245000, 463.463000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326643.548573000, 465.562000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326644.958315000, 466.964000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326645.658016000, 467.662000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326647.974087000, 469.967000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326649.985637000, 471.970000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326650.082830000, 472.067000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326652.192574000, 474.167000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326654.499708000, 476.463000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326655.104971000, 477.065000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326656.607949000, 478.563000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326658.716114000, 480.663000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326660.226160000, 482.165000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326661.024054000, 482.962000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326663.134534000, 485.062000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326665.243789000, 487.162000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326665.448356000, 487.365000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326667.555626000, 489.463000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326669.663486000, 491.563000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326670.470393000, 492.366000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326671.773742000, 493.663000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326674.080742000, 495.961000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326675.590544000, 497.464000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326676.191552000, 498.061000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326678.298681000, 500.161000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326680.608903000, 502.460000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326680.712413000, 502.562000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326682.717722000, 504.560000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326684.827030000, 506.660000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326685.737093000, 507.566000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326687.141228000, 508.964000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326689.251488000, 511.064000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326690.759294000, 512.567000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326691.359157000, 513.164000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326693.660751000, 515.455000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326695.767421000, 517.555000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326695.870973000, 517.657000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326697.879479000, 519.655000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326700.194729000, 521.961000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326700.897756000, 522.663000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326702.303402000, 524.061000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326704.412256000, 526.161000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326705.920707000, 527.663000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326706.723684000, 528.461000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326708.832147000, 530.561000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326710.940774000, 532.661000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326711.142064000, 532.861000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326713.249647000, 534.959000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326715.359527000, 537.059000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326716.167333000, 537.862000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326717.470631000, 539.159000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326719.771921000, 541.451000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326721.279197000, 542.954000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326721.881630000, 543.551000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326723.991094000, 545.652000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326726.304785000, 547.956000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326726.408909000, 548.059000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326728.413780000, 550.057000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326730.523313000, 552.156000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326731.429940000, 553.059000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326732.833984000, 554.457000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326734.943811000, 556.557000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326736.452287000, 558.059000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326737.053203000, 558.657000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326739.363268000, 560.957000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326741.471739000, 563.057000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326741.575186000, 563.159000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326743.581274000, 565.158000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326745.888337000, 567.454000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326746.693945000, 568.256000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326747.997467000, 569.554000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326750.105877000, 571.655000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326751.715922000, 573.256000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326752.415526000, 573.953000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326754.525621000, 576.053000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326756.634767000, 578.154000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326756.841627000, 578.362000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326758.950986000, 580.460000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326761.059844000, 582.559000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326761.965450000, 583.462000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326763.168476000, 584.659000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326765.473361000, 586.956000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326767.085757000, 588.559000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326767.584096000, 589.056000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326769.691779000, 591.156000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326771.999273000, 593.452000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326772.204460000, 593.654000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326774.109048000, 595.553000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326776.319153000, 597.752000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326777.226553000, 598.656000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326779.031097000, 600.453000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326781.138978000, 602.553000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326782.348709000, 603.755000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326783.249838000, 604.653000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326785.561164000, 606.955000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326787.371604000, 608.756000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326787.670274000, 609.054000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326789.779585000, 611.154000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326792.092711000, 613.456000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326792.395349000, 613.758000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326794.200122000, 615.556000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326796.309939000, 617.656000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326797.510055000, 618.851000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326798.611170000, 619.950000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326800.822514000, 622.149000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326802.533521000, 623.851000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326802.931936000, 624.250000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326805.647919000, 626.954000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326807.556509000, 628.857000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326807.758342000, 629.054000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326809.866649000, 631.154000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326812.176567000, 633.453000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326812.680232000, 633.955000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326814.283554000, 635.553000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326816.395161000, 637.653000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326817.793843000, 639.050000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326818.697299000, 639.948000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326820.807661000, 642.047000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326822.819286000, 644.050000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326822.918435000, 644.148000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326825.231171000, 646.452000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326827.340833000, 648.553000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326827.846536000, 649.055000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326829.451165000, 650.653000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326831.758968000, 652.951000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326832.965614000, 654.154000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326833.868057000, 655.051000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326835.977432000, 657.151000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326838.087497000, 659.253000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326838.287618000, 659.451000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326840.396057000, 661.551000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326842.506819000, 663.651000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326843.208568000, 664.351000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326844.814680000, 665.949000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326846.923129000, 668.049000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326848.230868000, 669.351000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326849.132177000, 670.249000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326851.846349000, 672.951000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326853.255453000, 674.354000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326854.056713000, 675.151000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326856.165410000, 677.252000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326858.376544000, 679.453000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326858.876288000, 679.950000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326860.985188000, 682.050000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326863.094163000, 684.150000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326863.494932000, 684.548000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326865.400592000, 686.447000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326867.609724000, 688.647000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326868.516663000, 689.549000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326869.720154000, 690.746000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326872.441029000, 693.455000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326873.547417000, 694.557000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326874.551034000, 695.556000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326876.659467000, 697.655000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326878.658829000, 699.647000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326878.959061000, 699.945000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326881.069441000, 702.046000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326883.275539000, 704.245000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326883.883948000, 704.849000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326885.991136000, 706.947000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326888.199881000, 709.147000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326889.006505000, 709.949000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326890.410109000, 711.346000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326893.025211000, 713.950000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326894.031617000, 714.952000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326895.134525000, 716.050000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326897.242515000, 718.150000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326899.152275000, 720.051000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326899.551909000, 720.448000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326901.660859000, 722.548000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326903.768822000, 724.648000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326904.268755000, 725.146000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326906.076579000, 726.945000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326908.185662000, 729.045000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326909.291464000, 730.146000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326910.394711000, 731.244000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326913.106301000, 733.947000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326914.317225000, 735.150000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326915.216808000, 736.047000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326917.328069000, 738.147000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326919.436864000, 740.247000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326919.634659000, 740.445000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326921.744424000, 742.545000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326923.853353000, 744.645000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326924.555009000, 745.343000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326926.160040000, 746.941000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326928.268109000, 749.041000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326929.577190000, 750.343000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326930.376595000, 751.141000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326932.692334000, 753.445000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326934.602623000, 755.347000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326934.800720000, 755.545000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326936.908609000, 757.645000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326939.214343000, 759.940000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326939.720538000, 760.442000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326941.325157000, 762.041000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326943.534147000, 764.241000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326944.744424000, 765.447000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326946.248881000, 766.944000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326948.358772000, 769.044000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326949.867475000, 770.547000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326950.468124000, 771.144000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326952.772682000, 773.439000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326954.982411000, 775.638000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326955.085044000, 775.740000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326957.089348000, 777.738000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326959.806883000, 780.444000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326960.108756000, 780.745000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326961.916743000, 782.543000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326964.024890000, 784.643000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326965.229480000, 785.842000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326966.333157000, 786.940000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326968.441491000, 789.040000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326970.248885000, 790.843000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326970.548936000, 791.140000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326972.863995000, 793.444000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326974.974228000, 795.545000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326975.277718000, 795.847000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326977.183248000, 797.744000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326979.889810000, 800.439000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326980.393518000, 800.941000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326981.998137000, 802.539000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326984.108094000, 804.640000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797326985.514205000, 806.039000000]: Failed to get a plan.[0m
+[33m[WARN] [1797326986.416570000, 806.937000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326988.525565000, 809.037000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326990.534454000, 811.039000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326990.633160000, 811.137000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326992.948911000, 813.442000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797326995.058630000, 815.542000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797326995.560724000, 816.045000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797326997.167805000, 817.642000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797326999.470543000, 819.936000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327000.678234000, 821.137000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327001.678208000, 822.136000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327003.889630000, 824.336000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327005.700882000, 826.138000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327006.500903000, 826.935000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327008.609932000, 829.035000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327010.717480000, 831.135000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327010.922221000, 831.338000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327013.029170000, 833.436000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327015.238171000, 835.635000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327016.044268000, 836.438000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327017.347925000, 837.735000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327019.558291000, 839.936000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327021.066238000, 841.438000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327021.768329000, 842.136000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327023.878033000, 844.237000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327026.090218000, 846.440000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327026.191835000, 846.541000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327028.298660000, 848.639000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327030.408679000, 850.739000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327031.309810000, 851.638000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327033.116035000, 853.435000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327035.225165000, 855.535000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327036.332508000, 856.638000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327037.334449000, 857.635000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327039.644960000, 859.935000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327041.453705000, 861.738000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327041.753708000, 862.036000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327043.962227000, 864.235000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327046.168963000, 866.432000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327046.574436000, 866.835000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327048.278688000, 868.532000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327050.387194000, 870.632000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327051.598953000, 871.837000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327052.701528000, 872.936000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327054.808626000, 875.036000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327056.618643000, 876.837000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327056.919320000, 877.135000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327059.230296000, 879.438000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327061.340049000, 881.537000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327061.642921000, 881.839000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327063.448669000, 883.637000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327065.755030000, 885.933000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327066.759427000, 886.935000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327067.863386000, 888.033000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327069.971800000, 890.133000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327071.783625000, 891.936000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327072.283360000, 892.434000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327074.392026000, 894.534000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327076.502774000, 896.634000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327076.905906000, 897.035000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327078.812230000, 898.934000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327081.018815000, 901.133000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327081.926764000, 902.035000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327083.130092000, 903.233000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327085.339452000, 905.432000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327087.049267000, 907.135000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327087.447278000, 907.532000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327089.553382000, 909.632000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327091.861907000, 911.928000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327092.164859000, 912.230000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327093.970568000, 914.028000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327096.079110000, 916.128000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[31m[ERROR] [1797327097.192748000, 917.236000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327098.396866000, 918.434000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327100.505433000, 920.535000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327102.214940000, 922.237000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327102.714977000, 922.734000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327104.920641000, 924.929000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327107.029063000, 927.029000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327107.332816000, 927.331000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327109.137596000, 929.129000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327111.448554000, 931.431000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327112.354736000, 932.333000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327113.560742000, 933.532000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327114.964908000, 934.933000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797327117.075383000, 937.031000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327117.378574000, 937.333000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327119.182407000, 939.131000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327121.292576000, 941.231000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327121.413861000, 941.352000000]: DWA planner failed to produce path.[0m
+[31m[ERROR] [1797327122.419755000, 942.353000000]: Failed to get a plan.[0m
+[33m[WARN] [1797327123.523272000, 943.451000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327125.631733000, 945.551000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327127.440810000, 947.353000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327127.739943000, 947.651000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327128.042824000, 947.952000000]: DWA planner failed to produce path.[0m
+[33m[WARN] [1797327130.151798000, 950.052000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[33m[WARN] [1797327132.261042000, 952.152000000]: Clearing both costmaps outside a square (3.00m) large centered on the robot.[0m
+[31m[ERROR] [1797327132.462050000, 952.353000000]: Failed to get a plan.[0m
+[31m[ERROR] [1797327134.368619000, 954.251000000]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors[0m
+[33m[WARN] [1797327138.608845000, 958.473000000]: Costmap2DROS transform timeout. Current time: 958.4730, global_pose stamp: 957.7830, tolerance: 0.5000[0m
+74.357612000, 97.984000000]: Got new plan[0m
+[0m[INFO] [1797326274.459927000, 98.084000000]: Got new plan[0m
+[0m[INFO] [1797326274.559813000, 98.184000000]: Got new plan[0m
+[0m[INFO] [1797326274.662856000, 98.285000000]: Got new plan[0m
+[0m[INFO] [1797326274.761032000, 98.384000000]: Got new plan[0m
+[0m[INFO] [1797326274.861245000, 98.484000000]: Got new plan[0m
+[0m[INFO] [1797326274.962338000, 98.584000000]: Got new plan[0m
+[0m[INFO] [1797326275.063437000, 98.685000000]: Got new plan[0m
+[0m[INFO] [1797326275.163158000, 98.784000000]: Got new plan[0m
+[0m[INFO] [1797326275.264310000, 98.884000000]: Got new plan[0m
+[0m[INFO] [1797326275.363868000, 98.984000000]: Got new plan[0m
+[0m[INFO] [1797326275.462655000, 99.084000000]: Got new plan[0m
+[0m[INFO] [1797326275.562965000, 99.184000000]: Got new plan[0m
+[0m[INFO] [1797326275.663855000, 99.284000000]: Got new plan[0m
+[0m[INFO] [1797326275.766449000, 99.384000000]: Got new plan[0m
+[0m[INFO] [1797326275.866133000, 99.485000000]: Got new plan[0m
+[0m[INFO] [1797326275.965119000, 99.584000000]: Got new plan[0m
+[0m[INFO] [1797326276.065859000, 99.684000000]: Got new plan[0m
+[0m[INFO] [1797326276.168085000, 99.784000000]: Got new plan[0m
+[0m[INFO] [1797326276.268641000, 99.884000000]: Got new plan[0m
+[0m[INFO] [1797326276.369996000, 99.984000000]: Got new plan[0m
+[0m[INFO] [1797326276.470662000, 100.084000000]: Got new plan[0m
+[0m[INFO] [1797326276.570065000, 100.184000000]: Got new plan[0m
+[0m[INFO] [1797326276.671367000, 100.285000000]: Got new plan[0m
+[0m[INFO] [1797326276.771309000, 100.384000000]: Got new plan[0m
+[0m[INFO] [1797326276.871221000, 100.484000000]: Got new plan[0m
+[0m[INFO] [1797326276.972624000, 100.584000000]: Got new plan[0m
+[0m[INFO] [1797326277.071843000, 100.684000000]: Got new plan[0m
+[0m[INFO] [1797326277.171716000, 100.784000000]: Got new plan[0m
+[0m[INFO] [1797326277.270564000, 100.884000000]: Got new plan[0m
+[0m[INFO] [1797326277.370506000, 100.984000000]: Got new plan[0m
+[0m[INFO] [1797326277.471583000, 101.084000000]: Got new plan[0m
+[0m[INFO] [1797326277.574297000, 101.184000000]: Got new plan[0m
+[0m[INFO] [1797326277.674978000, 101.285000000]: Got new plan[0m
+[0m[INFO] [1797326278.680058000, 102.285000000]: Got new plan[0m
+[0m[INFO] [1797326279.681826000, 103.284000000]: Got new plan[0m
+[0m[INFO] [1797326280.687747000, 104.285000000]: Got new plan[0m
+[0m[INFO] [1797326281.692510000, 105.284000000]: Got new plan[0m
+[0m[INFO] [1797326282.697109000, 106.284000000]: Got new plan[0m
+[0m[INFO] [1797326283.700541000, 107.284000000]: Got new plan[0m
+[0m[INFO] [1797326284.705452000, 108.284000000]: Got new plan[0m
+[0m[INFO] [1797326285.709003000, 109.284000000]: Got new plan[0m
+[0m[INFO] [1797326286.714376000, 110.284000000]: Got new plan[0m
+[0m[INFO] [1797326287.719159000, 111.285000000]: Got new plan[0m
+[0m[INFO] [1797326288.722305000, 112.284000000]: Got new plan[0m
+[0m[INFO] [1797326289.725555000, 113.284000000]: Got new plan[0m
+[0m[INFO] [1797326290.732577000, 114.285000000]: Got new plan[0m
+[0m[INFO] [1797326291.735422000, 115.284000000]: Got new plan[0m
+[0m[INFO] [1797326292.739169000, 116.284000000]: Got new plan[0m
+[0m[INFO] [1797326293.742161000, 117.284000000]: Got new plan[0m
+[0m[INFO] [1797327114.963540000, 934.931000000]: Got new plan[0m
+[0m[INFO] [1797327121.412827000, 941.351000000]: Got new plan[0m
+[0m[INFO] [1797327127.939803000, 947.851000000]: Got new plan[0m
+... logging to /Users/yalinb/.ros/log/2b0c3f12-f868-11f1-8beb-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-40019.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_navigation/launch/move_base.launch
+[1mstarted roslaunch server http://127.0.0.1:61883/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /move_base/DWAPlannerROS/acc_lim_theta: 3.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 2.5
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.6
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.3
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.1
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.02
+ * /move_base/DWAPlannerROS/sim_time: 2.0
+ * /move_base/DWAPlannerROS/vth_samples: 20
+ * /move_base/DWAPlannerROS/vx_samples: 6
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.25
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.3
+ * /move_base/GlobalPlanner/allow_unknown: True
+ * /move_base/GlobalPlanner/old_navfn_behavior: True
+ * /move_base/GlobalPlanner/use_dijkstra: True
+ * /move_base/GlobalPlanner/use_grid_path: True
+ * /move_base/base_global_planner: global_planner/Gl...
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/controller_frequency: 10.0
+ * /move_base/controller_patience: 5.0
+ * /move_base/global_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/global_costmap/footprint_padding: 0.05
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/global_costmap/inflation/inflation_radius: 1.0
+ * /move_base/global_costmap/low_obstacles/low_laser/clearing: True
+ * /move_base/global_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/global_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/global_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/global_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/global_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/global_costmap/low_obstacles/low_laser/topic: /front/scan_low_flat
+ * /move_base/global_costmap/low_obstacles/observation_sources: low_laser rear_laser
+ * /move_base/global_costmap/low_obstacles/rear_laser/clearing: True
+ * /move_base/global_costmap/low_obstacles/rear_laser/data_type: LaserScan
+ * /move_base/global_costmap/low_obstacles/rear_laser/inf_is_valid: True
+ * /move_base/global_costmap/low_obstacles/rear_laser/marking: True
+ * /move_base/global_costmap/low_obstacles/rear_laser/obstacle_range: 2.5
+ * /move_base/global_costmap/low_obstacles/rear_laser/raytrace_range: 3.0
+ * /move_base/global_costmap/low_obstacles/rear_laser/topic: /rear/scan_low_flat
+ * /move_base/global_costmap/obstacles/laser/clearing: True
+ * /move_base/global_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/global_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/global_costmap/obstacles/laser/marking: True
+ * /move_base/global_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacles/laser/topic: /front/scan_flat
+ * /move_base/global_costmap/obstacles/observation_sources: laser
+ * /move_base/global_costmap/plugins: [{'name': 'static...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /map
+ * /move_base/global_costmap/static/subscribe_to_updates: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.5
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/local_costmap/footprint_padding: 0.05
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 6.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/local_costmap/inflation/inflation_radius: 1.0
+ * /move_base/local_costmap/low_obstacles/low_laser/clearing: False
+ * /move_base/local_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/local_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/local_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/local_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/local_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/local_costmap/low_obstacles/low_laser/topic: /front/scan_low_flat
+ * /move_base/local_costmap/low_obstacles/observation_sources: low_laser rear_laser
+ * /move_base/local_costmap/low_obstacles/rear_laser/clearing: False
+ * /move_base/local_costmap/low_obstacles/rear_laser/data_type: LaserScan
+ * /move_base/local_costmap/low_obstacles/rear_laser/inf_is_valid: True
+ * /move_base/local_costmap/low_obstacles/rear_laser/marking: True
+ * /move_base/local_costmap/low_obstacles/rear_laser/obstacle_range: 2.5
+ * /move_base/local_costmap/low_obstacles/rear_laser/raytrace_range: 3.0
+ * /move_base/local_costmap/low_obstacles/rear_laser/topic: /rear/scan_low_flat
+ * /move_base/local_costmap/obstacles/laser/clearing: True
+ * /move_base/local_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/local_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/local_costmap/obstacles/laser/marking: True
+ * /move_base/local_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacles/laser/topic: /front/scan_flat
+ * /move_base/local_costmap/obstacles/observation_sources: laser
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 2.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/transform_tolerance: 0.5
+ * /move_base/local_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/width: 6.0
+ * /move_base/oscillation_distance: 0.3
+ * /move_base/oscillation_timeout: 20.0
+ * /move_base/planner_frequency: 1.0
+ * /move_base/planner_patience: 2.0
+ * /move_base/recovery_behaviors: [{'name': 'conser...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    move_base (move_base/move_base)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11700[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_navigation/launch/move_base.launch http://127.0.0.1:11700
+[1mprocess[move_base-1]: started with pid [40042][0m
+[move_base-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

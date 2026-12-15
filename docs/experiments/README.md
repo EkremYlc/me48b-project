@@ -1169,6 +1169,13 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   belirsiz (tümseğin tepesinde eğik giderken kayma olabilir). (3) Haritada rampada yanlış duvar yok. Tutarsa rampanın asıl sorunu düz tünelde
   boyuna konum belirsizliği, robot değil.
 
+- **Sonuç (taşlı duvar, `05r/`, `10r/`; kod b18349e):** 5°: tümseği aştı, 155 m yol, ama eve dönmedi (900 s süre doldu); SLAM hatası en çok
+  1.0 m (pürüzsüz tünelde 4.0 m). 10°: 39 m, 391 s durdu, eve dönmedi, SLAM 0.69 m. Beklenti (1) tutmadı (0.5 m), (2) tutmadı, (3) tuttu
+  (yanlış duvar yok). Çıkıntılar kaymayı dörtte birine indirdi, yani pürüzsüz tünel sebebin bir parçası; ama tek başına yetmedi.
+- **Bu deneyin sonu (2026-12-15):** Rampayı ayırmak (sahte duvar yok) çalışıyor; tümsekten sonra konum hâlâ 0.7-1 m kayıyor ve robot süresinde
+  dönemiyor. 2D haritayla rampanın sınırına geldik; sıradaki adım 3D LiDAR olurdu. Sınav koduna (D-48) alınmadı, final dünyasında rampa yok (K-035).
+  Raporun "Sloped Floor" bölümünde yazılı.
+
 ## D-49: Geri sürüş, arka lazerle
 
 - **Neden:** D-22'de geri sürüşe izin verince 10 turdan 7'si bitti (izin yokken 9). Sebep geri gitmenin kendisi değildi: robot arkasını görmeden
@@ -1179,4 +1186,16 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   (3) Hiçbir turda robot arkasındaki duvara çarpıp takılmaz (en uzun durma 60 s'den kısa, SLAM hatası en çok 0.5 m). (4) Tur süresi D-44'teki
   eşinden ortalamada en çok %10 farklı; geri sürüş dar yerde dönüşü kısaltır ama DWA geri yolları da dener, kazanç küçük olur. Kazanç yoksa
   sınav ayarına alınmaz (sınav tekrarı gerekir).
+- **Sonuç (`D-49_geri_surus/`, Mac, tek tek):**
+
+  | Yerleşim | Eve döndü | Bulunan | Ort. hata | Süre | D-44'teki eşi | Fark | SLAM hatası |
+  |---|---|---|---|---|---|---|---|
+  | 11 | evet | 5/5 | 0.07 m | 2432 s | 2243 s | +8 % | 0.25 m |
+  | 12 | evet | 5/5 | 0.06 m | 2541 s | 1866 s | +36 % | 0.26 m |
+  | 13 | evet | 5/5 | 0.08 m | 2501 s | 2500 s | 0 % | 0.36 m |
+  | 14 | evet | 5/5 | 0.10 m | 2519 s | 2250 s | +12 % | 0.33 m |
+
+  Beklenti (1)-(3) tuttu: 4/4 eve döndü, 20/20, ortalama hata 0.077 m, en uzun durma 13 s, SLAM en çok 0.36 m; arkadaki duvara giren olmadı.
+  **(4) tutmadı:** turlar ortalamada %13 uzun (2498 s / 2215 s). Tur 14'te robot bir kişiye değdi (0.00 m; D-44'te aynı yerleşimde de değmişti).
+  Kazanç yok, sınav ayarına alınmadı.
 

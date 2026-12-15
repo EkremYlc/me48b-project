@@ -1,0 +1,20 @@
+me48b_mission/scripts/run_victim_experiment: line 40: rospack: command not found
+date: 2026-12-15 12:05 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 93bbc8f (yalin/rampa)
+uncommitted changes: 11
+me48b_mission/scripts/run_victim_experiment: line 57: rosversion: command not found
+apriltag_ros: 
+gazebo: 
+seeds: 12
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: test_tunnel
+exploration arguments: explorer:=own back_up:=true time_limit:=2400
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/rampa/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 laser_noise:=0.012 more_lasers:=true
+move_base arguments: low_clearing:=false reverse:=true
+== drive, seed 12
+no /odometry/filtered after 60 s; see the logs in /private/tmp/claude-501/s/080694116036/scratchpad/rampa/docs/experiments/D-49_geri_surus/geri_12
