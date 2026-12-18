@@ -1,0 +1,131 @@
+[0m[INFO] [1797317276.373336000, 15.717000000]: Laser is mounted upside down.[0m
+ -maxUrange 15 -maxUrange 30 -sigma     0.05 -kernelSize 1 -lstep 0.05 -lobsGain 3 -astep 0.05
+ -srr 0.1 -srt 0.2 -str 0.1 -stt 0.2
+ -linearUpdate 1 -angularUpdate 0.5 -resampleThreshold 0.5
+ -xmin -20 -xmax 20 -ymin -20 -ymax 20 -delta 0.05 -particles 30
+[0m[INFO] [1797317276.374587000, 15.719000000]: Initialization complete[0m
+update frame 0
+update ld=0 ad=0
+Laser Pose= 0.33701 -2.52431e-05 -7.49033e-05
+m_count 0
+Registering First Scan
+Warning: TF_REPEATED_DATA ignoring data with redundant timestamp for frame odom (parent map) at time 15.787000 according to authority unknown_publisher
+         at line 277 in /Users/runner/conda-bld/bld/rattler-build_ros-noetic-tf2_1773550280/work/ros-noetic-tf2/src/work/src/buffer_core.cpp
+update frame 1070
+update ld=0.385588 ad=0.500556
+Laser Pose= 0.616446 -0.255313 -0.500625
+m_count 1
+Average Scan Matching Score=594.882
+neff= 29.8686
+Registering Scans:Done
+update frame 1310
+update ld=1.00423 ad=0.0660405
+Laser Pose= 1.48649 -0.753996 -0.510078
+m_count 2
+Average Scan Matching Score=599.548
+neff= 29.7522
+Registering Scans:Done
+update frame 1568
+update ld=1.0015 ad=0.0761036
+Laser Pose= 2.3822 -1.20073 -0.452666
+m_count 3
+Average Scan Matching Score=559.815
+neff= 29.616
+Registering Scans:Done
+update frame 1773
+update ld=0.626962 ad=0.504015
+Laser Pose= 2.86632 -1.24348 0.0349716
+m_count 4
+Average Scan Matching Score=636.53
+neff= 29.4712
+Registering Scans:Done
+update frame 1815
+update ld=0.171913 ad=0.508758
+Laser Pose= 2.82271 -1.07984 0.543729
+m_count 5
+Average Scan Matching Score=591.444
+neff= 29.1891
+Registering Scans:Done
+update frame 1855
+update ld=0.17315 ad=0.500775
+Laser Pose= 2.72457 -0.94125 1.0445
+m_count 6
+Average Scan Matching Score=624.932
+neff= 29.1406
+Registering Scans:Done
+update frame 1915
+update ld=0.171892 ad=0.505503
+Laser Pose= 2.56638 -0.887597 1.55001
+m_count 7
+Average Scan Matching Score=687.042
+neff= 29.1401
+Registering Scans:Done
+update frame 1978
+update ld=0.18578 ad=0.503102
+Laser Pose= 2.38676 -0.889355 2.05311
+m_count 8
+Average Scan Matching Score=689.358
+neff= 29.1412
+Registering Scans:Done
+update frame 2094
+update ld=0.390688 ad=0.501615
+Laser Pose= 2.03646 -0.755607 2.55473
+m_count 9
+Average Scan Matching Score=716.141
+neff= 29.1428
+Registering Scans:Done
+~GridSlamProcessor: Start
+~GridSlamProcessor: Deleting tree
+... logging to /Users/yalinb/.ros/log/68cc2c8c-f853-11f1-880c-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-93593.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_navigation/launch/slam.launch
+[1mstarted roslaunch server http://127.0.0.1:62643/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_slam/angularUpdate: 0.5
+ * /me48b_slam/astep: 0.05
+ * /me48b_slam/base_frame: base_link
+ * /me48b_slam/delta: 0.05
+ * /me48b_slam/iterations: 5
+ * /me48b_slam/kernelSize: 1
+ * /me48b_slam/linearUpdate: 1.0
+ * /me48b_slam/lsigma: 0.075
+ * /me48b_slam/lskip: 0
+ * /me48b_slam/lstep: 0.05
+ * /me48b_slam/map_frame: map
+ * /me48b_slam/map_update_interval: 5.0
+ * /me48b_slam/maxRange: 30.0
+ * /me48b_slam/maxUrange: 15.0
+ * /me48b_slam/minimumScore: 0.0
+ * /me48b_slam/odom_frame: odom
+ * /me48b_slam/ogain: 3.0
+ * /me48b_slam/particles: 30
+ * /me48b_slam/resampleThreshold: 0.5
+ * /me48b_slam/sigma: 0.05
+ * /me48b_slam/srr: 0.1
+ * /me48b_slam/srt: 0.2
+ * /me48b_slam/str: 0.1
+ * /me48b_slam/stt: 0.2
+ * /me48b_slam/temporalUpdate: -1.0
+ * /me48b_slam/xmax: 20.0
+ * /me48b_slam/xmin: -20.0
+ * /me48b_slam/ymax: 20.0
+ * /me48b_slam/ymin: -20.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_slam (gmapping/slam_gmapping)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11702[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_navigation/launch/slam.launch http://127.0.0.1:11702
+[1mprocess[me48b_slam-1]: started with pid [93627][0m
+[me48b_slam-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

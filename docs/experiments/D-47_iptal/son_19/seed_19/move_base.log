@@ -1,0 +1,165 @@
+[0m[INFO] [1797317283.645046000, 22.948000000]: global_costmap: Using plugin "static"[0m
+[0m[INFO] [1797317283.651159000, 22.954000000]: Requesting the map...[0m
+[0m[INFO] [1797317283.952261000, 23.255000000]: Resizing costmap to 800 X 800 at 0.050000 m/pix[0m
+[0m[INFO] [1797317284.051905000, 23.355000000]: Received a 800 X 800 map at 0.050000 m/pix[0m
+[0m[INFO] [1797317284.051928000, 23.355000000]: Subscribing to updates[0m
+[0m[INFO] [1797317284.054402000, 23.358000000]: global_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797317284.055962000, 23.359000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797317284.062468000, 23.365000000]: global_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797317284.064137000, 23.367000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797317284.070169000, 23.373000000]: global_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797317284.093963000, 23.396000000]: local_costmap: Using plugin "obstacles"[0m
+[0m[INFO] [1797317284.095128000, 23.397000000]:     Subscribed to Topics: laser[0m
+[0m[INFO] [1797317284.101437000, 23.403000000]: local_costmap: Using plugin "low_obstacles"[0m
+[0m[INFO] [1797317284.102942000, 23.404000000]:     Subscribed to Topics: low_laser[0m
+[0m[INFO] [1797317284.108650000, 23.410000000]: local_costmap: Using plugin "inflation"[0m
+[0m[INFO] [1797317284.122792000, 23.424000000]: Created local_planner dwa_local_planner/DWAPlannerROS[0m
+[0m[INFO] [1797317284.123888000, 23.425000000]: Sim period is set to 0.10[0m
+[0m[INFO] [1797317284.324383000, 23.627000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797317284.325222000, 23.627000000]: Recovery behavior will clear layer 'obstacles'[0m
+[0m[INFO] [1797317284.355685000, 23.658000000]: odom received![0m
+[0m[INFO] [1797317296.199932000, 35.438000000]: Got new plan[0m
+[0m[INFO] [1797317297.203185000, 36.438000000]: Got new plan[0m
+[0m[INFO] [1797317298.207670000, 37.438000000]: Got new plan[0m
+[0m[INFO] [1797317298.207701000, 37.438000000]: Goal reached[0m
+[0m[INFO] [1797317298.713021000, 37.942000000]: Got new plan[0m
+[0m[INFO] [1797317299.717978000, 38.943000000]: Got new plan[0m
+[0m[INFO] [1797317300.721755000, 39.942000000]: Got new plan[0m
+[0m[INFO] [1797317301.728240000, 40.942000000]: Got new plan[0m
+[0m[INFO] [1797317302.731339000, 41.942000000]: Got new plan[0m
+[0m[INFO] [1797317303.737751000, 42.942000000]: Got new plan[0m
+[0m[INFO] [1797317304.743122000, 43.943000000]: Got new plan[0m
+[0m[INFO] [1797317305.745316000, 44.942000000]: Got new plan[0m
+[0m[INFO] [1797317306.751213000, 45.943000000]: Got new plan[0m
+[0m[INFO] [1797317307.754811000, 46.942000000]: Got new plan[0m
+[0m[INFO] [1797317308.759204000, 47.942000000]: Got new plan[0m
+[0m[INFO] [1797317309.766726000, 48.943000000]: Got new plan[0m
+[0m[INFO] [1797317310.772230000, 49.942000000]: Got new plan[0m
+[0m[INFO] [1797317311.774843000, 50.942000000]: Got new plan[0m
+[0m[INFO] [1797317312.784681000, 51.942000000]: Got new plan[0m
+[0m[INFO] [1797317313.787427000, 52.942000000]: Got new plan[0m
+[0m[INFO] [1797317314.793091000, 53.942000000]: Got new plan[0m
+[0m[INFO] [1797317315.798571000, 54.943000000]: Got new plan[0m
+[0m[INFO] [1797317316.803637000, 55.942000000]: Got new plan[0m
+[0m[INFO] [1797317317.808563000, 56.942000000]: Got new plan[0m
+[0m[INFO] [1797317318.813731000, 57.942000000]: Got new plan[0m
+[0m[INFO] [1797317319.820187000, 58.943000000]: Got new plan[0m
+[0m[INFO] [1797317320.322707000, 59.442000000]: Goal reached[0m
+... logging to /Users/yalinb/.ros/log/68cc2c8c-f853-11f1-880c-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-93727.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_navigation/launch/move_base.launch
+[1mstarted roslaunch server http://127.0.0.1:62835/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /move_base/DWAPlannerROS/acc_lim_theta: 3.2
+ * /move_base/DWAPlannerROS/acc_lim_x: 2.5
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.6
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.4
+ * /move_base/DWAPlannerROS/max_vel_x: 0.4
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.3
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.1
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.02
+ * /move_base/DWAPlannerROS/sim_time: 2.0
+ * /move_base/DWAPlannerROS/vth_samples: 20
+ * /move_base/DWAPlannerROS/vx_samples: 6
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.25
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.3
+ * /move_base/GlobalPlanner/allow_unknown: True
+ * /move_base/GlobalPlanner/old_navfn_behavior: True
+ * /move_base/GlobalPlanner/use_dijkstra: True
+ * /move_base/GlobalPlanner/use_grid_path: True
+ * /move_base/base_global_planner: global_planner/Gl...
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/controller_frequency: 10.0
+ * /move_base/controller_patience: 5.0
+ * /move_base/global_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/global_costmap/footprint_padding: 0.05
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/global_costmap/inflation/inflation_radius: 1.0
+ * /move_base/global_costmap/low_obstacles/low_laser/clearing: True
+ * /move_base/global_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/global_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/global_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/global_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/global_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/global_costmap/low_obstacles/low_laser/topic: /front/scan_low
+ * /move_base/global_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/global_costmap/obstacles/laser/clearing: True
+ * /move_base/global_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/global_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/global_costmap/obstacles/laser/marking: True
+ * /move_base/global_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/global_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/global_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/global_costmap/obstacles/observation_sources: laser
+ * /move_base/global_costmap/plugins: [{'name': 'static...
+ * /move_base/global_costmap/publish_frequency: 2.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /map
+ * /move_base/global_costmap/static/subscribe_to_updates: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.5
+ * /move_base/global_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[-0.5, -0.33], [...
+ * /move_base/local_costmap/footprint_padding: 0.05
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 6.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 3.0
+ * /move_base/local_costmap/inflation/inflation_radius: 1.0
+ * /move_base/local_costmap/low_obstacles/low_laser/clearing: False
+ * /move_base/local_costmap/low_obstacles/low_laser/data_type: LaserScan
+ * /move_base/local_costmap/low_obstacles/low_laser/inf_is_valid: True
+ * /move_base/local_costmap/low_obstacles/low_laser/marking: True
+ * /move_base/local_costmap/low_obstacles/low_laser/obstacle_range: 2.5
+ * /move_base/local_costmap/low_obstacles/low_laser/raytrace_range: 3.0
+ * /move_base/local_costmap/low_obstacles/low_laser/topic: /front/scan_low
+ * /move_base/local_costmap/low_obstacles/observation_sources: low_laser
+ * /move_base/local_costmap/obstacles/laser/clearing: True
+ * /move_base/local_costmap/obstacles/laser/data_type: LaserScan
+ * /move_base/local_costmap/obstacles/laser/inf_is_valid: True
+ * /move_base/local_costmap/obstacles/laser/marking: True
+ * /move_base/local_costmap/obstacles/laser/obstacle_range: 5.5
+ * /move_base/local_costmap/obstacles/laser/raytrace_range: 6.0
+ * /move_base/local_costmap/obstacles/laser/topic: /front/scan
+ * /move_base/local_costmap/obstacles/observation_sources: laser
+ * /move_base/local_costmap/plugins: [{'name': 'obstac...
+ * /move_base/local_costmap/publish_frequency: 2.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/transform_tolerance: 0.5
+ * /move_base/local_costmap/update_frequency: 5.0
+ * /move_base/local_costmap/width: 6.0
+ * /move_base/oscillation_distance: 0.3
+ * /move_base/oscillation_timeout: 20.0
+ * /move_base/planner_frequency: 1.0
+ * /move_base/planner_patience: 2.0
+ * /move_base/recovery_behaviors: [{'name': 'conser...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    move_base (move_base/move_base)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11702[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_navigation/launch/move_base.launch http://127.0.0.1:11702
+[1mprocess[move_base-1]: started with pid [93765][0m
+[move_base-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

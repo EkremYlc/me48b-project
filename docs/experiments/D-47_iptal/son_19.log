@@ -1,0 +1,43 @@
+date: 2026-12-15 09:47 +0300
+machine: Yaln-MacBook-Pro.local, Darwin arm64
+commit: 5b885fa (HEAD)
+uncommitted changes: 1
+apriltag_ros: 3.2.1
+gazebo: Gazebo multi-robot simulator, version 11.15.1
+seeds: 19
+tour: --round-trip
+slam: yes
+driving: --style explore
+turn filter: false
+low laser: low_laser:=true
+world: mine
+exploration arguments: explorer:=own back_up:=true time_limit:=2400
+sim arguments: husky_xacro:=/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_bringup/urdf/me48b_husky.urdf.xacro wheel_multiplier:=1.2 laser_noise:=0.012
+move_base arguments: low_clearing:=false
+== drive, seed 19
+victim 0: x = 25.00, y = 1.66, turned 7 deg
+victim 1: x = 2.37, y = -17.10, turned -86 deg
+victim 2: x = 10.95, y = -17.53, turned -141 deg
+victim 3: x = 19.70, y = -21.44, turned -155 deg
+victim 4: x = 12.58, y = -1.68, turned 109 deg
+true positions: /private/tmp/claude-501/s/080694116036/scratchpad/kosu2/docs/experiments/D-47_gomulme/son_19/seed_19/victims_truth.csv
+camera: 8.2 Hz (real time), 8.2 Hz (simulation time); real time factor: 1.00
+start: victim 0 not found
+start: victim 1 not found
+start: victim 2 not found
+start: victim 3 not found
+start: victim 4 at (12.26, -1.65, 0.96), horizontal error 0.318 m, height error 0.008 m
+mission at 0 s: EXPLORE
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/scripts/victim_drive_test", line 357, in <module>
+    DriveTest(args.truth, args.out, args.areas).run(args.tour or args.round_trip, args.round_trip, args.style)
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/scripts/victim_drive_test", line 331, in run
+    return self.follow_mission()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/scripts/victim_drive_test", line 189, in follow_mission
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request

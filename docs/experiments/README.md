@@ -1166,6 +1166,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
   Beklenti tuttu: iki tur eve döndü, 10/10, en uzun durma 3 s. Tur 105'teki olay bu sefer çıkmadı (aynı yerleşimde robot başka yoldan gitti),
   yani düzeltmenin o anı kurtardığını bu koşu tek başına göstermiyor; yalnız düzeltmenin bir şeyi bozmadığını gösteriyor. Asıl sınav D-48.
+  Sayılmayan başlangıçlar `D-47_iptal/`: ilk iki başlangıç yarıda durduruldu (biri kazazede dosyası yazılmadan, biri ROS kapanınca),
+  üçüncüsü klasör zaten var diye hiç başlamadı; sonuçlar yeniden başlatılan turlardan.
 
 ## D-48: Final sınavı, ikinci deneme (K-037)
 

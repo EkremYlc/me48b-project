@@ -1,0 +1,55 @@
+[1mstarted roslaunch server http://127.0.0.1:63631/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+
+[1mROS_MASTER_URI=http://127.0.0.1:11702[0m
+[INFO] [1797317296.062494, 35.302000]: exploring (start)
+[INFO] [1797317296.064369, 35.304000]: mission state: EXPLORE
+[INFO] [1797317296.098077, 35.337000]: goal (0.5, -0.3, 340 deg), 9.9 m2 of new floor
+[INFO] [1797317298.611019, 37.841000]: goal (2.5, -0.8, 165 deg), 8.8 m2 of new floor
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/scripts/mission_manager", line 257, in <module>
+    manager.run()
+  File "/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/scripts/mission_manager", line 250, in run
+    rate.sleep()
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 103, in sleep
+    sleep(self._remaining(curr_time))
+  File "/Users/yalinb/ros_noetic/env/lib/python3.12/site-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+... logging to /Users/yalinb/.ros/log/68cc2c8c-f853-11f1-880c-0e4ac04ca94f/roslaunch-Yaln-MacBook-Pro.local-93924.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/launch/exploration.launch
+[1mstarted roslaunch server http://127.0.0.1:63611/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /me48b_mission_manager/back_up: True
+ * /me48b_mission_manager/distance_weight: 0.15
+ * /me48b_mission_manager/explorer: own
+ * /me48b_mission_manager/report_folder: /private/tmp/clau...
+ * /me48b_mission_manager/time_limit: 2400
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    me48b_mission_manager (me48b_mission/mission_manager)
+
+[1mROS_MASTER_URI=http://127.0.0.1:11702[0m
+]2;/private/tmp/claude-501/s/080694116036/scratchpad/kosu2/me48b_mission/launch/exploration.launch http://127.0.0.1:11702
+[1mprocess[me48b_mission_manager-1]: started with pid [93943][0m
+[me48b_mission_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
