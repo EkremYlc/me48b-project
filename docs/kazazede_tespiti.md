@@ -1,7 +1,7 @@
 # Kazazede tespiti: belirlememiz gerekenler
 
-Taslak. Yöntem belli (AprilTag + `apriltag_ros`, bkz. `docs/plan.md` bölüm 4); aşağıdakiler henüz kararlaştırılmadı.
-Her maddeyi konuştukça **Karar** satırını dolduracağız. Teorik gerekçelerin yanına kaynağı yazılacak.
+Yöntem: AprilTag + `apriltag_ros` (bkz. `docs/plan.md` bölüm 4). Bu dosya Aralık başında soruları toplamak için yazıldı;
+sonraki kararlar `docs/decisions.md` dosyasında, ölçümler `docs/experiments/` klasöründedir. Final sınavında 100/100 kazazede bulundu (D-48).
 
 ## 1. Etiket ailesi, boyutu ve yeri
 

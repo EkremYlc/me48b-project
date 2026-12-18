@@ -39,4 +39,29 @@ and every decision with the options considered is in [docs/decisions.md](docs/de
 
 ## Quick start
 
-To be added once the first launch file works.
+After the setup script, one command runs the whole mission: Gazebo (without a window), the robot, SLAM,
+navigation, victim detection and our exploration program. The robot explores the mine, returns to the
+entrance and writes a report.
+
+```bash
+source ~/catkin_ws/devel/setup.bash
+roslaunch me48b_mission mission.launch seed:=124 rviz:=true
+```
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `seed` | 1 | where the five victims are placed (0 = no victims) |
+| `world` | `mine` | `mine`, `test_tunnel` or `test_cave` |
+| `time_limit` | 2400 | seconds of simulation time before the robot turns back |
+| `results` | `~/me48b_results/mission` | folder for the report, the map and the victim photos |
+| `rviz`, `gui` | false | open RViz / the Gazebo window (slow without a GPU) |
+
+A mission takes about 2000 s of simulation time. The experiments and their raw results are in
+[docs/experiments/](docs/experiments/README.md); the report is in [report/](report/) and the slides in
+[presentation/](presentation/).
+
+## Results
+
+Final evaluation on 20 victim placements the robot had never been tested on (D-48, decision K-037):
+20 of 20 missions ended at the entrance, 100 of 100 victims were found, the mean position error was
+0.11 m and the robot never touched a victim.

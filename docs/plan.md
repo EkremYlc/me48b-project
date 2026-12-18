@@ -94,7 +94,10 @@ Deneyler farklı kazazede yerleşimleriyle tekrarlanır.
 - **GPU yok:** sanal makinede Gazebo penceresi işlemcinin yarısını kullanıyor ve 3 FPS civarında kalıyor
   (2026-12-02 ölçümü, `docs/vm.md`). Gazebo varsayılan olarak penceresiz çalışır, görselleştirme RViz'de yapılır.
 
-## 6. Ortam (henüz seçilmedi)
+## 6. Ortam
+
+Seçildi: LTU mağara modelinden 524 m²'lik bir parça, göçük ve kaya yığınlarıyla (`mine_dark.world`, K-033). Aşağıdaki liste seçimden önceki adaylardır.
+
 
 Adaylar (kontrol: Noetic'te açılıyor mu, Husky tünellere sığıyor mu, penceresiz modda akıcı mı?):
 - [engcang/gazebo_maps](https://github.com/engcang/gazebo_maps) içindeki `large_mine_abandoned`
