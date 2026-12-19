@@ -10,6 +10,8 @@
   <!-- Add every package this one needs at run time, so that rosdep can install it on any machine. -->
   <exec_depend>gazebo_ros</exec_depend>
   <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>   <!-- scripts/make_mine.py -->
+  <exec_depend>python3-yaml</exec_depend>    <!-- scripts/draw_test_cave.py -->
 
   <export>
     <!-- Lets Gazebo find the models in this package without editing ~/.bashrc. -->
