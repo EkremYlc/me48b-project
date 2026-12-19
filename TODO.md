@@ -89,9 +89,13 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
 | ✅ | Video demo: yerleşim 124, 1967 s, 5/5, eve döndü; kısa (25x, 79 s) ve uzun (33 dk) mp4, kareler ve görev raporu Yalın'ın bilgisayarında `me48B/video/` (Git'te değil) | 20 Aralık | Yalın |
-| 🔄 | IEEE formatında rapor (`report/main.tex`): bütün bölümler yazıldı (final sınavı D-45/D-48, rampa, geri sürüş); hocanın istediği ROS node grafiği eklendi (Şekil 1, K-041, Yusuf); "Contributions" paragrafını takım okuyup onaylayacak | 19 Aralık | Yalın |
-| 🔄 | Final sunumu ve canlı demo: slaytlar hazır (`presentation/slides.pptx`, notlarıyla); canlı demo nerede çalışacak, TA'ya sorulacak | 21 Aralık | Takım |
-| ⬜ | Videoyu takımın Drive klasörüne yüklemek | 20 Aralık | Yalın |
+| 🔄 | IEEE formatında rapor (`report/main.tex`): bütün bölümler yazıldı (final sınavı D-45/D-48, rampa, geri sürüş); hocanın istediği ROS node grafiği eklendi (Şekil 1, K-041, Yusuf); "Contributions" paragrafını takım okuyup onaylayacak. Kalanlar (2026-12-19): hoca "her üyeden bir satır" istiyor, şu an tek paragraf; kırmızı `\todo` notu PDF'te görünüyor, teslimden önce silinmeli; Yusuf'un son işleri (KPI tablosu, ek ölçütler, duvar teması, node grafiği) Contributions'ta yok | 19 Aralık | Yalın |
+| 🔄 | Final sunumu ve canlı demo: slaytlar hazır (`presentation/slides.pptx`, notlarıyla); canlı demo nerede çalışacak, TA'ya sorulacak. Not (2026-12-19): hocanın 11 Aralık duyurusunda canlı demo ve video yok (rapor, kod, 15 dk sunum); ders programında (ME48B01, 14. hafta) "live simulation evaluation, code review, demos" var. TA'ya sorulacak: canlı demo ya da video isteniyor mu? İsteniyorsa madende bir görev ~33 dk sürüyor, 15 dk'ya sığmıyor | 21 Aralık | Takım |
+| ⬜ | Slaytları güncellemek: 15 Aralık'tan sonra rapora girenler slaytlarda yok (KPI tablosu, ek ölçütler, duvar teması, node grafiği) | 21 Aralık | |
+| ⬜ | Videoyu takımın Drive klasörüne yüklemek; linki README'ye (ve istenirse rapora) yazmak, şu an hiçbir yerde linki yok | 20 Aralık | Yalın |
+| ⬜ | Temiz kurulum denemesi (`docs/plan.md` 20 Aralık): boş bir Ubuntu 20.04'te (ya da makinede yeni bir kullanıcıyla) `setup_vm.sh` ve `mission.launch` baştan çalışıyor mu? Hoca kodu kendisi kurmak isterse bunu bilmiyoruz | 20 Aralık | |
+| ⬜ | `package.xml` dosyaları: dört pakette `<license>TODO</license>` ve `none@example.com` duruyor (lisans `docs/decisions.md`'de bekleyen karar); eksik bağımlılıklar: `me48b_worlds` python3-numpy, python3-yaml; `me48b_navigation` python3-numpy; `me48b_bringup` xvfb | 21 Aralık | |
+| ✅ | README'deki depo düzeni tablosu: rapor `report/`, slaytlar `presentation/` klasöründe (önce `docs/` yazıyordu) | 19 Aralık | Yusuf |
 | ⬜ | Repoyu hocayla paylaşmak: hoca repoyu istiyor; repo private, sahibi Yusuf (`EkremYlc`), Settings → Collaborators'dan hocayı ekleyecek | 21 Aralık | Yusuf |
 | ⬜ | TA'ya yapay zekâ kullanımını sormak (rapordaki Contributions paragrafı için) | 19 Aralık | Yalın |
 | ✅ | Final sınavı (K-037): ilk deneme D-45 geçemedi (99/100); ikinci deneme D-48 geçti (20/20, 100/100, 0.106 m) | 15 Aralık | Yalın |
