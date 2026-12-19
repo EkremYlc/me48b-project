@@ -16,7 +16,10 @@ This repository is the `src/` folder of a catkin workspace.
 | `me48b_navigation` | SLAM, localization (EKF), navigation and exploration settings |
 | `me48b_mission` | Our own nodes: mission state machine, victim localization |
 | `me48b_worlds` | Gazebo worlds and models (mine, debris, victims) |
-| `docs/` | Report, figures, notes |
+| `docs/` | Plan, decisions, VM guide, experiments and their raw results |
+| `report/` | IEEE report (`main.tex`) and its figures |
+| `presentation/` | Final slides |
+| `scripts/` | Setup script (VM or any Ubuntu 20.04 machine), download script for the candidate worlds |
 
 ## Setup
 
