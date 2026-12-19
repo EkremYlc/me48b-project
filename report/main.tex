@@ -53,6 +53,17 @@ Search-and-rescue competitions also score the map against the true layout \cite{
 absolute trajectory error \cite{sturm2012}; we use both measures in Section~\ref{sec:quality}.
 
 \section{System}
+Fig.~\ref{fig:nodes} shows the ROS nodes of one mission and the topics between them; one command (\texttt{mission.launch}) starts all of them.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{node_graph}
+\caption{ROS node graph of one mission. Shaded: our nodes; white: existing packages; dashed: the Gazebo process, drawn twice (sensors at the
+top, wheel controller at the bottom). Bold: the navigation goals; dotted: files written at the end. Not drawn: the transforms
+(\texttt{map}$\to$\texttt{odom} from \texttt{gmapping}, \texttt{odom}$\to$\texttt{base\_link} from the EKF, sensor frames from
+\texttt{robot\_state\_publisher}), which \texttt{gmapping}, \texttt{move\_base}, the victim localizer and the mission manager read, and the
+manual inputs of \texttt{twist\_mux}. The true pose from Gazebo is recorded for evaluation only; no node of the robot reads it.}
+\label{fig:nodes}
+\end{figure*}
+
 \subsection{Robot and Simulation}
 We use the Clearpath Husky in Gazebo~11 \cite{koenig2004}. Its sensors are a 2D LiDAR \SI{0.44}{m} above the floor (\SI{270}{\degree}), a
 second short-range 2D laser on the bumper at \SI{0.17}{m}, a $640\times480$ pixel camera with a \SI{60}{\degree} horizontal field of view and a
