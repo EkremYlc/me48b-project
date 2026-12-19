@@ -147,3 +147,119 @@ To finish, here is one complete mission, 25 times faster. On the left is the map
 
 The robot found all five victims and came back. All code, settings and the logs of every run are in our repository. Thank you, we
 are happy to take questions.
+
+---
+
+## Hocanın sorabileceği sorular ve cevapları
+
+Cevaplar İngilizce, söylenecek gibi yazıldı; parantez içindekiler kaynak (rapor bölümü, karar ya da deney numarası). TA'nın cevabına
+göre yapay zekâ serbest ama "sisteminizin ne yaptığını ayrıntılı açıklıyor olmanız lazım": her konuşmacı kendi bölümü dışındaki
+soruları da cevaplayabilmeli.
+
+### Sistem ve yöntem seçimleri
+
+**1. Why did you use AprilTags instead of detecting people?**
+Our question was exploration and localization in a dark mine, not person detection. Tags turn detection into a problem with known
+geometry: one detection gives the position of the box and an ID. A real system would need a person detector, for example on thermal
+images; we list this as a limitation. (Rapor: Related Work, Discussion)
+
+**2. How do you avoid counting the same victim twice?**
+Each victim's box has four tags with its own numbers, 4N to 4N+3, and the four are one tag bundle in apriltag_ros. When the same bundle
+is seen again, the robot updates that victim's position instead of adding a new one. We did not merge by distance, because that needs a
+threshold and could join two people sitting close together. (docs/plan.md, kazazede_tespiti.md)
+
+**3. How is a victim's position estimated?**
+Every detection is transformed into the map frame at the time of the image, then all detections of a victim are averaged with weights
+one over the variance. The variance grows with the fourth power of the distance, so close views dominate. (Rapor: Victim Detection;
+Siegwart 5.6.3.1; victim_tracker.py)
+
+**4. Why gmapping and not another SLAM package?**
+gmapping is the 2D SLAM of the course, a Rao-Blackwellized particle filter. We use 5 cm cells and 30 particles, the defaults and the
+lecture example. In the test tunnel it ended 41.6 m of driving with 3 cm position error, and in the mine the path error was 0.13 m, so we
+did not need to switch. slam_toolbox was our backup. (K-027, Lecture 07, Tablo IV)
+
+**5. What does the EKF fuse, and did you tune it?**
+Wheel odometry and the IMU, through robot_localization. We kept Husky's own configuration and did not tune it. The EKF publishes
+odom to base_link, gmapping publishes map to odom and corrects the drift. Alone, wheels plus IMU have a path error of almost one metre;
+with SLAM the error is 13 cm. (TODO 4, Tablo IV)
+
+**6. Why does a skid-steer robot need the IMU?**
+A skid-steer robot turns by driving its wheels at different speeds, so the wheels must slip in every turn. Wheel odometry is therefore
+poor for heading; the gyroscope measures rotation independently of the wheels. (Siegwart 2.3.2.3 and 4.1.4.2)
+
+**7. How does the robot plan and drive?**
+move_base: Dijkstra on the global costmap, and the dynamic window approach as the local planner, at up to 0.4 m/s and 0.6 rad/s. The
+costmaps get both lasers; the inflation radius is 1 m, so paths stay away from the walls. (Rapor: Navigation, planners.yaml)
+
+**8. Why is the low laser not used for the map?**
+It sits 0.17 m above the floor and sees legs and small rocks. The map should show the walls; legs belong only in the costmaps, so the
+robot keeps away from people without putting them into the map. (me48b_extras.urdf.xacro, K-031)
+
+### Keşif
+
+**9. Explain your exploration criterion.**
+Every 0.4 m in the reachable free space we try viewing directions and take the pose with the highest g = A times e to the minus lambda
+L, where A is the floor the camera sees for the first time and L the path length. Lambda is 0.15 per metre. This is the
+criterion of González-Baños and Latombe; the difference is that A is measured for the camera, between 1.8 and 4.5 m and within its
+60 degree field of view, not for the LiDAR. (Rapor: Choosing the Next Viewpoint)
+
+**10. When does the robot decide that exploration is finished?**
+When no goal has enough new floor left, less than 0.7 square metres plus 0.1 per metre of path. Then it checks the walls the camera has
+not seen, until less than 0.3 m of unseen wall is visible from anywhere reachable. Then it drives back. A time limit of 2400 s also
+sends it back. (Rapor: Checking the Walls, Mission Manager)
+
+**11. Your explorer is slower than explore_lite. Is it worth it?**
+It took 1.47 times as long, and we had set 1.4 as our limit, so we report that rule as not met. But with explore_lite about one in ten
+places along the walls never entered the camera image; with ours, 0.2 percent. For 100 victims that is roughly six to eleven missed
+people. For a rescue robot we think a longer mission is the better trade, and lambda lets an operator trade time for coverage.
+(Tablo II, Discussion)
+
+**12. What if a victim is not next to a wall?**
+The wall check is extra; the main criterion covers the floor. In the final runs the camera saw at least 97 percent of the floor in every
+mission, 99.7 percent on average. (Final Evaluation, Tablo IV)
+
+### Sonuçlar ve değerlendirme
+
+**13. How do you know the results are not chosen after the fact?**
+We wrote the pass criteria before the final runs, used only placements never used for tuning, counted every started mission and did
+not intervene. We also report the first attempt, which failed, and the one rule we did not meet. All logs and settings are in the
+repository. (K-037, Final Evaluation)
+
+**14. Where does the "true" position come from?**
+From Gazebo, through a ground-truth plugin. Only the evaluation reads it; no node of the robot does. The victim error is the horizontal
+distance between the reported and the true position. (Şekil 1, evaluate_runs)
+
+**15. Why did the first attempt fail, and how do you know the fix did not break something else?**
+After clearing its costmaps the robot trusted a free-looking cell behind it and backed into a wall. Now it checks the SLAM map, whose
+walls are never cleared, and drives forward when there is no room behind. We repeated two missions, then ran 20 new placements: all 20
+came back. (Recovery, Final Evaluation)
+
+**16. How did you measure contacts with walls?**
+We placed the Husky's collision boxes on the true path and compared them with the collision mesh of the mine; 2 cm or less counts as
+contact. To check the measure we drove into the walls five times on purpose: Gazebo logged five contacts and we found all five. It
+counts events correctly but overestimates their length. (Procedure and Metrics, D-51, D-52)
+
+**17. What is the IoU of the map?**
+Intersection over union of the free cells in the robot's map and the true reachable floor: 95.7 percent, and 99.8 with 0.2 m tolerance.
+95 percent of the wall cells lie within 9 cm of real rock. (Tablo IV)
+
+### Sınırlar
+
+**18. Why is there no ramp in the final world?**
+A 2D LiDAR measures in one plane. When the robot tilts on a ramp, the plane hits the floor and the map shows a wall. The robot can
+climb 15 degrees, but its map breaks from 5. Lasers at three heights removed the false walls, but in a smooth tunnel the position slid
+by up to 4 m. Ramps need a 3D sensor. (Sloped Floor, K-035, K-039)
+
+**19. What about long tunnels that look the same everywhere?**
+That is the same weakness: a 2D LiDAR cannot tell where it is along a smooth straight tunnel. Our mine has junctions and rocks, which
+give SLAM something to hold on to; a long smooth tunnel would need another sensor or slower driving. (Sloped Floor; docs/plan.md risks)
+
+**20. What would change on a real robot?**
+Person detection instead of tags, a real wheel model (we corrected the simulated wheel friction, and say so in the report), a 3D sensor
+for ramps, and communication: underground there is no radio link, so a real robot might drop relays. We planned relays as an extension
+but did not do them.
+
+**21. How did you use AI tools?**
+We used Claude Code to write and debug code, run experiments, search the literature and draft the report. We set the goals, made the
+decisions, which are recorded in the repository, and checked the results. We can explain every part of the system. (Rapor: Contributions;
+TA'nın cevabı)
