@@ -1,6 +1,7 @@
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,graphicx,booktabs,siunitx,xcolor,cite,url}
+\usepackage{amsmath,graphicx,booktabs,siunitx,xcolor,cite,url,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \graphicspath{{figures/}}
 \begin{document}
@@ -141,22 +142,26 @@ found, each as one event that started within \SI{0.3}{s} of Gazebo's, and no con
 measure counts events correctly but overestimates their length, because a robot resting \SI{1}{cm} from a wall also counts.
 
 Table~\ref{tab:kpi} lists the key performance indicators. The targets were written down before the experiments; where there is none, the
-value is only reported. The targets are our own choice: the course does not give any.
+value is only reported. The targets are our own choice: the course does not give any. For orientation, the table also gives values from the
+literature; we added them after the results, and the setups and measures differ (for example, a mean instead of a root mean square error), so
+they are not targets.
 
-\begin{table*}[t]\caption{Key performance indicators, targets and results (second attempt of the final evaluation, 20 missions, unless noted)}\label{tab:kpi}\centering
-\begin{tabular}{llllc}\toprule
-KPI & Target & Basis of the target & Result & Met\\\midrule
-Missions ending at the entrance & $\ge 19$ of 20 & our choice; one failure allowed & 20 & yes\\
-Victims found & 100 of 100 & our choice; the purpose is to miss nobody & 100 & yes\\
-Wrong or double reports & 0 & each victim is counted once (task definition) & 0 & yes\\
-Mean horizontal victim error & $\le\SI{0.30}{m}$ & our choice; DARPA SubT accepted \SI{5}{m} \cite{darpa2021} & \SI{0.11}{m} & yes\\
-Missions touching a person & $\le 1$ & our choice & 0 & yes\\
-Map and report written & every mission & output of the mission & 20 & yes\\
-Exploration time vs.\ \texttt{explore\_lite} & $\le 1.4\times$ & our choice, before the comparison (Table~\ref{tab:explore}) & $1.47\times$ & no\\
-Floor seen by the camera & -- & & $\ge\SI{97}{\percent}$ & --\\
-Contacts with walls and rocks & -- & & 0 (closest \SI{0.06}{m}) & --\\
-Mission time & -- & & \SI{1997}{s} & --\\
-Map quality, path error, coverage times & -- & measured afterwards & Table~\ref{tab:quality} & --\\\bottomrule
+\begin{table*}[t]\caption{Key performance indicators, targets and results (second attempt of the final evaluation, 20 missions, unless noted)}\label{tab:kpi}\centering\small
+\begin{tabular}{L{3.3cm}L{1.6cm}L{2.7cm}L{4.6cm}L{2.5cm}c}\toprule
+KPI & Target & Basis of the target & Literature (added afterwards) & Result & Met\\\midrule
+Missions ending at the entrance & $\ge 19$ of 20 & our choice; one failure allowed & -- & 20 & yes\\
+Victims found & 100 of 100 & our choice; miss nobody & -- & 100 & yes\\
+Wrong or double reports & 0 & each victim counted once & -- & 0 & yes\\
+Mean horizontal victim error & $\le\SI{0.30}{m}$ & our choice & DARPA SubT: a report is valid within \SI{5}{m} \cite{darpa2021} & \SI{0.11}{m} & yes\\
+Missions touching a person & $\le 1$ & our choice & -- & 0 & yes\\
+Map and report written & every mission & output of the mission & -- & 20 & yes\\
+Exploration time vs.\ \texttt{explore\_lite} & $\le 1.4\times$ & our choice, before the comparison & -- & $1.47\times$ (Table~\ref{tab:explore}) & no\\
+Contacts with walls and rocks & -- & & BARN Challenge: a run succeeds only without any collision \cite{xiao2022barn} & 0 (closest \SI{0.06}{m}) & --\\
+Mission time & -- & & DARPA SubT final runs: \SI{60}{min} \cite{darpa2021} & \SI{33}{min} & --\\
+Path error (ATE RMSE) & -- & & \texttt{gmapping} in Gazebo: mean pose error 0.18--\SI{0.75}{m} \cite{trejos2022} & \SI{0.13}{m} & --\\
+Map accuracy & -- & & \texttt{gmapping}: mean distance to the true map 11--\SI{18}{cm} \cite{trejos2022} & \SI{95}{\percent} of wall cells within \SI{9}{cm} & --\\
+Floor covered & -- & & rescue robot with \texttt{explore\_lite}: 93--\SI{99.9}{\percent} of the map \cite{ruthikode} & camera saw \SI{99.7}{\percent} (replay) & --\\
+Times to first and last victim, coverage over time & -- & measured afterwards & -- & Table~\ref{tab:quality} & --\\\bottomrule
 \end{tabular}\end{table*}
 
 \section{Results}

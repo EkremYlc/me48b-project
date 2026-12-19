@@ -637,6 +637,11 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Neden (4):** Eşik D-38/D-39'dan önce yazıldı. Sonucu görüp eşiği değiştirmek sonuca göre şart seçmek olur (K-037'deki gerekçenin aynısı);
   deney kayıtlarında ve git geçmişinde eski eşik görünür. 1.4'ün yazılı bir gerekçesi yoktu: raporda "our choice" olarak yazılı.
 - **Sonuçları:** Son testte (D-48) 20 görevde duvar ya da kaya teması 0, en yakın 5.9 cm; ilk denemede (D-45) 2 görevde 3 kısa temas (D-52).
+- **Ek (2026-12-19):** Hedefi olmayan KPI'lar için tabloya "Literature (added afterwards)" sütunu eklendi. Sonuçlardan sonra bulunduğu
+  için hedef değil, yalnız karşılaştırma: DARPA SubT 60 dk görev ve 5 m (Rules, Final Event, Rev. 1, s. 24, 30, 32); BARN Challenge'da çarpışmasız
+  başarı (Xiao vd. 2022, doi.org/10.1109/MRA.2022.3213466); Gazebo'da gmapping ortalama konum hatası 0.18-0.75 m ve harita uzaklığı 11-18 cm
+  (Trejos vd. 2022, doi.org/10.3390/s22186903, Tablo 11-12, makaleden okundu); explore_lite ile %93-99.9 kapsama (github.com/RuthiKode/
+  autonomous_rescue_robot). Ölçüler birebir aynı değil (ör. ortalama ve RMS hata); raporda yazılı.
 
 ## Bekleyen kararlar
 
