@@ -28,7 +28,8 @@ what a rescue team needs, a map with the victims on it.
 
 The robot starts at the entrance with no map. It has to (i) know where it is without GPS, (ii) decide where to go, (iii) avoid debris and the
 people it is looking for, (iv) find the victims in the dark, and (v) come back. We evaluate it by explored area, victims found,
-position error of the victims, mission time, and contacts.
+position error of the victims, mission time, and contacts, and afterwards also by the quality of the map, the position error along the
+whole path, and how fast the camera covers the floor.
 
 Our main observations are:
 \begin{itemize}
@@ -47,6 +48,8 @@ Frontier-based exploration \cite{yamauchi1997} drives to the border between free
 would see from there against the cost of getting there \cite{gonzalez2002}. We use this idea with the field of view of the camera. For
 mapping we use a Rao-Blackwellized particle filter \cite{grisetti2007}, and for local planning the dynamic window approach \cite{fox1997}.
 Victims carry AprilTags \cite{olson2011,wang2016}, which replaces person detection by a problem with known geometry.
+Search-and-rescue competitions also score the map against the true layout \cite{balaguer2009}, and SLAM is commonly evaluated by the
+absolute trajectory error \cite{sturm2012}; we use both measures in Section~\ref{sec:quality}.
 
 \section{System}
 \subsection{Robot and Simulation}
@@ -119,10 +122,18 @@ dead ends. We closed the cut tunnels with rock falls and added rock piles. The w
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/mission_map}
 \caption{Map written by the robot in one mission of the final evaluation (placement 124, \SI{1661}{s}, \SI{396}{m}). Blue: path, S: entrance, squares: the five victims as reported. Light gray floor was mapped but not seen by the camera.}\label{fig:mine}\end{figure}
 
-\subsection{Procedure and Metrics}
+\subsection{Procedure and Metrics}\label{sec:metrics}
 For every run, the victims are placed at random along the walls (five in the mine, three in the other worlds). A placement is decided by a seed; seeds used for
 tuning are not used for evaluation. Expected results were written down before each experiment. True positions come from Gazebo and are not
 available to the robot. We report victims found, horizontal position error, known floor area, floor seen by the camera, time in simulation, and contacts with a person.
+
+After the final evaluation we computed three more measures from the saved runs, without new simulations. \emph{Map quality}: the free cells
+of the final map are compared with the true reachable floor of the world (intersection over union, strict and with \SI{0.2}{m} tolerance), and for
+every occupied cell we take the distance to the nearest true rock; cells within \SI{1.3}{m} of a victim are left out, since the person and the
+crate are real obstacles. \emph{Path error}: the root mean square of the distance between the true and the estimated position every
+\SI{0.5}{s} (absolute trajectory error \cite{sturm2012}; both are in the frame of the entrance, so no alignment is needed). \emph{Coverage over
+time}: the true path is replayed with the view model of the planner, and we note when the camera has looked at \SI{50}{\percent} and
+\SI{90}{\percent} of the floor, and when the first and the last victim were reported, all counted from the start of the mission.
 
 \section{Results}
 \subsection{Exploration Strategies}
@@ -184,6 +195,29 @@ there for the rest of the mission; four of its five victims had been found. We c
 repeated two missions to check that nothing else broke, and ran the evaluation again on 20 new placements. The second attempt passed every
 criterion. Fig.~\ref{fig:mine} shows one of its maps. In all 40 missions the camera saw at least \SI{97}{\percent} of the floor and no victim was
 reported twice or at a wrong place. In two missions of each attempt the robot came within \SI{1}{cm} of a person without touching.
+
+\subsection{Map, Path and Coverage}\label{sec:quality}
+Table~\ref{tab:quality} gives the measures of Section~\ref{sec:metrics} for the 20 missions of the second attempt. The free space of the map
+matches the true floor to \SI{95.7}{\percent} (\SI{99.8}{\percent} with \SI{0.2}{m} tolerance), \SI{95}{\percent} of the occupied cells lie within
+\SI{0.09}{m} of rock, and almost no free cells lie in rock. Along the whole path the SLAM estimate is \SI{0.13}{m} from the truth, against
+\SI{0.99}{m} for the filtered odometry alone. The camera has looked at half of the floor after \SI{5.5}{min} and at \SI{90}{\percent} after
+\SI{14}{min}; the last victim is reported after \SI{8}{min} on average and \SI{17}{min} at most. The rest of the \SI{33}{min} goes to the last
+walls, the wall check and the way back, which is the price of not missing anyone (Table~\ref{tab:explore}).
+
+\begin{table}[t]\caption{Map, path and coverage (second attempt, 20 missions, mean $\pm$ SD)}\label{tab:quality}\centering
+\begin{tabular}{lcc}\toprule
+Measure & Mean $\pm$ SD & Range\\\midrule
+Free-space IoU [\%] & $95.7\pm1.0$ & 92.8--96.9\\
+\quad with \SI{0.2}{m} tolerance [\%] & $99.8\pm0.2$ & 98.9--99.97\\
+Free cells in rock [\%] & $0.17\pm0.18$ & 0.03--0.86\\
+Wall cells to rock, 95th pct.\ [m] & $0.09\pm0.04$ & 0.05--0.20\\
+Path error (ATE RMSE), SLAM [m] & $0.13\pm0.04$ & 0.07--0.22\\
+Path error, odometry only [m] & $0.99\pm0.38$ & 0.27--1.64\\
+Camera saw \SI{50}{\percent} of floor [s] & $332\pm54$ & 280--510\\
+Camera saw \SI{90}{\percent} of floor [s] & $830\pm140$ & 619--1079\\
+First victim reported [s] & $38\pm51$ & 0--156\\
+Last victim reported [s] & $486\pm163$ & 286--1007\\\bottomrule
+\end{tabular}\end{table}
 
 \section{Discussion and Limitations}
 All results are from simulation. Tags make the detection easier than finding a real person. The 2D map excludes ramps and steps; a 3D LiDAR would be the
