@@ -89,6 +89,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-038 | Claude'un bulut oturumu için servis hesabı ve IAP ile SSH | 2026-12-14 | Kabul edildi |
 | K-040 | Raporda KPI tablosu; duvar teması ölçüsü eklendi; 1.4 kat eşiği sonradan değiştirilmedi | 2026-12-19 | Kabul edildi |
 | K-041 | Rapordaki ROS node grafiği koddan elle çizildi (Graphviz), rqt_graph ekran görüntüsü değil | 2026-12-19 | Kabul edildi |
+| K-042 | Proje lisansı BSD-3-Clause; paket sorumluları üç takım üyesi | 2026-12-19 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -657,8 +658,15 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   koddan çıkarıldı, ama çalışan bir görevle (`rosnode info`) karşılaştırılmadı.
 - **Sonuçları:** Rapor 5 sayfadan 6 sayfaya çıktı (sınır 10). Node ya da topic adı değişirse `.dot` dosyası da güncellenmeli.
 
+### K-042: Proje lisansı ve paket sorumluları
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Dört `package.xml`'de `<license>TODO</license>` ve `none@example.com` duruyordu ("Bekleyen kararlar"daki lisans sorusu);
+  kod incelemesinde yarım görünüyordu.
+- **Seçenekler:** BSD-3-Clause, MIT, Apache-2.0. Üçü de kullanıma ve değiştirmeye izin veriyor, ad korunuyor, sorumluluk reddi var.
+- **Karar:** BSD-3-Clause; metni kök dizinde `LICENSE`. Her paketin sorumlusu (`maintainer`) üç takım üyesi, okul e-postalarıyla.
+- **Neden:** ROS paketlerinde en yaygın lisans; kullandığımız Husky paketleri de BSD. Ders projesi için seçenekler arasında pratik fark yok.
+
 ## Bekleyen kararlar
 
 - **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
   sorulacak.
-- **Proje lisansı** (`package.xml`'lerde şimdilik `TODO`).
