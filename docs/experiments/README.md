@@ -1260,3 +1260,30 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   **(4) tutmadı:** turlar ortalamada %13 uzun (2498 s / 2215 s). Tur 14'te robot bir kişiye değdi (0.00 m; D-44'te aynı yerleşimde de değmişti).
   Kazanç yok, sınav ayarına alınmadı.
 
+
+## D-50: Ek ölçütler, sonradan, D-48 kayıtlarından (simülasyon yok)
+
+- **Neden:** Benzer çalışmalar haritanın doğruluğunu (RoboCup Rescue Virtual, Balaguer vd. 2009, doi.org/10.1007/s10514-009-9141-z;
+  github.com/RuthiKode/autonomous_rescue_robot), bütün yol boyunca konum hatasını (ATE, Sturm vd. 2012, doi.org/10.1109/IROS.2012.6385773) ve
+  alanın ne kadar çabuk tarandığını da raporluyor. D-48'de bunlar yoktu.
+- **Yöntem:** `ek_olcutler.py mine docs/experiments/D-48_final_sinavi_2`. Her turun kayıtlı `map.npz`, `track.csv`, `detection.log` ve
+  `exploration.log` dosyalarından; gerçek değerler madenin zemin resminden ve Gazebo'dan (robot bunları kullanmadı). Tanımlar script'in başında.
+  Haritayı 0.5 m kaydırınca IoU %95.6'dan %85.7'ye, yanlış duvar %2'den %20'ye çıktı (ölçünün çalıştığının kontrolü). Beklenti yazılmadı:
+  sonradan yapılan bir ölçüm, sonuç değişmez.
+- **Sonuç (20 tur, ortalama ± SS; `D-48_final_sinavi_2/ek_olcutler.csv`):**
+
+  | Ölçü | Ortalama ± SS | Aralık |
+  |---|---|---|
+  | Boş alan IoU (gerçek zemine göre) | %95.7 ± 1.0 | 92.8-96.9 |
+  | Aynısı, 0.2 m toleransla | %99.8 ± 0.2 | 98.9-99.97 |
+  | Kayada "boş" denen hücre | %0.17 ± 0.18 | 0.03-0.86 |
+  | Duvar hücrelerinin %95'inin kayaya uzaklığı | 0.09 ± 0.04 m | 0.05-0.20 |
+  | Yol boyunca konum hatası (ATE RMSE), SLAM | 0.13 ± 0.04 m | 0.07-0.22 |
+  | Aynısı, yalnız odometri (EKF) | 0.99 ± 0.38 m | 0.27-1.64 |
+  | Kameranın zeminin %50'sine bakması | 332 ± 54 s | 280-510 |
+  | Kameranın zeminin %90'ına bakması | 830 ± 140 s | 619-1079 |
+  | İlk kazazede (görev başından; girişten görülen 0 s) | 38 ± 51 s | 0-156 |
+  | Son kazazede | 486 ± 163 s | 286-1007 |
+
+  Kamera tekrarında zeminin %99.7'si görülüyor (robotun kendi raporu %97 diyor: o, kendi haritasına göre sayıyor). Rapora "Map, Path and
+  Coverage" bölümü ve tablosu olarak eklendi.
