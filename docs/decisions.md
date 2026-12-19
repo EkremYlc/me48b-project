@@ -90,6 +90,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-040 | Raporda KPI tablosu; duvar teması ölçüsü eklendi; 1.4 kat eşiği sonradan değiştirilmedi | 2026-12-19 | Kabul edildi |
 | K-041 | Rapordaki ROS node grafiği koddan elle çizildi (Graphviz), rqt_graph ekran görüntüsü değil | 2026-12-19 | Kabul edildi |
 | K-042 | Proje lisansı BSD-3-Clause; paket sorumluları üç takım üyesi | 2026-12-19 | Kabul edildi |
+| K-043 | Final sunumunda canlı demo yok | 2026-12-19 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -666,7 +667,14 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Karar:** BSD-3-Clause; metni kök dizinde `LICENSE`. Her paketin sorumlusu (`maintainer`) üç takım üyesi, okul e-postalarıyla.
 - **Neden:** ROS paketlerinde en yaygın lisans; kullandığımız Husky paketleri de BSD. Ders projesi için seçenekler arasında pratik fark yok.
 
+### K-043: Final sunumunda canlı demo yok
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Ders programında (ME48B01, 14. hafta) "Live simulation evaluation, code review, demos" yazıyor; hocanın 11 Aralık duyurusu ise
+  yalnız rapor (en çok 10 sayfa), kod deposu ve 15 dakikalık sunum istiyor. Demonun nerede çalışacağı "Bekleyen kararlar"daydı.
+- **Karar:** Canlı demo yapılmaz; sunum slaytlarla yapılır. "Bekleyen kararlar"daki demo sorusu kapandı.
+- **Neden:** Hocanın duyurusu daha yeni ve teslimleri tek tek sayıyor; canlı demo içinde yok. Madende bir görev ~33 dk sürüyor, 15 dakikalık
+  sunuma sığmıyor.
+
 ## Bekleyen kararlar
 
-- **Final demosu nerede çalışacak?** Bölüm sunucusu (10.10.20.101, paylaşılan Gazebo) mı, sanal makine mi? TA'ya
-  sorulacak.
+- Şu an yok.
