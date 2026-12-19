@@ -29,7 +29,7 @@ what a rescue team needs, a map with the victims on it.
 The robot starts at the entrance with no map. It has to (i) know where it is without GPS, (ii) decide where to go, (iii) avoid debris and the
 people it is looking for, (iv) find the victims in the dark, and (v) come back. We evaluate it by explored area, victims found,
 position error of the victims, mission time, and contacts, and afterwards also by the quality of the map, the position error along the
-whole path, and how fast the camera covers the floor.
+whole path, and how fast the camera covers the floor (Table~\ref{tab:kpi}).
 
 Our main observations are:
 \begin{itemize}
@@ -134,6 +134,30 @@ crate are real obstacles. \emph{Path error}: the root mean square of the distanc
 \SI{0.5}{s} (absolute trajectory error \cite{sturm2012}; both are in the frame of the entrance, so no alignment is needed). \emph{Coverage over
 time}: the true path is replayed with the view model of the planner, and we note when the camera has looked at \SI{50}{\percent} and
 \SI{90}{\percent} of the floor, and when the first and the last victim were reported, all counted from the start of the mission.
+\emph{Contacts with walls and rocks}: the collision boxes of the Husky are placed on the true path and compared with the collision
+mesh of the mine; a clearance of at most \SI{2}{cm} counts as contact, and contacts less than \SI{2}{s} apart form one event. To check this
+measure we drove the robot into the walls of the mine five times on purpose and logged Gazebo's own contact reports: all five contacts were
+found, each as one event that started within \SI{0.3}{s} of Gazebo's, and no contact was reported while the robot approached the wall. The
+measure counts events correctly but overestimates their length, because a robot resting \SI{1}{cm} from a wall also counts.
+
+Table~\ref{tab:kpi} lists the key performance indicators. The targets were written down before the experiments; where there is none, the
+value is only reported. The targets are our own choice: the course does not give any.
+
+\begin{table*}[t]\caption{Key performance indicators, targets and results (second attempt of the final evaluation, 20 missions, unless noted)}\label{tab:kpi}\centering
+\begin{tabular}{llllc}\toprule
+KPI & Target & Basis of the target & Result & Met\\\midrule
+Missions ending at the entrance & $\ge 19$ of 20 & our choice; one failure allowed & 20 & yes\\
+Victims found & 100 of 100 & our choice; the purpose is to miss nobody & 100 & yes\\
+Wrong or double reports & 0 & each victim is counted once (task definition) & 0 & yes\\
+Mean horizontal victim error & $\le\SI{0.30}{m}$ & our choice; DARPA SubT accepted \SI{5}{m} \cite{darpa2021} & \SI{0.11}{m} & yes\\
+Missions touching a person & $\le 1$ & our choice & 0 & yes\\
+Map and report written & every mission & output of the mission & 20 & yes\\
+Exploration time vs.\ \texttt{explore\_lite} & $\le 1.4\times$ & our choice, before the comparison (Table~\ref{tab:explore}) & $1.47\times$ & no\\
+Floor seen by the camera & -- & & $\ge\SI{97}{\percent}$ & --\\
+Contacts with walls and rocks & -- & & 0 (closest \SI{0.06}{m}) & --\\
+Mission time & -- & & \SI{1997}{s} & --\\
+Map quality, path error, coverage times & -- & measured afterwards & Table~\ref{tab:quality} & --\\\bottomrule
+\end{tabular}\end{table*}
 
 \section{Results}
 \subsection{Exploration Strategies}

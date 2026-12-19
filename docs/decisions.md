@@ -87,6 +87,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-034 | Düzeltilmiş Husky tekerlek modeli (`me48b_husky.urdf.xacro`, çarpan 1.2) | 2026-12-14 | Kabul edildi |
 | K-035 | Final dünyasında rampa yok (2D LiDAR rampayı duvar görüyor) | 2026-12-14 | Kabul edildi |
 | K-038 | Claude'un bulut oturumu için servis hesabı ve IAP ile SSH | 2026-12-14 | Kabul edildi |
+| K-040 | Raporda KPI tablosu; duvar teması ölçüsü eklendi; 1.4 kat eşiği sonradan değiştirilmedi | 2026-12-19 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -620,6 +621,22 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Neden (b):** Geri sürüşte kazanç yok: 4/4 eve döndü ama turlar ortalamada %13 uzun (D-49). Rampa ayırıcı sahte duvarı kaldırıyor, ama tümsekten
   sonra konum 0.7-4 m kayıyor ve robot süresinde dönemiyor (D-46); final dünyasında rampa yok (K-035). İkisi de 20 turluk sınavın tekrarını gerektirirdi.
 - **Sonuçları:** `sim.launch more_lasers:=true`, `slam.launch slopes:=true`, `move_base.launch slopes:=true reverse:=true` ile açılır.
+
+### K-040: KPI tablosu, duvar teması ölçüsü ve 1.4 kat eşiği
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Hocanın duyurusu (11 Aralık) raporda "problem and KPIs" ve "results measured against your KPIs" istiyor. Raporda KPI'lar
+  dağınıktı; `docs/plan.md` bölüm 3'teki "çarpışma sayısı" hiç ölçülmemişti (`evaluate_runs` yalnız kişiye dokunmayı ölçüyor).
+- **Karar:**
+  1. Rapora KPI tablosu (Tablo "Key performance indicators"): KPI, hedef, hedefin dayanağı, sonuç, tuttu mu. Hedefler deneyden önce yazılanlar
+     (K-037 ve D-38/D-39); hedefi olmayanlar yalnız raporlanır. Hedef konmayan ölçülere sonradan hedef konmadı.
+  2. Konum hatası hedefinin (0.30 m) dayanağı olarak DARPA SubT kuralı: bildirim türü doğru ve konumu gerçeğe en çok 5 m (Öklid) ise geçerli
+     (Competition Rules, Final Event, Rev. 1, 25 Mayıs 2021, s. 32; PDF'ten okundu).
+  3. Duvar teması: `docs/experiments/duvar_temasi.py` (gerçek yol + Husky çarpışma kutuları + madenin çarpışma mesh'i, açıklık en çok 2 cm =
+     temas). Doğruluğu Gazebo'nun kendi temas kaydıyla ölçüldü (D-51).
+  4. Keşif hızı eşiği 1.4 kat olarak kalır, sonuç 1.47 kat ("tutmadı"). 1.5'e çekmek önerildi; yapılmadı.
+- **Neden (4):** Eşik D-38/D-39'dan önce yazıldı. Sonucu görüp eşiği değiştirmek sonuca göre şart seçmek olur (K-037'deki gerekçenin aynısı);
+  deney kayıtlarında ve git geçmişinde eski eşik görünür. 1.4'ün yazılı bir gerekçesi yoktu: raporda "our choice" olarak yazılı.
+- **Sonuçları:** Son testte (D-48) 20 görevde duvar ya da kaya teması 0, en yakın 5.9 cm; ilk denemede (D-45) 2 görevde 3 kısa temas (D-52).
 
 ## Bekleyen kararlar
 

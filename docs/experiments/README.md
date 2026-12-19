@@ -1287,3 +1287,28 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
   Kamera tekrarında zeminin %99.7'si görülüyor (robotun kendi raporu %97 diyor: o, kendi haritasına göre sayıyor). Rapora "Map, Path and
   Coverage" bölümü ve tablosu olarak eklendi.
+
+## D-51: Duvar teması ölçüsünün doğruluğu, Gazebo'nun temas kaydıyla
+
+- **Neden:** `duvar_temasi.py` (K-040) duvar temasını gerçek yoldan ve çarpışma mesh'inden hesaplıyor; doğru mu? D-45 tur 105 bilinen bir temas
+  sanılmıştı, ama robot orada duvardan 6.7 cm uzakta, komut almadan duruyordu ("duvara girdi" SLAM haritasındaki duvardı), kullanılamadı.
+- **Yöntem:** Görevin robotu (`me48b_husky`, 1.2, alçak lazer), `mine_dark`, navigasyon yok. Robot girişten (0, 0) beş kez bilerek duvara sürüldü
+  (0.2 m/s; ileri 0°, geri 0°, ileri 90°, ileri 45°, geri 90°; `contact_test.py`), her seferinde `/gazebo/set_model_state` ile başa alındı. Gerçek
+  konum 20 Hz; Gazebo'nun temasları `gz topic -e /gazebo/mine_dark/physics/contacts` (20 Hz). Husky ile maden arasındaki temaslardan normali dikey
+  olmayanlar (|n_z| < 0.5) "yan temas" sayıldı (tekerleğin zemine basması değil; `parse_contacts.py`). Ortak makine, tek simülasyon. Beklenti yazılmadı.
+- **Sonuç (`D-51_temas_testi/`):**
+  - Olay düzeyinde: 5 temasın 5'i bulundu, her biri tek olay; başlangıç Gazebo'nunkinden en çok 0.29 s önce/sonra (0.04-0.29 s). Yaklaşırken
+    yanlış temas yok.
+  - Gazebo'nun temas anlarında ölçünün açıklığı: ortanca 0.001 m, %95 0.002 m, en çok 0.012 m. Bu yüzden eşik 2 cm. Temas olmayan anlarda en küçük
+    açıklık -0.005 m.
+  - Örnek düzeyinde (2 cm eşik): temas anlarının %100'ü bulundu; "temas" denen anların %78'inde Gazebo da temas bildirdi. Fazlası, sürüş bitince
+    duvara 1 cm'den yakın duran robot: ölçü olay sayısını doğru, süreyi fazla veriyor.
+  - Bu sırada fark edildi: sanal makine artık e2-standard-8 (8 çekirdek).
+
+## D-52: Duvar ve kaya teması, D-45 ve D-48 (sonradan, simülasyon yok)
+
+- **Yöntem:** `duvar_temasi.py --check` iki final denemesinin 40 turunda (`D-45_final_sinavi/duvar_temasi.csv`, `D-48_final_sinavi_2/duvar_temasi.csv`).
+- **Sonuç:** D-48 (geçen deneme): **20 turun hiçbirinde temas yok**, en küçük açıklık 0.059 m; kutular 2 cm büyütülünce de 0. D-45: 2 turda 3 kısa
+  temas (tur 105: 2 olay, toplam 4.1 s; tur 119: 1 olay, 0.3 s); kutular 2 cm küçültülünce 0, büyütülünce 2. "Komut var ama robot kımıldamıyor"
+  anı iki denemede de bulunmadı. Rapordaki KPI tablosuna "0 (closest 0.06 m)" olarak girdi.
+
