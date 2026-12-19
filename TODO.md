@@ -89,7 +89,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ✅ | Proje tanımı (Moodle template) | gönderildi | |
 | ⬜ | Ara değerlendirme (progress review) | ? | |
 | ✅ | Video demo: yerleşim 124, 1967 s, 5/5, eve döndü; kısa (25x, 79 s) ve uzun (33 dk) mp4, kareler ve görev raporu Yalın'ın bilgisayarında `me48B/video/` (Git'te değil) | 20 Aralık | Yalın |
-| 🔄 | IEEE formatında rapor (`report/main.tex`): bütün bölümler yazıldı (final sınavı D-45/D-48, rampa, geri sürüş); "Contributions" paragrafını takım okuyup onaylayacak | 19 Aralık | Yalın |
+| 🔄 | IEEE formatında rapor (`report/main.tex`): bütün bölümler yazıldı (final sınavı D-45/D-48, rampa, geri sürüş); hocanın istediği ROS node grafiği eklendi (Şekil 1, K-041, Yusuf); "Contributions" paragrafını takım okuyup onaylayacak | 19 Aralık | Yalın |
 | 🔄 | Final sunumu ve canlı demo: slaytlar hazır (`presentation/slides.pptx`, notlarıyla); canlı demo nerede çalışacak, TA'ya sorulacak | 21 Aralık | Takım |
 | ⬜ | Videoyu takımın Drive klasörüne yüklemek | 20 Aralık | Yalın |
 | ⬜ | Repoyu hocayla paylaşmak: hoca repoyu istiyor; repo private, sahibi Yusuf (`EkremYlc`), Settings → Collaborators'dan hocayı ekleyecek | 21 Aralık | Yusuf |

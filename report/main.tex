@@ -53,6 +53,17 @@ Search-and-rescue competitions also score the map against the true layout \cite{
 absolute trajectory error \cite{sturm2012}; we use both measures in Section~\ref{sec:quality}.
 
 \section{System}
+Fig.~\ref{fig:nodes} shows the ROS nodes of one mission and the topics between them; one command (\texttt{mission.launch}) starts all of them.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{node_graph}
+\caption{ROS node graph of one mission. Shaded: our nodes; white: existing packages; dashed: the Gazebo process, drawn twice (sensors at the
+top, wheel controller at the bottom). Bold: the navigation goals; dotted: files written at the end. Not drawn: the transforms
+(\texttt{map}$\to$\texttt{odom} from \texttt{gmapping}, \texttt{odom}$\to$\texttt{base\_link} from the EKF, sensor frames from
+\texttt{robot\_state\_publisher}), which \texttt{gmapping}, \texttt{move\_base}, the victim localizer and the mission manager read, and the
+manual inputs of \texttt{twist\_mux}. The true pose from Gazebo is recorded for evaluation only; no node of the robot reads it.}
+\label{fig:nodes}
+\end{figure*}
+
 \subsection{Robot and Simulation}
 We use the Clearpath Husky in Gazebo~11 \cite{koenig2004}. Its sensors are a 2D LiDAR \SI{0.44}{m} above the floor (\SI{270}{\degree}), a
 second short-range 2D laser on the bumper at \SI{0.17}{m}, a $640\times480$ pixel camera with a \SI{60}{\degree} horizontal field of view and a
@@ -65,17 +76,17 @@ $0.89\pm0.38$ in 54 turns. The friction direction in the model rotates with the 
 to $0.3$ gave ratios between 1.00 and 1.08. This is a correction of the simulation, not a claim about the real robot.
 
 \subsection{Localization and Mapping}
-An extended Kalman filter \cite{moore2015} fuses wheel odometry and IMU. This matters for a skid-steer robot, whose wheels must
+An extended Kalman filter \cite{moore2015} fuses wheel odometry and IMU (Fig.~\ref{fig:nodes}). This matters for a skid-steer robot, whose wheels must
 slip in every turn \cite{siegwart2011}. \texttt{gmapping} \cite{grisetti2007} builds an occupancy grid with \SI{5}{cm} cells and 30 particles and
 corrects the odometry drift.
 
 \subsection{Navigation}
-\texttt{move\_base} plans with Dijkstra's algorithm on the global costmap and follows the path with the dynamic window approach
+\texttt{move\_base} (Fig.~\ref{fig:nodes}) plans with Dijkstra's algorithm on the global costmap and follows the path with the dynamic window approach
 \cite{fox1997} at up to \SI{0.4}{m/s} and \SI{0.6}{rad/s}. The robot does not drive backwards on its own, because nothing looks behind it.
 
 \subsection{Victim Detection}
 Each victim is a sitting person next to a box whose four sides carry \SI{20}{cm} tags of the family \texttt{tag36h11}. The four tags form a bundle, so
-every detection gives the center of the box. The position is transformed to the map frame at the time of the image and averaged with weights
+every detection of \texttt{apriltag\_ros} gives the center of the box. Our victim localizer (Fig.~\ref{fig:nodes}) transforms the position to the map frame at the time of the image and averages it with weights
 $1/\sigma^2$, where $\sigma$ grows with distance, so that close views dominate \cite{siegwart2011}. The tag number identifies the victim and prevents
 counting a person twice.
 
@@ -102,11 +113,13 @@ from any reachable pose. In a simplified simulation of the mine without physics 
 zero, while the path grew from 289 to \SI{441}{m}.
 
 \subsection{Mission Manager}
-A small state machine runs the mission: \textsc{explore}, \textsc{return}, then \textsc{done} or \textsc{failed}. The robot returns when nothing is left to see or
+A small state machine, the mission manager in Fig.~\ref{fig:nodes}, runs the mission: \textsc{explore}, \textsc{return}, then \textsc{done} or \textsc{failed}.
+The exploration planner above runs inside it and sends its goals to \texttt{move\_base}. The robot returns when nothing is left to see or
 when the time limit is reached. At the end it writes a map with the victims and a text report.
 
 \subsection{Recovery}\label{sec:recovery}
-The manager watches for a blocked local planner. It first backs up by up to \SI{0.4}{m}, only over floor that the costmap shows as free. If this
+The manager watches for a blocked local planner. It first backs up by up to \SI{0.4}{m} with its own velocity command, which \texttt{twist\_mux} prefers to that of \texttt{move\_base}
+(Fig.~\ref{fig:nodes}), only over floor that the costmap shows as free. If this
 does not help twice within a minute, it clears the costmaps. The reason is a side effect of the low laser: legs must stay in the costmap after
 they leave the laser's view, so cells are never erased; with odometry drift, copies of old legs slowly surround the robot. In two
 test runs the robot stood still for more than eight minutes because of this. Clearing has its own risk: in the first final evaluation the robot backed up right after clearing, over floor that the

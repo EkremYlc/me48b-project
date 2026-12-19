@@ -1,0 +1,56 @@
+// ROS node graph of one mission (roslaunch me48b_mission mission.launch, default arguments).
+// Drawn by hand from the launch files and the subscribers/publishers in the code, not from rqt_graph:
+// rqt_graph also shows /rosout, /tf, /clock and the debug topics, which make it unreadable at this size.
+// Our nodes are shaded. The two dashed boxes are the same Gazebo process (sensor plugins and the Husky's
+// wheel controller), drawn twice so that the velocity command does not have to loop back to the top.
+// Make the PDF with:  dot -Tpdf node_graph.dot -o node_graph.pdf
+digraph mission {
+  rankdir=TB; pad=0.15;
+  nodesep=0.25; ranksep=0.35;
+  node [shape=box, style="rounded", fontname="Times-Roman", fontsize=14, margin="0.08,0.04", height=0.3];
+  edge [fontname="Courier", fontsize=11, arrowsize=0.7];
+
+  gazebo [label="Gazebo: Husky with two LiDARs, camera, IMU", style="rounded,dashed"];
+  place  [label="place_victims\n(once, at start)", style="rounded,filled", fillcolor="gray88"];
+  ekf    [label="ekf_localization\n(robot_localization)"];
+  slam   [label="slam_gmapping"];
+  tags   [label="apriltag_ros"];
+  loc    [label="victim_localizer", style="rounded,filled", fillcolor="gray88"];
+  photos [label="victim_photos", style="rounded,filled", fillcolor="gray88"];
+  mb     [label="move_base\n(global_planner, DWA)"];
+  mm     [label="mission_manager\n(state machine,\ncamera-view explorer)", style="rounded,filled", fillcolor="gray88"];
+  files  [label="map, victim list,\nphotos (files)", shape=note, fontsize=12];
+  mux    [label="twist_mux"];
+  wheels [label="Gazebo: wheel controller", style="rounded,dashed"];
+
+  { rank=same; place; gazebo; }
+  { rank=same; ekf; slam; tags; }
+  { rank=same; loc; photos; }
+  { rank=same; mb; mm; files; }
+  { rank=same; mux; }
+
+  place -> gazebo [label="spawn_sdf_model\n(service)", style=dashed];
+
+  gazebo -> ekf   [label="/husky_velocity_\ncontroller/odom\n/imu/data"];
+  gazebo -> slam  [label="/front/scan"];
+  gazebo -> tags  [label="/camera/image_raw\n/camera/camera_info"];
+  gazebo -> photos [label="/camera/\nimage_raw"];
+  gazebo -> mb    [label="/front/scan\n/front/scan_low"];
+
+  ekf  -> mb   [label="/odometry/\nfiltered"];
+  slam -> mb   [label="/map"];
+  slam -> mm   [label="/map"];
+  tags -> loc  [label="/tag_detections"];
+  tags -> photos [label="/tag_\ndetections"];
+  loc  -> mm   [label="/victims"];
+
+  mm -> mb  [label="goals (action)", style=bold];
+  mb -> mm  [label="local costmap"];
+  mb -> mux [label="/cmd_vel"];
+  mm -> mux [label="/back_up/cmd_vel"];
+  mux -> wheels [label="/husky_velocity_\ncontroller/cmd_vel"];
+
+  loc -> files [style=dotted, arrowhead=none];
+  photos -> files [style=dotted, arrowhead=none];
+  mm -> files [style=dotted, arrowhead=none];
+}

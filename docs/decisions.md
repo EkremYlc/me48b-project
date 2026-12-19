@@ -88,6 +88,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-035 | Final dünyasında rampa yok (2D LiDAR rampayı duvar görüyor) | 2026-12-14 | Kabul edildi |
 | K-038 | Claude'un bulut oturumu için servis hesabı ve IAP ile SSH | 2026-12-14 | Kabul edildi |
 | K-040 | Raporda KPI tablosu; duvar teması ölçüsü eklendi; 1.4 kat eşiği sonradan değiştirilmedi | 2026-12-19 | Kabul edildi |
+| K-041 | Rapordaki ROS node grafiği koddan elle çizildi (Graphviz), rqt_graph ekran görüntüsü değil | 2026-12-19 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -642,6 +643,19 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   başarı (Xiao vd. 2022, doi.org/10.1109/MRA.2022.3213466); Gazebo'da gmapping ortalama konum hatası 0.18-0.75 m ve harita uzaklığı 11-18 cm
   (Trejos vd. 2022, doi.org/10.3390/s22186903, Tablo 11-12, makaleden okundu); explore_lite ile %93-99.9 kapsama (github.com/RuthiKode/
   autonomous_rescue_robot). Ölçüler birebir aynı değil (ör. ortalama ve RMS hata); raporda yazılı.
+
+### K-041: Rapordaki ROS node grafiği
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Bağlam:** Hocanın duyurusu (11 Aralık) raporda sistemin ROS node grafiğini istiyor; raporda yoktu.
+- **Seçenekler:** (a) Görev çalışırken `rqt_graph` ekran görüntüsü; (b) launch dosyalarından ve koddaki publisher/subscriber'lardan
+  Graphviz ile elle çizmek.
+- **Karar:** (b). Kaynak `report/figures/node_graph.dot`, şekil `node_graph.pdf` (`dot -Tpdf node_graph.dot -o node_graph.pdf`).
+  `mission.launch` varsayılan ayarları çizildi (turn_filter kapalı: move_base doğrudan `/cmd_vel`'e yazıyor). TF, `/rosout`, `/clock`,
+  twist_mux'un elle sürüş girişleri çizilmedi, şekil altı yazısında belirtildi. Gazebo iki kez çizildi (üstte sensörler, altta tekerlek
+  kontrolcüsü), hız komutu yukarı dönmesin diye.
+- **Neden:** rqt_graph `/rosout`, `/tf`, `/clock` ve hata ayıklama topic'lerini de gösteriyor; iki sütunluk sayfada okunmuyor. Elle çizim
+  koddan çıkarıldı, ama çalışan bir görevle (`rosnode info`) karşılaştırılmadı.
+- **Sonuçları:** Rapor 5 sayfadan 6 sayfaya çıktı (sınır 10). Node ya da topic adı değişirse `.dot` dosyası da güncellenmeli.
 
 ## Bekleyen kararlar
 
