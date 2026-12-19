@@ -1,6 +1,6 @@
-// Builds presentation/slides.pptx for the final presentation (21 December).
+// Builds presentation/slides.pptx for the final presentation (21 December). 14 slides since 2026-12-19.
 //   NODE_PATH=<folder with pptxgenjs> node presentation/build_slides.js
-// Numbers come from docs/experiments/README.md (D-41, D-45, D-48) and report/main.tex.
+// Numbers come from docs/experiments/README.md (D-41, D-45, D-48, D-50 to D-52) and report/main.tex (Tables I and IV, Fig. 1).
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 const APPLY = process.env.APPLY_THEME;      // path to apply_theme.js of the pptx skill; optional
@@ -75,7 +75,7 @@ jobs.forEach(([a, b], i) => {
   text(s, a, { x: x + 0.15, y: 2.3, w: 1.36, h: 0.75, fontSize: 15, bold: true });
   text(s, b, { x: x + 0.15, y: 3.1, w: 1.36, h: 1.0, fontSize: 12, color: C.text2 });
 });
-text(s, "Measured by: victims found, position error, mission time, contacts with people", { x: 0.5, y: 4.6, w: 9, h: 0.4, fontSize: 14, color: C.text2 });
+text(s, "Measured by: victims found, position error, time, contacts; later also map, path error and coverage", { x: 0.5, y: 4.55, w: 9, h: 0.5, fontSize: 14, color: C.text2 });
 s.addNotes("Mine accidents like Soma and Amasra are the motivation. The robot has five jobs. We judge it by how many victims it finds, how accurately it places them, how long it takes, and whether it touches anybody.");
 
 // 3 Robot
@@ -112,6 +112,17 @@ text(s, "Ours", { x: 5.45, y: 1.5, w: 3.8, h: 0.4, fontSize: 18, bold: true, col
   text(s, b, { x: 5.45, y: 2.37 + i * 0.9, w: 3.8, h: 0.4, fontSize: 12, color: C.accent6 });
 });
 s.addNotes("We did not rewrite SLAM or path planning. The work is in what decides where the robot goes, what it does when it is stuck, and how a victim's position is estimated.");
+
+// 5 ROS node graph (report Fig. 1, K-041)
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Problem and system" });
+s.addText("ROS node graph of one mission", { placeholder: "title" });
+s.addImage({ path: IMG("node_graph.png"), x: 0.5, y: 1.1, w: 4.0 * 2561 / 1599, h: 4.0, objectName: "nodegraph" });
+[["Grey", "our nodes"], ["White", "ROS packages"], ["Dashed", "Gazebo: sensors on top, wheels at the bottom"], ["One command", "mission.launch starts all of it"]]
+  .forEach(([a, b], i) => {
+    text(s, a, { x: 7.2, y: 1.3 + i * 0.95, w: 2.3, h: 0.35, fontSize: 15, bold: true });
+    text(s, b, { x: 7.2, y: 1.65 + i * 0.95, w: 2.3, h: 0.55, fontSize: 12, color: C.text2 });
+  });
+s.addNotes("Data flows from the top down. Gazebo gives the laser scans, the camera image, the IMU and the wheel odometry. The EKF fuses wheels and IMU; gmapping builds the map; apriltag_ros reads the tags and our victim localizer turns them into positions on the map. The mission manager, which also contains our explorer, sends goals to move_base. move_base and the manager's back-up command go through twist_mux to the wheels. Not drawn: the transforms, and the true pose from Gazebo, which only the evaluation reads.");
 
 // 5 Key idea
 pres.addSection({ title: "Method" });
@@ -167,6 +178,47 @@ text(s, "Pass criteria written down before the run. No intervention, every start
   { x: 0.5, y: 3.9, w: 9, h: 0.4, fontSize: 14, color: C.text2 });
 text(s, "This was the second attempt.", { x: 0.5, y: 4.4, w: 9, h: 0.4, fontSize: 14, bold: true, color: C.accent3 });
 s.addNotes("We fixed the code and wrote the pass criteria first, so that we could not choose them after seeing the results. The criteria are ours, not the course's. The second attempt passed every one.");
+
+// KPIs against their targets (report Table I, K-040)
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
+s.addText("Every KPI against its target", { placeholder: "title" });
+const head = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 } } });
+const met = (t) => ({ text: t, options: { bold: true, color: t === "yes" ? C.accent4 : t === "no" ? C.accent3 : C.accent5 } });
+const kpis = [
+  ["Missions back at the entrance", "≥ 19 of 20", "20", "yes", ""],
+  ["Victims found", "100 of 100", "100", "yes", ""],
+  ["Wrong or double reports", "0", "0", "yes", ""],
+  ["Mean victim position error", "≤ 0.30 m", "0.11 m", "yes", "DARPA SubT: valid within 5 m"],
+  ["Missions touching a person", "≤ 1", "0", "yes", ""],
+  ["Map and report written", "every mission", "20 of 20", "yes", ""],
+  ["Exploration time vs. explore_lite", "≤ 1.4×", "1.47×", "no", ""],
+  ["Contacts with walls and rocks", "–", "0 (closest 6 cm)", "–", "BARN: no collision allowed"],
+  ["Mission time", "–", "33 min", "–", "DARPA SubT final: 60 min"],
+  ["Path error (ATE RMSE)", "–", "0.13 m", "–", "gmapping in Gazebo: 0.18–0.75 m"],
+];
+s.addTable([[head("KPI"), head("Target"), head("Result"), head("Met"), head("Literature, for orientation")]]
+  .concat(kpis.map(([a, b, c, d, e]) => [a, b, c, met(d), e])), {
+  x: 0.5, y: 1.1, w: 9, colW: [2.9, 1.2, 1.45, 0.6, 2.85], fontSize: 12, color: C.text1, rowH: 0.3,
+  border: { type: "solid", pt: 0.5, color: H.lt2 }, fill: { color: C.background1 }, valign: "middle", margin: 0.05,
+  objectName: "kpitable" });
+text(s, "Targets written down before the runs. Literature values found afterwards; setups and measures differ, so they are not targets.",
+  { x: 0.5, y: 4.65, w: 8.5, h: 0.45, fontSize: 11, color: C.accent5 });
+s.addNotes("The full list from the report. Six KPIs had a target written before the final evaluation, and all six were met. One rule from the exploration comparison was not met: our explorer took 1.47 times as long as explore_lite, and we had allowed 1.4. We did not move the threshold after seeing the result. For the measures without a target we show values from the literature, found afterwards, only for orientation.");
+
+// Map, path and coverage (report Table IV, D-50, D-51, D-52)
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
+s.addText("Map, path and coverage", { placeholder: "title" });
+[["95.7 %", "free space of the map\nmatches the true floor (IoU)"], ["0.13 m", "path error with SLAM\n(0.99 m odometry alone)"],
+ ["14 min", "camera has seen\n90 % of the floor"], ["0", "contacts with walls or\nrocks in 20 missions"]].forEach(([a, b], i) => {
+  const x = 0.5 + i * 2.3;
+  card(s, x, 1.3, 2.1, 2.3, "q" + i);
+  stat(s, a, b, x + 0.2, 1.4, 1.8, C.text1, 34);
+});
+text(s, "The last victim is reported after 8 min on average (17 min at most). The rest of the 33 min goes to the last walls, the wall check and the way back.",
+  { x: 0.5, y: 3.85, w: 9, h: 0.5, fontSize: 14, color: C.text2 });
+text(s, "Contacts: robot's collision boxes on the true path against the mine's mesh. Checked with 5 crashes on purpose: Gazebo logged 5, we found 5.",
+  { x: 0.5, y: 4.5, w: 9, h: 0.5, fontSize: 11, color: C.accent5 });
+s.addNotes("Computed afterwards from the saved runs of the second attempt, without new simulations. The map: 95 percent of the wall cells lie within 9 cm of real rock. The path: compared every half second with the true pose from Gazebo. Coverage: half of the floor after 5.5 minutes, 90 percent after 14. Contacts: the closest the robot came to a wall was 6 cm. To trust this measure we drove the robot into the walls five times on purpose; all five showed up, each as one event.");
 
 // 9 First attempt
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
