@@ -94,7 +94,7 @@ Bir işe başlayınca durumunu ve sorumlusunu güncelleyin. Proje ilerledikçe t
 | ⬜ | Slaytları güncellemek: 15 Aralık'tan sonra rapora girenler slaytlarda yok (KPI tablosu, ek ölçütler, duvar teması, node grafiği) | 21 Aralık | |
 | ⬜ | Videoyu takımın Drive klasörüne yüklemek; linki README'ye (ve istenirse rapora) yazmak, şu an hiçbir yerde linki yok | 20 Aralık | Yalın |
 | ⬜ | Temiz kurulum denemesi (`docs/plan.md` 20 Aralık): boş bir Ubuntu 20.04'te (ya da makinede yeni bir kullanıcıyla) `setup_vm.sh` ve `mission.launch` baştan çalışıyor mu? Hoca kodu kendisi kurmak isterse bunu bilmiyoruz | 20 Aralık | |
-| 🔄 | `package.xml` dosyaları: eksik bağımlılıklar eklendi (`me48b_worlds` python3-numpy, python3-yaml; `me48b_navigation` python3-numpy; `me48b_bringup` xvfb; makinede `rosdep check` temiz, 2026-12-19). Lisans BSD-3-Clause yapıldı (K-042, `LICENSE`). Kalan: `none@example.com` yerine üç kişinin okul e-postası | 21 Aralık | Yusuf |
+| ✅ | `package.xml` dosyaları: eksik bağımlılıklar eklendi (`me48b_worlds` python3-numpy, python3-yaml; `me48b_navigation` python3-numpy; `me48b_bringup` xvfb; makinede `rosdep check` temiz, 2026-12-19). Lisans BSD-3-Clause yapıldı (K-042, `LICENSE`). Sorumlular üç kişi, okul e-postalarıyla | 21 Aralık | Yusuf |
 | ✅ | README'deki depo düzeni tablosu: rapor `report/`, slaytlar `presentation/` klasöründe (önce `docs/` yazıyordu) | 19 Aralık | Yusuf |
 | ⬜ | Repoyu hocayla paylaşmak: hoca repoyu istiyor; repo private, sahibi Yusuf (`EkremYlc`), Settings → Collaborators'dan hocayı ekleyecek | 21 Aralık | Yusuf |
 | ⬜ | TA'ya yapay zekâ kullanımını sormak (rapordaki Contributions paragrafı için) | 19 Aralık | Yalın |
