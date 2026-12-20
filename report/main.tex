@@ -138,7 +138,8 @@ dead ends. We closed the cut tunnels with rock falls and added rock piles. The w
 
 \subsection{Procedure and Metrics}\label{sec:metrics}
 For every run, the victims are placed at random along the walls (five in the mine, three in the other worlds). A placement is decided by a seed; seeds used for
-tuning are not used for evaluation. Expected results were written down before each experiment. True positions come from Gazebo and are not
+tuning are not used for evaluation. Expected results were written down before the experiments, except for first trials such as the first full
+mission; measures that we added afterwards are marked as such. True positions come from Gazebo and are not
 available to the robot. We report victims found, horizontal position error, known floor area, floor seen by the camera, time in simulation, and contacts with a person.
 
 After the final evaluation we computed three more measures from the saved runs, without new simulations. \emph{Map quality}: the free cells
@@ -185,6 +186,11 @@ so this rule was not met. In the mine (11 runs, placements 1--7) both planners f
 25/25 in \SI{1298}{s}. The difference lies in the path. Replaying the actual paths with 300 random sitting places along the walls, a tag would never
 have entered the image (taking \SI{7}{m} as reading range) for \SI{10.6}{\percent} of the places with \texttt{explore\_lite} and for \SI{0.2}{\percent} with
 our planner. For 100 victims this means roughly six to eleven missed people with \texttt{explore\_lite}.
+
+We did work on the speed. The first version of our planner took about 1.7 times as long as \texttt{explore\_lite}, because at the end it drove
+across the tunnel for small leftover patches. Requiring more new floor for longer paths brought this down, but not below our limit. By our own
+rule, \texttt{explore\_lite} should therefore have been chosen. We kept our planner all the same: after this comparison we set the goal of the final
+evaluation to finding all 100 victims, without a limit on time, because for a rescue robot a missed person weighs more than a longer mission.
 
 \begin{table}[t]\caption{Exploration strategies (new placements)}\label{tab:explore}\centering
 \begin{tabular}{llcccc}\toprule
@@ -284,8 +290,8 @@ sloped-floor work, and ran and evaluated the experiments.
 
 \emph{Use of AI tools.} We used Claude Code (Anthropic) throughout the project: to write and debug code, to run and evaluate simulation
 experiments, to search the literature, and to draft this report. The authors set the goals, made the decisions recorded in the repository, and
-checked the results. Every number in this report comes from a run whose logs and settings are in the project repository, with the expected
-outcome written down before the run. \todo{Team: check this paragraph and the split of work.}
+checked the results. Every number in this report comes from a run whose logs and settings are in the project repository, or is computed
+from such runs; the pass criteria of the final evaluation were written down before it. \todo{Team: check this paragraph and the split of work.}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
