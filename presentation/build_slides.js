@@ -153,6 +153,25 @@ s.addText("Most failures were small geometric details", { placeholder: "title" }
   });
 s.addNotes("These cost us more time than the planner. Every rule here came from a run that went wrong and was looked at in the logs.");
 
+// 52 experiments, 6 problems (docs/experiments/OZET.md)
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Method" });
+s.addText("52 experiments, six problems", { placeholder: "title" });
+const h6 = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 } } });
+const probs = [
+  ["Seeing tags in the dark", "the robot's own light", "D-01 – D-08", "read at every angle up to 7 m"],
+  ["Victim position error", "SLAM map; turn, then drive", "D-09 – D-16", "1 m → 0.08 m"],
+  ["Finding the way", "wheel friction fixed, new global planner", "D-17 – D-23", "10 of 10 runs completed"],
+  ["Exploring alone", "explore_lite, backing up when stuck", "D-24 – D-31", "mostly home, but victims missed"],
+  ["Victims never in the image", "our explorer plans for the camera", "D-32 – D-39, D-41", "10.6 % → 0.2 % of places unseen"],
+  ["Sloped floor", "ignore tilted scans; lasers at three heights", "D-40, D-42, D-46", "climbs 15°, map breaks from 5°: no ramps"],
+];
+s.addTable([[h6("Problem"), h6("What we tried"), h6("Experiments"), h6("Result")]].concat(probs), {
+  x: 0.5, y: 1.15, w: 9, colW: [2.2, 2.75, 1.45, 2.6], fontSize: 12, color: C.text1, rowH: 0.42,
+  border: { type: "solid", pt: 0.5, color: H.lt2 }, fill: { color: C.background1 }, valign: "middle", margin: 0.06, objectName: "problems" });
+text(s, "Then D-43 – D-52: the whole mission with one command, the final evaluation, and checks afterwards. Most had their expected result written down before the run.",
+  { x: 0.5, y: 4.6, w: 9, h: 0.5, fontSize: 12, color: C.accent5 });
+s.addNotes("Over the project we ran 52 experiments, about 380 simulation runs. They fall into six problems. Each row: the problem, what we tried, which experiments, and what came out. Almost every step was driven by the result of the one before: missed victims in D-09 led to the camera planner, the drift in D-10 led to SLAM and the turn-then-drive rule.");
+
 // 7 World
 pres.addSection({ title: "Results" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
