@@ -68,3 +68,6 @@ A mission takes about 2000 s of simulation time. The experiments and their raw r
 Final evaluation on 20 victim placements the robot had never been tested on (D-48, decision K-037):
 20 of 20 missions ended at the entrance, 100 of 100 victims were found, the mean position error was
 0.11 m and the robot never touched a victim.
+
+Video of one full mission (placement 124): [Google Drive folder](https://drive.google.com/drive/folders/168X8H_6BCNLsMfZwUw76MTtgGABJGN8_), as a short version (25x speed, 79 s)
+and in full length (33 min).
