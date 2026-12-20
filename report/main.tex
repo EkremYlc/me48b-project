@@ -68,12 +68,15 @@ manual inputs of \texttt{twist\_mux}. The true pose from Gazebo is recorded for 
 We use the Clearpath Husky in Gazebo~11 \cite{koenig2004}. Its sensors are a 2D LiDAR \SI{0.44}{m} above the floor (\SI{270}{\degree}), a
 second short-range 2D laser on the bumper at \SI{0.17}{m}, a $640\times480$ pixel camera with a \SI{60}{\degree} horizontal field of view and a
 spot light above it, an IMU, and wheel encoders. The noise of the main LiDAR is set to
-the statistical error of its data sheet, \SI{12}{mm} \cite{sick}. The low laser feeds only the costmaps: the legs of a sitting person are below the plane of
+the statistical error of its data sheet, \SI{12}{mm} \cite{sick}; the planner comparisons and the ramp tests with a single LiDAR were still run with the
+\SI{1}{mm} of the simulation package. The systematic error in the data sheet ($\pm\SI{30}{mm}$) is not simulated. The low laser feeds only the costmaps: the legs of a sitting person are below the plane of
 the main LiDAR, and in early runs the robot drove onto them.
 
 With the original wheel model the robot turned unpredictably: after driving, the ratio of actual to commanded turning rate was
 $0.89\pm0.38$ in 54 turns. The friction direction in the model rotates with the wheel. Fixing it to the axle and lowering the lateral friction
-to $0.3$ gave ratios between 1.00 and 1.08. This is a correction of the simulation, not a claim about the real robot.
+to $0.3$ gave ratios between 1.00 and 1.08. In ten navigation runs per model, the corrected one completed 7 and the original 5. Our rule
+asked for 9, so by that rule the corrected model was not accepted; we used it all the same, because its odometry and SLAM errors were smaller (\SI{0.27}{m} and
+\SI{0.08}{m} against \SI{0.41}{m} and \SI{0.15}{m}) and the remaining failures had other causes. This is a correction of the simulation, not a claim about the real robot.
 
 \subsection{Localization and Mapping}
 An extended Kalman filter \cite{moore2015} fuses wheel odometry and IMU (Fig.~\ref{fig:nodes}). This matters for a skid-steer robot, whose wheels must
@@ -82,7 +85,8 @@ corrects the odometry drift.
 
 \subsection{Navigation}
 \texttt{move\_base} (Fig.~\ref{fig:nodes}) plans with Dijkstra's algorithm on the global costmap and follows the path with the dynamic window approach
-\cite{fox1997} at up to \SI{0.4}{m/s} and \SI{0.6}{rad/s}. The robot does not drive backwards on its own, because nothing looks behind it.
+\cite{fox1997} at up to \SI{0.4}{m/s} and \SI{0.6}{rad/s}. The default global planner, \texttt{navfn}, sometimes returned a path that did not
+reach the robot, which then stood still; we replaced it with \texttt{global\_planner}. The robot does not drive backwards on its own, because nothing looks behind it.
 
 \subsection{Victim Detection}
 Each victim is a sitting person next to a box whose four sides carry \SI{20}{cm} tags of the family \texttt{tag36h11}. The four tags form a bundle, so
@@ -105,7 +109,7 @@ Gonz\'alez-Ba\~nos and Latombe \cite{gonzalez2002}; the difference is that $A$ r
 less than \SI{0.7}{m^2} of new floor, plus \SI{0.1}{m^2} per meter of path, are ignored. Goals with \SI{0.95}{m} of clearance are preferred so
 that the robot can turn there. 
 
-\subsection{Checking the Walls}
+\subsection{Checking the Walls}\label{sec:walls}
 The rule leaves small patches of floor unseen, and a person can sit in one of them: in one run the camera had seen \SI{96}{\percent} of the
 floor and still missed a victim. Victims sit against walls. When no floor goal is left, the planner therefore collects the wall cells that have never been
 in the image and applies \eqref{eq:g} once more with the length of unseen wall as $A$, until less than \SI{0.3}{m} of wall is visible
@@ -123,7 +127,8 @@ The manager watches for a blocked local planner. It first backs up by up to \SI{
 does not help twice within a minute, it clears the costmaps. The reason is a side effect of the low laser: legs must stay in the costmap after
 they leave the laser's view, so cells are never erased; with odometry drift, copies of old legs slowly surround the robot. In two
 test runs the robot stood still for more than eight minutes because of this. Clearing has its own risk: in the first final evaluation the robot backed up right after clearing, over floor that the
-fresh costmap showed as free, into a wall behind it, and stayed there for \SI{1732}{s} because the planner found no path from inside the wall.
+fresh costmap showed as free. It stopped \SI{7}{cm} from the real wall, but on the SLAM map this place was inside the wall, so the planner found no path
+and the robot stayed there for \SI{1732}{s}.
 Since then the manager also checks the SLAM map, whose walls are never cleared, drives forward when there is no room behind, and treats
 repeated planning failures near an obstacle like a blocked local planner.
 
@@ -186,9 +191,14 @@ so this rule was not met. In the mine (11 runs, placements 1--7) both planners f
 25/25 in \SI{1298}{s}. The difference lies in the path. Replaying the actual paths with 300 random sitting places along the walls, a tag would never
 have entered the image (taking \SI{7}{m} as reading range) for \SI{10.6}{\percent} of the places with \texttt{explore\_lite} and for \SI{0.2}{\percent} with
 our planner. For 100 victims this means roughly six to eleven missed people with \texttt{explore\_lite}.
+These runs of our planner did not yet include the wall check of Section~\ref{sec:walls}. With it, and a longer time limit, a mission of the final
+evaluation takes \SI{1997}{s} on average, about 2.7 times as long as \texttt{explore\_lite} (on other placements, so only a rough comparison).
 
 We did work on the speed. The first version of our planner took about 1.7 times as long as \texttt{explore\_lite}, because at the end it drove
-across the tunnel for small leftover patches. Requiring more new floor for longer paths brought this down, but not below our limit. By our own
+across the tunnel for small leftover patches. Requiring more new floor for longer paths brought this down, but not below our limit: an
+earlier comparison on nine placements gave 1.67, because in one run the robot was stuck for a long time, and Table~\ref{tab:explore} gives 1.47. Over all comparisons in the tunnel and
+the cave (41 runs per planner, while we were still changing both), our planner found 117 of 123 victims and \texttt{explore\_lite} 113, so the
+difference in victims found is small. By our own
 rule, \texttt{explore\_lite} should therefore have been chosen. We kept our planner all the same: after this comparison we set the goal of the final
 evaluation to finding all 100 victims, without a limit on time, because for a rescue robot a missed person weighs more than a longer mission.
 
@@ -238,9 +248,10 @@ Largest SLAM error [m] & -- & 0.59 & 0.56\\\midrule
 Passed & & no & yes\\\bottomrule
 \end{tabular}\end{table}
 
-The first attempt failed in one mission. The robot got stuck next to a wall, cleared its costmaps, backed up into the wall behind it and stayed
-there for the rest of the mission; four of its five victims had been found. We changed the recovery as described in Section~\ref{sec:recovery},
-repeated two missions to check that nothing else broke, and ran the evaluation again on 20 new placements. The second attempt passed every
+The first attempt failed in one mission. The robot got stuck next to a wall, cleared its costmaps, backed up to a place that its map showed as wall, and stayed
+there for the rest of the mission; four of its five victims had been found. The collision check finds two short wall contacts in this mission, both in its last \SI{20}{s}, when
+the robot tried to back up again, and one in another mission of the first attempt. We changed the recovery as described in Section~\ref{sec:recovery},
+repeated two missions to check that nothing else broke (the same situation did not occur again, so we have not seen the fix resolve it), and ran the evaluation again on 20 new placements. The second attempt passed every
 criterion. Fig.~\ref{fig:mine} shows one of its maps. In all 40 missions the camera saw at least \SI{97}{\percent} of the floor and no victim was
 reported twice or at a wrong place. In two missions of each attempt the robot came within \SI{1}{cm} of a person without touching.
 
@@ -269,17 +280,20 @@ Last victim reported [s] & $486\pm163$ & 286--1007\\\bottomrule
 
 \section{Discussion and Limitations}
 All results are from simulation. Tags make the detection easier than finding a real person. The 2D map excludes ramps and steps; a 3D LiDAR would be the
-natural next step. The evaluation used one world; its 20 placements change where the people sit, not the tunnels. A mission takes about
+natural next step. Our proposal also named floors that are uneven in places; we built such a world but did not test in it. The evaluation used one world; its 20 placements change where the people sit, not the tunnels. A mission takes about
 \SI{33}{min} of simulated time, because the planner looks at every wall with the camera; an operator could trade time for coverage with the
-weight $\lambda$. The one failure we saw came from a recovery behavior, not from planning, and the margin to the people is small: the
-low laser keeps the robot off their legs, but in four of 40 missions it passed closer than \SI{1}{cm}. Recovery that backs up blindly remains
+weight $\lambda$. The one failure we saw came from a recovery behavior, not from planning, and the margin to the people is small.
+The low laser, and keeping its obstacles in the costmap, made contact with legs rare but did not rule it out, because the front corners of the robot are outside
+its view. In the last test before the final evaluation the robot drove onto a person's leg in one of eight missions, and it touched the person at
+the same placement again in the later reversing test. We did not change anything about this before the final evaluation. In the 40 final missions it touched nobody, but in four of them it passed closer
+than \SI{1}{cm}. Recovery that backs up blindly remains
 the weakest part, since nothing looks behind the robot.
 
 \section{Conclusion}
 We built a simulated mine rescue robot from standard ROS components and three parts of our own: an exploration planner that plans for
 the camera instead of the LiDAR, a wall check before returning, and a mission manager with recovery behaviors. In a mine-like world it found
 all 100 victims of 20 unseen placements and came back every time, with positions accurate to about \SI{0.1}{m}. The hardest problems were
-not the algorithms but contact with the world: legs below the scan plane, wheels that slip, and recovery moves into walls. Ramps remain
+not the algorithms but contact with the world: legs below the scan plane, wheels that slip, and recovery moves without a view to the rear. Ramps remain
 open; a 2D map cannot represent them.
 
 \section*{Contributions}

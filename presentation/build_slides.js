@@ -134,14 +134,14 @@ card(s, 0.5, 2.1, 4.3, 2.1, "lite");
 stat(s, "10.6 %", "of sitting places never in the image\nexplore_lite (ready-made, LiDAR frontiers)", 0.8, 2.25, 3.8, C.accent3);
 card(s, 5.2, 2.1, 4.3, 2.1, "own");
 stat(s, "0.2 %", "of sitting places never in the image\nour explorer (new floor for the camera)", 5.5, 2.25, 3.8, C.accent4);
-text(s, "Same mine, actual paths of 11 missions, 300 random places along the walls (D-41). The price: 1298 s instead of 748 s per mission.",
+text(s, "Same mine, actual paths of 11 missions, 300 random places along the walls (D-41). The price: 1298 s instead of 748 s per mission; 1997 s in the final version with the wall check.",
   { x: 0.5, y: 4.45, w: 9, h: 0.4, fontSize: 11, color: C.accent5 });
 s.addNotes("The main idea. Goals are scored by the new floor the camera will see, divided by an exponential of the path length (González-Baños and Latombe). Before going home the robot also looks at every wall the camera has not seen, because victims sit against walls. With the ready-made explorer about one person in ten would never have been in the image.");
 
 // 6 Recovery
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Method" });
 s.addText("Most failures were small geometric details", { placeholder: "title" });
-[["Legs below the LiDAR", "The robot drove onto sitting people. A second laser at 0.17 m now keeps it off their legs."],
+[["Legs below the LiDAR", "The robot drove onto sitting people. A second laser at 0.17 m made this rare."],
  ["Old obstacles pile up", "Odometry drift smears old leg traces around the robot until it cannot move. It backs up, then clears the costmaps."],
  ["Backing up blind", "Nothing looks behind the robot. It now checks the SLAM map first and drives forward if there is no room behind."]]
   .forEach(([a, b], i) => {
@@ -223,7 +223,7 @@ s.addNotes("Computed afterwards from the saved runs of the second attempt, witho
 // 9 First attempt
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
 s.addText("The first attempt failed in one mission", { placeholder: "title" });
-const steps = [["Stuck at a wall", "after 665 s"], ["Clears its maps", "the wall behind looks free"], ["Backs up 1 m", "into the wall"], ["No path from inside", "1732 s on the spot"], ["Fix, new placements", "20/20, 100/100"]];
+const steps = [["Stuck at a wall", "after 665 s"], ["Clears its maps", "the wall behind looks free"], ["Backs up 1 m", "its map says: inside the wall"], ["No path found", "1732 s on the spot"], ["Fix, new placements", "20/20, 100/100"]];
 steps.forEach(([a, b], i) => {
   const x = 0.5 + i * 1.84;
   dot(s, i + 1, x, 1.45, "stepdot" + i);

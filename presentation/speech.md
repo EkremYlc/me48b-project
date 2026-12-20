@@ -77,12 +77,13 @@ explorer therefore scores each possible goal by how much new floor the camera wo
 path to it. This criterion comes from González-Baños and Latombe; the difference is that we count what the camera sees. Before going
 home, the robot also looks at every wall the camera has missed, because victims sit against walls. The result, on the same mine and the
 actual paths of eleven missions: with the ready-made explorer, explore_lite, 10.6 percent of the places along the walls never entered
-the image. With ours, 0.2 percent. The price is time: about 1300 seconds per mission instead of 750.
+the image. With ours, 0.2 percent, even before we added that wall check. The price is time: about 1300 seconds per mission instead of 750,
+and about 2000 in the final version with the wall check.
 
 ### Slayt 7: Küçük geometrik ayrıntılar (0:50)
 
 Most of our failures were not about planning. They came from small geometric details. First, legs below the LiDAR: the robot drove
-onto sitting people, and the low laser fixed that. Second, old obstacles piled up: with odometry drift, old traces of legs were
+onto sitting people, and a low laser made that rare. Second, old obstacles piled up: with odometry drift, old traces of legs were
 smeared around the robot until it could not move, so it now backs up and then clears its costmaps. Third, backing up blind: nothing
 looks behind the robot, so it now checks the SLAM map first and drives forward if there is no room behind. Every one of these rules
 came from a run that went wrong and that we looked at in the logs.
@@ -127,8 +128,8 @@ contacts, and our measure found all five.
 ### Slayt 12: İlk deneme (0:45)
 
 The first attempt failed in one mission, and we want to show it. The robot got stuck at a wall after 665 seconds. It cleared its
-costmaps, so the wall behind it looked free. It backed up one metre, into that wall, and then the planner found no path from inside
-the wall; it stayed there for 1732 seconds. We fixed this by checking the SLAM map, whose walls are never cleared, before backing up,
+costmaps, so the wall behind it looked free. It backed up one metre and stopped seven centimetres from the real wall. But on its own map that place
+was inside the wall, so the planner found no path, and it stayed there for 1732 seconds. We fixed this by checking the SLAM map, whose walls are never cleared, before backing up,
 and ran the whole evaluation again on twenty new placements. So in forty missions, one failed, and the cause was a recovery move, not
 the planner.
 
@@ -209,7 +210,8 @@ not seen, until less than 0.3 m of unseen wall is visible from anywhere reachabl
 sends it back. (Rapor: Checking the Walls, Mission Manager)
 
 **11. Your explorer is slower than explore_lite. Is it worth it?**
-It took 1.47 times as long, and we had set 1.4 as our limit, so we report that rule as not met. But with explore_lite about one in ten
+It took 1.47 times as long, and we had set 1.4 as our limit, so we report that rule as not met. With the wall check, the final version
+takes about 2.7 times as long as explore_lite in the mine, on other placements. But with explore_lite about one in ten
 places along the walls never entered the camera image; with ours, 0.2 percent. For 100 victims that is roughly six to eleven missed
 people. For a rescue robot we think a longer mission is the better trade, and lambda lets an operator trade time for coverage.
 (Tablo II, Discussion)
@@ -230,9 +232,10 @@ From Gazebo, through a ground-truth plugin. Only the evaluation reads it; no nod
 distance between the reported and the true position. (Şekil 1, evaluate_runs)
 
 **15. Why did the first attempt fail, and how do you know the fix did not break something else?**
-After clearing its costmaps the robot trusted a free-looking cell behind it and backed into a wall. Now it checks the SLAM map, whose
+After clearing its costmaps the robot trusted a free-looking cell behind it and backed up to a place that its own map showed as wall, 7 cm
+from the real one, so the planner found no path. Now it checks the SLAM map, whose
 walls are never cleared, and drives forward when there is no room behind. We repeated two missions, then ran 20 new placements: all 20
-came back. (Recovery, Final Evaluation)
+came back. The same situation did not happen again, so we have not seen the fix resolve it. (Recovery, Final Evaluation)
 
 **16. How did you measure contacts with walls?**
 We placed the Husky's collision boxes on the true path and compared them with the collision mesh of the mine; 2 cm or less counts as
@@ -244,6 +247,10 @@ Intersection over union of the free cells in the robot's map and the true reacha
 95 percent of the wall cells lie within 9 cm of real rock. (Tablo IV)
 
 ### Sınırlar
+
+**Ek. Did the robot ever touch a victim?**
+Not in the 40 final missions, but four times it passed within one centimetre. In the last test before them it drove onto a leg in one of
+eight missions. The low laser made this rare, but the front corners of the robot are outside its view. (Discussion, D-44, D-49)
 
 **18. Why is there no ramp in the final world?**
 A 2D LiDAR measures in one plane. When the robot tilts on a ramp, the plane hits the floor and the map shows a wall. The robot can

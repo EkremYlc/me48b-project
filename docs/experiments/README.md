@@ -1168,6 +1168,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   yani düzeltmenin o anı kurtardığını bu koşu tek başına göstermiyor; yalnız düzeltmenin bir şeyi bozmadığını gösteriyor. Asıl sınav D-48.
   Sayılmayan başlangıçlar `D-47_iptal/`: ilk iki başlangıç yarıda durduruldu (biri kazazede dosyası yazılmadan, biri ROS kapanınca),
   üçüncüsü klasör zaten var diye hiç başlamadı; sonuçlar yeniden başlatılan turlardan.
+- **Düzeltme (2026-12-20):** "Duvara girdi" robotun kendi haritasına göre doğru. Gerçek yoldan (`duvar_temasi.py`) robot gerçek duvara 6.7 cm kala
+  durdu ve orada bekledi; iki kısa temas (D-52) görevin son 20 saniyesinde, yeniden geri çıkmaya çalışırken oldu.
 
 ## D-48: Final sınavı, ikinci deneme (K-037)
 
