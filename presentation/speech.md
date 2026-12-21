@@ -5,21 +5,21 @@ son slaytta kayıtlı video oynatılıyor. Slaytlar `slides.pptx` (15 slayt, `bu
 
 ## Süre planı
 
-Konuşma hızı dakikada ~130 kelime alındı (tahmin; gerçek süre provada ölçülmeli). Toplam ~14 dakika; kalan ~1 dakika geçişler ve aksilik payı.
+Konuşma hızı dakikada ~130 kelime alındı (tahmin; gerçek süre provada ölçülmeli). Toplam ~14:45; 15 dakikaya neredeyse pay kalmıyor.
 
 | Bölüm | Slaytlar | Konu | Kelime | Süre |
 |---|---|---|---|---|
-| 1. konuşmacı | 1–5 | Problem, robot, yazılım, ROS node grafiği | ~560 | ~4:20 |
-| 2. konuşmacı | 6–10 | Kamera için keşif, hatalar, 52 deney ve altı problem, test dünyası, final değerlendirmesi | ~620 | ~4:50 |
-| 3. konuşmacı | 11–15 | KPI'lar, harita ve kapsama, ilk deneme, sınırlar, video | ~480 + video 1:19 | ~5:05 |
-| **Toplam** | | | ~1660 + video | **~14:15** |
+| 1. Yalın | 1–5 | Problem, robot, yazılım, ROS node grafiği | ~580 | ~4:30 |
+| 2. Kayra | 6–10 | Kamera için keşif, hatalar, 52 deney ve altı problem, test dünyası, final değerlendirmesi | ~670 | ~5:10 |
+| 3. Yusuf | 11–15 | KPI'lar, harita ve kapsama, ilk deneme, sınırlar, video | ~500 + video 1:19 | ~5:05 |
+| **Toplam** | | | ~1750 + video | **~14:45** |
 
-Bölümlerin kime düşeceğine takım karar verir. Her bölümün sonunda bir sonraki konuşmacıya geçiş cümlesi var.
+Konuşmacılar iş paylaşımına göre seçildi (2026-12-21, K-044). Sunum 22 Aralık'ta, VYKM1'de. Her bölümün sonunda bir sonraki konuşmacıya geçiş cümlesi var.
 Prova ederken her bölüm kendi süresini ölçsün; planlanan süresini 20 saniyeden fazla geçen bölüm köşeli parantezli `[kısaltılabilir]` cümleleri atlasın.
 
 ---
 
-## 1. konuşmacı: slayt 1–5 (~4:20)
+## 1. Yalın: slayt 1–5 (~4:30)
 
 ### Slayt 1: Başlık (0:40)
 
@@ -62,11 +62,11 @@ move_base's velocity command and the manager's own back-up command go through tw
 mission.launch, starts all of this.
 [kısaltılabilir: Not drawn are the coordinate transforms, and the true pose from Gazebo, which only our evaluation reads, never the robot.]
 
-*Geçiş:* Now [2. konuşmacının adı] will explain how the robot decides where to go.
+*Geçiş:* Now Kayra will explain how the robot decides where to go.
 
 ---
 
-## 2. konuşmacı: slayt 6–10 (~4:50)
+## 2. Kayra: slayt 6–10 (~5:10)
 
 ### Slayt 6: Kamera için planlamak (1:25)
 
@@ -112,11 +112,11 @@ with no intervention, and every started mission counts. All twenty missions came
 victims were found, with no wrong or double reports. The mean position error was 0.11 metres, where we allowed 0.30. And no mission
 touched a person. A mission took on average about 2000 seconds and 457 metres. But this was our second attempt.
 
-*Geçiş:* [3. konuşmacının adı] will show all our KPIs, and what went wrong the first time.
+*Geçiş:* Yusuf will show all our KPIs, and what went wrong the first time.
 
 ---
 
-## 3. konuşmacı: slayt 11–15 (~5:05, video dahil)
+## 3. Yusuf: slayt 11–15 (~5:05, video dahil)
 
 ### Slayt 11: KPI tablosu (0:50)
 
@@ -146,7 +146,7 @@ the planner.
 ### Slayt 14: Sınırlar (0:45)
 
 What the robot cannot do yet. Ramps: a 2D LiDAR takes a slope for a wall. The robot can climb fifteen degrees, but its map breaks from
-five. Lasers at three heights told slope from wall, but in a smooth tunnel the position still slid by one to four metres, so the final
+five. In a separate test, lasers at three heights told slope from wall, but in a smooth tunnel the position still slid by one to four metres, so the final
 world has no ramps; this needs a 3D sensor. Driving backwards with a rear laser worked, but took 13 percent longer, so we did not use
 it. And of course, tags make detection easy, and everything is simulation.
 
