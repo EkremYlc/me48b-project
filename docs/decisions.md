@@ -304,7 +304,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   2. Uzaktan okuma (5 m): büyük etiket gerekir, uzak ölçümlerin konum hatası daha fazla.
 - **Karar:** 2. Hedef karanlıkta, robotun kendi ışığıyla doğrulanacak; aydınlık tünel sadece ilk kurulum için.
 - **Gerekçe:** Uzaktan okunan etiket yakından da okunur; konum yakın ölçümlerle iyileştirilir (K-021).
-- **Sonuçları:** Robot ışığı (K-017) 5 m'yi aydınlatmalı; ışık gelince maden dünyası karartılmalı (Kayra).
+- **Sonuçları:** Robot ışığı (K-017) 5 m'yi aydınlatmalı; ışık gelince maden dünyası karartılmalı (Yusuf).
 
 ### K-021: Kazazede sayımı ve konumu
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
@@ -364,7 +364,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Öneri:** 2. `me48b_mission/scripts/place_victims --seed N`; aynı N her zaman aynı yerleri verir. Her dünya için izin
   verilen alanlar bir YAML dosyasında (`me48b_mission/config/victim_areas_test_tunnel.yaml`).
 - **Gerekçe:** Yol açık kalır, deney aynen tekrarlanabilir. Mesafeler tahmin, deneyle kontrol edilecek.
-- **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Kayra ile). Gerçek konumlar
+- **Sonuçları:** Maden dünyası seçilince onun için de bir alan dosyası gerekir (Yalın, Yusuf ile). Gerçek konumlar
   `~/me48b_results/victims_truth.csv` dosyasına yazılır, sadece değerlendirme için.
 - **Düzeltme (2026-12-13):** Boşluk sadece kutunun merkezinden ölçülüyordu; üç kazazedeyle 60 yerleşimin 17'sinde insan,
   kolonla ya da başka bir kazazedeyle birlikte tüneli Husky'ye kapatıyordu (rota planıyla, 0.5 m payla bulundu). Artık
@@ -410,7 +410,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   2 hücre arayla düşüyor, daha uzağı seyrek; tahmin, maden dünyasında denenecek); başlangıç harita sınırları ±20 m
   (harita gerekirse büyüyor). Diğer bütün ayarlar varsayılan.
 - **Gerekçe:** Harita 2D ve küçük: 100 m × 100 m'lik bir maden 5 cm'de ~4 milyon hücre, ~4 MB (tahmin; madenin boyu
-  Kayra'nın dünyasına bağlı). gmapping'de her parçacık kendi haritasını taşıdığı için (Lecture 07 slayt 11–12) asıl
+  Yusuf'un dünyasına bağlı). gmapping'de her parçacık kendi haritasını taşıdığı için (Lecture 07 slayt 11–12) asıl
   maliyet parçacık sayısı ve tarama sıklığı (slaytlardan akıl yürütme, ölçülmedi). Varsayılanlar kaynak koddan okundu
   (ros-perception/slam_gmapping, melodic-devel, `slam_gmapping.cpp`) ve wiki.ros.org/gmapping ile karşılaştırıldı
   (tarayıcıda okundu): `maxUrange` dışında hepsi aynı (wiki 80, kod `maxRange`; biz açıkça 15 veriyoruz). Wiki'ye
@@ -439,7 +439,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 ### K-028: Ekran koruyucu animasyonu kapalı
 - **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Bağlam:** Uzak masaüstü oturumları boşta kalınca xscreensaver animasyon açıyor (mod `random`, 10 dakikada bir).
-  Ölçümlerde bir animasyon tek başına işlemcinin ~%14–33'ünü kullandı (Kayra'da `ripples`, Yusuf'ta `tessellimage`);
+  Ölçümlerde bir animasyon tek başına işlemcinin ~%14–33'ünü kullandı (`kayra` hesabında `ripples`, `yusuf` hesabında `tessellimage`);
   bu, simülasyonların payından gidiyordu (K-022, K-023).
 - **Seçenekler:**
   1. xscreensaver paketini kaldırmak: `setup_vm.sh`'e göre XFCE'nin kendi kilit ekranı CRD ile çalışmadığı için
@@ -448,7 +448,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   3. Sistem varsayılanında modu `off` yapmak (`/etc/X11/app-defaults/XScreenSaver`): program açık kalır ama hiç
      animasyon başlatmaz; kimsenin ev klasörüne dokunulmaz.
 - **Karar:** 3. `setup_vm.sh` 6. adımda yapar; makineye 2026-12-13'te uygulandı.
-- **Sonuçları:** Yusuf'un oturumunda hemen etkili oldu (yeniden başlatıldı). Kayra'nın ve Yalın'ın açık oturumları yeni
+- **Sonuçları:** `yusuf` hesabının oturumunda hemen etkili oldu (yeniden başlatıldı). `kayra` ve `yalin` hesaplarının açık oturumları yeni
   ayarı bir sonraki uzak masaüstü oturumunda (ör. makine yeniden açılınca) alır. Kişisel `~/.xscreensaver` dosyası
   olan bu ayarı ezer. Ekran kilidi zaten kapalıydı (`*lock: False`); uzak masaüstüne giriş CRD PIN'iyle korunuyor.
 
@@ -484,7 +484,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   ulaşılamayan hedeften çabuk vazgeçme ve kurtarma dönüşünün kaldırılması (D-24, D-25); dönüş filtresi görevde kapalı.
 
 ### K-031: Alçak lazer
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (robot modelini etkiliyor; teslim tarihi yüzünden Yusuf beklenmedi) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (robot modelini etkiliyor) · **Kim:** Yalın
 - **Bağlam:** Ana LiDAR yerden 0.44 m'yi görüyor; oturan kişinin bacakları (en çok 0.15-0.25 m yükseklikte) haritada yok, robot üstlerine
   çıkıyordu (D-17).
 - **Seçenekler:** (1) ön tampona, 0.17 m'ye küçük bir 2D lazer; (2) kişilerden uzak durmak için sadece payı büyütmek; (3) kazazedenin bilinen
@@ -524,7 +524,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   önce yazdığımız kural süreyi 1.4 ile sınırlıyordu: **kendi programımız kuralı geçmedi.** Aradaki fark bir turdaki takılma hatasından geliyor (hata
   sonra düzeltildi). D-37'de ise hazır program 18/18, bizimki 16/18 (aynı hata). Maden dünyasındaki D-41 iki programı bir kez daha yan yana ölçüyor.
 - **Son karar (D-41'den sonra): kendi programımız.** Önceden yazdığımız kural (süre en çok 1.4 kat) hazır programı seçiyordu; bu sonuç değişmedi ve raporda
-  öyle yazılır. Değişen, hedef: Yalın final şartını "100 kazazedenin 100'ü" yaptı (K-037), süre şart değil. Madende iki program da turlardaki herkesi
+  öyle yazılır. Değişen, hedef: final şartı "100 kazazedenin 100'ü" oldu (K-037), süre şart değil. Madende iki program da turlardaki herkesi
   buldu (30/30 ve 25/25). Ama robotun gerçek yolundan 300 rastgele oturma yeri için hesaplayınca etiketin kameraya hiç girmeyeceği yerler `explore_lite`
   yolunda %6-11, bizimkinde %0.0-0.2 (`gorulen_yer_mesafeler.py`, D-41): 100 kişide 6-11 kayba karşı 0-1. Bedeli: 1.7 kat süre (1298'e karşı 748 s).
   Süre önemliyse (ör. canlı demo) `mission.launch explorer:=explore_lite` kullanılabilir.
@@ -551,7 +551,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-034: Düzeltilmiş Husky tekerlek modeli
 
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (Yusuf'un satırını etkiliyor; teslim tarihi 21 Aralık olduğu için beklenmedi) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Karar:** Görevde `me48b_bringup/urdf/me48b_husky.urdf.xacro` kullanılır: Husky'nin kendi modeli, tek farkla: tekerleğin sürtünme yönü dingile
   bağlı ve yana sürtünme 0.3. Buna uygun `wheel_multiplier` 1.2.
 - **Neden:** Asıl modelde robot sürdükten sonra yerinde dönüş komutunun ortalama 0.89'unu, 0.38 standart sapmayla yapıyordu; düzeltilmişte 54 ölçümün
@@ -582,7 +582,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Numara:** İlk yazıldığında K-034'tü; `yalin/exploration` dalında K-030–K-037 kullanıldığı için K-038 yapıldı.
 - **Yapılanlar (2026-12-14):** Hesap oluşturuldu (Yusuf). `allow-iap-ssh` güvenlik duvarı kuralı: yalnız Google IAP aralığı
   35.235.240.0/20'den tcp:22. Makinede `enable-oslogin=FALSE` (SSH anahtarları metadata'dan; `docs/vm.md`'deki
-  `gcloud compute ssh <isim>@me48b-sim` yöntemi). Roller Editor yetkisiyle verilemedi; proje sahibi Yalın verdi.
+  `gcloud compute ssh <isim>@me48b-sim` yöntemi). Roller Editor yetkisiyle verilemedi; proje sahibinin hesabından verildi.
 - **Doğrulama (2026-12-14):** Claude'un bulut oturumundan servis hesabıyla makine listelendi, IAP üzerinden `yusuf` olarak
   bağlanıp `kim-var` çalıştırıldı (SSH anahtarı proje metadata'sına 1 günlük süreyle eklendi: `--ssh-key-expire-after=1d`).
   Roller IAM'den okunamadı (Cloud Resource Manager API kapalı); yetkiler işlevsel olarak doğrulandı. Bulut ortamında iki
@@ -606,7 +606,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 - **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Karar:** Kod donduktan sonra madende, hiç kullanılmamış 20 yerleşimde 20 tur (100 kazazede), müdahale yok. Başlayan her tur sayılır. Geçme şartları:
-  en az 19 tur girişte biter; **100 kazazedenin 100'ü bulunur** (öneri 90'dı, Yalın 100 istedi); ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
+  en az 19 tur girişte biter; **100 kazazedenin 100'ü bulunur** (ilk öneri 90'dı, 100'e çıkarıldı); ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
   rapor yazılır. Ölçen program: `evaluate_runs`.
 - **Neden:** Şart deneyden önce yazılmazsa sonuca göre şart seçilebilir. Sayılar bizim seçimimiz, dersin şartı değil.
 - **Sonuçları:** Geçemezsek sebep düzeltilir ve yeni yerleşimlerle tekrarlanır; ilk sonuç da raporda yazılır.
@@ -669,7 +669,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Neden:** ROS paketlerinde en yaygın lisans; kullandığımız Husky paketleri de BSD. Ders projesi için seçenekler arasında pratik fark yok.
 
 ### K-043: Final sunumunda canlı demo yok
-- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** Ders programında (ME48B01, 14. hafta) "Live simulation evaluation, code review, demos" yazıyor; hocanın 11 Aralık duyurusu ise
   yalnız rapor (en çok 10 sayfa), kod deposu ve 15 dakikalık sunum istiyor. Demonun nerede çalışacağı "Bekleyen kararlar"daydı.
 - **Karar:** Canlı demo yapılmaz; sunum slaytlarla yapılır. "Bekleyen kararlar"daki demo sorusu kapandı.
@@ -684,6 +684,11 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   raporun "Contributions" bölümü buna göre düzeltildi.
 - **Sonuçları:** Git geçmişi, dal adları ve ham deney kayıtları değiştirilmedi; oradaki adlar bu paylaşımdan farklı olabilir. Değişen "Kim"
   alanlarının eski hali: K-009 Yusuf; K-010 Yusuf; K-013 Yusuf; K-027 Yusuf; K-032 Yalın; K-033 Yalın (Kayra'nın satırını devraldı); K-035 Yalın; K-036 Yalın (Yusuf'tan devralındı); K-037 Yalın; K-039 Yalın; K-040 Yusuf; K-041 Yusuf.
+- **Düzeltme (2026-12-21, Kayra):** Metin aralarında kalan adlar da raporun "Contributions" bölümüne göre düzeltildi. Eski halleri:
+  K-020 "karartılmalı (Kayra)"; K-024 "(Yalın, Kayra ile)"; K-027 "Kayra'nın dünyası"; K-031 "Yusuf beklenmedi"; K-034 "Yusuf'un
+  satırını etkiliyor; ... beklenmedi"; K-032 ve K-037 "100 kazazede" şartını Yalın istedi; K-038 rolleri "proje sahibi Yalın verdi";
+  K-043 Kim: Yusuf; deney kayıtlarında D-19 "Yalın'ın isteği", D-37 "Kayra da fark etmişti". Makine ölçümlerindeki adlar (K-028, D-02,
+  D-07) Linux hesabı olarak yazıldı: hesabı o sırada kimin kullandığı bilinmiyor.
 
 ## Bekleyen kararlar
 

@@ -77,7 +77,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Sonuç** (`range_lit.csv`): 2-3 m'de bütün açılarda 20/20; 4 m'de sadece 0°; 5 m ve ötesinde 0/20. **5 m tutmadı.**
 - **Neden:** Güneş arkadan geldiği için robota bakan yüz gölgede (`crops.png`). Görüntüler (`yalin_imgs.npz`) 4 kat
   parlatılınca 5 ve 7 m'de okundu, 3 kat yetmedi (`parlaklik_denemesi.py`).
-- **Notlar:** Aynı anda Kayra'nın simülasyonu da çalışıyordu. `crops.png`'de ilk kare (3 m, 0°) kutu yerine gelmeden çekildiği
+- **Notlar:** Aynı anda `kayra` hesabında da bir simülasyon çalışıyordu. `crops.png`'de ilk kare (3 m, 0°) kutu yerine gelmeden çekildiği
   için boş. Bu ölçüm asıl koşulu (karanlık) göstermez.
 
 ## D-03: Tanıma ve konum programı, sahte kamerayla
@@ -136,8 +136,8 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   | 3 | Tohum 4 ve 24: tek kazazede, yatay hata 15 cm'den az | Birer kazazede; sonda 5.8 cm ve 3.4 cm (en fazla 12.9 cm, ilk ölçümlerde) | Evet |
   | 4 | Tohum 6: kazazede raporlanmaz | Raporlanmadı | Evet |
 
-- **Hız neden düştü?** Kesin bilinmiyor. Deney boyunca makine doluydu (4 çekirdekte yük 11-16, `D-07_load.txt`): Yusuf'un uzak
-  masaüstü tek başına 0.9-1.4 çekirdek kullandı ve ekran koruyucusu (`binaryring`) çalışıyordu; Kayra'nın uzak masaüstü
+- **Hız neden düştü?** Kesin bilinmiyor. Deney boyunca makine doluydu (4 çekirdekte yük 11-16, `D-07_load.txt`): `yusuf` hesabının uzak
+  masaüstü tek başına 0.9-1.4 çekirdek kullandı ve ekran koruyucusu (`binaryring`) çalışıyordu; `kayra` hesabının uzak masaüstü
   ~0.4 çekirdek. Işığın payı bu deneyden ayrılamaz. **Hız ölçümü makine boşken, ışıklı ve ışıksız tekrarlanmalı (D-08).**
 - **Notlar:** 8 ve 10 m'de 45°'de 34 ölçüm kameranın arkasında çıktı ve atıldı. 5 m'nin üstündeki sonuçlar Mac'tekiyle aynı
   düzeyde. `kim-var` "simülasyon yok" dese de makine boş olmayabilir; deneyden önce işlemci kullanımına da bakılmalı.
@@ -554,7 +554,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   | 5 | 0.97 | 7.3 Hz | 7.1 | 3.3 GB | %10 | %56 |
 
   İki beklenti de tuttu: 3 tanesi yavaşlamadan çalışıyor, sınır 4-5'te ve işlemciden geliyor.
-- **Karar:** Karar kuralına göre 4 de olur, ama orada boş işlemci %30'un altına iniyor ve testte hedefe sürüş yok. Yalın'ın isteği
+- **Karar:** Karar kuralına göre 4 de olur, ama orada boş işlemci %30'un altına iniyor ve testte hedefe sürüş yok. İstenen,
   bilgisayarın zorlanmaması; bu yüzden Mac'te aynı anda **3 tam simülasyon**.
 - **Not:** 4'te boş işlemci ilk ölçümde %28, durma kontrolünde %30'un üstünde çıktığı için script 5'e geçti. Ölçüm anlık oynuyor.
 
@@ -1008,7 +1008,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 - **Yöntem:** `hazirpay` ve `kisapay` (D-34 `hazir` ve `kisa` + pay + iki düzeltme), yerleşim 76, 81, 86, 87 (kendi programımızın bacağa 5 cm'den çok
   yaklaştığı ya da sıkıştığı yerler) ve 92, 93 (yeni); 12 tur, birer birer. Karşılaştırma önceki turlarla yapılır (çoğu Mac'te), ayrı kontrol turu yok.
 - **Yanlış başlangıç:** İlk deneme 20:20'de başladı, `hazirpay` 76'dan sonra durduruldu, sonucu kullanılmıyor: Husky'nin `front_laser`'ı baş aşağı takılı
-  (TF: 180° roll; Kayra da fark etmişti), program sağla solu karıştırıyordu. Düzeltildi, teste eklendi, deney baştan başladı.
+  (TF: 180° roll), program sağla solu karıştırıyordu. Düzeltildi, teste eklendi, deney baştan başladı.
 - **Beklenti (2026-12-14, deneyden önce):** (1) 12/12 eve döner. (2) Dokunma 0, 5 cm'den çok yaklaşma 0. (3) En yakın mesafenin ortancası `kisapay`da en
   az 0.20 m (D-34 `kisa`: 0.15). (4) Robot hiçbir turda 60 s'den uzun yerinde kalmaz. (5) En az 33/36 kazazede.
 
