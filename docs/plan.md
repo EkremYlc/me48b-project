@@ -109,7 +109,7 @@ Adaylar (kontrol: Noetic'te açılıyor mu, Husky tünellere sığıyor mu, penc
 kapalı geçitler, rastgele yerleşimli AprilTag'li kazazedeler. Nesneler `.world` dosyasında koordinatla
 yerleştirilir; gerekirse model (mesh) Blender'da hazırlanıp `.dae` olarak verilir.
 
-### Deneme sonuçları (Kayra, 2026-12-13, `me48b-sim`, Gazebo penceresiz)
+### Deneme sonuçları (Yusuf, 2026-12-13, `me48b-sim`, Gazebo penceresiz)
 
 Dünya dosyaları `me48b_worlds/worlds/` altında, modeller `scripts/download_worlds.sh` ile indirilir (Git'e girmez).
 
@@ -142,7 +142,7 @@ Dünya dosyaları `me48b_worlds/worlds/` altında, modeller `scripts/download_wo
 
 ## 9. Son hafta planı (teslim: 21 Aralık 2026)
 
-Yazıldı: 2026-12-14. İşlerin hepsini Yalın yürütüyor; Yusuf ve Kayra istedikleri işi `TODO.md`'de adlarını yazarak alabilir.
+Yazıldı: 2026-12-14. İş paylaşımı `TODO.md`'nin başındadır (K-044).
 Teslim edilecekler (ders programı ME48B01, "Term Project"): ROS/Gazebo kodu, video demo, IEEE formatında rapor; 14. haftada sunum,
 canlı simülasyon ve kod incelemesi.
 
