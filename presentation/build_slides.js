@@ -271,7 +271,7 @@ s.addNotes("The final world has no ramps, on purpose: a 2D map cannot represent 
 // 11 Demo / end
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Closing" });
 s.addText("Demo: one mission, 25 times faster (79 s)", { placeholder: "title" });
-text(s, "Left: the map the robot is building. Right: its camera.\nCode, settings and logs of every run: github.com/EkremYlc/me48b-project",
+text(s, "Left: the map the robot is building. Right: its camera.\nCode, settings and logs of every run: github.com/EkremYlc/me48b-final",
   { x: 0.5, y: 3.15, w: 5.3, h: 1.0, fontSize: 12, color: C.accent6 });
 s.addImage({ path: IMG("video_frame.jpg"), x: 5.9, y: 1.4, w: 3.7, h: 3.7 * 1080 / 1920, objectName: "frame" });
 s.addNotes("Play gorev_kisa_25x.mp4 here (79 s; full length 33 min in gorev_uzun_gercek_hiz.mp4). Then questions.");
