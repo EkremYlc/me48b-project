@@ -11,6 +11,16 @@ yazarken her sayının nereden geldiğini gösterebilmek ve deneyi aynen tekrarl
 4. Başarısız ya da boş çıkan denemeler de yazılır.
 5. Büyük dosyalar (rosbag, video) git'e girmez; Drive'a konur ve bağlantısı yazılır.
 
+## Sorumlular
+
+İş paylaşımı `TODO.md`'nin başındadır (K-044). Ham kayıtlardaki kullanıcı adları ve commit'ler bundan farklı olabilir.
+
+| Sorumlu | Deneyler |
+|---|---|
+| Yusuf (12) | D-06, D-19, D-40, D-41, D-42, D-45, D-46, D-47, D-48, D-50, D-51, D-52 |
+| Yalın (21) | D-01–D-05, D-07–D-18, D-20–D-23 |
+| Kayra (19) | D-24–D-39, D-43, D-44, D-49 |
+
 ## Özet
 
 | No | Deney | Nerede | Tarih | Sonuç |
@@ -262,7 +272,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   1. Robot üç turda da başlangıca döner; en büyük eğim 5°'den az.
   2. 9/9 kazazede bulunur, her biri bir kez.
   3. Kaymanın çoğu sürtünmeden geliyorsa kazazede hatalarının hepsi 0.5 m'nin altına iner. İnmezse sebep başka
-     (ör. Husky'nin hazır EKF ayarı) ve Yusuf'la bakılır.
+     (ör. Husky'nin hazır EKF ayarı) ve Yalın bakar.
 - **Sonuç** (`D-12_orta_rota/`, commit `a1fa18a`). Yatay hata, tur sonunda:
 
   | Tohum | Kazazede 0 | Kazazede 1 | Kazazede 2 | En büyük eğim |
@@ -276,15 +286,15 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
   3. Hatalar 0.5 m'nin altına inmedi: **tutmadı**. Kaymanın ana sebebi sürtünme değil (D-11'deki varsayım yanlıştı).
 - **Kayma nerede oluşuyor?** (`kayma_analizi.py`, 1 s'lik parçalar) Yön hatası en çok 1.9°. Odometri (`/odometry/filtered`) ileri yolu
   kısa ölçüyor: gerçek 43.6 / 44.1 / 43.6 m, odometri 40.3 / 40.3 / 40.9 m. Eksiğin 1.8-1.9 m'si her turda düz giderken birikiyor.
-  Neden kısa ölçtüğü araştırılmadı (tekerlek ölçüsü, patinaj ya da hazır EKF ayarı olabilir; tahmin). EKF işi Yusuf'ta.
-  **Karşılaştırma:** Yusuf'un sanal makinedeki ölçümünde (K-027; 41.6 m, aynı tünel, engelsiz sürüş) EKF'in son hatası 0.30 m, en
+  Neden kısa ölçtüğü araştırılmadı (tekerlek ölçüsü, patinaj ya da hazır EKF ayarı olabilir; tahmin). EKF işi Yalın'da.
+  **Karşılaştırma:** Sanal makinedeki ölçümde (K-027; 41.6 m, aynı tünel, engelsiz sürüş) EKF'in son hatası 0.30 m, en
   büyüğü 0.42 m. Yani bu kayma genel olmayabilir; fark Mac'teki kurulumdan ya da bizim sürüşten gelebilir (tahmin).
 - **Rotaya bağlılık:** Yeni rotada hesapla 180 kazazedenin 3'ü iki yönde de görünmüyor (eski rotada 0). Dönüşte bakmak tek başına
   garanti değil; her 4 m'de bir tur dönmek hesapta hepsini görüyor.
 
 ## D-13: Kazazede konumları SLAM haritasında
 
-- **Soru:** Konumları `odom` yerine Yusuf'un gmapping'inin verdiği `map`'e göre hesaplamak, D-12'deki 1 m'lik hatayı düşürüyor mu?
+- **Soru:** Konumları `odom` yerine gmapping'in verdiği `map`'e göre hesaplamak, D-12'deki 1 m'lik hatayı düşürüyor mu?
 - **Yöntem:** D-12 ile aynı üç yerleşim ve rota, ek olarak `slam.launch` (K-027 ayarları, değiştirilmedi). Aynı sürüşte iki
   `victim_localizer` çalışır: biri `map`'e, biri `odom`'a göre (`run_victim_experiment --slam --round-trip <klasör> 1 2 3`).
   Robotun SLAM'e göre konumu `track.csv`'ye, harita `map.pgm`'ye yazılır.
@@ -311,7 +321,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
 - **Kalan hata nereden?** SLAM'in robot konumundan: RMS 0.38 / 0.53 / 0.43 m, en büyük 0.96 m. Hata neredeyse hep birinci kolun
   boyunca (x): SLAM ilk kolu ~0.4 m kısa tutuyor, haritada iki uçtaki duvar çift çiziliyor (`haritalar.png`).
-- **Yusuf'un ölçümüyle fark:** Aynı gmapping ayarıyla sanal makinede SLAM RMS 0.12 m, EKF RMS 0.19 m idi (K-027). Bizde EKF RMS
+- **K-027'deki ölçümle fark:** Aynı gmapping ayarıyla sanal makinede SLAM RMS 0.12 m, EKF RMS 0.19 m idi (K-027). Bizde EKF RMS
   0.87-1.07 m. Fark Mac'teki kurulumdan, kazazedelerin arasından kıvrılarak sürüşten ya da başka bir şeyden gelebilir
   (tahmin). Ayırmak için bu deneyin aynısı sanal makinede çalıştırılmalı.
 - **Not:** Mac'te `map_server` yok; haritalar `harita_kaydet.py` ile, sürüş sırasında aralıklı kaydedildi.
@@ -1038,7 +1048,7 @@ atılan ölçüm sayısı, kazazede sayısı, kamera hızı (Hz) ve simülasyon 
 
 ## D-40: Eğimli zemin; düz tünelde tümsek, 5°, 10°, 15°
 
-- **Soru:** Robot ne kadar eğime çıkabiliyor, ve 2D LiDAR eğimi hangi açıdan sonra duvar sanıyor? (`docs/plan.md` bölüm 5; Kayra'nın maden dünyası
+- **Soru:** Robot ne kadar eğime çıkabiliyor, ve 2D LiDAR eğimi hangi açıdan sonra duvar sanıyor? (`docs/plan.md` bölüm 5; maden dünyası
   denemesinde eğik ölçümlerin 2/3'ünde yer duvar görünmüştü.)
 - **Hesap:** LiDAR yerden 0.44 m'de, yatay bakıyor. α açılı rampa, başladığı yerden 0.44 / tan α sonra ışının yüksekliğine ulaşır: 5°'de 5.0 m,
   10°'de 2.5 m, 15°'de 1.6 m. Tümsek 0.60 m yüksek olduğu için düz zeminden bakınca her üç açıda da rampa ışını keser. Alçak lazer (0.17 m) için

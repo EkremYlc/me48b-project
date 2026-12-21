@@ -297,10 +297,17 @@ not the algorithms but contact with the world: legs below the scan plane, wheels
 open; a 2D map cannot represent them.
 
 \section*{Contributions}
-Y.~E.~Yolcu set up the shared simulation machine, the installation script, the repository, the robot and sensor bringup, ground-truth logging,
-and the first SLAM configuration and measurements. H.~K.~Timzan prepared the first mine and cave worlds. Y.~\"Ozsoy built the final mine world,
-the victims and their detection and localization, the navigation and recovery settings, the exploration planner, the mission manager, the
-sloped-floor work, and ran and evaluated the experiments.
+\textbf{Y.~E.~Yolcu} (infrastructure, world and evaluation) set up the shared simulation machine and the installation script, built the test
+tunnel and the final mine world, did the sloped-floor work, and was responsible for the ground-truth logging, the evaluation metrics and tools,
+the two final evaluations, the mission video and the packaging of the code.
+
+\textbf{Y.~\"Ozsoy} (robot, sensors, victim detection and localization) was responsible for the robot and sensor bringup, the robot light, the
+low laser and the corrected wheel model, the victim models, their detection and localization, the SLAM configuration, the basic navigation settings
+and the final presentation.
+
+\textbf{H.~K.~Timzan} (exploration and mission logic) was responsible for the exploration experiments with \texttt{explore\_lite}, our
+exploration planner and its comparisons, the mission manager with return and recovery, the reverse-driving trials, and this report, including
+the node graph and the KPI table.
 
 \emph{Use of AI tools.} We used Claude Code (Anthropic) throughout the project: to write and debug code, to run and evaluate simulation
 experiments, to search the literature, and to draft this report. The authors set the goals, made the decisions recorded in the repository, and

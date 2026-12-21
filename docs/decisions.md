@@ -66,7 +66,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-013 | Klavye sürüşü için kendi WASD node'umuz | 2026-12-12 | Kabul edildi |
 | K-014 | Git akışı: kişisel kısa ömürlü dallar, `main`'e onayla birleştirme | ≤ 2026-12-02 | Kabul edildi |
 | K-015 | `TODO.md` kuralları | 2026-12-12 | Kabul edildi |
-| K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Kabul edildi |
+| K-016 | İş paylaşımı: dünya Kayra, kazazede tespiti Yalın, konum ve harita Yusuf | 2026-12-13 | Değiştirildi → K-044 |
 | K-017 | Robot ışığı Yusuf'tan Yalın'a geçti | 2026-12-13 | Kabul edildi |
 | K-018 | Ground truth: Gazebo P3D eklentisi + kayıt node'u | 2026-12-13 | Kabul edildi |
 | K-019 | Kazazede işareti: dört yanı ayrı numaralı AprilTag olan kutu (`tag36h11`, 20 cm) | 2026-12-13 | Kabul edildi |
@@ -91,6 +91,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 | K-041 | Rapordaki ROS node grafiği koddan elle çizildi (Graphviz), rqt_graph ekran görüntüsü değil | 2026-12-19 | Kabul edildi |
 | K-042 | Proje lisansı BSD-3-Clause; paket sorumluları üç takım üyesi | 2026-12-19 | Kabul edildi |
 | K-043 | Final sunumunda canlı demo yok | 2026-12-19 | Kabul edildi |
+| K-044 | İş paylaşımının düzeltilmesi: Yusuf altyapı/dünya/değerlendirme, Yalın robot/tespit/konum, Kayra keşif/görev | 2026-12-21 | Kabul edildi |
 
 ## Kayıtlar
 
@@ -183,7 +184,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   3 FPS'nin altında. Penceresiz (2026-12-12, test tüneli): RTF 0.98–1.00, gzserver ~1 çekirdek.
 
 ### K-009: Kendi sim.launch dosyamız
-- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Seçenekler:**
   1. `husky_gazebo/empty_world.launch`: pencere hep açık, joystick node'u joystick olmadığı için hata veriyor,
      sensörler sadece `HUSKY_*` ortam değişkenleriyle açılıyor.
@@ -195,7 +196,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   ayarımız `me48b_navigation`'a taşınacak.
 
 ### K-010: Sensör seçimi ve kamera ayarı
-- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Seçenekler:**
   - LiDAR: Husky'nin SICK LMS1xx seçeneği (270°, 0.1–30 m, 50 Hz) ya da Hokuyo UST10 (menzili incelenmedi).
   - Kamera: Husky'nin Blackfly seçeneği (30 FPS, 720×540, değiştirilemiyor), Realsense D435 (derinlik de var,
@@ -226,7 +227,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   `docs/plan.md` bölüm 5).
 
 ### K-013: Kendi klavye sürüş node'umuz
-- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-12 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Seçenekler:**
   1. `teleop_twist_keyboard`: tuşları sabit (U I O / J K L / M , .); Türkçe düzende "i" tuşu "ı", "m"den sonraki
      tuşlar "ö" ve "ç" yazıyor, yarısı çalışmıyor.
@@ -248,7 +249,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   eklenir; Claude hatırlatır. Ayrıntı: `CLAUDE.md` TODO.md kuralları.
 
 ### K-016: İş paylaşımı
-- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Takım
+- **Tarih:** 2026-12-13 · **Durum:** Değiştirildi → K-044 · **Kim:** Takım
 - **Karar:**
   - Kayra: maden dünyası (TODO bölüm 2, satır 1–3), klasör `me48b_worlds/worlds/`, `scripts/`.
   - Yalın: kazazede modeli ve tespiti (bölüm 2 satır 4, bölüm 6), klasör `me48b_worlds/models/`, `me48b_mission/`.
@@ -394,7 +395,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   hıza etkisi küçük: ortalama RTF 0.94 → 0.91, kamera 7.1 → 6.8 Hz (`docs/experiments` D-08).
 
 ### K-027: gmapping ayarları ve harita gösterimi
-- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-13 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Bağlam:** SLAM için gmapping seçilmişti (K-003). Ayarları ve haritanın nasıl tutulacağı seçilecekti. Ayrıca
   derste geçen, gereksiz hücreleri birleştirerek hesabı azaltan "uyarlamalı hücre ayrıştırma" soruldu.
 - **Seçenekler (harita gösterimi):**
@@ -492,7 +493,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** Temas azaldı ama bitmedi: lazer ±86° gördüğü için ön köşeler kör nokta (D-28'deki çizim, D-30).
 
 ### K-032: Keşifte hazır `explore_lite` yerine kendi programımız
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (2026-12-14, D-41'den sonra; K-003'ün keşif kısmını değiştirir) · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi (2026-12-14, D-41'den sonra; K-003'ün keşif kısmını değiştirir) · **Kim:** Kayra
 - **Bağlam:** K-003'te keşif için hazır paket `explore_lite` seçilmişti: bilinen boş alanla bilinmeyenin sınırına (frontier) gider (Yamauchi 1997,
   doi.org/10.1109/CIRA.1997.613851; [wiki.ros.org/explore_lite](http://wiki.ros.org/explore_lite)). Önce onu denedik ve 82 tur boyunca
   etrafını düzelttik (D-24...D-31, 2026-12-14).
@@ -534,7 +535,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-033: Final deneylerinin dünyası: gerçek maden biçimli tünelin bir parçası
 
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın (Kayra'nın satırını devraldı)
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Karar:** `mine_dark.world`. Duvarlar ve zemin LTU-RAI'nin açık kaynak mağara modelinden (`cave_world.obj`, MIT lisansı,
   github.com/LTU-RAI/gazebo_cave_world, `62ed2f3`) kesilen bir parçadır. Kesilen ağızlar kaya yığınıyla (göçük) kapatıldı, tünellere 6 kaya yığını
   eklendi. Hepsini `me48b_worlds/scripts/make_mine.py` üretir; model 0.3 MB olduğu için depoda durur, indirme gerekmez.
@@ -560,7 +561,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-035: Final dünyasında rampa yok
 
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Karar:** Final dünyası düz zeminli; en çok 5 cm'lik tümsekler eklenebilir (D-42'ye göre). 5° ve üstü rampa kullanılmaz.
 - **Neden:** Robot 15°'ye çıkabiliyor, ama yatay bakan 2D LiDAR rampayı duvar görüyor: keşif 6 turun hiçbirinde tümseği aşamadı, rampaya çıkınca harita
   3-6 m kaydı (D-40).
@@ -592,7 +593,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-036: Ana lazerin gürültüsü veri sayfasındaki gibi 12 mm
 
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın (Yusuf'tan devralındı)
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
 - **Karar:** SICK LMS111'in gürültüsü 1 mm yerine 12 mm standart sapma (`sim.launch laser_noise`, `me48b_sick_lms1xx.urdf.xacro`). Diğer sensörler olduğu
   gibi: kamera 0.007, alçak lazer 5 mm, IMU Husky modelindeki değerler (hepsinde gürültü zaten vardı).
 - **Neden:** Üreticinin veri sayfası istatistiksel hatayı 12 mm, sistematik hatayı ±30 mm veriyor
@@ -603,7 +604,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-037: Final sınavının geçme şartları
 
-- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Tarih:** 2026-12-14 · **Durum:** Kabul edildi · **Kim:** Yusuf
 - **Karar:** Kod donduktan sonra madende, hiç kullanılmamış 20 yerleşimde 20 tur (100 kazazede), müdahale yok. Başlayan her tur sayılır. Geçme şartları:
   en az 19 tur girişte biter; **100 kazazedenin 100'ü bulunur** (öneri 90'dı, Yalın 100 istedi); ortalama yatay hata en çok 0.30 m; en çok 1 turda bir kişiye dokunulur; her turda harita ve
   rapor yazılır. Ölçen program: `evaluate_runs`.
@@ -617,7 +618,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 
 ### K-039: Rampa ayırıcı ve geri sürüş denendi, sınav koduna alınmadı
 
-- **Tarih:** 2026-12-15 · **Durum:** Kabul edildi · **Kim:** Yalın
+- **Tarih:** 2026-12-15 · **Durum:** Kabul edildi · **Kim:** Yusuf (rampa), Kayra (geri sürüş)
 - **Karar:** Ön tamponda 0.30 m'de ikinci, arkada üç küçük lazer (`more_lasers`), rampayı duvardan ayıran filtre (`slopes`, `slope_filter`) ve
   DWA'ya geri sürüş izni (`reverse`) depoda kalır ama **varsayılan olarak kapalı**; sınavı geçen ayarlar (D-48) değişmez.
 - **Seçenekler:** (a) sınav ayarına almak ve sınavı tekrarlamak, (b) kapalı tutup raporda ayrı deney olarak yazmak.
@@ -626,7 +627,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Sonuçları:** `sim.launch more_lasers:=true`, `slam.launch slopes:=true`, `move_base.launch slopes:=true reverse:=true` ile açılır.
 
 ### K-040: KPI tablosu, duvar teması ölçüsü ve 1.4 kat eşiği
-- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Kayra
 - **Bağlam:** Hocanın duyurusu (11 Aralık) raporda "problem and KPIs" ve "results measured against your KPIs" istiyor. Raporda KPI'lar
   dağınıktı; `docs/plan.md` bölüm 3'teki "çarpışma sayısı" hiç ölçülmemişti (`evaluate_runs` yalnız kişiye dokunmayı ölçüyor).
 - **Karar:**
@@ -647,7 +648,7 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
   autonomous_rescue_robot). Ölçüler birebir aynı değil (ör. ortalama ve RMS hata); raporda yazılı.
 
 ### K-041: Rapordaki ROS node grafiği
-- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Yusuf
+- **Tarih:** 2026-12-19 · **Durum:** Kabul edildi · **Kim:** Kayra
 - **Bağlam:** Hocanın duyurusu (11 Aralık) raporda sistemin ROS node grafiğini istiyor; raporda yoktu.
 - **Seçenekler:** (a) Görev çalışırken `rqt_graph` ekran görüntüsü; (b) launch dosyalarından ve koddaki publisher/subscriber'lardan
   Graphviz ile elle çizmek.
@@ -674,6 +675,15 @@ böyle yaptık?" sorusunun cevabını tek yerde bulmak ve aynı tartışmayı te
 - **Karar:** Canlı demo yapılmaz; sunum slaytlarla yapılır. "Bekleyen kararlar"daki demo sorusu kapandı.
 - **Neden:** Hocanın duyurusu daha yeni ve teslimleri tek tek sayıyor; canlı demo içinde yok. Madende bir görev ~33 dk sürüyor, 15 dakikalık
   sunuma sığmıyor.
+
+### K-044: İş paylaşımının düzeltilmesi
+- **Tarih:** 2026-12-21 · **Durum:** Kabul edildi (K-016'nın yerine geçer) · **Kim:** Takım (Yusuf bildirdi)
+- **Bağlam:** Google Cloud makinesinde kullanıcılar yanlışlıkla karıştı, takım üyeleri birbirinin kullanıcısından girip çalıştı; kayıtlarda
+  işler birbirine karıştı.
+- **Karar:** Geçerli iş paylaşımı `TODO.md`'nin başındaki "İş paylaşımı" bölümüdür. TODO sorumluları, bu dosyadaki "Kim" alanları ve
+  raporun "Contributions" bölümü buna göre düzeltildi.
+- **Sonuçları:** Git geçmişi, dal adları ve ham deney kayıtları değiştirilmedi; oradaki adlar bu paylaşımdan farklı olabilir. Değişen "Kim"
+  alanlarının eski hali: K-009 Yusuf; K-010 Yusuf; K-013 Yusuf; K-027 Yusuf; K-032 Yalın; K-033 Yalın (Kayra'nın satırını devraldı); K-035 Yalın; K-036 Yalın (Yusuf'tan devralındı); K-037 Yalın; K-039 Yalın; K-040 Yusuf; K-041 Yusuf.
 
 ## Bekleyen kararlar
 
