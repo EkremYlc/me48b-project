@@ -1,4 +1,4 @@
-// Builds presentation/slides.pptx for the final presentation (21 December). 14 slides since 2026-12-19.
+// Builds presentation/slides.pptx for the final presentation (22 December). 15 slides.
 //   NODE_PATH=<folder with pptxgenjs> node presentation/build_slides.js
 // Numbers come from docs/experiments/README.md (D-41, D-45, D-48, D-50 to D-52) and report/main.tex (Tables I and IV, Fig. 1).
 const path = require("path");
@@ -163,19 +163,19 @@ const probs = [
   ["Finding the way", "wheel friction fixed, new global planner", "D-17 – D-23", "10 of 10 runs completed"],
   ["Exploring alone", "explore_lite, backing up when stuck", "D-24 – D-31", "mostly home, but victims missed"],
   ["Victims never in the image", "our explorer plans for the camera", "D-32 – D-39, D-41", "10.6 % → 0.2 % of places unseen"],
-  ["Sloped floor", "ignore tilted scans; lasers at three heights", "D-40, D-42, D-46", "climbs 15°, map breaks from 5°: no ramps"],
+  ["Sloped floor", "humps of 5, 10 and 15°; lasers at three heights", "D-40, D-46", "climbs 15°, map breaks from 5°: no ramps"],
 ];
 s.addTable([[h6("Problem"), h6("What we tried"), h6("Experiments"), h6("Result")]].concat(probs), {
   x: 0.5, y: 1.15, w: 9, colW: [2.2, 2.75, 1.45, 2.6], fontSize: 12, color: C.text1, rowH: 0.42,
   border: { type: "solid", pt: 0.5, color: H.lt2 }, fill: { color: C.background1 }, valign: "middle", margin: 0.06, objectName: "problems" });
-text(s, "Then D-43 – D-52: the whole mission with one command, the final evaluation, and checks afterwards. Most had their expected result written down before the run.",
+text(s, "Then D-43 – D-52: the whole mission with one command, the final evaluation, and checks afterwards. D-42, an uneven floor, was built but not run. Most had their expected result written down before the run.",
   { x: 0.5, y: 4.6, w: 9, h: 0.5, fontSize: 12, color: C.accent5 });
 s.addNotes("Over the project we ran 52 experiments, about 380 simulation runs. They fall into six problems. Each row: the problem, what we tried, which experiments, and what came out. Almost every step was driven by the result of the one before: missed victims in D-09 led to the camera planner, the drift in D-10 led to SLAM and the turn-then-drive rule.");
 
 // 7 World
 pres.addSection({ title: "Results" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("Test world: a piece of a real cave model", { placeholder: "title" });
+s.addText("Test world: a piece of a published cave world", { placeholder: "title" });
 s.addImage({ path: IMG("mission_map.png"), x: 0.5, y: 1.15, w: 4.3, h: 4.3 * 1449 / 1600, objectName: "map2" });
 [["524 m²", "about 39 × 35 m, one loop, four junctions, dead ends"], ["Dark", "only the robot's own light"], ["5 victims", "placed at random along the walls; a seed decides where"]]
   .forEach(([a, b], i) => {
@@ -259,7 +259,7 @@ s.addNotes("We report the failed attempt too. Cause: after clearing its costmaps
 pres.addSection({ title: "Closing" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Closing" });
 s.addText("What it cannot do yet", { placeholder: "title" });
-[["Ramps", "A 2D LiDAR takes a slope for a wall. The robot climbs 15°, but its map breaks from 5°. Three lasers at different heights now tell slope from wall; after the hump the position still slides 1-4 m."],
+[["Ramps", "A 2D LiDAR takes a slope for a wall. The robot climbs 15°, but its map breaks from 5°. In a separate test, three lasers at different heights told slope from wall, but the position still slid 1-4 m."],
  ["Driving backwards", "With a rear laser all 4 missions came back with 20/20, but took 13 % longer on average. Not used."],
  ["Real people", "Tags make detection easy. Everything here is simulation."]].forEach(([a, b], i) => {
   dot(s, i + 1, 0.5, 1.3 + i * 1.2, "ldot" + i);
